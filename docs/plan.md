@@ -116,18 +116,18 @@ Casos:
 
 **Arquivos:** `Art/Characters/{Ninja,Monk,Kunoichi,Oni}/` (PNGs das animações usadas, seção 7 do design) e um Animator Controller por personagem
 
-- [ ] **Troca de paleta do ninja** (seção 7 do design): criar `tools/recolor_ninja.py`,
+- [x] **Troca de paleta do ninja** (seção 7 do design): criar `tools/recolor_ninja.py`,
       que lê os PNGs do Wind Hashashin em `extraidos` (sem alterar os originais) e grava
       as versões recoloridas em `Art/Characters/Ninja/`. Rodar com
       `uv run --with pillow tools/recolor_ninja.py`.
       O script imprime quantas cores trocou e **lista as cores do sprite que não estão
       no mapa**. Lista vazia precisa aparecer escrita como "0 cores sem mapa", e não
       como saída vazia.
-- [ ] Gerar uma prancha antes/depois (parado, correr, `1_atk`, `roll`). O Claude Code
+- [x] Gerar uma prancha antes/depois (parado, correr, `1_atk`, `roll`). O Claude Code
       confere a imagem, e o **Enzo aprova a prancha antes do commit**.
-- [ ] Importar com PPU 32, filtro Point, sem compressão, pivô nos pés
-- [ ] Criar os clipes: parado, correr, `1_atk`, `2_atk`, `3_atk`, `roll`, dano e morte (o Oni usa as 5 animações da versão grátis)
-- [ ] **Conferência (Enzo):** cada personagem em cena, animando, com o pivô nos pés e sem borrão
+- [x] Importar com PPU 32, filtro Point, sem compressão, pivô nos pés
+- [x] Criar os clipes: parado, correr, `1_atk`, `2_atk`, `3_atk`, `roll`, dano e morte (o Oni usa as 5 animações da versão grátis)
+- [x] **Conferência (Enzo):** cada personagem em cena, animando, com o pivô nos pés e sem borrão
 
 ### Tarefa 7: Transição de cena e menu
 

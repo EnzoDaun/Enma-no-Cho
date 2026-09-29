@@ -121,10 +121,13 @@ Eles viram top-down assim:
 4. **Animações aproveitadas**: parado, correr, `1_atk`/`2_atk`/`3_atk` para o combo,
    `roll` para o dash, dano e morte. Pulo, parede e ataque aéreo ficam de fora.
 5. **Importação**: PPU 32 (1 tile = 1 unidade), filtro Point, sem compressão.
-6. **Paleta do ninja (Camada 1)**: a roupa bege do Wind Hashashin vira preta e
-   índigo escuro, e o cachecol, vermelho. Pele, olhos e lâminas continuam como estão.
-   A troca é feita por script, cor por cor, igual em todos os quadros; os originais
-   não são alterados. O resto do elenco troca de paleta na Camada 2.
+6. **Paleta do ninja (Camada 1)**: a rampa bege do Wind Hashashin vira preta e
+   índigo, na mesma ordem de claro para escuro; pele e joias do cinto continuam como
+   estão. A troca é feita por `tools/recolor_ninja.py`, cor por cor, igual em todos os
+   quadros; os originais não são alterados. O cachecol, o capuz, a calça, o rastro da
+   lâmina e os redemoinhos de vento usam as mesmas cores bege, então trocam juntos:
+   um cachecol de outra cor ou uma lâmina clara exigiriam pintar quadro a quadro
+   (Camada 2). O resto do elenco troca de paleta na Camada 2.
 
 Tamanhos medidos (altura real do personagem): ninja 37 px, monge 34, kunoichi 42,
 Oni 105. Não há marca d'água em nenhum dos pacotes (conferido em 2026-09-29).
@@ -160,7 +163,8 @@ Oni 105. Não há marca d'água em nenhum dos pacotes (conferido em 2026-09-29).
 
 **Camada 2, se sobrar tempo (2026-10-04 e 05):** shuriken gastando Ki, moedas
 (mon), recompensa entre salas (escolher 1 de 3 relíquias, com umas 4 no total),
-oferendas de cura (onigiri e saquê), troca de paleta do resto do elenco para o tom
+oferendas de cura (onigiri e saquê), cachecol vermelho e lâmina clara do ninja
+pintados quadro a quadro, troca de paleta do resto do elenco para o tom
 do mundo espiritual (o ninja já troca na Camada 1), luz 2D, sensação de golpe (pausa no impacto, tremida de tela, brilho) e
 sons.
 
