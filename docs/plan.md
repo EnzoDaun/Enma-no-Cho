@@ -62,7 +62,7 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 **Arquivos:** criar `Scripts/Core/Health.cs`; testar em `Tests/EditMode/HealthTests.cs`
 
-- [ ] No RED, conferir que o nó `Game.Tests.EditMode` aparece na árvore de resultados
+- [x] No RED, conferir que o nó `Game.Tests.EditMode` aparece na árvore de resultados
       com os casos abaixo falhando. Este é o primeiro momento em que o assembly de
       testes existe: o Unity não compila um asmdef sem script, então uma suíte com
       "0 testes" rodada antes disso passa sem provar nada.
