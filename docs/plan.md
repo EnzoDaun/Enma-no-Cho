@@ -31,7 +31,7 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 - **Mensagem de commit:** uma linha só, no formato `tarefa N: descrição curta`
   (ex.: `tarefa 1: health com testes`), sem corpo e sem trailer. Assim cada commit
   aponta para a tarefa deste plano.
-- **Assets de origem:** `C:\Users\enzodaun\Desktop\Jogo facul\extraidos\`. Copie
+- **Assets de origem:** a pasta `extraidos`, ao lado do repositório (em cada máquina). Copie
   para `Assets/_Project/Art/...` só o que a tarefa usa, nunca o pacote inteiro.
 
 ## Cronograma
