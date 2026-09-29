@@ -1,10 +1,15 @@
-# Design da demo — boss rush ninja no além
+# Enma no Chō — design da demo
 
 Data da aprovação: 2026-09-29. Entrega na faculdade: 2026-10-06.
 Este documento é o dono das decisões de design. O plano de execução fica em
 [`plan.md`](plan.md) e aponta para cá.
 
 ## 1. Conceito
+
+Título: **Enma no Chō**, "o tribunal de Enma": o lugar onde Enma julga os mortos
+(dicionário Kotobank, consultado em 2026-09-29). No menu, o título vem com o
+subtítulo *O Tribunal de Enma*. Em nome de arquivo e de repositório, sem o "ō":
+`Enma-no-Cho`.
 
 Um shinobi morre em batalha e acorda no tribunal de **Enma**, o juiz dos mortos.
 Sua alma ainda não tem direito à travessia: ele precisa atravessar as salas do além
