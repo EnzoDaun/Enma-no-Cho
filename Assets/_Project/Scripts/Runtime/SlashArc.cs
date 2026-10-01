@@ -17,6 +17,9 @@ namespace Game.Runtime
     {
         [SerializeField] float visibleTime = 0.1f;
         [SerializeField] int segments = 12;
+        [SerializeField] float previewAlpha = 0.3f;
+        // Quem este arco acerta: o do ninja mira Enemy, o do monge mira Player (sem fogo amigo).
+        [SerializeField] LayerMask targets;
 
         LineRenderer line;
         readonly Collider2D[] results = new Collider2D[16];
@@ -29,6 +32,17 @@ namespace Game.Runtime
             line.useWorldSpace = false;
             line.enabled = false;
             filter = ContactFilter2D.noFilter;
+            filter.SetLayerMask(targets);
+        }
+
+        // Aviso antes do golpe: o mesmo arco, fraco, fica na tela até o Swing.
+        public void Preview(Vector2 direction, float radius, float angle)
+        {
+            transform.right = direction;
+            DrawArc(radius, angle);
+            StopAllCoroutines();
+            SetAlpha(previewAlpha);
+            line.enabled = true;
         }
 
         public void Swing(Vector2 direction, float radius, float angle, int damage)
@@ -36,19 +50,16 @@ namespace Game.Runtime
             transform.right = direction;
             DrawArc(radius, angle);
             StopAllCoroutines();
+            SetAlpha(1f);
             StartCoroutine(Flash());
 
             // O mesmo alvo pode ter dois colliders (pés e corpo): cada um leva no máximo um golpe por corte.
             alreadyHit.Clear();
-            var owner = transform.root;
             Vector2 origin = transform.position;
             int count = Physics2D.OverlapCircle(origin, radius, filter, results);
             for (int i = 0; i < count; i++)
             {
                 var hit = results[i];
-                if (hit.transform.root == owner)
-                    continue;
-
                 var toTarget = (Vector2)hit.bounds.center - origin;
                 if (Vector2.Angle(direction, toTarget) > angle / 2f)
                     continue;
@@ -70,6 +81,13 @@ namespace Game.Runtime
                 float a = Mathf.Deg2Rad * Mathf.Lerp(-angle / 2f, angle / 2f, (float)i / segments);
                 line.SetPosition(i, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * radius);
             }
+        }
+
+        void SetAlpha(float alpha)
+        {
+            var color = line.startColor;
+            color.a = alpha;
+            line.startColor = line.endColor = color;
         }
 
         IEnumerator Flash()

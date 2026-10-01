@@ -1,0 +1,21 @@
+using UnityEngine;
+
+namespace Game.Runtime
+{
+    // Valores iniciais das seções 5 e 6 do design; o asset é o dono dos números, ajuste jogando.
+    [CreateAssetMenu(menuName = "Enma/Enemy Stats")]
+    public class EnemyStats : ScriptableObject
+    {
+        public int maxHealth = 3;
+        public float moveSpeed = 2.5f;
+        public float detectRange = 6f;
+        public float attackRange = 1f;
+
+        [Header("Golpe")]
+        public int damage = 1;
+        public float windupDuration = 0.4f;
+        public float recoverDuration = 0.6f;
+        public float slashRadius = 1.2f;
+        public float slashAngle = 120f;
+    }
+}
