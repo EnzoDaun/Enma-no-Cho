@@ -32,7 +32,7 @@ Falas do tribunal (rascunho):
 |---|---|
 | Regras (1) | vida em pontos, invulnerabilidade curta depois de levar dano, recarga do dash, portas que trancam até a sala ser limpa |
 | Objetivos (1) | vencer o Oni para atravessar o Sanzu |
-| Desafios e conflitos (1) | monges (corpo a corpo), kunoichi (à distância) e os 3 ataques telegrafados do Oni, com segunda fase |
+| Desafios e conflitos (1) | monges (corpo a corpo) e os ataques telegrafados do Oni (corte e investida), com segunda fase; os opcionais estão na seção 10 |
 | UI — tela inicial com Start (0,5) | cena `MainMenu`, com Start e Sair |
 | Passagem de cena (0,5) | `MainMenu` → `Game`, com fade |
 | Mecânica básica (1) | mover, mirar, atacar em combo e dash |
@@ -52,8 +52,8 @@ MainMenu --Start/fade--> Game: Tribunal (falas) -> Sala 1 -> Sala 2 -> Arena do 
 - **Game Over** e **Vitória** são painéis de UI dentro da cena `Game`. O Game Over
   volta ao tribunal (Sala 1 com vida cheia). A Vitória mostra "Você cruzou o
   Sanzu", com as opções voltar ao menu ou sair.
-- **Salas:** a Sala 1 tem monges; a Sala 2 tem monges e uma kunoichi; a arena tem
-  só o Oni. As portas trancam ao entrar e abrem quando o último inimigo morre.
+- **Salas:** a Sala 1 tem 2 monges; a Sala 2 tem 3 monges (ou 2 monges e a
+  kunoichi, se ela entrar; seção 10); a arena tem só o Oni. As portas trancam ao entrar e abrem quando o último inimigo morre.
 
 ## 4. Controles e câmera
 
@@ -92,7 +92,7 @@ ponto de partida.
 **Monge** (Ground Monk, corpo a corpo):
 `Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`.
 
-**Kunoichi** (Metal Bladekeeper, à distância): mantém distância média do ninja e
+**Kunoichi** (Metal Bladekeeper, à distância; opcional, seção 10): mantém distância média do ninja e
 arremessa uma kunai (o arquivo de projétil do próprio pacote), com um aviso antes
 de cada arremesso.
 
@@ -104,11 +104,11 @@ feitos em código em cima das animações que já existem:
 |---|---|---|---|
 | Corte | clarão por 0,5 s | sair do arco na frente dele | logo depois do golpe |
 | Investida | linha vermelha no chão por 0,8 s; depois corre a 2,5× a velocidade de andar | sair da linha | se ele bate na parede, fica atordoado por 1,5 s |
-| Pancada no chão | quadros do corte + anel de onda de choque que se expande | atravessar o anel com o dash | enquanto o anel se afasta |
+| Pancada no chão (opcional, seção 10) | quadros do corte + anel de onda de choque que se expande | atravessar o anel com o dash | enquanto o anel se afasta |
 
 **Segunda fase** (vida ≤ 50%, dispara uma única vez): o Oni pisca em vermelho, fica
-25% mais rápido e deixa fogo no chão depois de cada investida, usando as explosões
-do pacote Ansimuz.
+25% mais rápido e, se o opcional entrar (seção 10), deixa fogo no chão depois de
+cada investida, usando as explosões do pacote Ansimuz.
 
 ## 7. Arte: da visão lateral para o top-down
 
@@ -164,9 +164,15 @@ Oni 105. Não há marca d'água em nenhum dos pacotes (conferido em 2026-09-29).
 
 ## 10. Escopo
 
-**Camada 1 (esta demo, até 2026-10-03):** tudo o que está nas seções 2 a 9.
+**Camada 1 (a entrega):** tudo o que está nas seções 2 a 9, menos os opcionais
+abaixo.
 
-**Camada 2, se sobrar tempo (2026-10-04 e 05):** shuriken gastando Ki, moedas
+**Opcionais da Camada 1**, só depois do build de entrega, nesta ordem: pancada no
+chão do Oni, fogo da segunda fase e kunoichi. A ordem segue o custo: a pancada
+reaproveita os quadros do corte, e a kunoichi precisa de cérebro, projétil e pool
+novos.
+
+**Camada 2, depois da Camada 1 fechada:** shuriken gastando Ki, moedas
 (mon), recompensa entre salas (escolher 1 de 3 relíquias, com umas 4 no total),
 oferendas de cura (onigiri e saquê), cachecol vermelho e lâmina clara do ninja
 pintados quadro a quadro, troca de paleta do resto do elenco para o tom

@@ -1,12 +1,13 @@
 # Demo boss rush ninja — Plano de Implementação (Camada 1)
 
-> **Para agentes:** execute tarefa por tarefa, na ordem. As etapas usam checkbox
+> **Para agentes:** execute tarefa por tarefa, na ordem do cronograma (que não é
+> a ordem dos números). As etapas usam checkbox
 > (`- [ ]`). Marque cada uma só com a evidência na mão (saída do teste, do console
 > ou da compilação). Commit, push e qualquer outra escrita no git são do Enzo:
 > prepare o comando e pare.
 
 **Objetivo:** construir a demo descrita em [`design.md`](design.md) (o dono das
-decisões e dos números), cobrindo os 6 critérios da rubrica até 2026-10-03.
+decisões e dos números), cobrindo os 6 critérios da rubrica até a entrega (data no topo do design).
 
 **Arquitetura:** a lógica pura fica em classes C# testáveis (`Game.Core`), e os
 componentes do Unity só as embrulham (`Game.Runtime`). Há uma cena de menu e uma
@@ -36,12 +37,14 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 ## Cronograma
 
+Ordem do que falta: **12 → 11 → 13**, e a 10 só se sobrar tempo depois do build.
+A sala vem antes do chefe para que o Oni seja testado na arena onde vai lutar, e o
+build da 13 precisa do jogo inteiro. O que é opcional está na seção 10 do design.
+
 | Data | Tarefas |
 |---|---|
-| 2026-09-30 | 0 a 6 |
-| 2026-10-01 | 7 a 10 |
-| 2026-10-02 | 11 |
-| 2026-10-03 | 12 e 13: Camada 1 fechada |
+| 2026-10-05 | 12, depois 11 |
+| 2026-10-06 | 13 com o build, antes da entrega; 10 só se sobrar tempo |
 
 ---
 
@@ -133,27 +136,27 @@ Casos:
 
 **Arquivos:** criar `Scripts/Runtime/SceneTransition.cs` e `Scenes/MainMenu.unity`; incluir `MainMenu` e `Game` no Build Profile
 
-- [ ] Fade que usa um `CanvasGroup`, com `alpha` de 0 a 1, e depois carrega a cena
-- [ ] Menu com Start (vai para `Game` com fade) e Sair
+- [x] Fade que usa um `CanvasGroup`, com `alpha` de 0 a 1, e depois carrega a cena
+- [x] Menu com Start (vai para `Game` com fade) e Sair
 - [ ] **Conferência (Enzo):** Start leva à cena de jogo com fade (critérios de UI e de passagem de cena)
 
 ### Tarefa 8: Ninja (movimento, mira, combo e dash)
 
 **Arquivos:** criar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/SlashArc.cs`, o asset de ações `Settings/GameInput.inputactions` e o asset `PlayerStats`
 
-- [ ] Mover com WASD; o corpo vira para o lado em que o mouse está
-- [ ] O arco de corte gira para a mira e aplica dano (usa `ComboCounter` e `Cooldown`)
-- [ ] O dash usa `roll`, fica invulnerável e respeita a recarga
-- [ ] **Conferência (Enzo):** andar nas 8 direções, atacar para cima e para baixo, dash atravessando um projétil de teste
+- [x] Mover com WASD; o corpo vira para o lado em que o mouse está
+- [x] O arco de corte gira para a mira e aplica dano (usa `ComboCounter` e `Cooldown`)
+- [x] O dash usa `roll`, fica invulnerável e respeita a recarga
+- [ ] **Conferência (Enzo):** andar nas 8 direções, atacar para cima e para baixo, dash atravessando o golpe do monge sem perder vida
 
 ### Tarefa 9: Monge
 
 **Arquivos:** criar `Scripts/Runtime/MonkBrain.cs` e o asset `EnemyStats` do monge
 
-- [ ] Estados `Idle → Chase → Windup → Attack → Recover`, como na seção 6 do design
+- [x] Estados `Idle → Chase → Windup → Attack → Recover`, como na seção 6 do design
 - [ ] **Conferência (Enzo):** o monge avisa antes de bater e dá para esquivar
 
-### Tarefa 10: Kunoichi e kunai
+### Tarefa 10: Kunoichi e kunai (opcional, seção 10 do design)
 
 **Arquivos:** criar `Scripts/Runtime/KunoichiBrain.cs` e `Scripts/Runtime/Projectile.cs` (com `ObjectPool<T>`)
 
@@ -162,27 +165,38 @@ Casos:
 
 ### Tarefa 11: Oni
 
-**Arquivos:** criar `Scripts/Runtime/OniBrain.cs` e o asset `OniStats`
+**Arquivos:** criar `Scripts/Runtime/OniStats.cs`, `Scripts/Runtime/OniBrain.cs`, o asset `Settings/OniStats.asset` e `Prefabs/Oni.prefab` (layer Enemy); colocar o Oni na arena da `Game.unity`
 
-- [ ] Corte, investida (com a linha de aviso e o atordoamento ao bater na parede) e pancada no chão (com o anel), como na seção 6 do design
-- [ ] Segunda fase com `BossPhaseTracker`
-- [ ] **Conferência (Enzo):** cada ataque avisa antes, tem esquiva e tem janela para atacar
+- [ ] `OniBrain` com `enum` de estados, no molde do `MonkBrain`: perto do ninja, **corte** (um `SlashArc` maior); longe, **investida**, que dá dano no contato e atordoa o Oni se ele bater na layer `Wall`. Avisos e números na seção 6 do design.
+- [ ] Segunda fase com `BossPhaseTracker`: tinta vermelha e velocidade maior (seção 6 do design)
+- [ ] Expõe `Died` e a vida só para leitura, como o monge e o ninja (Tarefa 12): a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
+- [ ] **Conferência (Enzo):** cada ataque avisa antes, tem esquiva e tem janela para atacar; jogar do menu à Vitória
+- [ ] Opcional, só depois do build da Tarefa 13: pancada no chão (com o anel) e fogo da segunda fase
 
 ### Tarefa 12: Salas e fluxo do jogo
 
-**Arquivos:** criar `Scripts/Runtime/RoomController.cs`, `Scripts/Runtime/GameFlow.cs` e `Scenes/Game.unity`
+**Arquivos:**
+- Modificar: `Scripts/Runtime/MonkBrain.cs` e `Scripts/Runtime/PlayerController.cs`
+- Criar: `Scripts/Runtime/RoomController.cs` e `Scripts/Runtime/GameFlow.cs`
+- Criar: `Art/Tiles/` só com `TX Tileset Stone Ground.png` e `TX Tileset Wall.png` do Cainos (PPU 32, Point, sem compressão)
+- Modificar: `Scenes/Game.unity` e `ProjectSettings/TagManager.asset` (layer `Wall`)
 
-- [ ] Tribunal com as falas → Sala 1 → Sala 2 → Arena, com as portas usando `RoomState`
-- [ ] Game Over volta ao tribunal com a vida cheia; Vitória mostra o painel final
-- [ ] **Conferência (Enzo):** jogar do menu à vitória e do menu à derrota
+- [ ] `MonkBrain` e `PlayerController` repassam o `Health.Died` num `public event Action Died` e expõem a vida atual e a máxima só para leitura. Sem o evento, nem a sala nem o Game Over ficam sabendo da morte, que hoje só toca a animação.
+- [ ] `MonkBrain.Awake` registra `Debug.LogError` e desliga o componente quando faltar `stats` ou o ninja na cena, em vez de estourar `NullReferenceException` a cada quadro.
+- [ ] `RoomController`: conta os inimigos filhos, cria o `RoomState`, assina o `Died` de cada um e, no `Cleared`, some com a porta e libera o gatilho de saída. Sala sem inimigo já entra aberta (o comentário do `RoomState` explica por quê).
+- [ ] `GameFlow`: painel do tribunal com as falas (seção 1 do design; clique avança) → Sala 1 → Sala 2 → Arena. Só a sala atual fica ativa. Ao cruzar o gatilho de saída, ativa a próxima sala, leva o ninja ao ponto de entrada dela e centraliza a câmera nela (câmera fixa por sala, seção 4 do design).
+- [ ] Morte do ninja, depois da animação: painel de Game Over com "Tentar de novo" (recarrega a cena `Game`, ou seja, o tribunal com vida cheia) e "Menu". Morte do Oni: painel de Vitória com "Menu" e "Sair". Os botões usam o `SceneTransition`.
+- [ ] Salas em Tilemap: chão sem collider; paredes com `TilemapCollider2D` + `CompositeCollider2D` na layer `Wall`; porta é um objeto com collider na layer `Wall`. Monges por sala na seção 3 do design; a arena fica vazia até a Tarefa 11.
+- [ ] Main Camera com Pixel Perfect Camera (resolução na seção 4 do design, PPU na seção 7)
+- [ ] **Conferência (Enzo):** jogar do menu até a arena e do menu à derrota (o Game Over volta ao tribunal com vida cheia). Fecha junto as conferências das tarefas 7 a 9.
 
 ### Tarefa 13: HUD, créditos e build
 
-**Arquivos:** criar `Scripts/Runtime/Hud.cs` e o painel de créditos
+**Arquivos:** criar `Scripts/Runtime/Hud.cs`; painel de créditos na `MainMenu.unity`; `ProjectSettings/ProjectSettings.asset` (nome do produto)
 
-- [ ] Vida do ninja em pontos e barra de vida do Oni
-- [ ] Créditos com os autores CC-BY (seção 11 do design)
-- [ ] Build de Windows gerado sem erros
+- [ ] Vida do ninja em pontos e barra de vida do Oni. O `Hud` lê a vida dos componentes (Tarefas 11 e 12) e não guarda cópia dela.
+- [ ] Botão Créditos no menu, com os autores CC-BY dos pacotes que estão no build (seção 11 do design)
+- [ ] Nome do produto "Enma no Chō" (seção 1 do design); build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui
 - [ ] **Conferência (Enzo):** a rubrica, linha por linha, contra a seção 2 do design
 
 ---
