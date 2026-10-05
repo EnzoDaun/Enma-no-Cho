@@ -1,3 +1,4 @@
+using System;
 using Game.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +8,11 @@ namespace Game.Runtime
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour, IDamageable
     {
+        // Sem este evento o GameFlow não sabe da morte, que só tocaria a animação.
+        public event Action Died;
+        public int CurrentHealth => health.Current;
+        public int MaxHealth => health.Max;
+
         [SerializeField] PlayerStats stats;
         [SerializeField] InputActionAsset actions;
         [SerializeField] SlashArc slash;
@@ -41,6 +47,7 @@ namespace Game.Runtime
             dash = map.FindAction("Dash", true);
 
             health = new Health(stats.maxHealth, stats.hurtInvulnerability);
+            health.Died += () => Died?.Invoke();
             combo = new ComboCounter(stats.comboSteps, stats.comboWindow);
             attackCooldown = new Cooldown(stats.attackCooldown);
             dashCooldown = new Cooldown(stats.dashCooldown);

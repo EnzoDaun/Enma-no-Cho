@@ -180,14 +180,15 @@ Casos:
 - Criar: `Scripts/Runtime/RoomController.cs` e `Scripts/Runtime/GameFlow.cs`
 - Criar: `Art/Tiles/` só com `TX Tileset Stone Ground.png` e `TX Tileset Wall.png` do Cainos (PPU 32, Point, sem compressão)
 - Modificar: `Scenes/Game.unity` e `ProjectSettings/TagManager.asset` (layer `Wall`)
+- Modificar: `Scripts/Runtime/Game.Runtime.asmdef` (referência `UnityEngine.UI`, exigida pelo `Text` dos painéis)
 
-- [ ] `MonkBrain` e `PlayerController` repassam o `Health.Died` num `public event Action Died` e expõem a vida atual e a máxima só para leitura. Sem o evento, nem a sala nem o Game Over ficam sabendo da morte, que hoje só toca a animação.
-- [ ] `MonkBrain.Awake` registra `Debug.LogError` e desliga o componente quando faltar `stats` ou o ninja na cena, em vez de estourar `NullReferenceException` a cada quadro.
+- [x] `MonkBrain` e `PlayerController` repassam o `Health.Died` num `public event Action Died` e expõem a vida atual e a máxima só para leitura. Sem o evento, nem a sala nem o Game Over ficam sabendo da morte, que hoje só toca a animação.
+- [x] `MonkBrain.Awake` registra `Debug.LogError` e desliga o componente quando faltar `stats` ou o ninja na cena, em vez de estourar `NullReferenceException` a cada quadro.
 - [ ] `RoomController`: conta os inimigos filhos, cria o `RoomState`, assina o `Died` de cada um e, no `Cleared`, some com a porta e libera o gatilho de saída. Sala sem inimigo já entra aberta (o comentário do `RoomState` explica por quê).
 - [ ] `GameFlow`: painel do tribunal com as falas (seção 1 do design; clique avança) → Sala 1 → Sala 2 → Arena. Só a sala atual fica ativa. Ao cruzar o gatilho de saída, ativa a próxima sala, leva o ninja ao ponto de entrada dela e centraliza a câmera nela (câmera fixa por sala, seção 4 do design).
 - [ ] Morte do ninja, depois da animação: painel de Game Over com "Tentar de novo" (recarrega a cena `Game`, ou seja, o tribunal com vida cheia) e "Menu". Morte do Oni: painel de Vitória com "Menu" e "Sair". Os botões usam o `SceneTransition`.
-- [ ] Salas em Tilemap: chão sem collider; paredes com `TilemapCollider2D` + `CompositeCollider2D` na layer `Wall`; porta é um objeto com collider na layer `Wall`. Monges por sala na seção 3 do design; a arena fica vazia até a Tarefa 11.
-- [ ] Main Camera com Pixel Perfect Camera (resolução na seção 4 do design, PPU na seção 7)
+- [x] Salas em Tilemap: chão sem collider; paredes com `TilemapCollider2D` + `CompositeCollider2D` na layer `Wall`; porta é um objeto com collider na layer `Wall`. Monges por sala na seção 3 do design; a arena fica vazia até a Tarefa 11.
+- [x] Main Camera com Pixel Perfect Camera (resolução na seção 4 do design, PPU na seção 7)
 - [ ] **Conferência (Enzo):** jogar do menu até a arena e do menu à derrota (o Game Over volta ao tribunal com vida cheia). Fecha junto as conferências das tarefas 7 a 9.
 
 ### Tarefa 13: HUD, créditos e build
