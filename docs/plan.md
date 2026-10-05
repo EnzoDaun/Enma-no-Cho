@@ -220,13 +220,13 @@ Casos:
 - Modificar: `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scenes/Game.unity`, `Prefabs/Monk.prefab`, os assets do URP (volume de pós-processamento e luz 2D)
 - Remover: `Art/Characters/` e `Art/Tiles/` (arte antiga) e `tools/recolor_ninja.py`
 
-- [ ] `Facing` (TDD). Casos: andando, olha para onde anda; numa diagonal, vence o eixo de maior componente, e no empate vence o horizontal; atacando, olha para a mira mesmo andando; parado, olha para a mira; sem movimento e sem mira, mantém a última direção
-- [ ] Importar com PPU 16, filtro Point, sem compressão, pivô nos pés (seção 7 do design)
-- [ ] Animators de 4 direções para o ninja e o monge (parado, andar, ataque, pulo e morte), com os mesmos nomes de estado nos dois
-- [ ] `PlayerController` usa `Facing`; `MonkBrain` toca andar e ataque na direção do ninja
-- [ ] Pixel Perfect Camera e salas atuais com o piso e a parede do pacote, só para o jogo rodar (resolução na seção 4 do design; a forma final das salas é da Tarefa 17)
-- [ ] Volume de pós-processamento e luz 2D (seção 7 do design)
-- [ ] Arte antiga removida sem referência quebrada (console sem "Missing")
+- [x] `Facing` (TDD). Casos: andando, olha para onde anda; numa diagonal, vence o eixo de maior componente, e no empate vence o horizontal; atacando, olha para a mira mesmo andando; parado, olha para a mira; sem movimento e sem mira, mantém a última direção
+- [x] Importar com PPU 16, filtro Point, sem compressão, pivô nos pés (seção 7 do design)
+- [x] Animators de 4 direções para o ninja e o monge (parado, andar, ataque, pulo e morte), com os mesmos nomes de estado nos dois
+- [x] `PlayerController` usa `Facing`; `MonkBrain` toca andar e ataque na direção do ninja
+- [x] Pixel Perfect Camera e salas atuais com o piso e a parede do pacote, só para o jogo rodar (resolução na seção 4 do design; a forma final das salas é da Tarefa 17)
+- [x] Volume de pós-processamento e luz 2D (seção 7 do design)
+- [x] Arte antiga removida sem referência quebrada (console sem "Missing")
 - [ ] **Conferência (Enzo):** andar nas 4 direções sem correr de costas e atacar para os 4 lados. Fecha junto as conferências pendentes das tarefas 7 a 9 e 12.
 
 ### Tarefa 15: Golpe, impacto e sons

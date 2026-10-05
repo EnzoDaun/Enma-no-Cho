@@ -5,6 +5,30 @@ using UnityEngine.InputSystem;
 
 namespace Game.Runtime
 {
+    internal enum CharacterAction { Idle, Walk, Attack, Jump }
+
+    // Nomes dos estados dos Animators do ninja e do monge: "ação_direção", e "death" sem direção.
+    // A tabela pronta evita montar uma string nova a cada quadro.
+    internal static class CharacterAnimation
+    {
+        public const string Death = "death";
+
+        static readonly string[,] names = Build();
+
+        public static string State(CharacterAction action, Direction direction) => names[(int)action, (int)direction];
+
+        static string[,] Build()
+        {
+            var actions = new[] { "idle", "walk", "attack", "jump" };
+            var directions = new[] { "down", "up", "left", "right" };
+            var table = new string[actions.Length, directions.Length];
+            for (int a = 0; a < actions.Length; a++)
+                for (int d = 0; d < directions.Length; d++)
+                    table[a, d] = actions[a] + "_" + directions[d];
+            return table;
+        }
+    }
+
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour, IDamageable
     {
@@ -28,10 +52,14 @@ namespace Game.Runtime
         Health health;
         ComboCounter combo;
         Cooldown attackCooldown, dashCooldown;
+        readonly Facing facing = new Facing();
 
         Vector2 dashDirection;
         float dashEndsAt = float.NegativeInfinity;
         float hurtEndsAt = float.NegativeInfinity;
+        // A pose de ataque dura até o próximo golpe ser possível; enquanto isso o ninja olha para a mira.
+        float attackEndsAt = float.NegativeInfinity;
+        string playingState;
 
         bool IsDashing => Time.time < dashEndsAt;
 
@@ -65,26 +93,28 @@ namespace Game.Runtime
             var input = move.ReadValue<Vector2>();
             var aimDirection = AimDirection();
 
-            // O corpo só vira para os lados (design, seção 7); o sprite original olha para a direita.
-            body.flipX = aimDirection.x < 0f;
             body.enabled = now >= hurtEndsAt || Mathf.Repeat(now, blinkInterval * 2f) < blinkInterval;
-
-            // Locomoção primeiro: um Play de ação no mesmo quadro sobrescreve este.
-            PlayLocomotion(input);
 
             if (dash.WasPressedThisFrame() && !IsDashing && dashCooldown.TryUse(now))
             {
                 // Parado, o dash vai para a mira.
                 dashDirection = input != Vector2.zero ? input.normalized : aimDirection;
                 dashEndsAt = now + stats.dashDuration;
-                animator.Play("roll", 0, 0f);
             }
             else if (attack.WasPressedThisFrame() && !IsDashing && attackCooldown.TryUse(now))
             {
-                int step = combo.Advance(now);
+                combo.Advance(now);
                 slash.Swing(SnapTo8(aimDirection), stats.slashRadius, stats.slashAngle, stats.damage);
-                animator.Play(step + "_atk", 0, 0f);
+                attackEndsAt = now + stats.attackCooldown;
             }
+
+            bool attacking = now < attackEndsAt;
+            var direction = facing.Update(input.x, input.y, aimDirection.x, aimDirection.y, attacking);
+            var action = IsDashing ? CharacterAction.Jump
+                : attacking ? CharacterAction.Attack
+                : input != Vector2.zero ? CharacterAction.Walk
+                : CharacterAction.Idle;
+            Play(CharacterAnimation.State(action, direction));
         }
 
         void FixedUpdate()
@@ -110,24 +140,21 @@ namespace Game.Runtime
             if (health.IsDead)
             {
                 body.enabled = true;
-                animator.Play("death", 0, 0f);
+                Play(CharacterAnimation.Death);
                 return;
             }
 
+            // O pacote não tem animação de dano: a piscada da invulnerabilidade é o aviso.
             hurtEndsAt = Time.time + stats.hurtInvulnerability;
-            animator.Play("take_hit", 0, 0f);
         }
 
-        void PlayLocomotion(Vector2 input)
+        void Play(string state)
         {
-            // Golpe, roll e dano tocam até o fim; só depois volta a parado/correr.
-            var state = animator.GetCurrentAnimatorStateInfo(0);
-            if (!state.loop && state.normalizedTime < 1f)
+            if (state == playingState)
                 return;
 
-            var next = input != Vector2.zero ? "run" : "idle";
-            if (!state.IsName(next))
-                animator.Play(next);
+            playingState = state;
+            animator.Play(state, 0, 0f);
         }
 
         Vector2 AimDirection()

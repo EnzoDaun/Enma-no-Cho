@@ -29,6 +29,8 @@ namespace Game.Runtime
         State state;
         float stateEndsAt;
         Vector2 attackDirection;
+        Direction facing = Direction.Down;
+        string playingState;
 
         void Awake()
         {
@@ -56,14 +58,13 @@ namespace Game.Runtime
             if (state == State.Dead)
             {
                 var death = animator.GetCurrentAnimatorStateInfo(0);
-                if (death.IsName("death") && death.normalizedTime >= 1f)
+                if (death.IsName(CharacterAnimation.Death) && death.normalizedTime >= 1f)
                     gameObject.SetActive(false);
                 return;
             }
 
             Vector2 toTarget = target.position - transform.position;
             body.color = state == State.Windup && Mathf.Repeat(now, blinkInterval * 2f) < blinkInterval ? windupTint : Color.white;
-            body.flipX = (state == State.Windup ? attackDirection.x : toTarget.x) < 0f;
 
             switch (state)
             {
@@ -79,16 +80,14 @@ namespace Game.Runtime
                         attackDirection = toTarget.normalized;
                         slash.Preview(attackDirection, stats.slashRadius, stats.slashAngle);
                         Enter(State.Windup, stats.windupDuration);
-                        animator.Play("idle");
                     }
                     break;
 
                 case State.Windup:
                     if (now >= stateEndsAt)
                     {
-                        // Attack dura um quadro: o golpe acerta na hora e o Recover cobre a animação 1_atk.
+                        // Attack dura um quadro: o golpe acerta na hora e o Recover segura a pose de ataque.
                         slash.Swing(attackDirection, stats.slashRadius, stats.slashAngle, stats.damage);
-                        animator.Play("1_atk", 0, 0f);
                         Enter(State.Recover, stats.recoverDuration);
                     }
                     break;
@@ -99,8 +98,14 @@ namespace Game.Runtime
                     break;
             }
 
-            if (state == State.Idle || state == State.Chase)
-                PlayLocomotion();
+            // Do aviso ao fim do golpe o monge olha para onde vai bater, mesmo que o ninja já tenha saído dali.
+            bool attacking = state == State.Windup || state == State.Recover;
+            var look = attacking ? attackDirection : toTarget;
+            facing = Facing.FromVector(look.x, look.y, facing);
+            var action = state == State.Recover ? CharacterAction.Attack
+                : state == State.Chase ? CharacterAction.Walk
+                : CharacterAction.Idle;
+            Play(CharacterAnimation.State(action, facing));
         }
 
         void FixedUpdate()
@@ -125,16 +130,13 @@ namespace Game.Runtime
                 slash.gameObject.SetActive(false);
                 foreach (var hitbox in GetComponents<Collider2D>())
                     hitbox.enabled = false;
-                animator.Play("death", 0, 0f);
+                Play(CharacterAnimation.Death);
                 return;
             }
 
-            // Golpe não interrompe o ataque do monge: só reage quando está parado ou andando.
-            if (state == State.Idle || state == State.Chase)
-            {
+            // Golpe não interrompe o ataque do monge: parado, ele passa a perseguir quem bateu.
+            if (state == State.Idle)
                 state = State.Chase;
-                animator.Play("take_hit", 0, 0f);
-            }
         }
 
         void Enter(State next, float duration)
@@ -143,15 +145,13 @@ namespace Game.Runtime
             stateEndsAt = Time.time + duration;
         }
 
-        void PlayLocomotion()
+        void Play(string animState)
         {
-            var current = animator.GetCurrentAnimatorStateInfo(0);
-            if (!current.loop && current.normalizedTime < 1f)
+            if (animState == playingState)
                 return;
 
-            var next = state == State.Chase ? "run" : "idle";
-            if (!current.IsName(next))
-                animator.Play(next);
+            playingState = animState;
+            animator.Play(animState, 0, 0f);
         }
     }
 }
