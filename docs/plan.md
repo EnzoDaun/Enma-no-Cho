@@ -3,8 +3,9 @@
 > **Para agentes:** execute tarefa por tarefa, na ordem do cronograma (que não é
 > a ordem dos números). As etapas usam checkbox
 > (`- [ ]`). Marque cada uma só com a evidência na mão (saída do teste, do console
-> ou da compilação). Commit, push e qualquer outra escrita no git são do Enzo:
-> prepare o comando e pare.
+> ou da compilação). Commit local por tarefa é do Claude Code, com a aprovação do
+> Enzo no pedido de permissão; push, merge, reset e branch -d são só do Enzo
+> (regras de execução).
 
 **Objetivo:** construir a demo descrita em [`design.md`](design.md) (o dono das
 decisões e dos números), cobrindo os 6 critérios da rubrica até a entrega (data no topo do design).
@@ -23,28 +24,38 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 - **TDD nas tarefas marcadas com (TDD):** escreva o teste, confirme que ele falha
   pelo motivo certo, escreva o mínimo para passar, rode a suíte inteira.
-- **Antes de começar cada tarefa com testes**, explique ao Enzo, em português
+- **No começo de cada tarefa com testes**, escreva no relatório, em português
   simples, o que cada caso de teste verifica e por quê.
 - **Tarefas sem lógica** (cena, importação, UI) se provam com o console do Unity
   sem erros e com a lista de conferência da tarefa, jogada pelo Enzo.
-- **Um commit por tarefa**, recortado por arquivo. Mostre `git status --short` e a
-  mensagem proposta; quem roda o commit é o Enzo.
+- **Lotes:** o Enzo pode pedir várias tarefas de uma vez. O Claude Code executa na
+  ordem, faz o commit de cada uma ao terminá-la e segue para a próxima. Para no fim
+  do lote ou no primeiro bloqueio: teste que não falha ou não passa pelo motivo
+  esperado, erro no console sem causa clara, ou decisão fora do desenho aprovado.
+- **Um commit por tarefa, feito pelo Claude Code:** com a suíte inteira passando e o
+  console sem erro, um commit local só com os arquivos daquela tarefa. Cada
+  `git commit` passa pelo pedido de permissão do `.claude/settings.json`, que o Enzo
+  aprova. Push, merge, reset e branch -d continuam só do Enzo.
+- **Conferência jogando depois do lote:** o que ela encontrar vira um commit de
+  correção da mesma tarefa (`tarefa N: corrige ...`).
 - **Mensagem de commit:** uma linha só, no formato `tarefa N: descrição curta`
   (ex.: `tarefa 1: health com testes`), sem corpo e sem trailer. Assim cada commit
   aponta para a tarefa deste plano.
 - **Assets de origem:** a pasta `extraidos`, ao lado do repositório (em cada máquina). Copie
   para `Assets/_Project/Art/...` só o que a tarefa usa, nunca o pacote inteiro.
 
-## Cronograma
+## Ordem e lotes
 
-Ordem do que falta: **12 → 11 → 13**, e a 10 só se sobrar tempo depois do build.
-A sala vem antes do chefe para que o Oni seja testado na arena onde vai lutar, e o
-build da 13 precisa do jogo inteiro. O que é opcional está na seção 10 do design.
+Ordem do que falta: **14 → 15 → 16 → 17 → 11 → 13**, e depois os opcionais da
+seção 10 do design. A arte e o combate vêm primeiro porque o resto é construído em
+cima deles; as salas vêm antes do Oni para que ele seja testado na arena onde vai
+lutar; o build da 13 precisa do jogo inteiro.
 
-| Data | Tarefas |
+| Lote | Tarefas |
 |---|---|
-| 2026-10-05 | 12, depois 11 |
-| 2026-10-06 | 13 com o build, antes da entrega; 10 só se sobrar tempo |
+| 1 | 14 e 15 |
+| 2 | 16, a parte automatizável da 17, e 11; a pintura das salas da 17 é manual e corre em paralelo, fora do lote |
+| 3 | 13 |
 
 ---
 
@@ -115,7 +126,7 @@ Casos:
 - passa para a fase 2 quando a vida chega a 50% ou menos
 - a troca de fase dispara uma única vez, mesmo com mais dano depois
 
-### Tarefa 6: Importação dos sprites e das animações
+### Tarefa 6: Importação dos sprites e das animações (arte substituída na Tarefa 14)
 
 **Arquivos:** `Art/Characters/{Ninja,Monk,Kunoichi,Oni}/` (PNGs das animações usadas, seção 7 do design) e um Animator Controller por personagem
 
@@ -165,13 +176,13 @@ Casos:
 
 ### Tarefa 11: Oni
 
-**Arquivos:** criar `Scripts/Runtime/OniStats.cs`, `Scripts/Runtime/OniBrain.cs`, o asset `Settings/OniStats.asset` e `Prefabs/Oni.prefab` (layer Enemy); colocar o Oni na arena da `Game.unity`
+**Arquivos:** criar `Scripts/Runtime/OniStats.cs`, `Scripts/Runtime/OniBrain.cs`, o asset `Settings/OniStats.asset` e `Prefabs/Oni.prefab` (layer Enemy), com os sprites do GiantRedSamurai; colocar o Oni no prefab da Arena
 
-- [ ] `OniBrain` com `enum` de estados, no molde do `MonkBrain`: perto do ninja, **corte** (um `SlashArc` maior); longe, **investida**, que dá dano no contato e atordoa o Oni se ele bater na layer `Wall`. Avisos e números na seção 6 do design.
+- [ ] `OniBrain` com `enum` de estados, no molde do `MonkBrain`: perto do ninja, **corte** (animação de ataque e um `SlashArc` maior); longe, **investida** (animação de carga como aviso), que dá dano no contato e atordoa o Oni se ele bater na layer `Wall`. Avisos e números na seção 6 do design.
 - [ ] Segunda fase com `BossPhaseTracker`: tinta vermelha e velocidade maior (seção 6 do design)
-- [ ] Expõe `Died` e a vida só para leitura, como o monge e o ninja (Tarefa 12): a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
+- [ ] Expõe `Died` e a vida só para leitura, como o monge e o ninja: a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
 - [ ] **Conferência (Enzo):** cada ataque avisa antes, tem esquiva e tem janela para atacar; jogar do menu à Vitória
-- [ ] Opcional, só depois do build da Tarefa 13: pancada no chão (com o anel) e fogo da segunda fase
+- [ ] Opcional (seção 10 do design): pancada no chão (com o anel) e fogo da segunda fase
 
 ### Tarefa 12: Salas e fluxo do jogo
 
@@ -191,14 +202,63 @@ Casos:
 - [x] Main Camera com Pixel Perfect Camera (resolução na seção 4 do design, PPU na seção 7)
 - [ ] **Conferência (Enzo):** jogar do menu até a arena e do menu à derrota (o Game Over volta ao tribunal com vida cheia). Fecha junto as conferências das tarefas 7 a 9.
 
-### Tarefa 13: HUD, créditos e build
+### Tarefa 13: HUD, música, créditos e build
 
-**Arquivos:** criar `Scripts/Runtime/Hud.cs`; painel de créditos na `MainMenu.unity`; `ProjectSettings/ProjectSettings.asset` (nome do produto)
+**Arquivos:** criar `Scripts/Runtime/Hud.cs`; músicas em `Audio/Music/`; painel de créditos na `MainMenu.unity`; `ProjectSettings/ProjectSettings.asset` (nome do produto)
 
-- [ ] Vida do ninja em pontos e barra de vida do Oni. O `Hud` lê a vida dos componentes (Tarefas 11 e 12) e não guarda cópia dela.
-- [ ] Botão Créditos no menu, com os autores CC-BY dos pacotes que estão no build (seção 11 do design)
+- [ ] Vida do ninja com os corações do pacote e barra de vida do Oni. O `Hud` lê a vida dos componentes e não guarda cópia dela.
+- [ ] Música, escolhida entre as do pacote: uma para o menu e o tribunal, uma para as salas e uma para o Oni
+- [ ] Botão Créditos no menu, com o Ninja Adventure (Pixel-boy e AAA, seção 11 do design)
 - [ ] Nome do produto "Enma no Chō" (seção 1 do design); build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui
 - [ ] **Conferência (Enzo):** a rubrica, linha por linha, contra a seção 2 do design
+
+### Tarefa 14: Arte nova e orientação do ninja
+
+**Arquivos:**
+- Criar: `Scripts/Core/Facing.cs`; testar em `Tests/EditMode/FacingTests.cs`
+- Criar: `Art/NinjaAdventure/`, só com o que a tarefa usa (NinjaDark, Monk, Monk2, piso e parede de interior)
+- Modificar: `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scenes/Game.unity`, `Prefabs/Monk.prefab`, os assets do URP (volume de pós-processamento e luz 2D)
+- Remover: `Art/Characters/` e `Art/Tiles/` (arte antiga) e `tools/recolor_ninja.py`
+
+- [ ] `Facing` (TDD). Casos: andando, olha para onde anda; numa diagonal, vence o eixo de maior componente, e no empate vence o horizontal; atacando, olha para a mira mesmo andando; parado, olha para a mira; sem movimento e sem mira, mantém a última direção
+- [ ] Importar com PPU 16, filtro Point, sem compressão, pivô nos pés (seção 7 do design)
+- [ ] Animators de 4 direções para o ninja e o monge (parado, andar, ataque, pulo e morte), com os mesmos nomes de estado nos dois
+- [ ] `PlayerController` usa `Facing`; `MonkBrain` toca andar e ataque na direção do ninja
+- [ ] Pixel Perfect Camera e salas atuais com o piso e a parede do pacote, só para o jogo rodar (resolução na seção 4 do design; a forma final das salas é da Tarefa 17)
+- [ ] Volume de pós-processamento e luz 2D (seção 7 do design)
+- [ ] Arte antiga removida sem referência quebrada (console sem "Missing")
+- [ ] **Conferência (Enzo):** andar nas 4 direções sem correr de costas e atacar para os 4 lados. Fecha junto as conferências pendentes das tarefas 7 a 9 e 12.
+
+### Tarefa 15: Golpe, impacto e sons
+
+**Arquivos:** criar `Scripts/Runtime/HitFeedback.cs` e `Scripts/Runtime/CameraShake.cs`; modificar `Scripts/Runtime/SlashArc.cs`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/PlayerStats.cs` e `Scripts/Runtime/EnemyStats.cs` (e os assets deles); efeitos em `Art/NinjaAdventure/FX/`; sons em `Audio/Sfx/`
+
+- [ ] Efeito de corte do pacote girado para a mira, alternando o lado a cada passo do combo, com o 3º golpe maior (seção 4 do design)
+- [ ] No acerto: pausa, inimigo branco por um quadro, empurrão e tremida de tela (valores na seção 5 do design, guardados nos stats)
+- [ ] Morte: quadro de morte, fumaça do pacote e o objeto some
+- [ ] Dash com a pose de pulo e rastro
+- [ ] Sons de golpe, acerto, dano, morte e dash, do próprio pacote
+- [ ] **Conferência (Enzo):** o combo é legível e cada acerto pesa
+
+### Tarefa 16: Tribunal, diálogo e menu
+
+**Arquivos:** criar `Scripts/Core/Typewriter.cs` (testar em `Tests/EditMode/TypewriterTests.cs`), `Scripts/Runtime/DialogBox.cs` e `Prefabs/Rooms/Tribunal.prefab`; modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
+
+- [ ] `Typewriter` (TDD). Casos: começa sem letra visível; mostra mais letras conforme o tempo passa, no ritmo configurado; completar mostra o texto inteiro na hora; só termina com o texto inteiro visível; texto vazio já começa terminado
+- [ ] `DialogBox` com a caixa e o retrato do pacote, o nome de quem fala e a seta de "tem mais"; um clique completa a fala e o seguinte avança (seção 3 do design)
+- [ ] Prefab do tribunal: piso vermelho, pilares, torii, a estátua de Enma e luzes (seções 3 e 7 do design)
+- [ ] Menu com o tribunal ao fundo, o título e os botões do tema do pacote, tingidos para o tom escuro; o logo desenhado é opcional (seção 10 do design)
+- [ ] **Conferência (Enzo):** as falas entram letra a letra, o clique completa e avança, e o menu tem fundo e botões do jogo
+
+### Tarefa 17: Salas com forma própria
+
+**Arquivos:** criar `Prefabs/Rooms/Room1.prefab`, `Prefabs/Rooms/Room2.prefab`, `Prefabs/Rooms/Arena.prefab`, as Tile Palettes em `Art/NinjaAdventure/Palettes/` e os adereços em `Prefabs/Props/`; modificar `Scenes/Game.unity`
+
+- [ ] Sala 1, Sala 2 e Arena viram prefabs, sem mudar o comportamento da Tarefa 12
+- [ ] Tile Palettes de chão, parede e água; adereços com colisão (pilar, estátua, lanterna com luz e chama espiritual com luz)
+- [ ] A água do Sanzu, nas bordas da arena, bloqueia como parede
+- [ ] Pintura de cada sala com a forma da seção 3 do design: trabalho manual no Tile Palette, fora do lote do Claude Code
+- [ ] **Conferência (Enzo):** cada sala tem forma e tema próprios, e as portas continuam trancando e abrindo
 
 ---
 
