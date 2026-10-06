@@ -17,7 +17,7 @@ Daiō**, o juiz dos mortos. O **Oni** que guarda o rio **Sanzu** se rebelou e de
 as almas que tentam atravessar. Enma oferece um trato: se o shinobi derrotar o Oni,
 será julgado digno e poderá reencontrar a família do outro lado do rio. Morrer
 devolve a alma ao tribunal, e isso justifica recomeçar a tentativa. Outros guardiões
-rebelados são os chefes das fases seguintes (seção 10).
+rebelados são os chefes dos mundos seguintes (seção 10).
 
 Jogo 2D top-down em pixel art, de ação e boss rush, inspirado em Titan Souls,
 Enter the Gungeon e The Binding of Isaac. O foco da demo é um combate rápido,
@@ -59,39 +59,54 @@ Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
 ## 3. Fluxo do jogo
 
 ```
-MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni -> Sala segura -> Vitória
+MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1, "O Portão" -> Sala segura -> Vitória
+Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
 Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 ```
 
-- **Uma única cena de jogo** (`Game`), com as salas como objetos ativados uma de
-  cada vez. A vida do ninja passa de uma sala para a outra. Descartamos uma cena por
+- **Uma única cena de jogo** (`Game`), com as salas como objetos ativados conforme
+  o ninja avança; na troca, a sala atual e a próxima ficam ativas enquanto a câmera
+  desliza (veja "Salas conectadas"). A vida do ninja passa de uma sala para a outra. Descartamos uma cena por
   sala porque multiplicaria os carregamentos sem ganho para a demo.
-- **Cada sala é um prefab** (o tribunal e a sala segura também). Pintar uma sala
-  mexe só no arquivo dela, e não no da cena.
+- **Cada sala é um prefab** (o tribunal e a sala segura também). As salas dos mundos
+  e a sala segura são montadas a partir de um texto com o formato delas (seção 8);
+  mudar uma sala mexe só no texto e no prefab dela, e não na cena.
 - **Tribunal:** salão de piso vermelho, com pilares e torii; Enma é a estátua grande
   ao fundo. As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
   de quem fala; o texto entra letra a letra, um clique completa a fala e outro
   avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
-  abertura; depois de cada morte, as de renascimento. O tribunal também mostra os
-  controles, com os ícones animados de teclado e mouse (seção 7).
-- **Passagem entre salas:** toda troca de sala, inclusive a saída da abertura (jogada
-  ou pulada) e a do tribunal depois de renascer, segue o mesmo caminho: a tela fica
-  preta, a sala nova é montada por trás, o nome dela aparece em letras grandes com o
-  enfeite do Crimson Fantasy GUI (seção 7), e a tela abre num fade. O tempo de jogo
-  fica parado enquanto o nome está na tela, e o ninja só ganha o controle depois do
-  fade.
-- **Controles na primeira sala:** na primeira vez que o jogador entra na Sala 1,
-  um painel mostra mover, atacar e esquivar com as teclas e o mouse animados. Cada
-  linha some quando o jogador faz aquela ação, e o painel inteiro some quando as três
-  foram feitas ou a sala foi limpa. Ensinar fazendo, e não só com um texto na tela.
+  abertura; depois de cada morte, as de renascimento.
+- **Mundos**, como os andares do The Binding of Isaac: um mundo é uma sequência de
+  salas de combate, uma sala do baú e a sala do chefe. A demo tem um mundo, "O
+  Portão"; um mundo novo é um asset novo (seção 8), e o segundo fica para depois da
+  entrega (seção 10).
+- **Entrar num mundo:** a tela fica preta, a primeira sala é montada por trás, o
+  nome do mundo aparece em letras grandes com o enfeite do Crimson Fantasy GUI
+  (seção 7), e a tela abre num fade. Vale para a saída da abertura (jogada ou
+  pulada) e para a do tribunal depois de renascer. O tempo de jogo fica parado
+  enquanto o nome está na tela, e o ninja só ganha o controle depois do fade. As
+  salas não têm nome na tela; quem tem nome é o mundo.
+- **Salas conectadas:** dentro de um mundo, as salas ficam lado a lado no mapa, e a
+  porta de saída de uma encosta na porta de entrada da próxima; a sala segura encosta
+  na arena do mesmo jeito. Ao cruzar a porta, o tempo para, a câmera desliza até a
+  sala nova (cerca de 0,5 s, a ajustar jogando) e o ninja aparece logo depois da
+  porta. Entre salas do mesmo mundo não há tela preta. Só se anda para a frente: a
+  porta de trás fecha, porque voltar a uma sala limpa não teria o que fazer e pediria
+  guardar o estado de cada sala. Descartamos um mapa contínuo com a câmera rolando:
+  contraria a câmera fixa por sala (seção 4) e custa mais.
+- **Controles na primeira sala:** na primeira vez da partida que o jogador entra na
+  Sala 1, um painel mostra todos os comandos, com as teclas e o mouse animados, por
+  cerca de 6 s, e some. Na pausa, a mesma lista aparece parada: ali ela é consulta, e
+  o movimento distrai. A tecla "apertada" é o desenho solto descido 1 px, com a letra
+  ainda branca; trocar a cor da letra a cada batida faz a tecla parecer piscar.
 - **Salas de combate:** cada uma tem forma, tema e mistura de inimigos próprios. As
   portas trancam ao entrar e abrem quando o último inimigo morre.
 
 | Sala | Forma | Inimigos |
 |---|---|---|
-| Sala 1, o portão | corredor comprido com pilares, que servem de cobertura | 2 monges |
+| Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 monges |
 | Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 monges e 1 atirador |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
 | Sala 3, o cemitério | aberta, com lápides espalhadas | 1 tanque e 2 atiradores |
@@ -100,7 +115,7 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 - **Recompensa do chefe:** quando o Oni morre, surge o Coração do Oni (seção 5), e a
   saída da arena leva à sala segura.
 - **Sala segura:** sempre idêntica, sem inimigos, para se repetir depois de cada
-  chefe quando houver mais fases (seção 10). Tem o ferreiro, um NPC com diálogo e o
+  chefe quando houver mais mundos (seção 10). Tem o ferreiro, um NPC com diálogo e o
   santuário de salvar, que também devolve os onigiris (seções 4 e 5). Sair dela
   mostra a Vitória ("Você cruzou o Sanzu", fim da demo), com as opções voltar ao
   menu ou sair.
@@ -163,19 +178,20 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 | Sai | alcance curto, arco largo, muito rápida | 4 golpes |
 
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
-  rolagem. Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
+  rolagem; a câmera só se move na troca de sala, deslizando até a vizinha (seção 3). Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
   dá 20×11 tiles de 16 px visíveis e escala inteira para 1280×720 (4×) e
   1920×1080 (6×).
 - **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
-  moedas abaixo deles, barra do chefe no topo e uma barrinha leve sobre cada
+  moedas abaixo deles, barra do chefe embaixo e uma barrinha leve sobre cada
   inimigo, que só aparece depois do primeiro dano para não poluir a tela. Corações,
   onigiris e moedas são do Ninja Adventure.
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
-  "Oni do Sanzu". Entra deslizando do topo no fim do fade da arena, quando o ninja
-  ganha o controle. Depois de cada
-  golpe, a parte perdida fica clara por um instante e desce devagar até o valor
-  novo, para o jogador ver quanto tirou. Uma marca nos 50% avisa onde começa a
-  segunda fase (seção 6).
+  "Oni do Sanzu". Fica embaixo, centralizada, sobre a fileira de parede de baixo da
+  arena, e ocupa no máximo metade da largura da tela: no topo e larga, ela cobria a
+  área de luta. Entra deslizando de baixo quando a câmera termina de chegar à arena
+  e o ninja ganha o controle. Depois de cada golpe, a parte perdida fica clara por
+  um instante e desce devagar até o valor novo, para o jogador ver quanto tirou. Uma
+  marca nos 50% avisa onde começa a segunda fase (seção 6).
 
 ## 5. Regras e números iniciais
 
@@ -248,7 +264,7 @@ então só entram complementos na mesma densidade, cada um para o que o Ninja
 Adventure não tem:
 
 - **Crimson Fantasy GUI** (Androx): a moldura da barra do chefe e o enfeite do nome
-  da sala (seções 3 e 4).
+  do mundo (seções 3 e 4).
 - **Controller & Keyboard Icons** (Vryell): teclas e mouse com o desenho solto e o
   apertado, que permitem animar o "aperte" nos controles. As teclas do Ninja
   Adventure têm um desenho só.
@@ -300,9 +316,9 @@ do resto.
 
 - **Lógica pura separada do Unity**: `Health`, `Cooldown`, `ComboCounter`,
   `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
-  `Typewriter` (texto letra a letra, seção 3), `TutorialChecklist` (os controles da
-  primeira sala, seção 3), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de
-  Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1) e `SaveData` (o que
+  `Typewriter` (texto letra a letra, seção 3), `RoomLayout` (o formato de uma sala,
+  lido do texto), `WorldLayout` (onde cada sala do mundo fica, para as portas se
+  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1) e `SaveData` (o que
   o santuário guarda) são classes C# comuns, sem `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
   embrulham essas classes.
@@ -323,8 +339,20 @@ do resto.
   esperar, fala, mover personagem, animação, tremor, letra grande, pedir nome), com
   os textos num asset editável fora do código. Descartamos o Timeline do Unity: traz
   um módulo novo e é difícil de editar pelo MCP, para poucos tipos de passo.
+- **Mundos em asset**: um ScriptableObject por mundo guarda o nome e as salas em
+  ordem; o `GameFlow` percorre o asset, e não uma lista fixa na cena.
+- **Salas em texto**: o formato de cada sala fica num arquivo de texto, um caractere
+  por tile (parede, chão, água, portas de entrada e de saída, adereços). Um script de
+  editor monta o Tilemap e põe os adereços a partir dele, e coloca as salas do mundo
+  lado a lado com as portas alinhadas. O `RoomLayout` lê e confere cada sala, e o
+  `WorldLayout` confere que as salas vizinhas se encaixam, os dois com testes.
+  Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
+  com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também o
+  Claude Code pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar
+  depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
+  sala é remontada do texto.
 - **Tela preta única**: o mesmo `ScreenFader` escurece e clareia a tela na abertura e
-  na passagem entre salas (seção 3). Dois donos da mesma camada preta brigariam pelo
+  na entrada de cada mundo (seção 3). Dois donos da mesma camada preta brigariam pelo
   valor dela, e foi um deles apagando o preto na hora que fazia a tela só piscar.
 - **Play no editor começa pelo menu**: um script de editor faz o Play abrir a
   primeira cena do Build Settings (hoje o `MainMenu`), seja qual for a cena aberta,
@@ -338,8 +366,8 @@ do resto.
 
 - **Testes automáticos (EditMode, Unity Test Framework)** para a lógica pura:
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
-  ninja, texto letra a letra, regras do nome, controles da primeira sala, onigiris,
-  Ki, moedas e o ida e volta do que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
+  ninja, texto letra a letra, regras do nome, formato das salas e encaixe delas no
+  mundo, onigiris, Ki, moedas e o ida e volta do que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
 
@@ -350,15 +378,15 @@ tribunal e Oni.
 
 **Semana extra (a entrega, prorrogada):** tudo o que as seções 2 a 9 descrevem, em
 lotes, na ordem do plano: polir o que existe; a abertura; a passagem entre salas,
-os controles animados, a barra do chefe, a cura e os adereços; a estrutura da
-partida (baú, armas, moedas, recompensa, sala segura e salvar); a variedade de
-inimigos e o poder.
+os controles animados, a barra do chefe, a cura e os adereços; os mundos, as salas
+conectadas e montadas a partir de texto; a estrutura da partida (baú, armas, moedas,
+recompensa, sala segura e salvar); a variedade de inimigos e o poder.
 
 **Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
 ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.
 
-**Fora desta semana:** a fase 2, com um segundo chefe do Ninja Adventure; a sala segura já é
-feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
+**Fora desta semana:** o Mundo 2, com um segundo chefe do Ninja Adventure; a sala
+segura já é feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
 3) e um modelo próprio para o ninja (seção 12).
 
 **Fora da demo:** mais regiões, mais armas além das três (kusarigama, foice, yari) e
@@ -369,7 +397,7 @@ arte desenhada do zero.
 | Conjunto de arte | Uso | Licença |
 |---|---|---|
 | Pixel-boy e AAA — Ninja Adventure | a base da arte, efeitos, UI, fonte, sons e músicas | CC0: crédito opcional; o jogo credita mesmo assim |
-| Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome da sala | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
+| Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
 
@@ -405,6 +433,10 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
+- Duas causas em medição: o ninja aparece deslizando para dentro da sala nova
+  (hipótese: ele é movido pela física com o tempo parado, e o corpo tem
+  interpolação ligada) e o painel de controles parece piscar na pausa (hipótese: a
+  variante apertada da tecla escurece a letra). Tarefas 40 e 43 do plano.
 - Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
   16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
   duas licenças permitem o uso num jogo, sem redistribuir os arquivos.

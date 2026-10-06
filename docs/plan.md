@@ -12,7 +12,8 @@ decisões e dos números), cobrindo os 6 critérios da rubrica até a entrega (d
 
 **Arquitetura:** a lógica pura fica em classes C# testáveis (`Game.Core`), e os
 componentes do Unity só as embrulham (`Game.Runtime`). Há uma cena de menu e uma
-cena de jogo, com as salas ativadas em sequência. Inimigos e chefe são máquinas de
+cena de jogo; nela, as salas de cada mundo ficam lado a lado e são percorridas em
+sequência. Inimigos e chefe são máquinas de
 estados com `enum`.
 
 **Tech stack:** Unity 6000.5.9f1, URP 2D 17.6, Input System 1.20, Unity Test
@@ -47,25 +48,27 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 ## Ordem e lotes
 
-Os Lotes 1 a 4 (Tarefas 11, 14 a 21 e 28 a 30) estão feitos. O que falta segue a
-seção 10 do design, e cada lote termina com um jogo apresentável. Primeiro o Lote 7,
-o acabamento que mais aparece jogando: passagem entre salas, controles, barra do
-chefe e cura. Depois a estrutura da partida (Lote 6), que traz a sala segura e o
-save, e por último a variedade (Lote 5). A estrutura não depende da variedade:
-enquanto a Sala 3 não existe, a sala do baú fica entre a Sala 2 e a arena. O poder
-vem junto com o atirador porque os dois usam o mesmo projétil.
+Os Lotes 1 a 4 e 7 (Tarefas 11, 14 a 21 e 28 a 37) estão feitos. O que falta segue a
+seção 10 do design, e cada lote termina com um jogo apresentável. Primeiro o Lote 8,
+o que a conferência do Lote 7 pediu: mundos, salas conectadas e montadas a partir de
+texto, controles mais curtos e a barra do chefe embaixo. Ele vem antes da estrutura
+porque a sala do baú, a Sala 3 e a sala segura já nascem no formato novo. Depois a
+estrutura da partida (Lote 6), que traz a sala segura e o save, e por último a
+variedade (Lote 5). Enquanto a Sala 3 não existe, a sala do baú fica entre a Sala 2 e
+a arena. O poder vem junto com o atirador porque os dois usam o mesmo projétil. Se o
+tempo apertar, o primeiro corte é a Tarefa 24: o Oni já tem três ataques.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
-| 7 | 31 a 37 |
+| 8 | 38 a 44 |
 | 6 | 25, 26 e 27 |
 | 5 | 22, 23 e 24 |
 | final | 13 |
 
-A pintura das salas é manual, do Enzo, sempre com o Claude Code fechado, porque o
-MCP e ele usariam o mesmo editor do Unity: Sala 1, Sala 2 e Arena quando ele quiser;
-Sala 3, sala do baú, sala segura e o campo do prólogo depois do lote que as cria; os
-adereços novos e a água animada depois do Lote 7.
+As salas dos mundos e a sala segura são montadas pelo Claude Code a partir do texto
+da Tarefa 41. Retocar uma sala à mão no Tile Palette é opcional, do Enzo, sempre com
+o Claude Code fechado, porque o MCP e ele usariam o mesmo editor do Unity; o retoque
+se perde quando a sala é remontada do texto.
 
 ---
 
@@ -266,7 +269,7 @@ Casos:
 - [x] Sala 1, Sala 2 e Arena viram prefabs, sem mudar o comportamento da Tarefa 12
 - [x] Tile Palettes de chão, parede e água; adereços com colisão (pilar, estátua, lanterna com luz e chama espiritual com luz)
 - [x] A água do Sanzu, nas bordas da arena, bloqueia como parede
-- [ ] Pintura de cada sala com a forma da seção 3 do design: trabalho manual no Tile Palette, fora do lote do Claude Code
+- [ ] Forma de cada sala da seção 3 do design: vem do texto da Tarefa 41
 - [ ] **Conferência (Enzo):** cada sala tem forma e tema próprios, e as portas continuam trancando e abrindo
 
 ### Tarefa 18: Texto legível, Enma e fala do renascimento
@@ -319,10 +322,10 @@ Casos:
 
 ### Tarefa 23: Atirador, tanque e Sala 3
 
-**Arquivos:** criar `Scripts/Runtime/ShooterBrain.cs`, `Scripts/Runtime/TankBrain.cs`, os prefabs e os assets de stats deles, e `Prefabs/Rooms/Room3.prefab`; modificar `Prefabs/Rooms/Room2.prefab` e `Scripts/Runtime/GameFlow.cs`
+**Arquivos:** criar `Scripts/Runtime/ShooterBrain.cs`, `Scripts/Runtime/TankBrain.cs`, os prefabs e os assets de stats deles; modificar `Prefabs/Rooms/Room2.prefab`, o prefab da Sala 3 (o formato vem da Tarefa 41) e `Settings/World1.asset`
 
 - [ ] Atirador e tanque como na seção 6 do design, com a barrinha de vida da Tarefa 19
-- [ ] Sala 2 com a mistura nova e Sala 3 com layout provisório, entre a sala do baú e a arena (seção 3 do design)
+- [ ] Sala 2 com a mistura nova; Sala 3, montada do texto da Tarefa 41, entra no asset do Mundo 1 entre a sala do baú e a arena (seção 3 do design)
 - [ ] **Conferência (Enzo):** cada sala pede uma tática diferente
 
 ### Tarefa 24: Leque de fogo do Oni
@@ -334,20 +337,20 @@ Casos:
 
 ### Tarefa 25: Moedas, baús e armas
 
-**Arquivos:** criar `Scripts/Core/Wallet.cs` (testar em `Tests/EditMode/WalletTests.cs`), `Scripts/Runtime/WeaponStats.cs` com os assets da katana, da lança e do sai, `Scripts/Runtime/Coin.cs`, `Scripts/Runtime/Chest.cs`, `Scripts/Runtime/WeaponPickup.cs` e `Prefabs/Rooms/ChestRoom.prefab`; modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/Hud.cs`, os cérebros dos inimigos e `Scripts/Runtime/GameFlow.cs`
+**Arquivos:** criar `Scripts/Core/Wallet.cs` (testar em `Tests/EditMode/WalletTests.cs`), `Scripts/Runtime/WeaponStats.cs` com os assets da katana, da lança e do sai, `Scripts/Runtime/Coin.cs`, `Scripts/Runtime/Chest.cs`, `Scripts/Runtime/WeaponPickup.cs`; modificar o prefab da sala do baú (o formato vem da Tarefa 41), `Settings/World1.asset`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/Hud.cs`, os cérebros dos inimigos e `Scripts/Runtime/GameFlow.cs`
 
 - [ ] `Wallet` (TDD). Casos: começa em 0; somar aumenta o saldo; gastar com saldo suficiente baixa e confirma; sem saldo suficiente não muda nada e recusa; o saldo nunca fica negativo
 - [ ] Moedas caem dos inimigos e aparecem no HUD (seção 5 do design)
 - [ ] `PlayerController` usa a `WeaponStats` da arma atual (seção 5 do design)
-- [ ] Sala do baú com os dois baús, entre a Sala 2 e a arena até a Sala 3 existir; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
+- [ ] Sala do baú, montada do texto da Tarefa 41, com os dois baús, entra no asset do Mundo 1 entre a Sala 2 e a arena; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
 - [ ] **Conferência (Enzo):** as três armas se sentem diferentes
 
 ### Tarefa 26: Recompensa e sala segura
 
-**Arquivos:** criar `Scripts/Runtime/OniHeart.cs`, `Scripts/Runtime/Blacksmith.cs`, `Scripts/Runtime/Npc.cs` e `Prefabs/Rooms/SafeRoom.prefab`; modificar `Scripts/Runtime/GameFlow.cs`
+**Arquivos:** criar `Scripts/Runtime/OniHeart.cs`, `Scripts/Runtime/Blacksmith.cs`, `Scripts/Runtime/Npc.cs`; modificar o prefab da sala segura (o formato vem da Tarefa 41), `Settings/World1.asset` e `Scripts/Runtime/GameFlow.cs`
 
 - [ ] Coração do Oni ao fim da luta (seção 5 do design)
-- [ ] Sala segura com o ferreiro, um NPC que usa a `DialogBox` e o santuário; sair dela mostra a Vitória (seção 3 do design)
+- [ ] Sala segura com o ferreiro, um NPC que usa a `DialogBox` e o santuário, ligada pela porta depois da arena; sair dela mostra a Vitória (seção 3 do design)
 - [ ] **Conferência (Enzo):** jogar do menu até a Vitória passando pela sala segura
 
 ### Tarefa 27: Salvar e continuar
@@ -454,9 +457,71 @@ Casos:
 - [x] Nenhuma sala é pintada nesta tarefa; a pintura é do Enzo, com o Claude Code fechado
 - [ ] **Conferência (Enzo):** os adereços e a água combinam com o resto ao pintar o tribunal, a arena e o menu
 
+### Tarefa 38: Pausa ao perder o foco
+
+**Arquivos:** modificar `Scripts/Runtime/PauseMenu.cs`
+
+- [ ] Quando a janela do jogo perde o foco, a pausa abre sozinha, com as mesmas regras do Esc: não abre por cima do Game Over, da Vitória nem da entrada de um mundo
+- [ ] Prova: medir que o aviso de perda de foco chega antes de o jogo congelar (o projeto tem `runInBackground` desligado, e ele continua assim)
+- [ ] **Conferência (Enzo):** trocar de janela no meio da luta com o Oni e voltar com o jogo pausado
+
+### Tarefa 39: Adereços antigos ordenados pelos pés
+
+**Arquivos:** modificar `Prefabs/Props/Pillar.prefab`, `Torii.prefab`, `Statue.prefab` e os outros adereços antigos que medirem `Sprite Sort Point = Center`
+
+- [ ] Todos os adereços se ordenam pelo pivô nos pés, como os da Tarefa 37 (seção 7 do design); a lista dos que mudaram vai no relatório
+- [ ] **Conferência (Enzo):** o ninja passa na frente e atrás de pilar, torii e estátua na hora certa
+
+### Tarefa 40: Controles curtos e pausa parada
+
+**Arquivos:** modificar `Scripts/Runtime/ControlsHint.cs`, `Scripts/Runtime/KeyPressAnimation.cs`, `Prefabs/Ui/ControlsPanel.prefab`, `Scripts/Runtime/GameFlow.cs` (o tribunal deixa de mostrar o painel) e `Scenes/Game.unity`; apagar `Scripts/Core/TutorialChecklist.cs` e `Tests/EditMode/TutorialChecklistTests.cs` (apagar aprovado pelo Enzo em 2026-10-06)
+
+- [ ] Antes de mudar: medir se o painel da pausa liga e desliga sozinho ou se o pisca é só a troca da tecla (seção 12 do design); a medição vai no relatório
+- [ ] Painel da Sala 1 com todos os comandos da seção 4 do design que já existem no jogo, por cerca de 6 s, na primeira entrada da partida, e depois some (seção 3 do design)
+- [ ] Na pausa, o mesmo painel sem animação; no tribunal, nenhum painel
+- [ ] A tecla apertada é o desenho solto descido 1 px, com a letra branca (seção 3 do design)
+- [ ] O `TutorialChecklist` e os 5 testes dele saem, e o que ficar sem uso por causa disso também; a suíte vai de 53 para 48
+- [ ] **Conferência (Enzo):** o painel some sozinho na Sala 1 e nada pisca na pausa
+
+### Tarefa 41: Salas em texto
+
+**Arquivos:** criar `Scripts/Core/RoomLayout.cs` (testar em `Tests/EditMode/RoomLayoutTests.cs`), `Scripts/Editor/RoomBuilder.cs` e um texto por sala; modificar `Prefabs/Rooms/Room1.prefab`, `Room2.prefab` e `Arena.prefab`; criar os prefabs da sala do baú, da Sala 3 e da sala segura, só com o formato
+
+- [ ] `RoomLayout` (TDD). Casos: lê cada caractere como um tipo de tile; recusa sala fora de 20×11 tiles (o tamanho da tela, seção 4 do design); recusa caractere desconhecido; acha a porta de entrada e a de saída e o lado de cada uma; recusa porta fora da borda
+- [ ] O `RoomBuilder` monta chão, paredes, água e adereços de um prefab a partir do texto dele, e pode ser rodado de novo sem duplicar nada
+- [ ] Formatos da seção 3 do design para Sala 1, Sala 2, sala do baú, Sala 3, arena e sala segura; a fileira de baixo da arena é parede, para a barra do chefe (Tarefa 44)
+- [ ] A legenda dos caracteres fica num lugar só, o `RoomLayout`
+- [ ] **Conferência (Enzo):** cada sala tem formato próprio, e mudar um caractere no texto e remontar muda a sala
+
+### Tarefa 42: Mundos
+
+**Arquivos:** criar `Scripts/Runtime/WorldDefinition.cs` e `Settings/World1.asset`; modificar `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (sai o nome da sala da Tarefa 33) e `Scenes/Game.unity`
+
+- [ ] O asset do mundo guarda o nome e as salas em ordem; o Mundo 1, "O Portão", começa com Sala 1, Sala 2 e arena; as Tarefas 25 e 23 põem a sala do baú e a Sala 3, e a Tarefa 26 liga a sala segura depois da arena (seções 3 e 8 do design)
+- [ ] O nome do mundo aparece só ao entrar no mundo, no caminho da Tarefa 33; as salas não mostram nome
+- [ ] **Conferência (Enzo):** sair do tribunal mostra "O Portão" uma vez, e trocar de sala não mostra nome
+
+### Tarefa 43: Salas conectadas
+
+**Arquivos:** criar `Scripts/Core/WorldLayout.cs` (testar em `Tests/EditMode/WorldLayoutTests.cs`); modificar `Scripts/Editor/RoomBuilder.cs` (põe as salas do mundo lado a lado), `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` e `Scenes/Game.unity`
+
+- [ ] Antes de mudar: medir a posição do desenho do ninja quadro a quadro na troca de sala de hoje, para provar ou derrubar a hipótese da seção 12 do design; a medição vai no relatório
+- [ ] `WorldLayout` (TDD). Casos: a sala seguinte encosta no lado da saída da anterior; as portas ficam alinhadas; saída e entrada que não se encaram são recusadas; duas salas no mesmo lugar são recusadas
+- [ ] Ao cruzar a porta, o tempo para, a câmera desliza até a sala nova e o ninja aparece logo depois da porta; a porta de trás fecha (seção 3 do design)
+- [ ] A entrada no mundo continua com tela preta e nome; só a troca dentro do mundo desliza
+- [ ] **Conferência (Enzo):** da Sala 1 à arena sem ver o ninja deslizar ou teleportar, e as portas fazem sentido no mapa
+
+### Tarefa 44: Barra do chefe embaixo
+
+**Arquivos:** modificar `Scripts/Runtime/Hud.cs` e `Scenes/Game.unity`
+
+- [ ] A barra fica embaixo, centralizada, sobre a fileira de parede de baixo da arena (Tarefa 41), com no máximo metade da largura da tela (seção 4 do design)
+- [ ] Entra deslizando de baixo quando a câmera termina de chegar à arena
+- [ ] **Conferência (Enzo):** a barra não cobre a área de luta
+
 ---
 
 ## Fora deste plano
 
 O que a seção 10 do design põe em "Fora desta semana" e "Fora da demo". Um plano
-novo será escrito para a fase 2 só depois que este estiver fechado.
+novo será escrito para o Mundo 2 só depois que este estiver fechado.
