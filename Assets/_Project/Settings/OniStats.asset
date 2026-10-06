@@ -27,4 +27,9 @@ MonoBehaviour:
   chargeSpeedMultiplier: 2.5
   chargeMaxDuration: 1.5
   stunDuration: 1.5
-  contactRadius: 1
+  slamWindup: 0.6
+  slamRecover: 0.8
+  slamCooldown: 4
+  ringSpeed: 5
+  ringMaxRadius: 10
+  ringThickness: 0.5

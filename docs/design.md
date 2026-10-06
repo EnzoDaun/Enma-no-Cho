@@ -182,14 +182,16 @@ janela para atacar é depois do golpe.
 ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
 o corpo dele, e não o quadro inteiro da animação.
 
-Todo aviso mostra no chão exatamente a área que machuca, numa cor que se destaca do
-tom índigo. Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez
-de reagir (nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05).
+Todo aviso mostra no chão exatamente a área que machuca, em laranja translúcido, a
+mesma cor em todos os avisos, que se destaca do tom índigo e não recebe a luz 2D (o
+valor exato fica no `GroundMark`). Aviso maior ou mais apagado que o golpe obriga a
+decorar o padrão em vez de reagir (nex-3, "Hades II Has a Legibility Problem",
+consultado em 2026-10-05).
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
 | Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão e o arco marcado no chão | sair do arco na frente dele | logo depois do golpe |
-| Investida | animação de carga e faixa vermelha da largura dele no chão por 0,8 s; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
+| Investida | animação de carga e faixa laranja da largura dele no chão por 0,8 s; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
 | Pancada no chão | ergue a arma por 0,6 s; um anel de onda de choque se expande a partir dele | atravessar o anel com o dash | enquanto o anel se afasta |
 | Leque de fogo (só na segunda fase) | brilha por 0,6 s e marca no chão as 5 direções | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 

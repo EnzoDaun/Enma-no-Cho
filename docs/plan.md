@@ -296,12 +296,12 @@ Casos:
 
 ### Tarefa 21: Oni justo e legível
 
-**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs`, `Settings/OniStats.asset` e `Prefabs/Oni.prefab`; criar `Scripts/Runtime/ShockwaveRing.cs` e as marcas de aviso no chão
+**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs`, `Settings/OniStats.asset` e `Prefabs/Oni.prefab`; criar `Scripts/Runtime/ShockwaveRing.cs` e `Scripts/Runtime/GroundMark.cs` (as marcas de aviso no chão, na cor única da seção 6 do design); o prefab perde a linha antiga da investida (`LineRenderer`)
 
-- [ ] Encostar no Oni não tira vida, exceto durante a investida (seções 4 e 6 do design)
-- [ ] A área que recebe golpes é o corpo, e não o quadro inteiro
-- [ ] Avisos no chão do tamanho exato do golpe: o arco do corte e a faixa da investida
-- [ ] Pancada no chão com o anel de onda de choque
+- [x] Encostar no Oni não tira vida, exceto durante a investida (seções 4 e 6 do design)
+- [x] A área que recebe golpes é o corpo, e não o quadro inteiro
+- [x] Avisos no chão do tamanho exato do golpe: o arco do corte e a faixa da investida
+- [x] Pancada no chão com o anel de onda de choque
 - [ ] **Conferência (Enzo):** cada ataque se lê pelo aviso, e a esquiva volta a ter graça
 
 ### Tarefa 22: Projétil, Ki e shuriken

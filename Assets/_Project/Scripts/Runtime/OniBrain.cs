@@ -1,17 +1,19 @@
 using System;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime
 {
-    // Chefe (design, seção 6): perto, corta; longe, investe. Bater na parede durante a investida o atordoa,
-    // e essa é a janela para atacar. Na segunda fase fica vermelho e mais rápido.
+    // Chefe (design, seção 6): perto, corta; no meio, pancada no chão; longe, investe. Bater na parede
+    // durante a investida o atordoa, e essa é a janela para atacar. Na segunda fase fica vermelho e mais rápido.
+    // Só ataque machuca (design, seção 4): encostar nele fora da investida não tira vida.
     [RequireComponent(typeof(Rigidbody2D))]
     public class OniBrain : MonoBehaviour, IDamageable, IHealthView
     {
-        enum State { Chase, SlashWindup, Recover, ChargeWindup, Charging, Stunned, Dead }
+        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, Stunned, Dead }
 
-        // A morte do Oni abre a Vitória; a vida alimenta a barra da Tarefa 13.
+        // A morte do Oni abre a Vitória; a vida alimenta a barra do HUD.
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
@@ -20,12 +22,15 @@ namespace Game.Runtime
         [SerializeField] SlashArc slash;
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer body;
-        [SerializeField] LineRenderer chargeLine;
+        // O corpo (e não o quadro inteiro da animação) recebe golpes e é o que machuca na investida.
+        [SerializeField] PolygonCollider2D bodyHitbox;
+        // Pés: o que bate na parede e para a investida.
+        [SerializeField] Collider2D feet;
+        [SerializeField] GroundMark warning;
+        [SerializeField] ShockwaveRing shockwave;
         [SerializeField] Color phaseTwoTint = new Color(1f, 0.6f, 0.6f);
         [SerializeField] float flashInterval = 0.1f;
         [SerializeField] float phaseTwoBlinkDuration = 1f;
-        // Altura do centro do corpo acima dos pés: é dali que o contato da investida é medido.
-        [SerializeField] float bodyCenterHeight = 1.2f;
 
         Rigidbody2D rb;
         Transform target;
@@ -34,8 +39,11 @@ namespace Game.Runtime
         // Opcional: sem ele o Oni luta igual, só sem flash, fumaça e som.
         HitFeedback feedback;
         ContactFilter2D playerFilter;
+        ContactFilter2D wallFilter;
         readonly Collider2D[] contacts = new Collider2D[4];
+        readonly RaycastHit2D[] wallHits = new RaycastHit2D[4];
         int wallLayer;
+        int playerMask;
 
         State state;
         float stateEndsAt;
@@ -43,6 +51,7 @@ namespace Game.Runtime
         float speedMultiplier = 1f;
         float phaseTwoBlinkEndsAt = float.NegativeInfinity;
         float nextFlashAt;
+        float slamReadyAt;
         float vanishAt = float.PositiveInfinity;
         bool contactDone;
         string playingState;
@@ -68,10 +77,13 @@ namespace Game.Runtime
             phases = new BossPhaseTracker(stats.maxHealth, stats.phaseTwoThreshold);
             phases.EnteredPhaseTwo += EnterPhaseTwo;
             wallLayer = LayerMask.NameToLayer("Wall");
+            playerMask = LayerMask.GetMask("Player");
             playerFilter = ContactFilter2D.noFilter;
-            playerFilter.SetLayerMask(LayerMask.GetMask("Player"));
+            playerFilter.SetLayerMask(playerMask);
             playerFilter.useTriggers = true;
-            chargeLine.enabled = false;
+            wallFilter = ContactFilter2D.noFilter;
+            wallFilter.SetLayerMask(1 << wallLayer);
+            wallFilter.useTriggers = false;
         }
 
         void Update()
@@ -96,20 +108,19 @@ namespace Game.Runtime
                         StartSlash(toTarget.normalized);
                     else if (distance >= stats.chargeMinDistance)
                         StartCharge(toTarget.normalized);
+                    else if (now >= slamReadyAt)
+                        StartSlam(toTarget.normalized);
                     else
                         Play("walk");
                     break;
 
                 case State.SlashWindup:
                     // Clarão: o primeiro quadro do ataque fica parado e pisca branco até o golpe (design, seção 6).
-                    if (feedback != null && now >= nextFlashAt)
-                    {
-                        feedback.Flash(body);
-                        nextFlashAt = now + flashInterval;
-                    }
+                    Flash(now);
                     if (now >= stateEndsAt)
                     {
                         animator.speed = 1f;
+                        warning.Hide();
                         slash.Swing(lockedDirection, stats.slashRadius, stats.slashAngle, stats.damage);
                         if (feedback != null)
                             feedback.Play(Sfx.Swing);
@@ -117,10 +128,22 @@ namespace Game.Runtime
                     }
                     break;
 
+                case State.SlamWindup:
+                    if (now >= stateEndsAt)
+                    {
+                        warning.Hide();
+                        shockwave.Launch(transform.position, stats.ringSpeed, stats.ringMaxRadius, stats.ringThickness, stats.damage, playerMask);
+                        if (feedback != null)
+                            feedback.Play(Sfx.Hit);
+                        slamReadyAt = now + stats.slamCooldown;
+                        Enter(State.Recover, stats.slamRecover);
+                    }
+                    break;
+
                 case State.ChargeWindup:
                     if (now >= stateEndsAt)
                     {
-                        chargeLine.enabled = false;
+                        warning.Hide();
                         contactDone = false;
                         Enter(State.Charging, stats.chargeMaxDuration);
                         Play("walk");
@@ -190,6 +213,17 @@ namespace Game.Runtime
             Play(Side("attack"));
             animator.speed = 0f;
             nextFlashAt = Time.time;
+            // Mesmo centro, raio e ângulo que o SlashArc usa para acertar.
+            warning.ShowSector(slash.transform.position, direction, stats.slashRadius, stats.slashAngle);
+        }
+
+        void StartSlam(Vector2 direction)
+        {
+            lockedDirection = direction;
+            Enter(State.SlamWindup, stats.slamWindup);
+            // Os quadros de carga são a arma erguida; a marca é o anel no tamanho em que ele nasce.
+            Play(Side("charge"));
+            warning.ShowRing(transform.position, 0f, stats.ringThickness);
         }
 
         void StartCharge(Vector2 direction)
@@ -197,20 +231,32 @@ namespace Game.Runtime
             lockedDirection = direction;
             Enter(State.ChargeWindup, stats.chargeWarning);
             Play(Side("charge"));
-            // A linha vai até a primeira parede no caminho: é exatamente por onde ele vai passar.
-            Vector2 origin = transform.position;
-            var hit = Physics2D.Raycast(origin, direction, 50f, 1 << wallLayer);
-            chargeLine.useWorldSpace = true;
-            chargeLine.positionCount = 2;
-            chargeLine.SetPosition(0, origin);
-            chargeLine.SetPosition(1, hit.collider != null ? hit.point : origin + direction * 50f);
-            chargeLine.enabled = true;
+            warning.ShowPolygon(ChargeSweep(direction));
+        }
+
+        // A área que o corpo varre até os pés baterem na parede. O corpo é convexo, então essa área é
+        // exatamente o envoltório convexo do corpo no começo e no fim do caminho.
+        List<Vector2> ChargeSweep(Vector2 direction)
+        {
+            int count = feet.Cast(direction, wallFilter, wallHits, 50f);
+            float travel = 50f;
+            for (int i = 0; i < count; i++)
+                travel = Mathf.Min(travel, wallHits[i].distance);
+
+            var points = new List<Vector2>();
+            Vector2 offset = direction * travel;
+            foreach (var p in bodyHitbox.points)
+            {
+                Vector2 world = bodyHitbox.transform.TransformPoint(p + bodyHitbox.offset);
+                points.Add(world);
+                points.Add(world + offset);
+            }
+            return ConvexHull(points);
         }
 
         void TryContactDamage()
         {
-            Vector2 center = (Vector2)transform.position + Vector2.up * bodyCenterHeight;
-            int count = Physics2D.OverlapCircle(center, stats.contactRadius, playerFilter, contacts);
+            int count = bodyHitbox.Overlap(playerFilter, contacts);
             for (int i = 0; i < count; i++)
             {
                 var victim = contacts[i].GetComponentInParent<IDamageable>();
@@ -221,6 +267,14 @@ namespace Game.Runtime
                 contactDone = true;
                 return;
             }
+        }
+
+        void Flash(float now)
+        {
+            if (feedback == null || now < nextFlashAt)
+                return;
+            feedback.Flash(body);
+            nextFlashAt = now + flashInterval;
         }
 
         void EnterPhaseTwo()
@@ -243,7 +297,8 @@ namespace Game.Runtime
         {
             state = State.Dead;
             animator.speed = 1f;
-            chargeLine.enabled = false;
+            warning.Hide();
+            shockwave.Stop();
             slash.gameObject.SetActive(false);
             foreach (var hitbox in GetComponents<Collider2D>())
                 hitbox.enabled = false;
@@ -275,5 +330,27 @@ namespace Game.Runtime
             playingState = animState;
             animator.Play(animState, 0, 0f);
         }
+
+        // Envoltório convexo (cadeia monótona de Andrew); com 8 pontos, simples e sem alocação relevante.
+        static List<Vector2> ConvexHull(List<Vector2> points)
+        {
+            points.Sort((a, b) => a.x != b.x ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
+            var hull = new List<Vector2>();
+            for (int pass = 0; pass < 2; pass++)
+            {
+                int start = hull.Count;
+                for (int i = 0; i < points.Count; i++)
+                {
+                    var p = pass == 0 ? points[i] : points[points.Count - 1 - i];
+                    while (hull.Count >= start + 2 && Cross(hull[hull.Count - 2], hull[hull.Count - 1], p) <= 0f)
+                        hull.RemoveAt(hull.Count - 1);
+                    hull.Add(p);
+                }
+                hull.RemoveAt(hull.Count - 1);
+            }
+            return hull;
+        }
+
+        static float Cross(Vector2 o, Vector2 a, Vector2 b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
     }
 }

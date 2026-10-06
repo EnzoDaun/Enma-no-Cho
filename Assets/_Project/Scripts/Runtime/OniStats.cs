@@ -29,6 +29,13 @@ namespace Game.Runtime
         // Trava de segurança: se a investida não bater em nada, ela acaba sozinha.
         public float chargeMaxDuration = 1.5f;
         public float stunDuration = 1.5f;
-        public float contactRadius = 1f;
+
+        [Header("Pancada no chão")]
+        public float slamWindup = 0.6f;
+        public float slamRecover = 0.8f;
+        public float slamCooldown = 4f;
+        public float ringSpeed = 5f;
+        public float ringMaxRadius = 10f;
+        public float ringThickness = 0.5f;
     }
 }
