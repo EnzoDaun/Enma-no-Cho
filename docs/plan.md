@@ -42,26 +42,27 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
   (ex.: `tarefa 1: health com testes`), sem corpo e sem trailer. Assim cada commit
   aponta para a tarefa deste plano.
 - **Assets de origem:** a pasta `extraidos`, ao lado do repositório (em cada máquina). Copie
-  para `Assets/_Project/Art/...` só o que a tarefa usa, nunca o pacote inteiro.
+  para `Assets/_Project/Art/...` só o que a tarefa usa, nunca o Ninja Adventure inteiro.
 
 ## Ordem e lotes
 
-Os Lotes 1 e 2 (Tarefas 11, 14 a 17) estão feitos. O que falta segue a seção 10 do
-design: primeiro polir o que existe, depois variedade e poder, por último a
-estrutura da partida. Assim, cada lote termina com um jogo apresentável. O poder
-vem junto com o atirador porque os dois usam o mesmo projétil; a estrutura vem por
-último porque baú, recompensa e ferreiro precisam de armas e moedas para oferecer.
+Os Lotes 1 a 3 (Tarefas 11, 14 a 21) estão feitos. O que falta segue a seção 10 do
+design: primeiro a abertura (é a primeira impressão do jogo), depois variedade e
+poder, por último a estrutura da partida. Assim, cada lote termina com um jogo
+apresentável. O poder vem junto com o atirador porque os dois usam o mesmo projétil;
+a estrutura vem por último porque baú, recompensa e ferreiro precisam de armas e
+moedas para oferecer.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
-| 3 | 18, 19, 20 e 21 |
-| 4 | 22, 23 e 24 |
-| 5 | 25, 26 e 27 |
+| 4 | 28, 29 e 30 |
+| 5 | 22, 23 e 24 |
+| 6 | 25, 26 e 27 |
 | final | 13 |
 
 A pintura das salas é manual, do Enzo, sempre com o Claude Code fechado, porque o
-MCP e ele usariam o mesmo editor do Unity: Sala 1, Sala 2 e Arena depois do Lote 3;
-Sala 3, sala do baú e sala segura depois do lote que as cria.
+MCP e ele usariam o mesmo editor do Unity: Sala 1, Sala 2 e Arena quando ele quiser;
+Sala 3, sala do baú, sala segura e o campo do prólogo depois do lote que as cria.
 
 ---
 
@@ -229,7 +230,7 @@ Casos:
 - [x] Importar com PPU 16, filtro Point, sem compressão, pivô nos pés (seção 7 do design)
 - [x] Animators de 4 direções para o ninja e o monge (parado, andar, ataque, pulo e morte), com os mesmos nomes de estado nos dois
 - [x] `PlayerController` usa `Facing`; `MonkBrain` toca andar e ataque na direção do ninja
-- [x] Pixel Perfect Camera e salas atuais com o piso e a parede do pacote, só para o jogo rodar (resolução na seção 4 do design; a forma final das salas é da Tarefa 17)
+- [x] Pixel Perfect Camera e salas atuais com o piso e a parede do Ninja Adventure, só para o jogo rodar (resolução na seção 4 do design; a forma final das salas é da Tarefa 17)
 - [x] Volume de pós-processamento e luz 2D (seção 7 do design)
 - [x] Arte antiga removida sem referência quebrada (console sem "Missing")
 - [x] **Conferência (Enzo):** andar nas 4 direções sem correr de costas e atacar para os 4 lados. Fecha junto as conferências pendentes das tarefas 7 a 9 e 12.
@@ -238,21 +239,21 @@ Casos:
 
 **Arquivos:** criar `Scripts/Runtime/HitFeedback.cs` e `Scripts/Runtime/CameraShake.cs`; modificar `Scripts/Runtime/SlashArc.cs`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/PlayerStats.cs` e `Scripts/Runtime/EnemyStats.cs` (e os assets deles); `Scripts/Runtime/SceneTransition.cs` (devolve `Time.timeScale` a 1 ao trocar de cena); efeitos em `Art/NinjaAdventure/FX/`; flash branco em `Art/Shaders/SpriteFlash.shader` e o material dele; sons em `Audio/Sfx/`
 
-- [x] Efeito de corte do pacote girado para a mira, alternando o lado a cada passo do combo, com o 3º golpe maior (seção 4 do design)
+- [x] Efeito de corte do Ninja Adventure girado para a mira, alternando o lado a cada passo do combo, com o 3º golpe maior (seção 4 do design)
 - [x] No acerto: pausa, inimigo branco por um quadro, empurrão e tremida de tela (valores na seção 5 do design, guardados nos stats)
-- [x] Morte: quadro de morte, fumaça do pacote e o objeto some
+- [x] Morte: quadro de morte, fumaça do Ninja Adventure e o objeto some
 - [x] Dash com a pose de pulo e rastro
-- [x] Sons de golpe, acerto, dano, morte e dash, do próprio pacote
+- [x] Sons de golpe, acerto, dano, morte e dash, do próprio Ninja Adventure
 - [x] **Conferência (Enzo):** o combo é legível e cada acerto pesa
 
 ### Tarefa 16: Tribunal, diálogo e menu
 
-**Arquivos:** criar `Scripts/Core/Typewriter.cs` (testar em `Tests/EditMode/TypewriterTests.cs`), `Scripts/Runtime/DialogBox.cs`, `Prefabs/Rooms/Tribunal.prefab` e a UI do pacote em `Art/NinjaAdventure/Ui/` (caixa, retrato, seta, fonte e botões); modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
+**Arquivos:** criar `Scripts/Core/Typewriter.cs` (testar em `Tests/EditMode/TypewriterTests.cs`), `Scripts/Runtime/DialogBox.cs`, `Prefabs/Rooms/Tribunal.prefab` e a UI do Ninja Adventure em `Art/NinjaAdventure/Ui/` (caixa, retrato, seta, fonte e botões); modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
 
 - [x] `Typewriter` (TDD). Casos: começa sem letra visível; mostra mais letras conforme o tempo passa, no ritmo configurado; completar mostra o texto inteiro na hora; só termina com o texto inteiro visível; avançar depois de completar não esconde o texto de novo; texto vazio já começa terminado
-- [x] `DialogBox` com a caixa e o retrato do pacote, o nome de quem fala e a seta de "tem mais"; um clique completa a fala e o seguinte avança (seção 3 do design)
+- [x] `DialogBox` com a caixa e o retrato do Ninja Adventure, o nome de quem fala e a seta de "tem mais"; um clique completa a fala e o seguinte avança (seção 3 do design)
 - [x] Prefab do tribunal: piso vermelho, pilares, torii, a estátua de Enma e luzes (seções 3 e 7 do design)
-- [x] Menu com o tribunal ao fundo, o título e os botões do tema do pacote, tingidos para o tom escuro; o logo desenhado é opcional (seção 10 do design)
+- [x] Menu com o tribunal ao fundo, o título e os botões do tema do Ninja Adventure, tingidos para o tom escuro; o logo desenhado é opcional (seção 10 do design)
 - [ ] **Conferência (Enzo):** as falas entram letra a letra, o clique completa e avança, e o menu tem fundo e botões do jogo
 
 ### Tarefa 17: Salas com forma própria
@@ -276,7 +277,7 @@ Casos:
 
 ### Tarefa 19: HUD
 
-**Arquivos:** criar `Scripts/Runtime/Hud.cs` e `Scripts/Runtime/EnemyHealthBar.cs`; peças de UI do pacote em `Art/NinjaAdventure/Ui/`; modificar `Scenes/Game.unity` e os prefabs dos inimigos
+**Arquivos:** criar `Scripts/Runtime/Hud.cs` e `Scripts/Runtime/EnemyHealthBar.cs`; peças de UI do Ninja Adventure em `Art/NinjaAdventure/Ui/`; modificar `Scenes/Game.unity` e os prefabs dos inimigos
 
 - [x] Corações de vida, acompanhando a vida máxima (que muda na Tarefa 26)
 - [x] Barra do chefe no topo, com o nome dele, só na arena
@@ -288,7 +289,7 @@ Casos:
 
 **Arquivos:** criar `Scripts/Runtime/PauseMenu.cs` e `Scripts/Runtime/MusicPlayer.cs`; músicas em `Audio/Music/`; ícones de entrada em `Art/NinjaAdventure/Ui/` e o painel de controles em `Prefabs/Ui/ControlsPanel.prefab`; modificar `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (música da sala), `Scripts/Runtime/HitFeedback.cs` (a pausa do acerto respeita a pausa do jogo), `Scenes/Game.unity` e `Scenes/MainMenu.unity`
 
-- [x] Game Over e Vitória no estilo do pacote (seção 3 do design)
+- [x] Game Over e Vitória no estilo do Ninja Adventure (seção 3 do design)
 - [x] Pausa no Esc, com os controles na tela; os mesmos ícones de teclado e mouse aparecem no tribunal (seção 4 do design)
 - [x] Botão Créditos no menu, com o Ninja Adventure (Pixel-boy e AAA, seção 11 do design)
 - [ ] Música por lugar: menu e tribunal, salas, Oni e sala segura (seção 7 do design). Menu, tribunal, salas e Oni feitos na Tarefa 20; a faixa da sala segura (`Audio/Music/9 - Quiet.ogg`) já está no projeto e é ligada na Tarefa 26
@@ -350,9 +351,38 @@ Casos:
 
 **Arquivos:** criar `Scripts/Core/SaveData.cs` (testar em `Tests/EditMode/SaveDataTests.cs`), `Scripts/Runtime/SaveSystem.cs` e `Scripts/Runtime/Shrine.cs`; modificar `Scenes/MainMenu.unity`
 
-- [ ] `SaveData` (TDD). Casos: o que é salvo volta igual (arma, nível no ferreiro, moedas, vida máxima); arquivo corrompido vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar
+- [ ] `SaveData` (TDD). Casos: o que é salvo volta igual (nome, arma, nível no ferreiro, moedas, vida máxima); arquivo corrompido vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar
 - [ ] O santuário salva; "Continuar" no menu começa na sala segura e fica desligado sem save (seção 3 do design)
 - [ ] **Conferência (Enzo):** salvar, fechar o jogo, abrir e continuar com tudo igual
+
+### Tarefa 28: Fonte, título, botão e pausa
+
+**Arquivos:** modificar `tools/widen_font_space.py`, `Art/NinjaAdventure/Ui/NormalFont.ttf`, `Scenes/Game.unity`, `Scenes/MainMenu.unity`, `Settings/GameInput.inputactions`, `Scripts/Runtime/PauseMenu.cs` e `Scripts/Runtime/PlayerController.cs`
+
+- [ ] O script da fonte redesenha o "i" e o "í" como haste reta, sem base (seção 7 do design), e gera uma imagem de antes e depois para o Enzo aprovar
+- [ ] O botão do Game Over passa a dizer "Renascer" e cabe no botão (seção 3 do design)
+- [ ] Título do menu na fonte do jogo, em tamanho grande, com o traço do "ō" desenhado à parte (seção 3 do design)
+- [ ] A pausa ganha um mapa de ações próprio, que não desliga com o ninja; sai o religar da ação a cada quadro (seção 8 do design)
+- [ ] **Conferência (Enzo):** o "i" se lê como "i", o título combina com o resto, e o Esc pausa em qualquer momento
+
+### Tarefa 29: Menu do Sanzu
+
+**Arquivos:** modificar `Scenes/MainMenu.unity`; criar o cenário do menu com o tileset de água, o torii, as chamas espirituais e a névoa do Ninja Adventure
+
+- [ ] Fundo próprio: o rio Sanzu à noite, com a câmera andando devagar (seção 3 do design)
+- [ ] Botões "Nova jornada", "Créditos" e "Sair"; "Continuar" entra na Tarefa 27
+- [ ] **Conferência (Enzo):** o menu tem cara própria e não repete o tribunal
+
+### Tarefa 30: Abertura com prólogo, despertar e nome
+
+**Arquivos:** criar `Scripts/Core/PlayerName.cs` (testar em `Tests/EditMode/PlayerNameTests.cs`), `Scripts/Runtime/CutscenePlayer.cs`, o asset de passos da abertura e `Prefabs/Rooms/Prologue.prefab`; modificar `Scripts/Runtime/DialogBox.cs`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RunProgress.cs` e `Scenes/Game.unity`; retrato do ninja e som de voz do Ninja Adventure
+
+- [ ] `PlayerName` (TDD). Casos: espaços nas pontas saem; nome vazio vira "Shinobi"; nome longo é cortado em 12 letras; caracteres que a fonte não desenha são recusados (seção 1 do design)
+- [ ] `CutscenePlayer` roda os passos em ordem e pode ser pulado; só toca em jogo novo (seções 1 e 8 do design)
+- [ ] A `DialogBox` aceita quem fala em cada fala (Enma ou o shinobi, com o retrato de cada um) e troca {nome} pelo nome
+- [ ] Prólogo no campo com os ninjas inimigos, "ACORDE!" no escuro e o despertar no tribunal, como na seção 1 do design
+- [ ] O nome fica no `RunProgress` até o save existir (Tarefa 27)
+- [ ] **Conferência (Enzo):** a abertura conta a história sem travar, dá para pular, e o nome aparece nas falas, inclusive nas de renascimento
 
 ---
 

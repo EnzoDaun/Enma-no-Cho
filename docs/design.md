@@ -12,25 +12,37 @@ Título: **Enma no Chō**, "o tribunal de Enma": o lugar onde Enma julga os mort
 subtítulo *O Tribunal de Enma*. Em nome de arquivo e de repositório, sem o "ō":
 `Enma-no-Cho`.
 
-Um shinobi morre em batalha e acorda no tribunal de **Enma**, o juiz dos mortos.
-Sua alma ainda não tem direito à travessia: ele precisa atravessar as salas do além
-e vencer o **Oni**, guardião do rio **Sanzu**, para seguir para o pós-vida. Morrer
-devolve a alma ao tribunal, e isso justifica recomeçar a tentativa.
+Um shinobi cai numa emboscada nas montanhas de Iga e acorda no tribunal de **Enma
+Daiō**, o juiz dos mortos. O **Oni** que guarda o rio **Sanzu** se rebelou e devora
+as almas que tentam atravessar. Enma oferece um trato: se o shinobi derrotar o Oni,
+será julgado digno e poderá reencontrar a família do outro lado do rio. Morrer
+devolve a alma ao tribunal, e isso justifica recomeçar a tentativa. Outros guardiões
+rebelados são os chefes das fases seguintes (seção 10).
 
 Jogo 2D top-down em pixel art, de ação e boss rush, inspirado em Titan Souls,
 Enter the Gungeon e The Binding of Isaac. O foco da demo é um combate rápido,
 responsivo e legível, e não a quantidade de conteúdo.
 
-Falas do tribunal (rascunho):
+**Abertura** (rascunho), só em jogo novo e com opção de pular:
 
-1. "Você caiu em batalha, shinobi."
-2. "Eu sou Enma, juiz dos mortos. Sua alma ainda não tem direito à travessia."
-3. "Vença o guardião do Sanzu, e o rio se abrirá para você."
+1. Prólogo num campo aberto ao entardecer, sem o jogador controlar nada. Texto na
+   tela: "Nas montanhas de Iga, uma emboscada." O shinobi está cercado por ninjas
+   inimigos, cai, a tela pisca vermelha e escurece.
+2. No escuro e em silêncio, "ACORDE!" em letras grandes, com tremor de tela e voz.
+3. No tribunal, o shinobi se levanta: "Onde... onde estou?" Os olhos da estátua
+   acendem. Enma: "No meu tribunal. Eu sou Enma Daiō, juiz dos mortos."
+4. Enma: "Diga seu nome, alma." O campo do nome aparece dentro da cena.
+5. Enma: "{nome}. O Oni que guarda o rio Sanzu se rebelou e devora as almas que
+   tentam atravessar." / "Uma alma forte como a sua pode detê-lo. Cumpra esse
+   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera."
+6. A tela pisca branco, como uma lembrança. O shinobi: "...Minha família. Eu aceito."
 
-Falas do renascimento (rascunho), no lugar das de cima a partir da segunda vez no
-tribunal:
+O nome tem até 12 letras, só com caracteres que a fonte desenha; vazio vira
+"Shinobi". Ele aparece nas falas no lugar de {nome} e é guardado no save.
 
-1. "De volta, shinobi? A morte não te livra do julgamento."
+Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
+
+1. "De volta, {nome}? A morte não te livra do julgamento."
 2. "O Sanzu ainda espera. Vá."
 
 ## 2. Como a demo cobre a rubrica
@@ -40,14 +52,14 @@ tribunal:
 | Regras (1) | vida em pontos, invulnerabilidade curta depois de levar dano, recarga do dash, Ki gasto pelo poder, portas que trancam até a sala ser limpa |
 | Objetivos (1) | vencer o Oni para atravessar o Sanzu |
 | Desafios e conflitos (1) | três tipos de inimigo com papéis diferentes (seção 6) e os ataques telegrafados do Oni, com segunda fase |
-| UI — tela inicial com Start (0,5) | cena `MainMenu`, com Start, Continuar, Créditos e Sair |
+| UI — tela inicial com Start (0,5) | cena `MainMenu`, com Nova jornada, Continuar, Créditos e Sair |
 | Passagem de cena (0,5) | `MainMenu` → `Game`, com fade |
 | Mecânica básica (1) | mover, mirar, atacar em combo, dash e o poder (shuriken) |
 
 ## 3. Fluxo do jogo
 
 ```
-MainMenu --Start/fade-->     Tribunal -> Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni -> Sala segura -> Vitória
+MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni -> Sala segura -> Vitória
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
 Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 ```
@@ -63,7 +75,7 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
   abertura; depois de cada morte, as de renascimento. O tribunal também mostra os
-  controles, com os ícones de teclado e mouse do pacote.
+  controles, com os ícones de teclado e mouse do Ninja Adventure.
 - **Salas de combate:** cada uma tem forma, tema e mistura de inimigos próprios. As
   portas trancam ao entrar e abrem quando o último inimigo morre.
 
@@ -81,11 +93,14 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   chefe quando houver mais fases (seção 10). Tem o ferreiro, um NPC com diálogo e o
   santuário de salvar (seções 4 e 5). Sair dela mostra a Vitória ("Você cruzou o
   Sanzu", fim da demo), com as opções voltar ao menu ou sair.
-- **Game Over:** tela no estilo do pacote, com o fundo escurecido, o retrato de
-  Enma, a frase "Sua alma voltou ao tribunal" e os botões "Tentar de novo" (volta ao
+- **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
+  Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
   tribunal com vida cheia) e "Menu".
 - **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas e a
   vida máxima. "Continuar", no menu, começa na sala segura com o que foi salvo.
+- **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
+  flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
+  título usa a fonte do jogo em tamanho grande, com o traço do "ō" desenhado à parte.
 
 ## 4. Controles, câmera e combate
 
@@ -102,12 +117,12 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 - **Mira pelo mouse**, no estilo Enter the Gungeon. Descartamos atacar na direção
   do movimento, como no Zelda, porque contra o chefe o jogador precisa fugir numa
   direção e atacar em outra.
-- **Para onde o ninja olha** (4 direções, as do pacote de arte): andando, olha para
+- **Para onde o ninja olha** (4 direções, as do Ninja Adventure): andando, olha para
   onde anda; atacando, vira para a mira enquanto o golpe dura; parado, olha para a
   mira. Descartamos o corpo seguir sempre a mira: quando mira e movimento divergem,
   isso pede uma animação de andar de costas (doce.sh, "Twin-stick movement and
-  directional animations", consultado em 2026-10-05), que o pacote não tem.
-- **Golpe e impacto:** cada golpe mostra o efeito de corte do pacote girado para a
+  directional animations", consultado em 2026-10-05), que o Ninja Adventure não tem.
+- **Golpe e impacto:** cada golpe mostra o efeito de corte do Ninja Adventure girado para a
   mira, alternando o lado a cada passo do combo, com o último golpe maior. No acerto:
   o jogo para por um instante, o inimigo fica branco por um quadro, é empurrado na
   direção do golpe e a tela treme e assenta rápido; tudo com som. São as técnicas do
@@ -135,7 +150,7 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 - **HUD:** corações de vida e cargas de Ki no canto superior esquerdo, moedas abaixo
   delas, barra do chefe no topo com o nome dele, e uma barrinha leve sobre cada
   inimigo, que só aparece depois do primeiro dano para não poluir a tela. Tudo com
-  as peças de UI do pacote.
+  as peças de UI do Ninja Adventure.
 
 ## 5. Regras e números iniciais
 
@@ -167,18 +182,18 @@ Cada inimigo tem um papel diferente, e as salas misturam os papéis: é a combin
 que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
 Engaging Enemy Archetypes", consultado em 2026-10-05).
 
-**Monge** (Monk e Monk2 do pacote, corpo a corpo, o que pressiona):
+**Monge** (Monk e Monk2 do Ninja Adventure, corpo a corpo, o que pressiona):
 `Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`.
 
-**Atirador** (um ninja mago do pacote, à distância, o que obriga a se mexer): mantém
+**Atirador** (um ninja mago do Ninja Adventure, à distância, o que obriga a se mexer): mantém
 distância média, brilha por 0,5 s e lança uma bola de fogo em linha reta; se o
 ninja chega perto, recua antes de atirar de novo.
 
-**Tanque** (o Samurai do pacote, o que bloqueia o caminho): lento, 6 de vida, não é
+**Tanque** (o Samurai do Ninja Adventure, o que bloqueia o caminho): lento, 6 de vida, não é
 empurrado pelos golpes; ergue a arma por 0,8 s e acerta um arco largo na frente. A
 janela para atacar é depois do golpe.
 
-**Oni** (GiantRedSamurai do pacote: quadros de 96 px, animações de parado, andar,
+**Oni** (GiantRedSamurai do Ninja Adventure: quadros de 96 px, animações de parado, andar,
 ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
 o corpo dele, e não o quadro inteiro da animação.
 
@@ -200,13 +215,13 @@ consultado em 2026-10-05).
 
 ## 7. Arte: Ninja Adventure com tom do além
 
-Toda a arte vem de um pacote só, o **Ninja Adventure** (Pixel-boy e AAA), em 16 px.
-Misturar pacotes de densidades diferentes (16, 24, 32, 64 px) deixa o jogo com cara
+Toda a arte vem de uma fonte só, o **Ninja Adventure** (Pixel-boy e AAA), em 16 px.
+Misturar conjuntos de arte de densidades diferentes (16, 24, 32, 64 px) deixa o jogo com cara
 de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 
 1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar
    (4 quadros), ataque (pose única, completada pelo efeito de corte), pulo (vira a
-   pose do dash, com rastro) e morte (quadro único, seguido de fumaça do pacote).
+   pose do dash, com rastro) e morte (quadro único, seguido de fumaça do Ninja Adventure).
 2. **Ninja:** NinjaDark, provisório (seção 12).
 3. **Enma:** a estátua grande do `TilesetHouse` no fundo do tribunal, e o retrato do
    personagem "Sultan" na caixa de diálogo: rosto vermelho, barba preta e expressão
@@ -223,14 +238,16 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 6. **Ordenação pelo eixo Y**: quem está mais embaixo na tela é desenhado na frente
    (eixo de ordenação `(0, 1, 0)` no renderer 2D).
 7. **Importação**: PPU 16 (1 tile = 1 unidade), filtro Point, sem compressão.
-8. **UI do pacote:** caixa de diálogo, retratos, corações e botões. A fonte
+8. **UI do Ninja Adventure:** caixa de diálogo, retratos, corações e botões. A fonte
    NinjaAdventure tem os acentos do português, menos "Í" e "ō" (conferido glifo por
    glifo em 2026-10-05); por isso o título "Enma no Chō" é uma imagem, e o texto do
    jogo evita o "Í" maiúsculo. A fonte é desenhada numa grade de 9 px e o espaço
    dela tem só 1 px (medido nas métricas do arquivo em 2026-10-06): o texto usa o
    tamanho em múltiplos de 9 e um espaço entre palavras maior que o da fonte, senão
-   as palavras grudam e letras como o "i" perdem pixels.
-9. **Música:** do próprio pacote, uma faixa para o menu e o tribunal, uma para as
+   as palavras grudam e letras como o "i" perdem pixels. O próprio "i" (e o "í") vem
+   com um buraco no meio da base e parece ":"; ele é redesenhado como uma haste reta,
+   sem base (comparação de três variantes em 2026-10-06).
+9. **Música:** do próprio Ninja Adventure, uma faixa para o menu e o tribunal, uma para as
    salas, uma para o Oni e uma para a sala segura.
 
 ## 8. Arquitetura técnica
@@ -238,7 +255,7 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 - **Lógica pura separada do Unity**: `Health`, `Cooldown`, `ComboCounter`,
   `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
   `Typewriter` (texto letra a letra, seção 3), `KiMeter` (cargas de Ki), `Wallet`
-  (moedas) e `SaveData` (o que o santuário guarda) são classes C# comuns, sem
+  (moedas), `PlayerName` (regras do nome, seção 1) e `SaveData` (o que o santuário guarda) são classes C# comuns, sem
   `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
   embrulham essas classes.
@@ -254,15 +271,19 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
   Descartamos o `PlayerPrefs`, que serve para preferências soltas, e não para um
   conjunto de dados que muda junto.
 - **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Dash,
-  Interact, Pause).
+  Interact) e um mapa separado para a pausa, que não desliga junto com o ninja.
+- **Cenas roteirizadas**: um executor roda uma lista de passos em ordem (escurecer,
+  esperar, fala, mover personagem, animação, tremor, letra grande, pedir nome), com
+  os textos num asset editável fora do código. Descartamos o Timeline do Unity: traz
+  um módulo novo e é difícil de editar pelo MCP, para poucos tipos de passo.
 - **Estrutura de pastas**: tudo do jogo em `Assets/_Project/` (`Art`, `Audio`,
-  `Scenes`, `Scripts`, `Tests`), separado do que o Unity e os pacotes geram.
+  `Scenes`, `Scripts`, `Tests`), separado do que o Unity e os módulos instalados geram.
 
 ## 9. Testes
 
 - **Testes automáticos (EditMode, Unity Test Framework)** para a lógica pura:
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
-  ninja, texto letra a letra, Ki, moedas e o ida e volta do que é salvo. O Claude Code
+  ninja, texto letra a letra, regras do nome, Ki, moedas e o ida e volta do que é salvo. O Claude Code
   escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
@@ -279,7 +300,7 @@ estrutura da partida (baú, armas, moedas, recompensa, sala segura e salvar).
 **Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
 ele, o título usa uma fonte que tenha o "ō") e fogo no chão depois da investida.
 
-**Fora desta semana:** a fase 2, com um segundo chefe do pacote; a sala segura já é
+**Fora desta semana:** a fase 2, com um segundo chefe do Ninja Adventure; a sala segura já é
 feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
 3), as oferendas de cura (onigiri e saquê) e um modelo próprio para o ninja
 (seção 12).
@@ -289,7 +310,7 @@ arte desenhada do zero.
 
 ## 11. Assets e licenças
 
-| Pacote | Uso | Licença |
+| Conjunto de arte | Uso | Licença |
 |---|---|---|
 | Pixel-boy e AAA — Ninja Adventure | toda a arte, efeitos, UI, fonte, sons e músicas | CC0: crédito opcional; o jogo credita mesmo assim |
 
