@@ -1,38 +1,62 @@
 using System;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    // Caixa de diálogo do tribunal (design, seção 3): o texto entra letra a letra, um clique completa
+    public enum Speaker { Enma, Shinobi }
+
+    // Uma fala e quem a diz; {nome} é trocado pelo nome do jogador quando a fala começa.
+    [Serializable]
+    public struct DialogLine
+    {
+        public Speaker speaker;
+        [TextArea] public string text;
+
+        public DialogLine(Speaker speaker, string text)
+        {
+            this.speaker = speaker;
+            this.text = text;
+        }
+    }
+
+    // Caixa de diálogo (design, seção 3): o texto entra letra a letra, um clique completa
     // a fala e o seguinte avança; a seta pisca quando a fala terminou e há o que fazer com o clique.
     public class DialogBox : MonoBehaviour
     {
+        public const string NameToken = "{nome}";
+
         public event Action Finished;
 
         [SerializeField] Text speakerLabel;
         [SerializeField] Text body;
         [SerializeField] Image portrait;
         [SerializeField] GameObject moreArrow;
-        [SerializeField] string speakerName = "Enma";
-        [SerializeField] Sprite speakerPortrait;
+        [SerializeField] string enmaName = "Enma";
+        [SerializeField] Sprite enmaPortrait;
+        [SerializeField] Sprite shinobiPortrait;
         [SerializeField] float charactersPerSecond = 30f;
         [SerializeField] float arrowBlinkInterval = 0.4f;
 
         Typewriter typewriter;
-        string[] lines;
+        IList<DialogLine> lines;
         int lineIndex;
 
-        // As falas vêm de quem abre a caixa: o tribunal escolhe entre abertura e renascimento.
-        public void Begin(string[] lines)
+        public void Begin(IList<DialogLine> lines)
         {
             this.lines = lines;
             gameObject.SetActive(true);
-            speakerLabel.text = speakerName;
-            portrait.sprite = speakerPortrait;
             lineIndex = 0;
             StartLine();
+        }
+
+        // Fecha sem disparar Finished: quem pula a abertura não quer que a fala seguinte comece.
+        public void Close()
+        {
+            typewriter = null;
+            gameObject.SetActive(false);
         }
 
         public void Click()
@@ -48,7 +72,7 @@ namespace Game.Runtime
             }
 
             lineIndex++;
-            if (lineIndex < lines.Length)
+            if (lineIndex < lines.Count)
             {
                 StartLine();
                 return;
@@ -71,7 +95,11 @@ namespace Game.Runtime
 
         void StartLine()
         {
-            typewriter = new Typewriter(lines[lineIndex], charactersPerSecond);
+            var line = lines[lineIndex];
+            bool enma = line.speaker == Speaker.Enma;
+            speakerLabel.text = enma ? enmaName : RunProgress.PlayerName;
+            portrait.sprite = enma ? enmaPortrait : shinobiPortrait;
+            typewriter = new Typewriter(line.text.Replace(NameToken, RunProgress.PlayerName), charactersPerSecond);
             body.text = "";
             moreArrow.SetActive(false);
         }

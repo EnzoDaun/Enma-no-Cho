@@ -10,7 +10,11 @@ em `extraidos` (sem alterá-lo), faz só os ajustes abaixo e grava a cópia do p
 - "ō" e "Ō": não existem no original. São cópias do "o" e do "O" com um traço de
   1 px acima, para o título "Enma no Chō" e o nome "Enma Daiō".
 
-Também grava `Temp/font_preview.png`, com frases de antes e depois para conferir.
+Também grava `NormalFontCharset.txt` ao lado da fonte, com as letras que ela desenha: a fonte
+é dinâmica e o Unity completa a letra ausente com uma fonte do sistema, então `Font.HasCharacter`
+diz sim para qualquer letra e não serve de filtro para o nome do jogador.
+
+E grava `Temp/font_preview.png`, com frases de antes e depois para conferir.
 Rodar da raiz do projeto:
 
     uv run --with fonttools --with pillow tools/widen_font_space.py
@@ -28,6 +32,7 @@ PROJECT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = (PROJECT.parent / "extraidos" / "Ninja Adventure - Asset Pack"
           / "Ninja Adventure - Asset Pack" / "Ui" / "Font" / "NormalFont.ttf")
 TARGET = PROJECT / "Assets" / "_Project" / "Art" / "NinjaAdventure" / "Ui" / "NormalFont.ttf"
+CHARSET = TARGET.with_name("NormalFontCharset.txt")
 PREVIEW = PROJECT / "Temp" / "font_preview.png"
 
 GRID = 9            # a fonte ocupa 9 px por em
@@ -93,6 +98,14 @@ def add_glyph(font, char, name, glyph, advance):
             table.cmap[ord(char)] = name
 
 
+def write_charset(cmap):
+    # Fora: controle (quebra de linha não é letra de nome) e acima de U+FFFF, que no C# vira
+    # par de metades; com uma metade na lista, o filtro deixaria passar meio emoji.
+    chars = sorted(chr(code) for code in cmap if 0x20 <= code <= 0xFFFF and not 0x7F <= code < 0xA0)
+    CHARSET.write_text("".join(chars), encoding="utf-8", newline="")
+    print(f"{CHARSET.name}: {len(chars)} letras")
+
+
 def render_preview(before_path, after_path):
     # 15 px: 10 acima da base, 2 de descida (g, j) e margem; com menos, a imagem corta a letra.
     scale, width, height = 6, 200, 15
@@ -155,8 +168,9 @@ def main() -> int:
             print(f"'{char}': SEM GLIFO")
             return 1
         print(f"'{char}' ({name}): avanço {check['hmtx'][name][0] / unit:.0f} px")
+    write_charset(check_cmap)
     render_preview(SOURCE, TARGET)
-    print(f"gravado em {TARGET.relative_to(PROJECT)} e {PREVIEW.relative_to(PROJECT)}")
+    print(f"gravado em {TARGET.relative_to(PROJECT)}, {CHARSET.name} e {PREVIEW.relative_to(PROJECT)}")
     return 0
 
 

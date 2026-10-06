@@ -375,13 +375,13 @@ Casos:
 
 ### Tarefa 30: Abertura com prólogo, despertar e nome
 
-**Arquivos:** criar `Scripts/Core/PlayerName.cs` (testar em `Tests/EditMode/PlayerNameTests.cs`), `Scripts/Runtime/CutscenePlayer.cs`, o asset de passos da abertura e `Prefabs/Rooms/Prologue.prefab`; modificar `Scripts/Runtime/DialogBox.cs`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RunProgress.cs` e `Scenes/Game.unity`; retrato do ninja e som de voz do Ninja Adventure
+**Arquivos:** criar `Scripts/Core/PlayerName.cs` (testar em `Tests/EditMode/PlayerNameTests.cs`), `Scripts/Runtime/CutscenePlayer.cs`, `Scripts/Runtime/CutsceneScript.cs`, o asset de passos da abertura (`Settings/Opening.asset`) e `Prefabs/Rooms/Prologue.prefab`; modificar `Scripts/Runtime/DialogBox.cs`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RunProgress.cs`, `Scripts/Runtime/MusicPlayer.cs` (silêncio da abertura), `Prefabs/Rooms/Tribunal.prefab` (olhos de Enma), `Scenes/Game.unity` e `tools/widen_font_space.py` (grava `Art/NinjaAdventure/Ui/NormalFontCharset.txt`, as letras que a fonte desenha, que o campo do nome usa como filtro); retrato do ninja, ninja vermelho, grama e som de voz do Ninja Adventure
 
-- [ ] `PlayerName` (TDD). Casos: espaços nas pontas saem; nome vazio vira "Shinobi"; nome longo é cortado em 12 letras; caracteres que a fonte não desenha são recusados (seção 1 do design)
-- [ ] `CutscenePlayer` roda os passos em ordem e pode ser pulado; só toca em jogo novo (seções 1 e 8 do design)
-- [ ] A `DialogBox` aceita quem fala em cada fala (Enma ou o shinobi, com o retrato de cada um) e troca {nome} pelo nome
-- [ ] Prólogo no campo com os ninjas inimigos, "ACORDE!" no escuro e o despertar no tribunal, como na seção 1 do design
-- [ ] O nome fica no `RunProgress` até o save existir (Tarefa 27)
+- [x] `PlayerName` (TDD). Casos: espaços nas pontas saem; nome vazio vira "Shinobi"; nome longo é cortado em 12 letras; caracteres que a fonte não desenha são recusados (seção 1 do design)
+- [x] `CutscenePlayer` roda os passos em ordem e pode ser pulado; só toca em jogo novo (seções 1 e 8 do design)
+- [x] A `DialogBox` aceita quem fala em cada fala (Enma ou o shinobi, com o retrato de cada um) e troca {nome} pelo nome
+- [x] Prólogo no campo com os ninjas inimigos, "ACORDE!" no escuro e o despertar no tribunal, como na seção 1 do design
+- [x] O nome fica no `RunProgress` até o save existir (Tarefa 27)
 - [ ] **Conferência (Enzo):** a abertura conta a história sem travar, dá para pular, e o nome aparece nas falas, inclusive nas de renascimento
 
 ---

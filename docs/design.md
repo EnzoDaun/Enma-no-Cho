@@ -244,7 +244,10 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
    glifo em 2026-10-05), e o texto do jogo evita o "Í" maiúsculo. O "ō" e o "Ō" não
    existem no original: o `tools/widen_font_space.py` os cria como cópia do "o" e do
    "O" com um traço de 1 px acima, e por isso "Enma no Chō" e "Enma Daiō" são texto
-   normal. A fonte é desenhada numa grade de 9 px e o espaço
+   normal. O mesmo script grava `NormalFontCharset.txt`, as letras que a fonte
+   desenha, e é por ela que o campo do nome filtra: a fonte é dinâmica e o Unity
+   completa a letra ausente com uma fonte do sistema, então `Font.HasCharacter` diz
+   sim para qualquer letra (medido em 2026-10-06). A fonte é desenhada numa grade de 9 px e o espaço
    dela tem só 1 px (medido nas métricas do arquivo em 2026-10-06): o texto usa o
    tamanho em múltiplos de 9 e um espaço entre palavras maior que o da fonte, senão
    as palavras grudam e letras como o "i" perdem pixels. O próprio "i" (e o "í") vem

@@ -1,17 +1,22 @@
 using System.Collections;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime
 {
-    // Tribunal → Sala 1 → Sala 2 → Arena (design, seção 3); Game Over e Vitória são painéis desta cena.
+    // Prólogo e tribunal → Sala 1 → Sala 2 → Arena (design, seção 3); Game Over e Vitória são painéis desta cena.
     public class GameFlow : MonoBehaviour
     {
         [SerializeField] PlayerController player;
         // O tribunal é uma sala sem inimigos e sem saída: o diálogo é que leva à Sala 1.
         [SerializeField] RoomController tribunal;
+        // O campo da emboscada, onde a abertura começa (design, seção 1).
+        [SerializeField] RoomController prologue;
+        // A abertura só toca em jogo novo; sem ela na cena, o tribunal usa as falas de abertura abaixo.
+        [SerializeField] CutscenePlayer opening;
         [SerializeField] DialogBox dialog;
-        // Falas de Enma (design, seção 1): abertura na primeira vez, renascimento depois de cada morte.
+        // Falas de Enma no tribunal (design, seção 1): abertura e renascimento, ditas por Enma.
         [SerializeField, TextArea] string[] openingLines;
         [SerializeField, TextArea] string[] rebirthLines;
         [SerializeField] RoomController[] rooms;
@@ -27,13 +32,13 @@ namespace Game.Runtime
         [SerializeField] AnimationClip playerDeathClip;
 
         Rigidbody2D playerBody;
+        RoomController current;
         int roomIndex = -1;
 
         void Awake()
         {
             playerBody = player.GetComponent<Rigidbody2D>();
             player.Died += OnPlayerDied;
-            dialog.Finished += LeaveTribunal;
             if (oni != null)
                 oni.Died += ShowVictory;
             foreach (var room in rooms)
@@ -41,6 +46,9 @@ namespace Game.Runtime
                 room.gameObject.SetActive(false);
                 room.Exited += NextRoom;
             }
+            tribunal.gameObject.SetActive(false);
+            if (prologue != null)
+                prologue.gameObject.SetActive(false);
             gameOverPanel.SetActive(false);
             victoryPanel.SetActive(false);
         }
@@ -50,42 +58,30 @@ namespace Game.Runtime
             // No Start, e não no Awake, porque o PlayerController precisa ter rodado o próprio Awake antes do OnDisable.
             // Só o componente desliga, nunca o GameObject: o MonkBrain acha o ninja com FindAnyObjectByType, que ignora objeto inativo.
             player.enabled = false;
-            Enter(tribunal);
+
+            if (opening != null && !RunProgress.OpeningSeen)
+            {
+                opening.Finished += OnOpeningFinished;
+                opening.Play();
+                return;
+            }
+
+            ShowRoom(tribunal);
             if (tribunalControls != null)
                 tribunalControls.SetActive(true);
-            dialog.Begin(new TribunalLines(openingLines, rebirthLines).For(RunProgress.Deaths));
+            // A caixa também serve a abertura, que termina uma fala por vez: só esta conversa leva à Sala 1.
+            dialog.Finished += OnTribunalTalkFinished;
+            dialog.Begin(EnmaLines(new TribunalLines(openingLines, rebirthLines).For(RunProgress.Deaths)));
         }
 
-        public void ShowVictory()
+        // Ativa a sala, desliga a anterior, leva o ninja à entrada e a câmera ao centro. A abertura usa
+        // para ir do campo da emboscada ao tribunal.
+        public void ShowRoom(RoomController room)
         {
-            player.enabled = false;
-            victoryPanel.SetActive(true);
-        }
+            if (current != null && current != room)
+                current.gameObject.SetActive(false);
+            current = room;
 
-        void LeaveTribunal()
-        {
-            tribunal.gameObject.SetActive(false);
-            if (tribunalControls != null)
-                tribunalControls.SetActive(false);
-            NextRoom();
-        }
-
-        void NextRoom()
-        {
-            if (roomIndex >= 0)
-                rooms[roomIndex].gameObject.SetActive(false);
-
-            roomIndex++;
-            if (roomIndex >= rooms.Length)
-                return;
-
-            // O ninja liga antes da sala: o Awake dos monges procura o ninja no instante em que a sala ativa.
-            player.enabled = true;
-            Enter(rooms[roomIndex]);
-        }
-
-        void Enter(RoomController room)
-        {
             // Pelo Rigidbody2D, e não pelo transform, para a física não devolver o ninja à posição antiga.
             playerBody.position = room.EntryPoint.position;
             playerBody.linearVelocity = Vector2.zero;
@@ -96,9 +92,54 @@ namespace Game.Runtime
                 music.Play(room.Music);
         }
 
+        public void ShowVictory()
+        {
+            player.enabled = false;
+            victoryPanel.SetActive(true);
+        }
+
+        void OnOpeningFinished()
+        {
+            opening.Finished -= OnOpeningFinished;
+            RunProgress.MarkOpeningSeen();
+            LeaveTribunal();
+        }
+
+        void OnTribunalTalkFinished()
+        {
+            dialog.Finished -= OnTribunalTalkFinished;
+            LeaveTribunal();
+        }
+
+        void LeaveTribunal()
+        {
+            if (tribunalControls != null)
+                tribunalControls.SetActive(false);
+            NextRoom();
+        }
+
+        void NextRoom()
+        {
+            roomIndex++;
+            if (roomIndex >= rooms.Length)
+                return;
+
+            // O ninja liga antes da sala: o Awake dos monges procura o ninja no instante em que a sala ativa.
+            player.enabled = true;
+            ShowRoom(rooms[roomIndex]);
+        }
+
+        static List<DialogLine> EnmaLines(string[] texts)
+        {
+            var lines = new List<DialogLine>(texts.Length);
+            foreach (var text in texts)
+                lines.Add(new DialogLine(Speaker.Enma, text));
+            return lines;
+        }
+
         void OnPlayerDied()
         {
-            // Contada antes da recarga: o "Tentar de novo" recarrega a cena e o tribunal lê o contador no Start.
+            // Contada antes da recarga: o "Renascer" recarrega a cena e o tribunal lê o contador no Start.
             RunProgress.RecordDeath();
             StartCoroutine(ShowGameOverAfterDeath());
         }

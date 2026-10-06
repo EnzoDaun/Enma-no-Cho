@@ -39,6 +39,27 @@ namespace Game.Runtime
             StartCoroutine(FadeTo(clip));
         }
 
+        // Silêncio (o "escuro e em silêncio" da abertura): some com fade e esquece a faixa,
+        // para que pedir a mesma música depois volte a tocá-la.
+        public void Stop()
+        {
+            target = null;
+            StopAllCoroutines();
+            StartCoroutine(FadeOut());
+        }
+
+        IEnumerator FadeOut()
+        {
+            float start = source.volume;
+            for (float t = 0f; t < fadeDuration; t += Time.unscaledDeltaTime)
+            {
+                source.volume = Mathf.Lerp(start, 0f, t / fadeDuration);
+                yield return null;
+            }
+            source.volume = 0f;
+            source.Stop();
+        }
+
         // Tempo real: a música continua trocando com o jogo pausado ou na pausa do acerto.
         IEnumerator FadeTo(AudioClip clip)
         {
