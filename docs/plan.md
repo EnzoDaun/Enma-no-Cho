@@ -469,7 +469,7 @@ Casos:
 
 **Arquivos:** modificar `Prefabs/Props/Pillar.prefab`, `Torii.prefab`, `Statue.prefab` e os outros adereços antigos que medirem `Sprite Sort Point = Center`
 
-- [ ] Todos os adereços se ordenam pelo pivô nos pés, como os da Tarefa 37 (seção 7 do design); a lista dos que mudaram vai no relatório
+- [x] Todos os adereços se ordenam pelo pivô nos pés, como os da Tarefa 37 (seção 7 do design); a lista dos que mudaram vai no relatório
 - [ ] **Conferência (Enzo):** o ninja passa na frente e atrás de pilar, torii e estátua na hora certa
 
 ### Tarefa 40: Controles curtos e pausa parada
