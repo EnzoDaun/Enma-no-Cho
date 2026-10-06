@@ -269,7 +269,7 @@ Casos:
 - [x] Sala 1, Sala 2 e Arena viram prefabs, sem mudar o comportamento da Tarefa 12
 - [x] Tile Palettes de chão, parede e água; adereços com colisão (pilar, estátua, lanterna com luz e chama espiritual com luz)
 - [x] A água do Sanzu, nas bordas da arena, bloqueia como parede
-- [ ] Forma de cada sala da seção 3 do design: vem do texto da Tarefa 41
+- [x] Forma de cada sala da seção 3 do design: vem do texto da Tarefa 41
 - [ ] **Conferência (Enzo):** cada sala tem forma e tema próprios, e as portas continuam trancando e abrindo
 
 ### Tarefa 18: Texto legível, Enma e fala do renascimento
@@ -487,10 +487,10 @@ Casos:
 
 **Arquivos:** criar `Scripts/Core/RoomLayout.cs` (testar em `Tests/EditMode/RoomLayoutTests.cs`), `Scripts/Editor/RoomBuilder.cs` e um texto por sala; modificar `Prefabs/Rooms/Room1.prefab`, `Room2.prefab` e `Arena.prefab`; criar os prefabs da sala do baú, da Sala 3 e da sala segura, só com o formato
 
-- [ ] `RoomLayout` (TDD). Casos: lê cada caractere como um tipo de tile; recusa sala fora de 20×11 tiles (o tamanho da tela, seção 4 do design); recusa caractere desconhecido; acha a porta de entrada e a de saída e o lado de cada uma; recusa porta fora da borda
-- [ ] O `RoomBuilder` monta chão, paredes, água e adereços de um prefab a partir do texto dele, e pode ser rodado de novo sem duplicar nada
-- [ ] Formatos da seção 3 do design para Sala 1, Sala 2, sala do baú, Sala 3, arena e sala segura; a fileira de baixo da arena é parede, para a barra do chefe (Tarefa 44)
-- [ ] A legenda dos caracteres fica num lugar só, o `RoomLayout`
+- [x] `RoomLayout` (TDD). Casos: lê cada caractere como um tipo de tile; recusa sala fora de 20×11 tiles (o tamanho da tela, seção 4 do design); recusa caractere desconhecido; acha a porta de entrada e a de saída e o lado de cada uma; sala com entrada e sem saída não tem saída (a arena só ganha saída na Tarefa 26); recusa porta fora da borda
+- [x] O `RoomBuilder` monta chão, paredes, água e adereços de um prefab a partir do texto dele, e pode ser rodado de novo sem duplicar nada
+- [x] Formatos da seção 3 do design para Sala 1, Sala 2, sala do baú, Sala 3, arena e sala segura; a fileira de baixo da arena é parede, para a barra do chefe (Tarefa 44)
+- [x] A legenda dos caracteres fica num lugar só, o `RoomLayout`
 - [ ] **Conferência (Enzo):** cada sala tem formato próprio, e mudar um caractere no texto e remontar muda a sala
 
 ### Tarefa 42: Mundos
