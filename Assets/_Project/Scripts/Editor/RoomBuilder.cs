@@ -48,6 +48,7 @@ namespace Game.EditorTools
             foreach (var textPath in Directory.GetFiles(RoomsFolder, "*.txt"))
                 Build(textPath.Replace('\\', '/'));
             AssetDatabase.SaveAssets();
+            PlaceWorld();
         }
 
         public static void Build(string textPath)
@@ -175,23 +176,107 @@ namespace Game.EditorTools
 
         static void BuildProps(Transform room, RoomLayout layout)
         {
-            var old = room.Find("Props");
-            if (old != null)
-                Object.DestroyImmediate(old.gameObject);
-            var container = new GameObject("Props").transform;
-            container.SetParent(room, false);
+            var wanted = new List<KeyValuePair<GameObject, Vector2>>();
             for (int row = 0; row < RoomLayout.Height; row++)
             {
                 for (int column = 0; column < RoomLayout.Width; column++)
                 {
                     if (!PropPrefabs.TryGetValue(layout[column, row], out var prefabName))
                         continue;
-                    var prefab = Load<GameObject>(Props + prefabName + ".prefab");
-                    var prop = (GameObject)PrefabUtility.InstantiatePrefab(prefab, container);
                     // Pivô nos pés: o adereço fica de pé na base da célula.
-                    prop.transform.localPosition = CellCenter(column, row) + new Vector2(0f, -0.5f);
+                    wanted.Add(new KeyValuePair<GameObject, Vector2>(Load<GameObject>(Props + prefabName + ".prefab"), CellCenter(column, row) + new Vector2(0f, -0.5f)));
                 }
             }
+
+            // Iguais ao texto, os adereços ficam: recriá-los trocaria os ids do prefab e sujaria o diff a cada rodada.
+            var old = room.Find("Props");
+            if (old != null && SameProps(old, wanted))
+                return;
+            if (old != null)
+                Object.DestroyImmediate(old.gameObject);
+            var container = new GameObject("Props").transform;
+            container.SetParent(room, false);
+            foreach (var w in wanted)
+            {
+                var prop = (GameObject)PrefabUtility.InstantiatePrefab(w.Key, container);
+                prop.transform.localPosition = w.Value;
+            }
+        }
+
+        static bool SameProps(Transform container, List<KeyValuePair<GameObject, Vector2>> wanted)
+        {
+            if (container.childCount != wanted.Count)
+                return false;
+            for (int i = 0; i < wanted.Count; i++)
+            {
+                var child = container.GetChild(i);
+                if (PrefabUtility.GetCorrespondingObjectFromSource(child.gameObject) != wanted[i].Key)
+                    return false;
+                if ((Vector2)child.localPosition != wanted[i].Value)
+                    return false;
+            }
+            return true;
+        }
+
+        // Põe as salas do mundo da cena aberta lado a lado (design, seção 3), com as portas alinhadas pelo
+        // WorldLayout, e grava no GameFlow a lista da cena na ordem do asset do mundo, que é o dono dela.
+        // A primeira sala fica onde está; as outras se encaixam a partir dela.
+        static void PlaceWorld()
+        {
+            var flow = Object.FindAnyObjectByType<GameFlow>(FindObjectsInactive.Include);
+            if (flow == null)
+                return;
+            var flowSo = new SerializedObject(flow);
+            var world = flowSo.FindProperty("world").objectReferenceValue as WorldDefinition;
+            var parent = GameObject.Find("Rooms");
+            if (world == null || parent == null)
+            {
+                Debug.LogError("Enma: a cena aberta não tem GameFlow com mundo ou o objeto Rooms; as salas não foram encaixadas.");
+                return;
+            }
+
+            var layouts = new List<RoomLayout>();
+            foreach (var prefab in world.Rooms)
+                layouts.Add(RoomLayout.Parse(File.ReadAllText($"{RoomsFolder}/{prefab.name}.txt")));
+            TilePoint[] places;
+            try
+            {
+                places = WorldLayout.Place(layouts);
+            }
+            catch (System.FormatException error)
+            {
+                Debug.LogError($"Enma: o mundo {world.name} não se encaixa: {error.Message}");
+                return;
+            }
+
+            var instances = new List<RoomController>();
+            Vector3 firstPosition = Vector3.zero;
+            for (int i = 0; i < world.Rooms.Count; i++)
+            {
+                var prefab = world.Rooms[i];
+                var existing = parent.transform.Find(prefab.name);
+                GameObject instance;
+                if (existing != null)
+                    instance = existing.gameObject;
+                else
+                {
+                    instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab.gameObject, parent.transform);
+                    instance.name = prefab.name;
+                }
+                if (i == 0)
+                    firstPosition = instance.transform.position;
+                else
+                    instance.transform.position = firstPosition + new Vector3(places[i].X - places[0].X, places[i].Y - places[0].Y, 0f);
+                instances.Add(instance.GetComponent<RoomController>());
+            }
+
+            var list = flowSo.FindProperty("rooms");
+            list.arraySize = instances.Count;
+            for (int i = 0; i < instances.Count; i++)
+                list.GetArrayElementAtIndex(i).objectReferenceValue = instances[i];
+            flowSo.ApplyModifiedPropertiesWithoutUndo();
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(flow.gameObject.scene);
+            Debug.Log($"Enma: mundo {world.name} encaixado com {instances.Count} salas");
         }
 
         // A porta trancável fica na saída; a de trás, na entrada, fica sempre fechada: só se anda para a frente.

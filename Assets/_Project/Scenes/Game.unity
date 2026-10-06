@@ -5104,6 +5104,7 @@ MonoBehaviour:
   roomTitle: {fileID: 2044729235}
   titleDuration: 1.2
   fadeInDuration: 0.8
+  slideDuration: 0.5
 --- !u!4 &1317644275
 Transform:
   m_ObjectHideFlags: 0
@@ -8374,11 +8375,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4917622886110462644, guid: e4b30a0a16fb87e409b47973d5e42fba, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4917622886110462644, guid: e4b30a0a16fb87e409b47973d5e42fba, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 4917622886110462644, guid: e4b30a0a16fb87e409b47973d5e42fba, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8524,11 +8525,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 636848433956630187, guid: 0c2bf6ff4dc1d7c48a441dab1de62bb5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 40
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 636848433956630187, guid: 0c2bf6ff4dc1d7c48a441dab1de62bb5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 636848433956630187, guid: 0c2bf6ff4dc1d7c48a441dab1de62bb5, type: 3}
       propertyPath: m_LocalPosition.z

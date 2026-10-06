@@ -503,12 +503,12 @@ Casos:
 
 ### Tarefa 43: Salas conectadas
 
-**Arquivos:** criar `Scripts/Core/WorldLayout.cs` (testar em `Tests/EditMode/WorldLayoutTests.cs`); modificar `Scripts/Editor/RoomBuilder.cs` (põe as salas do mundo lado a lado), `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` e `Scenes/Game.unity`
+**Arquivos:** criar `Scripts/Core/WorldLayout.cs` (testar em `Tests/EditMode/WorldLayoutTests.cs`); modificar `Scripts/Editor/RoomBuilder.cs` (põe as salas do mundo lado a lado), `Scripts/Runtime/GameFlow.cs` e `Scenes/Game.unity` (o `RoomController` não precisou mudar)
 
-- [ ] Antes de mudar: medir a posição do desenho do ninja quadro a quadro na troca de sala de hoje, para provar ou derrubar a hipótese da seção 12 do design; a medição vai no relatório
-- [ ] `WorldLayout` (TDD). Casos: a sala seguinte encosta no lado da saída da anterior; as portas ficam alinhadas; saída e entrada que não se encaram são recusadas; duas salas no mesmo lugar são recusadas
-- [ ] Ao cruzar a porta, o tempo para, a câmera desliza até a sala nova e o ninja aparece logo depois da porta; a porta de trás fecha (seção 3 do design)
-- [ ] A entrada no mundo continua com tela preta e nome; só a troca dentro do mundo desliza
+- [x] Antes de mudar: medir a posição do desenho do ninja quadro a quadro na troca de sala de hoje, para provar ou derrubar a hipótese da seção 12 do design; a medição vai no relatório
+- [x] `WorldLayout` (TDD). Casos: a sala seguinte encosta no lado da saída da anterior; as portas ficam alinhadas; saída e entrada que não se encaram são recusadas; duas salas no mesmo lugar são recusadas
+- [x] Ao cruzar a porta, o tempo para, a câmera desliza até a sala nova e o ninja aparece logo depois da porta; a porta de trás fecha (seção 3 do design)
+- [x] A entrada no mundo continua com tela preta e nome; só a troca dentro do mundo desliza
 - [ ] **Conferência (Enzo):** da Sala 1 à arena sem ver o ninja deslizar ou teleportar, e as portas fazem sentido no mapa
 
 ### Tarefa 44: Barra do chefe embaixo

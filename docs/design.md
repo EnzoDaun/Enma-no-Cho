@@ -433,10 +433,6 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
-- Duas causas em medição: o ninja aparece deslizando para dentro da sala nova
-  (hipótese: ele é movido pela física com o tempo parado, e o corpo tem
-  interpolação ligada) e o painel de controles parece piscar na pausa (hipótese: a
-  variante apertada da tecla escurece a letra). Tarefas 40 e 43 do plano.
 - Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
   16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
   duas licenças permitem o uso num jogo, sem redistribuir os arquivos.

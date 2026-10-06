@@ -39,8 +39,11 @@ namespace Game.Runtime
         [SerializeField] Text roomTitle;
         [SerializeField] float titleDuration = 1.2f;
         [SerializeField] float fadeInDuration = 0.8f;
+        // Dentro do mundo a câmera desliza até a sala vizinha, sem tela preta.
+        [SerializeField] float slideDuration = 0.5f;
 
-        // A pausa consulta isto: ela não abre enquanto a sala nova está sendo mostrada.
+        // A pausa e a barra do chefe consultam isto: a pausa não abre enquanto a sala nova aparece,
+        // e a barra só entra quando a câmera termina de chegar.
         public bool InPassage { get; private set; }
 
         Rigidbody2D playerBody;
@@ -128,14 +131,54 @@ namespace Game.Runtime
                 current.gameObject.SetActive(false);
             current = room;
 
-            // Pelo Rigidbody2D, e não pelo transform, para a física não devolver o ninja à posição antiga.
-            playerBody.position = room.EntryPoint.position;
-            playerBody.linearVelocity = Vector2.zero;
+            PlacePlayer(room.EntryPoint.position);
             var center = room.transform.position;
             cam.transform.position = new Vector3(center.x, center.y, cam.transform.position.z);
             room.gameObject.SetActive(true);
             if (music != null)
                 music.Play(room.Music);
+        }
+
+        // Pelo Rigidbody2D, para a física não devolver o ninja à posição antiga, e pelo transform também:
+        // com o tempo parado não há passo da física, e o corpo interpolado deixava o desenho na sala
+        // anterior até o fim da passagem (medido em 2026-10-06: na entrada do mundo, o desenho ficou no
+        // prólogo do quadro 375 ao 757 e só pulou para a sala dois quadros depois de o tempo voltar).
+        void PlacePlayer(Vector2 position)
+        {
+            playerBody.position = position;
+            playerBody.linearVelocity = Vector2.zero;
+            player.transform.position = position;
+        }
+
+        // Troca dentro do mundo (design, seção 3): o tempo para, a câmera desliza até a sala vizinha e o
+        // ninja aparece logo depois da porta. As duas salas ficam ativas no deslize; a de trás, que tem a
+        // porta fechada, desliga no fim.
+        IEnumerator SlideToRoom(RoomController room)
+        {
+            InPassage = true;
+            player.enabled = false;
+            Time.timeScale = 0f;
+            var previous = current;
+            room.gameObject.SetActive(true);
+            PlacePlayer(room.EntryPoint.position);
+
+            var from = cam.transform.position;
+            var to = new Vector3(room.transform.position.x, room.transform.position.y, from.z);
+            for (float t = 0f; t < slideDuration; t += Time.unscaledDeltaTime)
+            {
+                cam.transform.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / slideDuration));
+                yield return null;
+            }
+            cam.transform.position = to;
+
+            if (previous != null && previous != room)
+                previous.gameObject.SetActive(false);
+            current = room;
+            if (music != null)
+                music.Play(room.Music);
+            Time.timeScale = 1f;
+            InPassage = false;
+            player.enabled = true;
         }
 
         public void ShowVictory()
@@ -163,8 +206,12 @@ namespace Game.Runtime
             if (roomIndex >= rooms.Length)
                 return;
 
-            // Só a primeira sala mostra o nome: quem tem nome é o mundo, e não cada sala.
-            StartCoroutine(EnterRoom(rooms[roomIndex], true, roomIndex == 0 ? world.DisplayName : null));
+            // A primeira sala é a entrada do mundo, com tela preta e o nome dele; as outras são vizinhas
+            // da anterior, e a câmera só desliza até elas.
+            if (roomIndex == 0)
+                StartCoroutine(EnterRoom(rooms[roomIndex], true, world.DisplayName));
+            else
+                StartCoroutine(SlideToRoom(rooms[roomIndex]));
         }
 
         // A cena guarda as instâncias e o asset guarda a ordem: se os dois divergem, a ordem jogada
