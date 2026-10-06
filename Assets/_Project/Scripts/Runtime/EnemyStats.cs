@@ -17,5 +17,9 @@ namespace Game.Runtime
         public float recoverDuration = 0.6f;
         public float slashRadius = 1.2f;
         public float slashAngle = 120f;
+
+        [Header("Ao ser acertado (design, seção 5)")]
+        public float knockbackDuration = 0.1f;
+        public float knockbackSpeed = 6f;
     }
 }

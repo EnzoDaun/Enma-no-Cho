@@ -23,5 +23,13 @@ namespace Game.Runtime
         public float attackCooldown = 0.25f;
         public float slashRadius = 1.2f;
         public float slashAngle = 120f;
+        // O 3º golpe do combo: efeito e alcance maiores (design, seção 4).
+        public float finisherScale = 1.5f;
+
+        [Header("Impacto (design, seção 5)")]
+        public float hitstopDuration = 0.02f;
+        public float shakeDuration = 0.1f;
+        // 0,125 unidade = 2 px a PPU 16: menos que 1 px some no grid da Pixel Perfect Camera.
+        public float shakeStrength = 0.125f;
     }
 }

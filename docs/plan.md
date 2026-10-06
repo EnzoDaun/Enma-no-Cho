@@ -218,6 +218,7 @@ Casos:
 - Criar: `Scripts/Core/Facing.cs`; testar em `Tests/EditMode/FacingTests.cs`
 - Criar: `Art/NinjaAdventure/`, só com o que a tarefa usa (NinjaDark, Monk, Monk2, piso e parede de interior)
 - Modificar: `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scenes/Game.unity`, `Prefabs/Monk.prefab`, os assets do URP (volume de pós-processamento e luz 2D)
+- Criar: `Prefabs/Monk2.prefab`, variante do monge com a arte do Monk2
 - Remover: `Art/Characters/` e `Art/Tiles/` (arte antiga) e `tools/recolor_ninja.py`
 
 - [x] `Facing` (TDD). Casos: andando, olha para onde anda; numa diagonal, vence o eixo de maior componente, e no empate vence o horizontal; atacando, olha para a mira mesmo andando; parado, olha para a mira; sem movimento e sem mira, mantém a última direção
@@ -231,13 +232,13 @@ Casos:
 
 ### Tarefa 15: Golpe, impacto e sons
 
-**Arquivos:** criar `Scripts/Runtime/HitFeedback.cs` e `Scripts/Runtime/CameraShake.cs`; modificar `Scripts/Runtime/SlashArc.cs`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/PlayerStats.cs` e `Scripts/Runtime/EnemyStats.cs` (e os assets deles); efeitos em `Art/NinjaAdventure/FX/`; sons em `Audio/Sfx/`
+**Arquivos:** criar `Scripts/Runtime/HitFeedback.cs` e `Scripts/Runtime/CameraShake.cs`; modificar `Scripts/Runtime/SlashArc.cs`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/PlayerStats.cs` e `Scripts/Runtime/EnemyStats.cs` (e os assets deles); `Scripts/Runtime/SceneTransition.cs` (devolve `Time.timeScale` a 1 ao trocar de cena); efeitos em `Art/NinjaAdventure/FX/`; flash branco em `Art/Shaders/SpriteFlash.shader` e o material dele; sons em `Audio/Sfx/`
 
-- [ ] Efeito de corte do pacote girado para a mira, alternando o lado a cada passo do combo, com o 3º golpe maior (seção 4 do design)
-- [ ] No acerto: pausa, inimigo branco por um quadro, empurrão e tremida de tela (valores na seção 5 do design, guardados nos stats)
-- [ ] Morte: quadro de morte, fumaça do pacote e o objeto some
-- [ ] Dash com a pose de pulo e rastro
-- [ ] Sons de golpe, acerto, dano, morte e dash, do próprio pacote
+- [x] Efeito de corte do pacote girado para a mira, alternando o lado a cada passo do combo, com o 3º golpe maior (seção 4 do design)
+- [x] No acerto: pausa, inimigo branco por um quadro, empurrão e tremida de tela (valores na seção 5 do design, guardados nos stats)
+- [x] Morte: quadro de morte, fumaça do pacote e o objeto some
+- [x] Dash com a pose de pulo e rastro
+- [x] Sons de golpe, acerto, dano, morte e dash, do próprio pacote
 - [ ] **Conferência (Enzo):** o combo é legível e cada acerto pesa
 
 ### Tarefa 16: Tribunal, diálogo e menu

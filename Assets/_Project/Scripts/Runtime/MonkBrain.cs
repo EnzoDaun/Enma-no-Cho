@@ -25,6 +25,11 @@ namespace Game.Runtime
         Rigidbody2D rb;
         Transform target;
         Health health;
+        // Opcional: sem ele o monge luta igual, só sem flash, fumaça e som.
+        HitFeedback feedback;
+        Vector2 knockback;
+        float knockbackEndsAt = float.NegativeInfinity;
+        float vanishAt = float.PositiveInfinity;
 
         State state;
         float stateEndsAt;
@@ -46,6 +51,7 @@ namespace Game.Runtime
             }
 
             target = player.transform;
+            feedback = FindAnyObjectByType<HitFeedback>();
             // Sem invulnerabilidade: cada golpe do combo do ninja conta.
             health = new Health(stats.maxHealth, 0f);
             health.Died += () => Died?.Invoke();
@@ -57,8 +63,10 @@ namespace Game.Runtime
 
             if (state == State.Dead)
             {
+                // Com fumaça, some quando ela acaba; sem HitFeedback, quando o quadro de morte termina.
                 var death = animator.GetCurrentAnimatorStateInfo(0);
-                if (death.IsName(CharacterAnimation.Death) && death.normalizedTime >= 1f)
+                bool deathOver = death.IsName(CharacterAnimation.Death) && death.normalizedTime >= 1f;
+                if (now >= vanishAt || (feedback == null && deathOver))
                     gameObject.SetActive(false);
                 return;
             }
@@ -88,6 +96,8 @@ namespace Game.Runtime
                     {
                         // Attack dura um quadro: o golpe acerta na hora e o Recover segura a pose de ataque.
                         slash.Swing(attackDirection, stats.slashRadius, stats.slashAngle, stats.damage);
+                        if (feedback != null)
+                            feedback.Play(Sfx.Swing);
                         Enter(State.Recover, stats.recoverDuration);
                     }
                     break;
@@ -110,12 +120,16 @@ namespace Game.Runtime
 
         void FixedUpdate()
         {
-            rb.linearVelocity = state == State.Chase
-                ? ((Vector2)(target.position - transform.position)).normalized * stats.moveSpeed
-                : Vector2.zero;
+            // O empurrão vence qualquer estado: é o que faz o golpe do ninja pesar (design, seção 4).
+            if (Time.time < knockbackEndsAt)
+                rb.linearVelocity = knockback;
+            else
+                rb.linearVelocity = state == State.Chase
+                    ? ((Vector2)(target.position - transform.position)).normalized * stats.moveSpeed
+                    : Vector2.zero;
         }
 
-        public void TakeDamage(int amount)
+        public void TakeDamage(int amount, Vector2 direction)
         {
             // Desligado no Awake, o monge não tem Health; o arco do ninja ainda pode acertá-lo.
             if (!enabled || state == State.Dead)
@@ -130,9 +144,21 @@ namespace Game.Runtime
                 slash.gameObject.SetActive(false);
                 foreach (var hitbox in GetComponents<Collider2D>())
                     hitbox.enabled = false;
+                rb.linearVelocity = Vector2.zero;
+                knockbackEndsAt = float.NegativeInfinity;
                 Play(CharacterAnimation.Death);
+                if (feedback != null)
+                {
+                    feedback.Play(Sfx.Death);
+                    vanishAt = Time.time + feedback.SpawnSmoke(transform.position);
+                }
                 return;
             }
+
+            knockback = direction.normalized * stats.knockbackSpeed;
+            knockbackEndsAt = Time.time + stats.knockbackDuration;
+            if (feedback != null)
+                feedback.Flash(body);
 
             // Golpe não interrompe o ataque do monge: parado, ele passa a perseguir quem bateu.
             if (state == State.Idle)

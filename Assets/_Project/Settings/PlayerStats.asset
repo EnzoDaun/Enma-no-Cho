@@ -24,3 +24,7 @@ MonoBehaviour:
   attackCooldown: 0.25
   slashRadius: 1.2
   slashAngle: 120
+  finisherScale: 1.5
+  hitstopDuration: 0.02
+  shakeDuration: 0.1
+  shakeStrength: 0.125

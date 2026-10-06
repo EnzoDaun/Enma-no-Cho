@@ -43,6 +43,8 @@ namespace Game.Runtime
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer body;
         [SerializeField] float blinkInterval = 0.1f;
+        [SerializeField] HitFeedback feedback;
+        [SerializeField] TrailRenderer dashTrail;
 
         Rigidbody2D rb;
         Camera cam;
@@ -59,6 +61,7 @@ namespace Game.Runtime
         float hurtEndsAt = float.NegativeInfinity;
         // A pose de ataque dura até o próximo golpe ser possível; enquanto isso o ninja olha para a mira.
         float attackEndsAt = float.NegativeInfinity;
+        float hideAt = float.PositiveInfinity;
         string playingState;
 
         bool IsDashing => Time.time < dashEndsAt;
@@ -87,7 +90,12 @@ namespace Game.Runtime
         void Update()
         {
             if (health.IsDead)
+            {
+                // Some junto com a fumaça; o GameFlow abre o Game Over pela duração do clipe de morte.
+                if (Time.time >= hideAt)
+                    body.enabled = false;
                 return;
+            }
 
             float now = Time.time;
             var input = move.ReadValue<Vector2>();
@@ -100,13 +108,26 @@ namespace Game.Runtime
                 // Parado, o dash vai para a mira.
                 dashDirection = input != Vector2.zero ? input.normalized : aimDirection;
                 dashEndsAt = now + stats.dashDuration;
+                PlaySound(Sfx.Dash);
             }
             else if (attack.WasPressedThisFrame() && !IsDashing && attackCooldown.TryUse(now))
             {
-                combo.Advance(now);
-                slash.Swing(SnapTo8(aimDirection), stats.slashRadius, stats.slashAngle, stats.damage);
+                int step = combo.Advance(now);
+                bool finisher = step == stats.comboSteps;
+                // O lado do corte alterna a cada passo, para o combo ser legível (design, seção 4).
+                int hits = slash.Swing(SnapTo8(aimDirection), stats.slashRadius, stats.slashAngle, stats.damage,
+                    mirrored: step % 2 == 0, scale: finisher ? stats.finisherScale : 1f);
                 attackEndsAt = now + stats.attackCooldown;
+                PlaySound(Sfx.Swing);
+                if (hits > 0 && feedback != null)
+                {
+                    feedback.Impact(stats.hitstopDuration, stats.shakeDuration, stats.shakeStrength);
+                    feedback.Play(Sfx.Hit);
+                }
             }
+
+            if (dashTrail != null)
+                dashTrail.emitting = IsDashing;
 
             bool attacking = now < attackEndsAt;
             var direction = facing.Update(input.x, input.y, aimDirection.x, aimDirection.y, attacking);
@@ -127,7 +148,7 @@ namespace Game.Runtime
                 rb.linearVelocity = move.ReadValue<Vector2>() * stats.moveSpeed;
         }
 
-        public void TakeDamage(int amount)
+        public void TakeDamage(int amount, Vector2 direction)
         {
             if (IsDashing || health.IsDead)
                 return;
@@ -140,12 +161,26 @@ namespace Game.Runtime
             if (health.IsDead)
             {
                 body.enabled = true;
+                if (dashTrail != null)
+                    dashTrail.emitting = false;
                 Play(CharacterAnimation.Death);
+                PlaySound(Sfx.Death);
+                if (feedback != null)
+                    hideAt = Time.time + feedback.SpawnSmoke(transform.position);
                 return;
             }
 
-            // O pacote não tem animação de dano: a piscada da invulnerabilidade é o aviso.
+            // O pacote não tem animação de dano: flash branco no golpe e piscada durante a invulnerabilidade.
             hurtEndsAt = Time.time + stats.hurtInvulnerability;
+            PlaySound(Sfx.Hurt);
+            if (feedback != null)
+                feedback.Flash(body);
+        }
+
+        void PlaySound(Sfx sound)
+        {
+            if (feedback != null)
+                feedback.Play(sound);
         }
 
         void Play(string state)

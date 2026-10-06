@@ -26,6 +26,8 @@ namespace Game.Runtime
             if (isTransitioning)
                 return;
 
+            // Uma pausa de acerto interrompida pela troca de cena deixaria a cena nova congelada.
+            Time.timeScale = 1f;
             isTransitioning = true;
             StartCoroutine(FadeAndLoad(sceneName));
         }
