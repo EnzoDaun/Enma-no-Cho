@@ -430,9 +430,9 @@ Casos:
 
 **Arquivos:** modificar `Scripts/Runtime/Hud.cs`, `Scripts/Runtime/OniBrain.cs` (expõe o limiar da fase 2 que já está no `OniStats`) e `Scenes/Game.unity`; a moldura vem do `Art/CrimsonFantasy/GUISprite.png` da Tarefa 33, fatiada em pontas, meio e enfeite central
 
-- [ ] Barra com a moldura, o nome "Oni do Sanzu" e a marca da fase 2 (seção 4 do design). A marca vem do `phaseTwoThreshold` do `OniStats`, e não de um 0,5 escrito no HUD. Largura em pixels inteiros, como hoje, e o meio repetido (Tiled), não esticado, para não borrar o pixel
-- [ ] A barra entra deslizando do topo, em cerca de 0,4 s, quando o Oni aparece
-- [ ] Rastro: a parte perdida fica clara por cerca de 0,4 s e desce até o valor novo. O `Hud` continua lendo a vida do Oni a cada quadro, sem cópia; o rastro guarda só a própria posição
+- [x] Barra com a moldura, o nome "Oni do Sanzu" e a marca da fase 2 (seção 4 do design). A marca vem do `phaseTwoThreshold` do `OniStats`, e não de um 0,5 escrito no HUD. Largura em pixels inteiros, como hoje, e o meio repetido (Tiled), não esticado, para não borrar o pixel
+- [x] A barra entra deslizando do topo, em cerca de 0,4 s, no fim do fade da arena (seção 4 do design)
+- [x] Rastro: a parte perdida fica clara por cerca de 0,4 s e desce até o valor novo. O `Hud` continua lendo a vida do Oni a cada quadro, sem cópia; o rastro guarda só a própria posição
 - [ ] **Conferência (Enzo):** dá para ver quanto cada golpe tirou e onde começa a segunda fase
 
 ### Tarefa 36: Cura com onigiri

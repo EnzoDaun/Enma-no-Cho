@@ -17,6 +17,8 @@ namespace Game.Runtime
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
+        // A marca da fase 2 na barra do HUD lê daqui: o asset é o dono do número, e um 0,5 no HUD divergiria dele.
+        public float PhaseTwoThreshold => stats.phaseTwoThreshold;
 
         [SerializeField] OniStats stats;
         [SerializeField] SlashArc slash;

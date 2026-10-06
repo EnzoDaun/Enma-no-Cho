@@ -14,11 +14,32 @@ namespace Game.Runtime
         [SerializeField] Sprite heartFull;
         [SerializeField] Sprite heartEmpty;
         [SerializeField] int heartSpacing = 1;
+        [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
-        [SerializeField] float bossBarWidth = 200f;
+        // Largura do vão de dentro da moldura, onde corre o recheio.
+        [SerializeField] float bossBarWidth = 194f;
+        // A parte perdida fica clara um instante e desce até a vida nova: o jogador vê quanto tirou.
+        [SerializeField] RectTransform bossTrail;
+        [SerializeField] float trailHold = 0.4f;
+        [SerializeField] float trailSpeed = 120f;
+        [SerializeField] RectTransform phaseMark;
+        [SerializeField] float slideDuration = 0.4f;
+        // A barra só entra depois do fade da arena, quando o ninja ganha o controle.
+        [SerializeField] GameFlow flow;
 
         readonly List<Image> hearts = new List<Image>();
+        float trailWidth;
+        float lastWidth;
+        float trailHoldUntil;
+        float shownAt = float.NegativeInfinity;
+        Vector2 barRestPosition;
+        bool barWasVisible;
+
+        void Awake()
+        {
+            barRestPosition = ((RectTransform)bossBar.transform).anchoredPosition;
+        }
 
         void LateUpdate()
         {
@@ -33,14 +54,46 @@ namespace Game.Runtime
             }
 
             // Só na arena, com o Oni vivo; desligado ou fora da sala atual ele não tem vida para ler.
-            bool bossVisible = oni != null && oni.isActiveAndEnabled && oni.CurrentHealth > 0;
+            bool bossVisible = oni != null && oni.isActiveAndEnabled && oni.CurrentHealth > 0
+                && (flow == null || !flow.InPassage);
             bossBar.SetActive(bossVisible);
             if (bossVisible)
+                UpdateBossBar();
+            barWasVisible = bossVisible;
+        }
+
+        void UpdateBossBar()
+        {
+            // Largura inteira: o Canvas está em escala inteira e meio pixel borraria a borda.
+            float width = Mathf.Round(bossBarWidth * oni.CurrentHealth / oni.MaxHealth);
+            bossFill.sizeDelta = new Vector2(width, bossFill.sizeDelta.y);
+
+            if (!barWasVisible)
             {
-                // Largura inteira: o Canvas está em escala inteira e meio pixel borraria a borda.
-                float width = Mathf.Round(bossBarWidth * oni.CurrentHealth / oni.MaxHealth);
-                bossFill.sizeDelta = new Vector2(width, bossFill.sizeDelta.y);
+                shownAt = Time.time;
+                trailWidth = width;
+                lastWidth = width;
+                phaseMark.anchoredPosition = new Vector2(
+                    bossFill.anchoredPosition.x + Mathf.Round(bossBarWidth * oni.PhaseTwoThreshold), phaseMark.anchoredPosition.y);
             }
+
+            // O rastro guarda só a própria largura; a vida continua vindo do Oni a cada quadro.
+            // Cada golpe novo segura o rastro de novo, para golpes seguidos se somarem na parte clara.
+            if (width < lastWidth)
+                trailHoldUntil = Time.time + trailHold;
+            if (width >= trailWidth)
+                trailWidth = width;
+            else if (Time.time >= trailHoldUntil)
+                trailWidth = Mathf.MoveTowards(trailWidth, width, trailSpeed * Time.deltaTime);
+            lastWidth = width;
+            bossTrail.sizeDelta = new Vector2(Mathf.Round(trailWidth), bossTrail.sizeDelta.y);
+
+            // Entra deslizando do topo; posição em pixel inteiro, como o resto do Canvas.
+            float t = Mathf.Clamp01((Time.time - shownAt) / slideDuration);
+            // Começa logo acima da borda da tela: a altura da barra mais a folga dela até o topo.
+            float height = ((RectTransform)bossBar.transform).sizeDelta.y - barRestPosition.y;
+            float offset = Mathf.Round((1f - t) * (1f - t) * height);
+            ((RectTransform)bossBar.transform).anchoredPosition = barRestPosition + new Vector2(0f, offset);
         }
 
         Image CreateHeart(int index)

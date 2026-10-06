@@ -171,7 +171,8 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   inimigo, que só aparece depois do primeiro dano para não poluir a tela. Corações,
   onigiris e moedas são do Ninja Adventure.
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
-  "Oni do Sanzu". Entra deslizando do topo quando a arena tranca. Depois de cada
+  "Oni do Sanzu". Entra deslizando do topo no fim do fade da arena, quando o ninja
+  ganha o controle. Depois de cada
   golpe, a parte perdida fica clara por um instante e desce devagar até o valor
   novo, para o jogador ver quanto tirou. Uma marca nos 50% avisa onde começa a
   segunda fase (seção 6).
