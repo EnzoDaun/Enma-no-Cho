@@ -461,8 +461,8 @@ Casos:
 
 **Arquivos:** modificar `Scripts/Runtime/PauseMenu.cs`
 
-- [ ] Quando a janela do jogo perde o foco, a pausa abre sozinha, com as mesmas regras do Esc: não abre por cima do Game Over, da Vitória nem da entrada de um mundo
-- [ ] Prova: medir que o aviso de perda de foco chega antes de o jogo congelar (o projeto tem `runInBackground` desligado, e ele continua assim)
+- [x] Quando a janela do jogo perde o foco, a pausa abre sozinha, com as mesmas regras do Esc: não abre por cima do Game Over, da Vitória nem da entrada de um mundo
+- [x] Prova: medir que o aviso de perda de foco chega antes de o jogo congelar (o projeto tem `runInBackground` desligado, e ele continua assim)
 - [ ] **Conferência (Enzo):** trocar de janela no meio da luta com o Oni e voltar com o jogo pausado
 
 ### Tarefa 39: Adereços antigos ordenados pelos pés

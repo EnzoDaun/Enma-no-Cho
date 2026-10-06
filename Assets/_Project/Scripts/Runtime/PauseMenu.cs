@@ -39,6 +39,15 @@ namespace Game.Runtime
                 Toggle();
         }
 
+        // Trocar de janela no meio da luta abre a pausa: com o runInBackground desligado o jogo congela
+        // sem ela, e o jogador volta direto no golpe do Oni. Só abre, nunca alterna: pelo Toggle, quem já
+        // tinha pausado e trocou de janela voltaria com o jogo rodando.
+        void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus && !IsPaused && !Blocked())
+                Pause();
+        }
+
         void OnDisable()
         {
             pauseMap.Disable();
