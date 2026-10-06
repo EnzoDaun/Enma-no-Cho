@@ -515,8 +515,8 @@ Casos:
 
 **Arquivos:** modificar `Scripts/Runtime/Hud.cs` e `Scenes/Game.unity`
 
-- [ ] A barra fica embaixo, centralizada, sobre a fileira de parede de baixo da arena (Tarefa 41), com no máximo metade da largura da tela (seção 4 do design)
-- [ ] Entra deslizando de baixo quando a câmera termina de chegar à arena
+- [x] A barra fica embaixo, centralizada, sobre a fileira de parede de baixo da arena (Tarefa 41), com no máximo metade da largura da tela (seção 4 do design)
+- [x] Entra deslizando de baixo quando a câmera termina de chegar à arena
 - [ ] **Conferência (Enzo):** a barra não cobre a área de luta
 
 ---

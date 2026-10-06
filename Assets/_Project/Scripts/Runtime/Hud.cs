@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    // HUD (design, seção 4): corações e onigiris do ninja no canto superior esquerdo e a barra do chefe no topo.
+    // HUD (design, seção 4): corações e onigiris do ninja no canto superior esquerdo e a barra do chefe embaixo,
+    // sobre a fileira de parede de baixo da arena: no topo e larga, ela cobria a área de luta.
     // Lê a vida dos componentes a cada quadro e não guarda cópia: uma cópia ficaria velha a cada golpe.
     public class Hud : MonoBehaviour
     {
@@ -22,7 +23,7 @@ namespace Game.Runtime
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
         // Largura do vão de dentro da moldura, onde corre o recheio.
-        [SerializeField] float bossBarWidth = 194f;
+        [SerializeField] float bossBarWidth = 88f;
         // A parte perdida fica clara um instante e desce até a vida nova: o jogador vê quanto tirou.
         [SerializeField] RectTransform bossTrail;
         [SerializeField] float trailHold = 0.4f;
@@ -98,11 +99,11 @@ namespace Game.Runtime
             lastWidth = width;
             bossTrail.sizeDelta = new Vector2(Mathf.Round(trailWidth), bossTrail.sizeDelta.y);
 
-            // Entra deslizando do topo; posição em pixel inteiro, como o resto do Canvas.
+            // Entra deslizando de baixo (design, seção 4); posição em pixel inteiro, como o resto do Canvas.
             float t = Mathf.Clamp01((Time.time - shownAt) / slideDuration);
-            // Começa logo acima da borda da tela: a altura da barra mais a folga dela até o topo.
-            float height = ((RectTransform)bossBar.transform).sizeDelta.y - barRestPosition.y;
-            float offset = Mathf.Round((1f - t) * (1f - t) * height);
+            // Começa logo abaixo da borda da tela: a altura da barra mais a folga dela até a borda de baixo.
+            float height = ((RectTransform)bossBar.transform).sizeDelta.y + barRestPosition.y;
+            float offset = -Mathf.Round((1f - t) * (1f - t) * height);
             ((RectTransform)bossBar.transform).anchoredPosition = barRestPosition + new Vector2(0f, offset);
         }
 
