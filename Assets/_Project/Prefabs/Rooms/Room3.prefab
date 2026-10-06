@@ -2189,7 +2189,6 @@ MonoBehaviour:
   exitTrigger: {fileID: 6369690705555042367}
   entryPoint: {fileID: 8127701587265391915}
   music: {fileID: 0}
-  displayName: 
 --- !u!61 &6369690705555042367
 BoxCollider2D:
   m_ObjectHideFlags: 0

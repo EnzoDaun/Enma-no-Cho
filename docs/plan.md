@@ -495,10 +495,10 @@ Casos:
 
 ### Tarefa 42: Mundos
 
-**Arquivos:** criar `Scripts/Runtime/WorldDefinition.cs` e `Settings/World1.asset`; modificar `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (sai o nome da sala da Tarefa 33) e `Scenes/Game.unity`
+**Arquivos:** criar `Scripts/Runtime/WorldDefinition.cs` e `Settings/World1.asset`; modificar `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (sai o nome da sala da Tarefa 33), os prefabs de sala (perdem o campo do nome) e `Scenes/Game.unity`
 
-- [ ] O asset do mundo guarda o nome e as salas em ordem; o Mundo 1, "O Portão", começa com Sala 1, Sala 2 e arena; as Tarefas 25 e 23 põem a sala do baú e a Sala 3, e a Tarefa 26 liga a sala segura depois da arena (seções 3 e 8 do design)
-- [ ] O nome do mundo aparece só ao entrar no mundo, no caminho da Tarefa 33; as salas não mostram nome
+- [x] O asset do mundo guarda o nome e as salas em ordem; o Mundo 1, "O Portão", começa com Sala 1, Sala 2 e arena; as Tarefas 25 e 23 põem a sala do baú e a Sala 3, e a Tarefa 26 liga a sala segura depois da arena (seções 3 e 8 do design)
+- [x] O nome do mundo aparece só ao entrar no mundo, no caminho da Tarefa 33; as salas não mostram nome
 - [ ] **Conferência (Enzo):** sair do tribunal mostra "O Portão" uma vez, e trocar de sala não mostra nome
 
 ### Tarefa 43: Salas conectadas

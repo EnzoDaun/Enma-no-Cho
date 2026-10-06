@@ -12,12 +12,9 @@ namespace Game.Runtime
         [SerializeField] Collider2D exitTrigger;
         [SerializeField] Transform entryPoint;
         [SerializeField] AudioClip music;
-        // Nome mostrado na passagem (tabela da seção 3 do design). Vazio no tribunal e no prólogo: sem nome na tela.
-        [SerializeField] string displayName;
 
         public event Action Exited;
         public Transform EntryPoint => entryPoint;
-        public string DisplayName => displayName;
         // Cada sala diz a própria música (design, seção 7); o GameFlow toca ao entrar.
         public AudioClip Music => music;
 

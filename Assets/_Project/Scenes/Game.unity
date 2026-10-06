@@ -5089,6 +5089,7 @@ MonoBehaviour:
   rebirthLines:
   - "De volta, {nome}? A morte n\xE3o te livra do julgamento."
   - "O Sanzu ainda espera. V\xE1."
+  world: {fileID: 11400000, guid: f2007f83bb18a114ea8071729030a8a8, type: 2}
   rooms:
   - {fileID: 893866120}
   - {fileID: 490927475}

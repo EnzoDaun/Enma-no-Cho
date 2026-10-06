@@ -3213,7 +3213,6 @@ MonoBehaviour:
   exitTrigger: {fileID: 0}
   entryPoint: {fileID: 4576371023095678990}
   music: {fileID: 0}
-  displayName: 
 --- !u!1001 &1640630691953815349
 PrefabInstance:
   m_ObjectHideFlags: 0
