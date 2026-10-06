@@ -254,9 +254,9 @@ Casos:
 
 **Arquivos:** criar `Prefabs/Rooms/Room1.prefab`, `Prefabs/Rooms/Room2.prefab`, `Prefabs/Rooms/Arena.prefab`, as Tile Palettes em `Art/NinjaAdventure/Palettes/` e os adereços em `Prefabs/Props/`; modificar `Scenes/Game.unity`
 
-- [ ] Sala 1, Sala 2 e Arena viram prefabs, sem mudar o comportamento da Tarefa 12
-- [ ] Tile Palettes de chão, parede e água; adereços com colisão (pilar, estátua, lanterna com luz e chama espiritual com luz)
-- [ ] A água do Sanzu, nas bordas da arena, bloqueia como parede
+- [x] Sala 1, Sala 2 e Arena viram prefabs, sem mudar o comportamento da Tarefa 12
+- [x] Tile Palettes de chão, parede e água; adereços com colisão (pilar, estátua, lanterna com luz e chama espiritual com luz)
+- [x] A água do Sanzu, nas bordas da arena, bloqueia como parede
 - [ ] Pintura de cada sala com a forma da seção 3 do design: trabalho manual no Tile Palette, fora do lote do Claude Code
 - [ ] **Conferência (Enzo):** cada sala tem forma e tema próprios, e as portas continuam trancando e abrindo
 
