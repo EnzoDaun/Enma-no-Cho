@@ -41,28 +41,31 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 - **Mensagem de commit:** uma linha só, no formato `tarefa N: descrição curta`
   (ex.: `tarefa 1: health com testes`), sem corpo e sem trailer. Assim cada commit
   aponta para a tarefa deste plano.
-- **Assets de origem:** a pasta `extraidos`, ao lado do repositório (em cada máquina). Copie
-  para `Assets/_Project/Art/...` só o que a tarefa usa, nunca o Ninja Adventure inteiro.
+- **Assets de origem:** as pastas `extraidos` (Ninja Adventure) e `assets novos que achei`
+  (os complementos da seção 7 do design), ao lado do repositório (em cada máquina). Copie
+  para `Assets/_Project/Art/...` só o que a tarefa usa, nunca um conjunto inteiro.
 
 ## Ordem e lotes
 
-Os Lotes 1 a 3 (Tarefas 11, 14 a 21) estão feitos. O que falta segue a seção 10 do
-design: primeiro a abertura (é a primeira impressão do jogo), depois variedade e
-poder, por último a estrutura da partida. Assim, cada lote termina com um jogo
-apresentável. O poder vem junto com o atirador porque os dois usam o mesmo projétil;
-a estrutura vem por último porque baú, recompensa e ferreiro precisam de armas e
-moedas para oferecer.
+Os Lotes 1 a 4 (Tarefas 11, 14 a 21 e 28 a 30) estão feitos. O que falta segue a
+seção 10 do design, e cada lote termina com um jogo apresentável. Primeiro o Lote 7,
+o acabamento que mais aparece jogando: passagem entre salas, controles, barra do
+chefe e cura. Depois a estrutura da partida (Lote 6), que traz a sala segura e o
+save, e por último a variedade (Lote 5). A estrutura não depende da variedade:
+enquanto a Sala 3 não existe, a sala do baú fica entre a Sala 2 e a arena. O poder
+vem junto com o atirador porque os dois usam o mesmo projétil.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
-| 4 | 28, 29 e 30 |
-| 5 | 22, 23 e 24 |
+| 7 | 31 a 37 |
 | 6 | 25, 26 e 27 |
+| 5 | 22, 23 e 24 |
 | final | 13 |
 
 A pintura das salas é manual, do Enzo, sempre com o Claude Code fechado, porque o
 MCP e ele usariam o mesmo editor do Unity: Sala 1, Sala 2 e Arena quando ele quiser;
-Sala 3, sala do baú, sala segura e o campo do prólogo depois do lote que as cria.
+Sala 3, sala do baú, sala segura e o campo do prólogo depois do lote que as cria; os
+adereços novos e a água animada depois do Lote 7.
 
 ---
 
@@ -319,7 +322,7 @@ Casos:
 **Arquivos:** criar `Scripts/Runtime/ShooterBrain.cs`, `Scripts/Runtime/TankBrain.cs`, os prefabs e os assets de stats deles, e `Prefabs/Rooms/Room3.prefab`; modificar `Prefabs/Rooms/Room2.prefab` e `Scripts/Runtime/GameFlow.cs`
 
 - [ ] Atirador e tanque como na seção 6 do design, com a barrinha de vida da Tarefa 19
-- [ ] Sala 2 com a mistura nova e Sala 3 com layout provisório (seção 3 do design)
+- [ ] Sala 2 com a mistura nova e Sala 3 com layout provisório, entre a sala do baú e a arena (seção 3 do design)
 - [ ] **Conferência (Enzo):** cada sala pede uma tática diferente
 
 ### Tarefa 24: Leque de fogo do Oni
@@ -336,7 +339,7 @@ Casos:
 - [ ] `Wallet` (TDD). Casos: começa em 0; somar aumenta o saldo; gastar com saldo suficiente baixa e confirma; sem saldo suficiente não muda nada e recusa; o saldo nunca fica negativo
 - [ ] Moedas caem dos inimigos e aparecem no HUD (seção 5 do design)
 - [ ] `PlayerController` usa a `WeaponStats` da arma atual (seção 5 do design)
-- [ ] Sala do baú com os dois baús; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
+- [ ] Sala do baú com os dois baús, entre a Sala 2 e a arena até a Sala 3 existir; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
 - [ ] **Conferência (Enzo):** as três armas se sentem diferentes
 
 ### Tarefa 26: Recompensa e sala segura
@@ -352,7 +355,8 @@ Casos:
 **Arquivos:** criar `Scripts/Core/SaveData.cs` (testar em `Tests/EditMode/SaveDataTests.cs`), `Scripts/Runtime/SaveSystem.cs` e `Scripts/Runtime/Shrine.cs`; modificar `Scenes/MainMenu.unity`
 
 - [ ] `SaveData` (TDD). Casos: o que é salvo volta igual (nome, arma, nível no ferreiro, moedas, vida máxima); arquivo corrompido vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar
-- [ ] O santuário salva; "Continuar" no menu começa na sala segura e fica desligado sem save (seção 3 do design)
+- [ ] O nome carregado passa pelo mesmo filtro do campo do nome (`PlayerName` com o `NormalFontCharset.txt`): um save editado à mão não pode pôr na tela letra que a fonte não desenha
+- [ ] O santuário salva e devolve os onigiris; "Continuar" no menu começa na sala segura e fica desligado sem save (seções 3 e 4 do design)
 - [ ] **Conferência (Enzo):** salvar, fechar o jogo, abrir e continuar com tudo igual
 
 ### Tarefa 28: Fonte, título, botão e pausa
@@ -383,6 +387,72 @@ Casos:
 - [x] Prólogo no campo com os ninjas inimigos, "ACORDE!" no escuro e o despertar no tribunal, como na seção 1 do design
 - [x] O nome fica no `RunProgress` até o save existir (Tarefa 27)
 - [ ] **Conferência (Enzo):** a abertura conta a história sem travar, dá para pular, e o nome aparece nas falas, inclusive nas de renascimento
+
+### Tarefa 31: Í na fonte
+
+**Arquivos:** modificar `tools/widen_font_space.py`, `Art/NinjaAdventure/Ui/NormalFont.ttf` e `Art/NinjaAdventure/Ui/NormalFontCharset.txt` (os dois gerados pelo script)
+
+- [ ] O script cria o "Í" a partir do "I", com o acento do "í" (seção 7 do design), e grava o antes e depois em `Temp/font_preview.png` para o Enzo aprovar
+- [ ] `NormalFontCharset.txt` passa a ter o "Í", conferido por contagem (uma letra a mais que antes) e por busca do caractere no arquivo
+- [ ] **Conferência (Enzo):** o nome "ÍTALO" entra no campo e aparece nas falas sem encostar na linha de cima
+
+### Tarefa 32: Play no editor começa pelo menu
+
+**Arquivos:** criar `Scripts/Editor/PlayFromMainMenu.cs` (a pasta `Editor`, sem asmdef, já fica fora do build)
+
+- [ ] Ao carregar o editor, o Play passa a abrir a primeira cena do Build Settings, lida de `EditorBuildSettings.scenes` e não escrita no código (seção 8 do design)
+- [ ] Item de menu "Enma/Começar pelo menu", ligado por padrão; desligado, o Play volta a abrir a cena aberta. A escolha fica nas preferências do editor da máquina, fora do repositório
+- [ ] Prova: com a `Game` aberta, o Play abre o `MainMenu`; com o item desligado, abre a `Game`; console sem erro nos dois casos
+- [ ] **Conferência (Enzo):** dar Play com qualquer cena aberta e cair no menu
+
+### Tarefa 33: Passagem entre salas
+
+**Arquivos:** criar `Scripts/Runtime/ScreenFader.cs`; modificar `Scripts/Runtime/CutscenePlayer.cs`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (nome da sala), `Scripts/Runtime/PauseMenu.cs` (não abre durante a passagem), os prefabs das salas, `Scenes/Game.unity` e os Créditos em `Scenes/MainMenu.unity`; copiar `GUISprite.png` do Crimson Fantasy GUI para `Art/CrimsonFantasy/`
+
+- [ ] `ScreenFader` é o único dono da camada preta; o `CutscenePlayer` usa ele nos passos de escurecer e piscar e, ao terminar (jogado ou pulado), deixa a tela preta em vez de apagar o preto na hora (seção 8 do design)
+- [ ] Toda troca de sala passa pelo mesmo caminho do `GameFlow`: preto, sala montada por trás, nome da sala com o enfeite por cerca de 1,2 s, fade de 0,8 s e o ninja ligado só no fim. O tempo de jogo fica parado enquanto o nome está na tela, com o fade em tempo sem escala, e a pausa não abre durante a passagem (seção 3 do design). As durações ficam em campos serializados
+- [ ] Cada sala de combate tem o nome da tabela da seção 3 do design num campo do `RoomController`
+- [ ] Créditos com Androx, Crimson Fantasy GUI, CC BY 4.0 (seção 11 do design)
+- [ ] **Conferência (Enzo):** jogar a abertura inteira, pular a abertura, e morrer e renascer: os três caminhos chegam à Sala 1 sem piscar, e a passagem da Sala 1 para a 2 e para a arena é igual
+
+### Tarefa 34: Controles animados
+
+**Arquivos:** criar `Scripts/Core/TutorialChecklist.cs` (testar em `Tests/EditMode/TutorialChecklistTests.cs`), `Scripts/Runtime/KeyPressAnimation.cs` e `Scripts/Runtime/ControlsHint.cs`; copiar para `Art/InputIcons/` só a folha de teclado escuro e a do mouse do Controller & Keyboard Icons; modificar `Prefabs/Ui/ControlsPanel.prefab`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RunProgress.cs` (o painel aparece uma vez por partida), `Scenes/Game.unity` e os Créditos em `Scenes/MainMenu.unity`
+
+- [ ] `TutorialChecklist` (TDD). Casos: começa com tudo pendente; fazer uma ação marca só ela; repetir a ação não muda nada; só termina quando todas foram feitas; encerrar à força (sala limpa) termina mesmo com ações pendentes
+- [ ] Cada tecla e o mouse alternam o desenho solto e o apertado num ritmo fixo; no WASD, uma tecla acende por vez, em sequência
+- [ ] Painel da Sala 1 com mover, atacar e esquivar, só na primeira entrada da partida (seção 3 do design); cada linha some ao fazer a ação, e o painel some quando a lista termina
+- [ ] O `ControlsPanel` (tribunal e pausa) usa os mesmos ícones animados
+- [ ] Créditos com Vryell, Controller & Keyboard Icons (seção 11 do design)
+- [ ] **Conferência (Enzo):** dá para aprender a jogar só pelo painel, sem explicação de fora
+
+### Tarefa 35: Barra do chefe
+
+**Arquivos:** modificar `Scripts/Runtime/Hud.cs`, `Scripts/Runtime/OniBrain.cs` (expõe o limiar da fase 2 que já está no `OniStats`) e `Scenes/Game.unity`; a moldura vem do `Art/CrimsonFantasy/GUISprite.png` da Tarefa 33, fatiada em pontas, meio e enfeite central
+
+- [ ] Barra com a moldura, o nome "Oni do Sanzu" e a marca da fase 2 (seção 4 do design). A marca vem do `phaseTwoThreshold` do `OniStats`, e não de um 0,5 escrito no HUD. Largura em pixels inteiros, como hoje, e o meio repetido (Tiled), não esticado, para não borrar o pixel
+- [ ] A barra entra deslizando do topo, em cerca de 0,4 s, quando o Oni aparece
+- [ ] Rastro: a parte perdida fica clara por cerca de 0,4 s e desce até o valor novo. O `Hud` continua lendo a vida do Oni a cada quadro, sem cópia; o rastro guarda só a própria posição
+- [ ] **Conferência (Enzo):** dá para ver quanto cada golpe tirou e onde começa a segunda fase
+
+### Tarefa 36: Cura com onigiri
+
+**Arquivos:** criar `Scripts/Core/Provisions.cs` (testar em `Tests/EditMode/ProvisionsTests.cs`); modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs` e `Settings/PlayerStats.asset`, `Settings/GameInput.inputactions` (ação Heal no Q), `Scripts/Runtime/Hud.cs`, `Prefabs/Ui/ControlsPanel.prefab` e `Scenes/Game.unity`; copiar `Items/Food/Onigiri.png` e um efeito e um som de cura do Ninja Adventure
+
+- [ ] `Provisions` (TDD). Casos: começa com o máximo de onigiris; comer com vida faltando gasta 1 e diz quanto cura; com vida cheia não gasta; sem onigiri recusa sem mudar nada; reabastecer volta ao máximo; nunca passa do máximo nem fica negativo
+- [ ] Q começa a comer: o ninja fica parado pelo tempo do `PlayerStats`, com efeito e som; no fim gasta o onigiri e cura pelo `Health`. Dano ou dash no meio interrompem sem gastar (seções 4 e 5 do design)
+- [ ] Onigiris no HUD, embaixo dos corações; renascer recarrega, porque a cena recarrega; o santuário recarrega na Tarefa 27
+- [ ] Linha "Comer" com o Q no `ControlsPanel`
+- [ ] **Conferência (Enzo):** curar no meio da luta com o Oni é possível, mas tem risco
+
+### Tarefa 37: Adereços e água animada
+
+**Arquivos:** copiar `JapanProps-02.png` para `Art/JapanProps/` e fatiar; criar os prefabs em `Prefabs/Props/` (torii grande, duas nobori, suporte de katana, armadura, komainu, caixa de oferenda, poste com sino e banco); copiar a ondulação (`Backgrounds/Animated/Water Ripples`) e a cachoeira (`Backgrounds/Animated/Waterfall`) do Ninja Adventure para `Art/NinjaAdventure/Tiles/`; criar os tiles animados (`AnimatedTile`, do Tilemap Extras já instalado) e pô-los na palette de água em `Art/NinjaAdventure/Palettes/`
+
+- [ ] Adereços com pivô nos pés, colisão só na base e ordenação pelo eixo Y (seção 7 do design)
+- [ ] Ondulação e cachoeira animadas na palette de água
+- [ ] Nenhuma sala é pintada nesta tarefa; a pintura é do Enzo, com o Claude Code fechado
+- [ ] **Conferência (Enzo):** os adereços e a água combinam com o resto ao pintar o tribunal, a arena e o menu
 
 ---
 

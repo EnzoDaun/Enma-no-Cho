@@ -1,7 +1,7 @@
 # Enma no Chō — design da demo
 
-Data da aprovação: 2026-09-29. Entrega na faculdade: 2026-10-06, prorrogável
-por uma semana.
+Data da aprovação: 2026-09-29. Entrega na faculdade: 2026-10-06, prorrogada por
+uma semana.
 Este documento é o dono das decisões de design. O plano de execução fica em
 [`plan.md`](plan.md) e aponta para cá.
 
@@ -75,7 +75,17 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
   abertura; depois de cada morte, as de renascimento. O tribunal também mostra os
-  controles, com os ícones de teclado e mouse do Ninja Adventure.
+  controles, com os ícones animados de teclado e mouse (seção 7).
+- **Passagem entre salas:** toda troca de sala, inclusive a saída da abertura (jogada
+  ou pulada) e a do tribunal depois de renascer, segue o mesmo caminho: a tela fica
+  preta, a sala nova é montada por trás, o nome dela aparece em letras grandes com o
+  enfeite do Crimson Fantasy GUI (seção 7), e a tela abre num fade. O tempo de jogo
+  fica parado enquanto o nome está na tela, e o ninja só ganha o controle depois do
+  fade.
+- **Controles na primeira sala:** na primeira vez que o jogador entra na Sala 1,
+  um painel mostra mover, atacar e esquivar com as teclas e o mouse animados. Cada
+  linha some quando o jogador faz aquela ação, e o painel inteiro some quando as três
+  foram feitas ou a sala foi limpa. Ensinar fazendo, e não só com um texto na tela.
 - **Salas de combate:** cada uma tem forma, tema e mistura de inimigos próprios. As
   portas trancam ao entrar e abrem quando o último inimigo morre.
 
@@ -91,8 +101,9 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   saída da arena leva à sala segura.
 - **Sala segura:** sempre idêntica, sem inimigos, para se repetir depois de cada
   chefe quando houver mais fases (seção 10). Tem o ferreiro, um NPC com diálogo e o
-  santuário de salvar (seções 4 e 5). Sair dela mostra a Vitória ("Você cruzou o
-  Sanzu", fim da demo), com as opções voltar ao menu ou sair.
+  santuário de salvar, que também devolve os onigiris (seções 4 e 5). Sair dela
+  mostra a Vitória ("Você cruzou o Sanzu", fim da demo), com as opções voltar ao
+  menu ou sair.
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
   tribunal com vida cheia) e "Menu".
@@ -113,6 +124,7 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 | Poder: shuriken | botão direito |
 | Dash | Espaço |
 | Interagir (baú, ferreiro, NPC, santuário) | E |
+| Comer onigiri (cura) | Q |
 | Pausa, com os controles na tela | Esc |
 
 - **Mira pelo mouse**, no estilo Enter the Gungeon. Descartamos atacar na direção
@@ -135,6 +147,12 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   consultado em 2026-10-05).
 - **Poder (shuriken):** gasta 1 carga de Ki e voa em linha reta até bater. O Ki
   enche com acertos de espada, o que premia lutar de perto em vez de só atirar.
+- **Cura:** o ninja carrega onigiris, que voltam ao renascer e no santuário. Comer
+  deixa o ninja parado por um instante, então curar no meio da luta é um risco
+  calculado. Os números ficam na seção 5. Descartamos o inimigo deixar comida ao
+  morrer: na arena do Oni não há outros inimigos, e depender de sorte não dá para
+  planejar. Descartamos também curar gastando Ki: o Ki é do shuriken, e os dois
+  disputariam o mesmo recurso.
 - **Armas:** a espada inicial e mais duas, achadas em baú. Pegar uma arma deixa a
   atual no chão, para o jogador poder voltar atrás. Os números ficam na seção 5.
 
@@ -148,10 +166,15 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   rolagem. Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
   dá 20×11 tiles de 16 px visíveis e escala inteira para 1280×720 (4×) e
   1920×1080 (6×).
-- **HUD:** corações de vida e cargas de Ki no canto superior esquerdo, moedas abaixo
-  delas, barra do chefe no topo com o nome dele, e uma barrinha leve sobre cada
-  inimigo, que só aparece depois do primeiro dano para não poluir a tela. Tudo com
-  as peças de UI do Ninja Adventure.
+- **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
+  moedas abaixo deles, barra do chefe no topo e uma barrinha leve sobre cada
+  inimigo, que só aparece depois do primeiro dano para não poluir a tela. Corações,
+  onigiris e moedas são do Ninja Adventure.
+- **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
+  "Oni do Sanzu". Entra deslizando do topo quando a arena tranca. Depois de cada
+  golpe, a parte perdida fica clara por um instante e desce devagar até o valor
+  novo, para o jogador ver quanto tirou. Uma marca nos 50% avisa onde começa a
+  segunda fase (seção 6).
 
 ## 5. Regras e números iniciais
 
@@ -173,6 +196,7 @@ ponto de partida.
 | Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Coração do Oni | +1 de vida máxima e cura total |
+| Onigiri | 2 por vida; cada um cura 2; comer leva 0,6 s, parado; levar dano ou dar dash interrompe sem gastar o onigiri |
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |
 | Tremida de tela no acerto | 0,1 s, assentando até parar |
 | Empurrão no inimigo acertado | 0,1 s |
@@ -216,9 +240,23 @@ consultado em 2026-10-05).
 
 ## 7. Arte: Ninja Adventure com tom do além
 
-Toda a arte vem de uma fonte só, o **Ninja Adventure** (Pixel-boy e AAA), em 16 px.
-Misturar conjuntos de arte de densidades diferentes (16, 24, 32, 64 px) deixa o jogo com cara
-de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
+A base da arte é o **Ninja Adventure** (Pixel-boy e AAA), em 16 px. Misturar
+conjuntos de arte de densidades diferentes (16, 24, 32, 64 px) deixa o jogo com
+cara de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05),
+então só entram complementos na mesma densidade, cada um para o que o Ninja
+Adventure não tem:
+
+- **Crimson Fantasy GUI** (Androx): a moldura da barra do chefe e o enfeite do nome
+  da sala (seções 3 e 4).
+- **Controller & Keyboard Icons** (Vryell): teclas e mouse com o desenho solto e o
+  apertado, que permitem animar o "aperte" nos controles. As teclas do Ninja
+  Adventure têm um desenho só.
+- **Japan Props 02**: adereços japoneses (torii grande, bandeiras nobori, suporte de
+  katana, armadura, komainu, caixa de oferenda, poste com sino e banco).
+
+A água animada é do próprio Ninja Adventure (ondulação e cachoeira), na mesma paleta
+do resto.
+
 
 1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar
    (4 quadros), ataque (pose única, completada pelo efeito de corte), pulo (vira a
@@ -241,18 +279,19 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 7. **Importação**: PPU 16 (1 tile = 1 unidade), filtro Point, sem compressão.
 8. **UI do Ninja Adventure:** caixa de diálogo, retratos, corações e botões. A fonte
    NinjaAdventure tem os acentos do português, menos o "Í" (conferido glifo por
-   glifo em 2026-10-05), e o texto do jogo evita o "Í" maiúsculo. O "ō" e o "Ō" não
-   existem no original: o `tools/widen_font_space.py` os cria como cópia do "o" e do
-   "O" com um traço de 1 px acima, e por isso "Enma no Chō" e "Enma Daiō" são texto
-   normal. O mesmo script grava `NormalFontCharset.txt`, as letras que a fonte
-   desenha, e é por ela que o campo do nome filtra: a fonte é dinâmica e o Unity
-   completa a letra ausente com uma fonte do sistema, então `Font.HasCharacter` diz
-   sim para qualquer letra (medido em 2026-10-06). A fonte é desenhada numa grade de 9 px e o espaço
-   dela tem só 1 px (medido nas métricas do arquivo em 2026-10-06): o texto usa o
-   tamanho em múltiplos de 9 e um espaço entre palavras maior que o da fonte, senão
-   as palavras grudam e letras como o "i" perdem pixels. O próprio "i" (e o "í") vem
-   com um buraco no meio da base e parece ":"; ele é redesenhado como uma haste reta,
-   sem base (comparação de três variantes em 2026-10-06).
+   glifo em 2026-10-05). O "Í", o "ō" e o "Ō" não existem no original: o
+   `tools/widen_font_space.py` os cria a partir do "I", do "o" e do "O" (o "Í" com o
+   acento do "í", os outros com um traço de 1 px acima), e por isso "Enma no Chō" e
+   "Enma Daiō" são texto normal e um nome com "Í" passa no campo do nome. O mesmo
+   script grava `NormalFontCharset.txt`, as letras que a fonte desenha, e é por ela
+   que o campo do nome filtra: a fonte é dinâmica e o Unity completa a letra ausente
+   com uma fonte do sistema, então `Font.HasCharacter` diz sim para qualquer letra
+   (medido em 2026-10-06). A fonte é desenhada numa grade de 9 px e o espaço dela
+   tem só 1 px (medido nas métricas do arquivo em 2026-10-06): o texto usa o tamanho
+   em múltiplos de 9 e um espaço entre palavras maior que o da fonte, senão as
+   palavras grudam e letras como o "i" perdem pixels. O próprio "i" (e o "í") vem
+   com um buraco no meio da base e parece ":"; ele é redesenhado como uma haste
+   reta, sem base (comparação de três variantes em 2026-10-06).
 9. **Música:** do próprio Ninja Adventure, uma faixa para o menu e o tribunal, uma para as
    salas, uma para o Oni e uma para a sala segura.
 
@@ -260,9 +299,10 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 
 - **Lógica pura separada do Unity**: `Health`, `Cooldown`, `ComboCounter`,
   `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
-  `Typewriter` (texto letra a letra, seção 3), `KiMeter` (cargas de Ki), `Wallet`
-  (moedas), `PlayerName` (regras do nome, seção 1) e `SaveData` (o que o santuário guarda) são classes C# comuns, sem
-  `MonoBehaviour`.
+  `Typewriter` (texto letra a letra, seção 3), `TutorialChecklist` (os controles da
+  primeira sala, seção 3), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de
+  Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1) e `SaveData` (o que
+  o santuário guarda) são classes C# comuns, sem `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
   embrulham essas classes.
 - **Máquina de estados**: cada cérebro (`MonkBrain`, `ShooterBrain`, `TankBrain`,
@@ -282,6 +322,14 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
   esperar, fala, mover personagem, animação, tremor, letra grande, pedir nome), com
   os textos num asset editável fora do código. Descartamos o Timeline do Unity: traz
   um módulo novo e é difícil de editar pelo MCP, para poucos tipos de passo.
+- **Tela preta única**: o mesmo `ScreenFader` escurece e clareia a tela na abertura e
+  na passagem entre salas (seção 3). Dois donos da mesma camada preta brigariam pelo
+  valor dela, e foi um deles apagando o preto na hora que fazia a tela só piscar.
+- **Play no editor começa pelo menu**: um script de editor faz o Play abrir a
+  primeira cena do Build Settings (hoje o `MainMenu`), seja qual for a cena aberta,
+  porque o Unity começa pela cena aberta e o jogo parecia abrir direto na abertura.
+  A primeira cena é lida do Build Settings, que é o dono dessa ordem. Um item de menu
+  desliga isso para testar uma sala direto.
 - **Estrutura de pastas**: tudo do jogo em `Assets/_Project/` (`Art`, `Audio`,
   `Scenes`, `Scripts`, `Tests`), separado do que o Unity e os módulos instalados geram.
 
@@ -289,8 +337,8 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 
 - **Testes automáticos (EditMode, Unity Test Framework)** para a lógica pura:
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
-  ninja, texto letra a letra, regras do nome, Ki, moedas e o ida e volta do que é salvo. O Claude Code
-  escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
+  ninja, texto letra a letra, regras do nome, controles da primeira sala, onigiris,
+  Ki, moedas e o ida e volta do que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
 
@@ -300,16 +348,17 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 tribunal e Oni.
 
 **Semana extra (a entrega, prorrogada):** tudo o que as seções 2 a 9 descrevem, em
-três lotes, na ordem do plano: polir o que existe; variedade de inimigos e poder;
-estrutura da partida (baú, armas, moedas, recompensa, sala segura e salvar).
+lotes, na ordem do plano: polir o que existe; a abertura; a passagem entre salas,
+os controles animados, a barra do chefe, a cura e os adereços; a estrutura da
+partida (baú, armas, moedas, recompensa, sala segura e salvar); a variedade de
+inimigos e o poder.
 
 **Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
 ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.
 
 **Fora desta semana:** a fase 2, com um segundo chefe do Ninja Adventure; a sala segura já é
 feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
-3), as oferendas de cura (onigiri e saquê) e um modelo próprio para o ninja
-(seção 12).
+3) e um modelo próprio para o ninja (seção 12).
 
 **Fora da demo:** mais regiões, mais armas além das três (kusarigama, foice, yari) e
 arte desenhada do zero.
@@ -318,7 +367,10 @@ arte desenhada do zero.
 
 | Conjunto de arte | Uso | Licença |
 |---|---|---|
-| Pixel-boy e AAA — Ninja Adventure | toda a arte, efeitos, UI, fonte, sons e músicas | CC0: crédito opcional; o jogo credita mesmo assim |
+| Pixel-boy e AAA — Ninja Adventure | a base da arte, efeitos, UI, fonte, sons e músicas | CC0: crédito opcional; o jogo credita mesmo assim |
+| Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome da sala | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
+| Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
+| Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -332,6 +384,14 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   direções, então não servem para o jogo. A licença também proíbe o uso "em conjunto
   com projetos de IA generativa", cláusula de leitura ambígua para um jogo feito com
   ajuda de IA (página do autor no itch.io, consultada em 2026-10-05).
+- **Super Retro World** (Gif, Noiracide e Romi; as pastas dungeon, exterior,
+  personagens e água): a licença proíbe o uso num "projeto de IA", a mesma leitura
+  ambígua do 32rogues, e o Ninja Adventure já tem água, baús e moedas na mesma
+  paleta (LICENCE.txt da pasta, lido em 2026-10-06).
+- **Harvest Summer** (SnowHex, versão grátis): só para projeto não comercial, e o
+  estilo é de floresta.
+- **Retro Pixel Ribbons, Banners and Frames 2** (bdragon1727): as cores, amarelo e
+  rosa, não combinam com o jogo.
 
 ## 12. Em aberto
 
@@ -339,3 +399,11 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - Os valores da seção 5 serão ajustados jogando.
 - O modelo do ninja (NinjaDark) é provisório: o Enzo não gosta dele. Trocar o
   sprite depois custa só o Animator, porque o código não depende do desenho.
+- A licença da Japan Props 02 não foi conferida: a página dela não abriu na busca
+  de 2026-10-06. Conferir na página de onde o arquivo foi baixado.
+- O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
+  autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
+  confirmada, e a paleta dele é outra.
+- Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
+  16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
+  duas licenças permitem o uso num jogo, sem redistribuir os arquivos.
