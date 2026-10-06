@@ -278,10 +278,10 @@ Casos:
 
 **Arquivos:** criar `Scripts/Runtime/Hud.cs` e `Scripts/Runtime/EnemyHealthBar.cs`; peças de UI do pacote em `Art/NinjaAdventure/Ui/`; modificar `Scenes/Game.unity` e os prefabs dos inimigos
 
-- [ ] Corações de vida, acompanhando a vida máxima (que muda na Tarefa 26)
-- [ ] Barra do chefe no topo, com o nome dele, só na arena
-- [ ] Barrinha leve sobre cada inimigo, que só aparece depois do primeiro dano (seção 4 do design)
-- [ ] O `Hud` lê a vida dos componentes e não guarda cópia dela
+- [x] Corações de vida, acompanhando a vida máxima (que muda na Tarefa 26)
+- [x] Barra do chefe no topo, com o nome dele, só na arena
+- [x] Barrinha leve sobre cada inimigo, que só aparece depois do primeiro dano (seção 4 do design)
+- [x] O `Hud` lê a vida dos componentes e não guarda cópia dela
 - [ ] **Conferência (Enzo):** dá para ler a vida de todos sem poluir a tela
 
 ### Tarefa 20: Telas, controles e música

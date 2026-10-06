@@ -6,7 +6,7 @@ namespace Game.Runtime
 {
     // Idle → Chase → Windup → Attack → Recover → Chase (design, seção 6).
     [RequireComponent(typeof(Rigidbody2D))]
-    public class MonkBrain : MonoBehaviour, IDamageable
+    public class MonkBrain : MonoBehaviour, IDamageable, IHealthView
     {
         enum State { Idle, Chase, Windup, Recover, Dead }
 

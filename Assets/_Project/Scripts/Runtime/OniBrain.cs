@@ -7,7 +7,7 @@ namespace Game.Runtime
     // Chefe (design, seção 6): perto, corta; longe, investe. Bater na parede durante a investida o atordoa,
     // e essa é a janela para atacar. Na segunda fase fica vermelho e mais rápido.
     [RequireComponent(typeof(Rigidbody2D))]
-    public class OniBrain : MonoBehaviour, IDamageable
+    public class OniBrain : MonoBehaviour, IDamageable, IHealthView
     {
         enum State { Chase, SlashWindup, Recover, ChargeWindup, Charging, Stunned, Dead }
 
