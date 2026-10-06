@@ -409,10 +409,10 @@ Casos:
 
 **Arquivos:** criar `Scripts/Runtime/ScreenFader.cs`; modificar `Scripts/Runtime/CutscenePlayer.cs`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (nome da sala), `Scripts/Runtime/PauseMenu.cs` (não abre durante a passagem), os prefabs das salas, `Scenes/Game.unity` e os Créditos em `Scenes/MainMenu.unity`; copiar `GUISprite.png` do Crimson Fantasy GUI para `Art/CrimsonFantasy/`
 
-- [ ] `ScreenFader` é o único dono da camada preta; o `CutscenePlayer` usa ele nos passos de escurecer e piscar e, ao terminar (jogado ou pulado), deixa a tela preta em vez de apagar o preto na hora (seção 8 do design)
-- [ ] Toda troca de sala passa pelo mesmo caminho do `GameFlow`: preto, sala montada por trás, nome da sala com o enfeite por cerca de 1,2 s, fade de 0,8 s e o ninja ligado só no fim. O tempo de jogo fica parado enquanto o nome está na tela, com o fade em tempo sem escala, e a pausa não abre durante a passagem (seção 3 do design). As durações ficam em campos serializados
-- [ ] Cada sala de combate tem o nome da tabela da seção 3 do design num campo do `RoomController`
-- [ ] Créditos com Androx, Crimson Fantasy GUI, CC BY 4.0 (seção 11 do design)
+- [x] `ScreenFader` é o único dono da camada preta; o `CutscenePlayer` usa ele nos passos de escurecer e piscar e, ao terminar (jogado ou pulado), deixa a tela preta em vez de apagar o preto na hora (seção 8 do design)
+- [x] Toda troca de sala passa pelo mesmo caminho do `GameFlow`: preto, sala montada por trás, nome da sala com o enfeite por cerca de 1,2 s, fade de 0,8 s e o ninja ligado só no fim. O tempo de jogo fica parado enquanto o nome está na tela, com o fade em tempo sem escala, e a pausa não abre durante a passagem (seção 3 do design). As durações ficam em campos serializados
+- [x] Cada sala de combate tem o nome da tabela da seção 3 do design num campo do `RoomController`
+- [x] Créditos com Androx, Crimson Fantasy GUI, CC BY 4.0 (seção 11 do design)
 - [ ] **Conferência (Enzo):** jogar a abertura inteira, pular a abertura, e morrer e renascer: os três caminhos chegam à Sala 1 sem piscar, e a passagem da Sala 1 para a 2 e para a arena é igual
 
 ### Tarefa 34: Controles animados

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Runtime
 {
@@ -31,6 +32,16 @@ namespace Game.Runtime
         // O clipe é o dono da duração da morte; copiar o número aqui deixaria os dois divergirem.
         [SerializeField] AnimationClip playerDeathClip;
 
+        [Header("Passagem entre salas (design, seção 3)")]
+        [SerializeField] ScreenFader fader;
+        // O nome em letras grandes; o enfeite é filho dele e aparece junto.
+        [SerializeField] Text roomTitle;
+        [SerializeField] float titleDuration = 1.2f;
+        [SerializeField] float fadeInDuration = 0.8f;
+
+        // A pausa consulta isto: ela não abre enquanto a sala nova está sendo mostrada.
+        public bool InPassage { get; private set; }
+
         Rigidbody2D playerBody;
         RoomController current;
         int roomIndex = -1;
@@ -51,6 +62,7 @@ namespace Game.Runtime
                 prologue.gameObject.SetActive(false);
             gameOverPanel.SetActive(false);
             victoryPanel.SetActive(false);
+            roomTitle.gameObject.SetActive(false);
         }
 
         void Start()
@@ -66,12 +78,45 @@ namespace Game.Runtime
                 return;
             }
 
-            ShowRoom(tribunal);
+            StartCoroutine(TribunalTalk());
+        }
+
+        // Depois de renascer, o tribunal também entra pela passagem; sem ela ele aparecia de uma vez.
+        IEnumerator TribunalTalk()
+        {
+            yield return EnterRoom(tribunal, false);
             if (tribunalControls != null)
                 tribunalControls.SetActive(true);
             // A caixa também serve a abertura, que termina uma fala por vez: só esta conversa leva à Sala 1.
             dialog.Finished += OnTribunalTalkFinished;
             dialog.Begin(EnmaLines(new TribunalLines(openingLines, rebirthLines).For(RunProgress.Deaths)));
+        }
+
+        // Toda troca de sala passa por aqui (design, seção 3): preto, sala montada por trás, nome, fade.
+        // O tempo fica parado até o fim do fade, para nenhum inimigo agir enquanto a sala aparece.
+        IEnumerator EnterRoom(RoomController room, bool giveControl)
+        {
+            InPassage = true;
+            // Desligado, o ninja ainda é achado pelos monges: o FindAnyObjectByType acha componente
+            // desligado num objeto ativo (medido em 2026-10-06).
+            player.enabled = false;
+            fader.SetBlack();
+            Time.timeScale = 0f;
+            ShowRoom(room);
+
+            if (!string.IsNullOrEmpty(room.DisplayName))
+            {
+                roomTitle.text = room.DisplayName;
+                roomTitle.gameObject.SetActive(true);
+                yield return new WaitForSecondsRealtime(titleDuration);
+                roomTitle.gameObject.SetActive(false);
+            }
+
+            yield return fader.FadeTo(0f, fadeInDuration);
+            Time.timeScale = 1f;
+            InPassage = false;
+            if (giveControl)
+                player.enabled = true;
         }
 
         // Ativa a sala, desliga a anterior, leva o ninja à entrada e a câmera ao centro. A abertura usa
@@ -124,9 +169,7 @@ namespace Game.Runtime
             if (roomIndex >= rooms.Length)
                 return;
 
-            // O ninja liga antes da sala: o Awake dos monges procura o ninja no instante em que a sala ativa.
-            player.enabled = true;
-            ShowRoom(rooms[roomIndex]);
+            StartCoroutine(EnterRoom(rooms[roomIndex], true));
         }
 
         static List<DialogLine> EnmaLines(string[] texts)

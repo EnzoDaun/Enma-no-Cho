@@ -27,7 +27,7 @@ namespace Game.Runtime
         [SerializeField] MusicPlayer music;
         [SerializeField] AudioSource sfx;
         [SerializeField] Component globalLight;
-        [SerializeField] Image overlay;
+        [SerializeField] ScreenFader fader;
         [SerializeField] Text caption;
         [SerializeField] Text bigText;
         [SerializeField] GameObject nameWindow;
@@ -71,7 +71,7 @@ namespace Game.Runtime
         {
             gameAmbientColor = (Color)LightProperty("color");
             gameAmbientIntensity = (float)LightProperty("intensity");
-            overlay.color = Color.black;
+            fader.SetBlack();
             skipButton.gameObject.SetActive(true);
             dialog.Finished += OnDialogFinished;
             running = StartCoroutine(Run());
@@ -101,13 +101,10 @@ namespace Game.Runtime
                     flow.ShowRoom(targets[step.target].GetComponent<RoomController>());
                     break;
                 case CutsceneStepType.Fade:
-                    yield return FadeOverlay(overlay.color.a, step.amount, step.duration);
+                    yield return fader.FadeTo(step.amount, step.duration);
                     break;
                 case CutsceneStepType.Flash:
-                    var dark = overlay.color;
-                    overlay.color = new Color(step.color.r, step.color.g, step.color.b, 1f);
-                    yield return FadeOverlay(1f, 0f, step.duration);
-                    overlay.color = new Color(dark.r, dark.g, dark.b, 0f);
+                    yield return fader.Flash(step.color, step.duration);
                     break;
                 case CutsceneStepType.Wait:
                     yield return new WaitForSeconds(step.duration);
@@ -164,17 +161,6 @@ namespace Game.Runtime
             }
         }
 
-        IEnumerator FadeOverlay(float from, float to, float duration)
-        {
-            var c = overlay.color;
-            for (float t = 0f; t < duration; t += Time.deltaTime)
-            {
-                overlay.color = new Color(c.r, c.g, c.b, Mathf.Lerp(from, to, t / duration));
-                yield return null;
-            }
-            overlay.color = new Color(c.r, c.g, c.b, to);
-        }
-
         IEnumerator ShowText(Text label, string text, float duration)
         {
             label.text = text;
@@ -221,6 +207,9 @@ namespace Game.Runtime
             StopAllCoroutines();
             dialog.Close();
             Hide();
+            // A tela fica preta: quem a abre é a passagem para a Sala 1, depois de montar a sala.
+            // Apagar o preto aqui mostrava o tribunal por um quadro antes da sala nova.
+            fader.SetBlack();
             SetAmbient(gameAmbientColor, gameAmbientIntensity);
             if (targets.TryGetValue("hud", out var hud) && hud != null)
                 hud.SetActive(true);
@@ -229,7 +218,6 @@ namespace Game.Runtime
 
         void Hide()
         {
-            overlay.color = new Color(0f, 0f, 0f, 0f);
             caption.gameObject.SetActive(false);
             bigText.gameObject.SetActive(false);
             nameWindow.SetActive(false);

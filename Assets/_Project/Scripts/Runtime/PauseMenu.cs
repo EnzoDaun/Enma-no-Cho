@@ -14,6 +14,8 @@ namespace Game.Runtime
         [SerializeField] PlayerController player;
         // Com Game Over ou Vitória na tela, o Esc não abre a pausa por cima deles.
         [SerializeField] GameObject[] blockers;
+        // Pausar na passagem entre salas devolveria o tempo a 1 no Continuar, com o nome da sala ainda na tela.
+        [SerializeField] GameFlow flow;
 
         // Mapa próprio (design, seção 8): desligar o ninja, no tribunal ou na própria pausa,
         // desliga o mapa dele inteiro; se a pausa morasse lá, o Esc pararia de funcionar.
@@ -77,6 +79,8 @@ namespace Game.Runtime
 
         bool Blocked()
         {
+            if (flow != null && flow.InPassage)
+                return true;
             foreach (var blocker in blockers)
                 if (blocker != null && blocker.activeInHierarchy)
                     return true;

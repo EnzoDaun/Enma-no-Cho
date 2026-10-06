@@ -8186,7 +8186,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 210, y: 80}
+  m_SizeDelta: {x: 210, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &993128718
 MonoBehaviour:
@@ -8348,7 +8348,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -20}
-  m_SizeDelta: {x: 194, y: 36}
+  m_SizeDelta: {x: 194, y: 84}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1042946797
 MonoBehaviour:
@@ -8384,7 +8384,8 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: "Arte, efeitos, sons e m\xFAsicas:\nNinja Adventure, de Pixel-boy e AAA.\nLicen\xE7a
-    CC0."
+    CC0.\n\nMoldura e enfeites:\nCrimson Fantasy GUI, de Androx.\nLicen\xE7a CC BY
+    4.0."
 --- !u!222 &1042946798
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8991,10 +8992,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.0011337869
+    x: 0
     y: 0
-    width: 0.99773246
-    height: 0.9973753
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -9409,11 +9410,11 @@ RectTransform:
   - {fileID: 592275746}
   m_Father: {fileID: 993128717}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -28}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 7}
   m_SizeDelta: {x: 60, y: 13}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1541929370
 MonoBehaviour:
   m_ObjectHideFlags: 0

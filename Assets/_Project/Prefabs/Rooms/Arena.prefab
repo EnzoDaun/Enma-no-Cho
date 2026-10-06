@@ -2995,6 +2995,7 @@ MonoBehaviour:
   exitTrigger: {fileID: 0}
   entryPoint: {fileID: 6956354111512360261}
   music: {fileID: 8300000, guid: 5102fb750d6adbd4eaf523926b37c7c6, type: 3}
+  displayName: Arena do Sanzu
 --- !u!1 &8387205430121296951
 GameObject:
   m_ObjectHideFlags: 0
