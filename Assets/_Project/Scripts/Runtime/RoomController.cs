@@ -11,9 +11,12 @@ namespace Game.Runtime
         // Precisa estar neste mesmo objeto: o OnTriggerEnter2D só chega aqui para colliders deste objeto.
         [SerializeField] Collider2D exitTrigger;
         [SerializeField] Transform entryPoint;
+        [SerializeField] AudioClip music;
 
         public event Action Exited;
         public Transform EntryPoint => entryPoint;
+        // Cada sala diz a própria música (design, seção 7); o GameFlow toca ao entrar.
+        public AudioClip Music => music;
 
         RoomState state;
         // O ninja tem dois colliders (pés e corpo): sem a trava, a saída dispararia duas vezes e pularia uma sala.

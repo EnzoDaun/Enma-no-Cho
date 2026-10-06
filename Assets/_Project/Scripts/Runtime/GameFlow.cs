@@ -18,6 +18,9 @@ namespace Game.Runtime
         // A arena não tem saída: quem encerra o jogo é a morte do Oni.
         [SerializeField] OniBrain oni;
         [SerializeField] Camera cam;
+        [SerializeField] MusicPlayer music;
+        // Os controles ficam na tela só no tribunal (design, seção 3); depois, só na pausa.
+        [SerializeField] GameObject tribunalControls;
         [SerializeField] GameObject gameOverPanel;
         [SerializeField] GameObject victoryPanel;
         // O clipe é o dono da duração da morte; copiar o número aqui deixaria os dois divergirem.
@@ -48,6 +51,8 @@ namespace Game.Runtime
             // Só o componente desliga, nunca o GameObject: o MonkBrain acha o ninja com FindAnyObjectByType, que ignora objeto inativo.
             player.enabled = false;
             Enter(tribunal);
+            if (tribunalControls != null)
+                tribunalControls.SetActive(true);
             dialog.Begin(new TribunalLines(openingLines, rebirthLines).For(RunProgress.Deaths));
         }
 
@@ -60,6 +65,8 @@ namespace Game.Runtime
         void LeaveTribunal()
         {
             tribunal.gameObject.SetActive(false);
+            if (tribunalControls != null)
+                tribunalControls.SetActive(false);
             NextRoom();
         }
 
@@ -85,6 +92,8 @@ namespace Game.Runtime
             var center = room.transform.position;
             cam.transform.position = new Vector3(center.x, center.y, cam.transform.position.z);
             room.gameObject.SetActive(true);
+            if (music != null)
+                music.Play(room.Music);
         }
 
         void OnPlayerDied()

@@ -82,7 +82,8 @@ namespace Game.Runtime
             Time.timeScale = 0f;
             while (Time.unscaledTime < hitstopEndsAt)
                 yield return null;
-            Time.timeScale = 1f;
+            // Pausado no meio do acerto, o tempo fica parado: quem devolve o 1 é o Continuar da pausa.
+            Time.timeScale = PauseMenu.IsPaused ? 0f : 1f;
             stopped = false;
         }
 

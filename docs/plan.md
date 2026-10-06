@@ -286,12 +286,12 @@ Casos:
 
 ### Tarefa 20: Telas, controles e música
 
-**Arquivos:** criar `Scripts/Runtime/PauseMenu.cs` e `Scripts/Runtime/MusicPlayer.cs`; músicas em `Audio/Music/`; ícones de entrada em `Art/NinjaAdventure/Ui/`; modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
+**Arquivos:** criar `Scripts/Runtime/PauseMenu.cs` e `Scripts/Runtime/MusicPlayer.cs`; músicas em `Audio/Music/`; ícones de entrada em `Art/NinjaAdventure/Ui/` e o painel de controles em `Prefabs/Ui/ControlsPanel.prefab`; modificar `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RoomController.cs` (música da sala), `Scripts/Runtime/HitFeedback.cs` (a pausa do acerto respeita a pausa do jogo), `Scenes/Game.unity` e `Scenes/MainMenu.unity`
 
-- [ ] Game Over e Vitória no estilo do pacote (seção 3 do design)
-- [ ] Pausa no Esc, com os controles na tela; os mesmos ícones de teclado e mouse aparecem no tribunal (seção 4 do design)
-- [ ] Botão Créditos no menu, com o Ninja Adventure (Pixel-boy e AAA, seção 11 do design)
-- [ ] Música por lugar: menu e tribunal, salas, Oni e sala segura (seção 7 do design)
+- [x] Game Over e Vitória no estilo do pacote (seção 3 do design)
+- [x] Pausa no Esc, com os controles na tela; os mesmos ícones de teclado e mouse aparecem no tribunal (seção 4 do design)
+- [x] Botão Créditos no menu, com o Ninja Adventure (Pixel-boy e AAA, seção 11 do design)
+- [ ] Música por lugar: menu e tribunal, salas, Oni e sala segura (seção 7 do design). Menu, tribunal, salas e Oni feitos na Tarefa 20; a faixa da sala segura (`Audio/Music/9 - Quiet.ogg`) já está no projeto e é ligada na Tarefa 26
 - [ ] **Conferência (Enzo):** as telas combinam com o resto do jogo, e as músicas combinam com cada lugar
 
 ### Tarefa 21: Oni justo e legível
