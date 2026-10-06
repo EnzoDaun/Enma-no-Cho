@@ -417,13 +417,13 @@ Casos:
 
 ### Tarefa 34: Controles animados
 
-**Arquivos:** criar `Scripts/Core/TutorialChecklist.cs` (testar em `Tests/EditMode/TutorialChecklistTests.cs`), `Scripts/Runtime/KeyPressAnimation.cs` e `Scripts/Runtime/ControlsHint.cs`; copiar para `Art/InputIcons/` só a folha de teclado escuro e a do mouse do Controller & Keyboard Icons; modificar `Prefabs/Ui/ControlsPanel.prefab`, `Scripts/Runtime/GameFlow.cs`, `Scripts/Runtime/RunProgress.cs` (o painel aparece uma vez por partida), `Scenes/Game.unity` e os Créditos em `Scenes/MainMenu.unity`
+**Arquivos:** criar `Scripts/Core/TutorialChecklist.cs` (testar em `Tests/EditMode/TutorialChecklistTests.cs`), `Scripts/Runtime/KeyPressAnimation.cs` e `Scripts/Runtime/ControlsHint.cs`; copiar para `Art/InputIcons/` só a folha de teclado escuro e a do mouse do Controller & Keyboard Icons; modificar `Prefabs/Ui/ControlsPanel.prefab`, `Scripts/Runtime/RoomController.cs` (evento `Cleared`, que encerra o painel com a sala limpa), `Scripts/Runtime/RunProgress.cs` (o painel aparece uma vez por partida), `Scenes/Game.unity` e os Créditos em `Scenes/MainMenu.unity`
 
-- [ ] `TutorialChecklist` (TDD). Casos: começa com tudo pendente; fazer uma ação marca só ela; repetir a ação não muda nada; só termina quando todas foram feitas; encerrar à força (sala limpa) termina mesmo com ações pendentes
-- [ ] Cada tecla e o mouse alternam o desenho solto e o apertado num ritmo fixo; no WASD, uma tecla acende por vez, em sequência
-- [ ] Painel da Sala 1 com mover, atacar e esquivar, só na primeira entrada da partida (seção 3 do design); cada linha some ao fazer a ação, e o painel some quando a lista termina
-- [ ] O `ControlsPanel` (tribunal e pausa) usa os mesmos ícones animados
-- [ ] Créditos com Vryell, Controller & Keyboard Icons (seção 11 do design)
+- [x] `TutorialChecklist` (TDD). Casos: começa com tudo pendente; fazer uma ação marca só ela; repetir a ação não muda nada; só termina quando todas foram feitas; encerrar à força (sala limpa) termina mesmo com ações pendentes
+- [x] Cada tecla e o mouse alternam o desenho solto e o apertado num ritmo fixo; no WASD, uma tecla acende por vez, em sequência
+- [x] Painel da Sala 1 com mover, atacar e esquivar, só na primeira entrada da partida (seção 3 do design); cada linha some ao fazer a ação, e o painel some quando a lista termina
+- [x] O `ControlsPanel` (tribunal e pausa) usa os mesmos ícones animados
+- [x] Créditos com Vryell, Controller & Keyboard Icons (seção 11 do design)
 - [ ] **Conferência (Enzo):** dá para aprender a jogar só pelo painel, sem explicação de fora
 
 ### Tarefa 35: Barra do chefe

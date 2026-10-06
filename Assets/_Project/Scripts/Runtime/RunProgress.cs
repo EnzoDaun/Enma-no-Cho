@@ -16,7 +16,12 @@ namespace Game.Runtime
         // A abertura só toca em jogo novo: o "Renascer" recarrega a cena e não pode repeti-la.
         public static bool OpeningSeen { get; private set; }
 
+        // O painel de controles da Sala 1 aparece só na primeira entrada da partida (design, seção 3).
+        public static bool ControlsHintSeen { get; private set; }
+
         public static void RecordDeath() => Deaths++;
+
+        public static void MarkControlsHintSeen() => ControlsHintSeen = true;
 
         public static void SetPlayerName(string name) => PlayerName = name;
 
@@ -43,6 +48,7 @@ namespace Game.Runtime
             Deaths = 0;
             PlayerName = Game.Core.PlayerName.Default;
             OpeningSeen = false;
+            ControlsHintSeen = false;
         }
     }
 }

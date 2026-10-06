@@ -16,6 +16,8 @@ namespace Game.Runtime
         [SerializeField] string displayName;
 
         public event Action Exited;
+        // A sala foi limpa: o painel de controles da primeira sala some com ela (design, seção 3).
+        public event Action Cleared;
         public Transform EntryPoint => entryPoint;
         public string DisplayName => displayName;
         // Cada sala diz a própria música (design, seção 7); o GameFlow toca ao entrar.
@@ -50,6 +52,7 @@ namespace Game.Runtime
                 door.SetActive(false);
             if (exitTrigger != null)
                 exitTrigger.enabled = true;
+            Cleared?.Invoke();
         }
 
         void OnTriggerEnter2D(Collider2D other)

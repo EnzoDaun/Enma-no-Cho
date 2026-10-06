@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 6, y: -22}
-  m_SizeDelta: {x: 15, y: 20}
+  m_AnchoredPosition: {x: 6, y: -25}
+  m_SizeDelta: {x: 9, y: 13}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8649167603992294429
 CanvasRenderer:
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5e24daa32a13da740b361aa4928d2f32, type: 3}
+  m_Sprite: {fileID: -1084097132, guid: 981aa96727dee6a48a09df609e9c5513, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 287468210205067035}
   - component: {fileID: 4842754707028089505}
   - component: {fileID: 1657593371373399239}
+  - component: {fileID: 5410804888422786981}
   m_Layer: 5
   m_Name: KeyS
   m_TagString: Untagged
@@ -109,8 +110,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 34, y: -6}
-  m_SizeDelta: {x: 13, y: 13}
+  m_AnchoredPosition: {x: 28, y: -7}
+  m_SizeDelta: {x: 9, y: 11}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4842754707028089505
 CanvasRenderer:
@@ -140,7 +141,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f1b4bf32213d15f4497499062086f556, type: 3}
+  m_Sprite: {fileID: -1478638051, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -150,6 +151,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5410804888422786981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168484584134664906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -1478638051, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 41632756, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  interval: 0.4
+  turn: 2
+  turns: 4
 --- !u!1 &1465341265909674442
 GameObject:
   m_ObjectHideFlags: 0
@@ -398,6 +416,7 @@ GameObject:
   - component: {fileID: 8009508364470289947}
   - component: {fileID: 2419024120646447739}
   - component: {fileID: 5918675430891842291}
+  - component: {fileID: 7216413059225261740}
   m_Layer: 5
   m_Name: KeyEscape
   m_TagString: Untagged
@@ -421,8 +440,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 6, y: -84}
-  m_SizeDelta: {x: 18, y: 13}
+  m_AnchoredPosition: {x: 6, y: -85}
+  m_SizeDelta: {x: 12, y: 11}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2419024120646447739
 CanvasRenderer:
@@ -452,7 +471,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ef19e865a04dec14bb0dfc230dec9205, type: 3}
+  m_Sprite: {fileID: -1034437763, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -462,6 +481,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7216413059225261740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4663216931007203687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -1034437763, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 1468682728, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  interval: 0.4
+  turn: 0
+  turns: 1
 --- !u!1 &4917574410351538159
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,6 +509,7 @@ GameObject:
   - component: {fileID: 3162047976451194674}
   - component: {fileID: 3372087048348139500}
   - component: {fileID: 5329901664820354928}
+  - component: {fileID: 3248325931057679941}
   m_Layer: 5
   m_Name: KeySpace
   m_TagString: Untagged
@@ -496,8 +533,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 6, y: -68}
-  m_SizeDelta: {x: 33, y: 13}
+  m_AnchoredPosition: {x: 6, y: -69}
+  m_SizeDelta: {x: 14, y: 11}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3372087048348139500
 CanvasRenderer:
@@ -527,7 +564,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 14a31b431ff2dff4c971a06939592c07, type: 3}
+  m_Sprite: {fileID: -1878036092, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -537,6 +574,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3248325931057679941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4917574410351538159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -1878036092, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: -1611290583, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  interval: 0.4
+  turn: 0
+  turns: 1
 --- !u!1 &6278112889625951750
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,6 +602,7 @@ GameObject:
   - component: {fileID: 1445552802379116050}
   - component: {fileID: 4334202653803455317}
   - component: {fileID: 8498539966841508224}
+  - component: {fileID: 5719296601839848884}
   m_Layer: 5
   m_Name: MouseButtonLeft
   m_TagString: Untagged
@@ -571,8 +626,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 6, y: -45}
-  m_SizeDelta: {x: 15, y: 20}
+  m_AnchoredPosition: {x: 6, y: -48}
+  m_SizeDelta: {x: 9, y: 13}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4334202653803455317
 CanvasRenderer:
@@ -602,7 +657,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1b3029b0583713f48af2faf874e620fa, type: 3}
+  m_Sprite: {fileID: -1084097132, guid: 981aa96727dee6a48a09df609e9c5513, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -612,6 +667,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5719296601839848884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6278112889625951750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -1084097132, guid: 981aa96727dee6a48a09df609e9c5513, type: 3}
+  pressed: {fileID: -1541027148, guid: 981aa96727dee6a48a09df609e9c5513, type: 3}
+  interval: 0.4
+  turn: 0
+  turns: 1
 --- !u!1 &6343931874987505898
 GameObject:
   m_ObjectHideFlags: 0
@@ -711,6 +783,7 @@ GameObject:
   - component: {fileID: 3188536091721355829}
   - component: {fileID: 5059624499310764351}
   - component: {fileID: 108408945509322403}
+  - component: {fileID: 477197461277108471}
   m_Layer: 5
   m_Name: KeyW
   m_TagString: Untagged
@@ -734,8 +807,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 6, y: -6}
-  m_SizeDelta: {x: 13, y: 13}
+  m_AnchoredPosition: {x: 6, y: -7}
+  m_SizeDelta: {x: 9, y: 11}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5059624499310764351
 CanvasRenderer:
@@ -765,7 +838,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e74ace2577f21534d93bef5baa7c4d5d, type: 3}
+  m_Sprite: {fileID: -1996638615, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -775,6 +848,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &477197461277108471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8086014395111716850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -1996638615, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 337153937, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  interval: 0.4
+  turn: 0
+  turns: 4
 --- !u!1 &8115494523766793040
 GameObject:
   m_ObjectHideFlags: 0
@@ -865,6 +955,7 @@ GameObject:
   - component: {fileID: 7608872246208758968}
   - component: {fileID: 3226934997914659415}
   - component: {fileID: 4606570551301025539}
+  - component: {fileID: 9058184614877630430}
   m_Layer: 5
   m_Name: KeyA
   m_TagString: Untagged
@@ -888,8 +979,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 20, y: -6}
-  m_SizeDelta: {x: 13, y: 13}
+  m_AnchoredPosition: {x: 17, y: -7}
+  m_SizeDelta: {x: 9, y: 11}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3226934997914659415
 CanvasRenderer:
@@ -919,7 +1010,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fc833dcbed806634da14ea4775975b17, type: 3}
+  m_Sprite: {fileID: -440468447, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -929,6 +1020,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9058184614877630430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8244332780934878800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -440468447, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 1451066092, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  interval: 0.4
+  turn: 1
+  turns: 4
 --- !u!1 &8437926246080645990
 GameObject:
   m_ObjectHideFlags: 0
@@ -1019,6 +1127,7 @@ GameObject:
   - component: {fileID: 901638844895473731}
   - component: {fileID: 271996474036079276}
   - component: {fileID: 693439774659546261}
+  - component: {fileID: 1087034720877304850}
   m_Layer: 5
   m_Name: KeyD
   m_TagString: Untagged
@@ -1042,8 +1151,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 48, y: -6}
-  m_SizeDelta: {x: 13, y: 13}
+  m_AnchoredPosition: {x: 39, y: -7}
+  m_SizeDelta: {x: 9, y: 11}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &271996474036079276
 CanvasRenderer:
@@ -1073,7 +1182,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 173e19e1b4d98534fb53ab562b3e4bbc, type: 3}
+  m_Sprite: {fileID: -853167489, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1083,3 +1192,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1087034720877304850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8524615024733327305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58585c004421e5245b2e1dc85f9d6999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
+  released: {fileID: -853167489, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: -672562034, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  interval: 0.4
+  turn: 3
+  turns: 4
