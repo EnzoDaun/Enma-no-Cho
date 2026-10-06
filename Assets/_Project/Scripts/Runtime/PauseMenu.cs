@@ -15,29 +15,31 @@ namespace Game.Runtime
         // Com Game Over ou Vitória na tela, o Esc não abre a pausa por cima deles.
         [SerializeField] GameObject[] blockers;
 
+        // Mapa próprio (design, seção 8): desligar o ninja, no tribunal ou na própria pausa,
+        // desliga o mapa dele inteiro; se a pausa morasse lá, o Esc pararia de funcionar.
+        InputActionMap pauseMap;
         InputAction pause;
         bool playerWasEnabled;
 
         void Awake()
         {
-            pause = actions.FindAction("Player/Pause", true);
+            pauseMap = actions.FindActionMap("Pause", true);
+            pause = pauseMap.FindAction("Pause", true);
             panel.SetActive(false);
             IsPaused = false;
         }
 
+        void OnEnable() => pauseMap.Enable();
+
         void Update()
         {
-            // A ação Pause mora no mapa do ninja, que é desligado no tribunal e na própria pausa:
-            // religada aqui, ela continua ouvindo o Esc.
-            if (!pause.enabled)
-                pause.Enable();
-
             if (pause.WasPressedThisFrame())
                 Toggle();
         }
 
         void OnDisable()
         {
+            pauseMap.Disable();
             // Trocar de cena com o jogo pausado não pode deixar a próxima cena congelada.
             if (IsPaused)
                 Time.timeScale = 1f;

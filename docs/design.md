@@ -100,7 +100,8 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   vida máxima. "Continuar", no menu, começa na sala segura com o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
-  título usa a fonte do jogo em tamanho grande, com o traço do "ō" desenhado à parte.
+  título é texto normal na fonte do jogo, em tamanho grande; o "ō" faz parte da fonte
+  (seção 7).
 
 ## 4. Controles, câmera e combate
 
@@ -239,9 +240,11 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
    (eixo de ordenação `(0, 1, 0)` no renderer 2D).
 7. **Importação**: PPU 16 (1 tile = 1 unidade), filtro Point, sem compressão.
 8. **UI do Ninja Adventure:** caixa de diálogo, retratos, corações e botões. A fonte
-   NinjaAdventure tem os acentos do português, menos "Í" e "ō" (conferido glifo por
-   glifo em 2026-10-05); por isso o título "Enma no Chō" é uma imagem, e o texto do
-   jogo evita o "Í" maiúsculo. A fonte é desenhada numa grade de 9 px e o espaço
+   NinjaAdventure tem os acentos do português, menos o "Í" (conferido glifo por
+   glifo em 2026-10-05), e o texto do jogo evita o "Í" maiúsculo. O "ō" e o "Ō" não
+   existem no original: o `tools/widen_font_space.py` os cria como cópia do "o" e do
+   "O" com um traço de 1 px acima, e por isso "Enma no Chō" e "Enma Daiō" são texto
+   normal. A fonte é desenhada numa grade de 9 px e o espaço
    dela tem só 1 px (medido nas métricas do arquivo em 2026-10-06): o texto usa o
    tamanho em múltiplos de 9 e um espaço entre palavras maior que o da fonte, senão
    as palavras grudam e letras como o "i" perdem pixels. O próprio "i" (e o "í") vem
@@ -298,7 +301,7 @@ três lotes, na ordem do plano: polir o que existe; variedade de inimigos e pode
 estrutura da partida (baú, armas, moedas, recompensa, sala segura e salvar).
 
 **Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
-ele, o título usa uma fonte que tenha o "ō") e fogo no chão depois da investida.
+ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.
 
 **Fora desta semana:** a fase 2, com um segundo chefe do Ninja Adventure; a sala segura já é
 feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de

@@ -357,12 +357,12 @@ Casos:
 
 ### Tarefa 28: Fonte, título, botão e pausa
 
-**Arquivos:** modificar `tools/widen_font_space.py`, `Art/NinjaAdventure/Ui/NormalFont.ttf`, `Scenes/Game.unity`, `Scenes/MainMenu.unity`, `Settings/GameInput.inputactions`, `Scripts/Runtime/PauseMenu.cs` e `Scripts/Runtime/PlayerController.cs`
+**Arquivos:** modificar `tools/widen_font_space.py`, `Art/NinjaAdventure/Ui/NormalFont.ttf`, `Scenes/Game.unity`, `Scenes/MainMenu.unity`, `Settings/GameInput.inputactions` e `Scripts/Runtime/PauseMenu.cs` (o `PlayerController` não muda: ele nunca usou a ação Pause); o script também cria o "ō" e o "Ō" e grava a imagem de antes e depois em `Temp/font_preview.png`
 
-- [ ] O script da fonte redesenha o "i" e o "í" como haste reta, sem base (seção 7 do design), e gera uma imagem de antes e depois para o Enzo aprovar
-- [ ] O botão do Game Over passa a dizer "Renascer" e cabe no botão (seção 3 do design)
-- [ ] Título do menu na fonte do jogo, em tamanho grande, com o traço do "ō" desenhado à parte (seção 3 do design)
-- [ ] A pausa ganha um mapa de ações próprio, que não desliga com o ninja; sai o religar da ação a cada quadro (seção 8 do design)
+- [x] O script da fonte redesenha o "i" e o "í" como haste reta, sem base (seção 7 do design), e gera uma imagem de antes e depois para o Enzo aprovar
+- [x] O botão do Game Over passa a dizer "Renascer" e cabe no botão (seção 3 do design)
+- [x] Título do menu como texto normal na fonte do jogo, em tamanho grande, com o "ō" criado na fonte (seções 3 e 7 do design)
+- [x] A pausa ganha um mapa de ações próprio, que não desliga com o ninja; sai o religar da ação a cada quadro (seção 8 do design)
 - [ ] **Conferência (Enzo):** o "i" se lê como "i", o título combina com o resto, e o Esc pausa em qualquer momento
 
 ### Tarefa 29: Menu do Sanzu

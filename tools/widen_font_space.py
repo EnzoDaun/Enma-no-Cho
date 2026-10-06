@@ -1,24 +1,120 @@
-"""Alarga o espaço da fonte NinjaAdventure (design.md, seção 7).
+"""Ajusta a fonte NinjaAdventure para o jogo (design.md, seção 7).
 
-A fonte do pacote é desenhada numa grade de 9 px e o espaço dela avança só 1 px:
-como cada letra já traz 1 px de folga, entre palavras sobram 2 px e o texto gruda.
-Este script lê o original em `extraidos` (sem alterá-lo), muda só o avanço do
-espaço e grava a cópia do projeto. Rodar da raiz do projeto:
+A fonte do Ninja Adventure é desenhada numa grade de 9 px. Este script lê o original
+em `extraidos` (sem alterá-lo), faz só os ajustes abaixo e grava a cópia do projeto:
 
-    uv run --with fonttools tools/widen_font_space.py
+- espaço: o original avança 1 px; como cada letra já traz 1 px de folga, entre
+  palavras sobravam 2 px e o texto grudava. Passa a avançar 3 px.
+- "i" e "í": o original tem contornos sobrepostos que se cancelam e deixam um buraco
+  no meio da base, e a letra parece ":". Viram uma haste reta, sem base.
+- "ō" e "Ō": não existem no original. São cópias do "o" e do "O" com um traço de
+  1 px acima, para o título "Enma no Chō" e o nome "Enma Daiō".
+
+Também grava `Temp/font_preview.png`, com frases de antes e depois para conferir.
+Rodar da raiz do projeto:
+
+    uv run --with fonttools --with pillow tools/widen_font_space.py
 """
 import pathlib
 import sys
 
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont
 
 PROJECT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = (PROJECT.parent / "extraidos" / "Ninja Adventure - Asset Pack"
           / "Ninja Adventure - Asset Pack" / "Ui" / "Font" / "NormalFont.ttf")
 TARGET = PROJECT / "Assets" / "_Project" / "Art" / "NinjaAdventure" / "Ui" / "NormalFont.ttf"
+PREVIEW = PROJECT / "Temp" / "font_preview.png"
 
 GRID = 9            # a fonte ocupa 9 px por em
 SPACE_PIXELS = 3    # 3 px de espaço + 1 px de folga da letra = 4 px entre palavras
+
+# Células acesas (coluna, linha a partir da base) e avanço em px. A haste fica encostada
+# à esquerda com 1 px de folga, a mesma convenção do "l" da fonte. O "í" avança 3 px
+# porque, com 2, o acento ficava igual ao pingo do "i".
+STEM = [(0, 0), (0, 1), (0, 2)]
+REDRAWN = {
+    "i": (STEM + [(0, 4)], 2),
+    "í": (STEM + [(0, 4), (1, 4), (1, 5), (2, 5)], 3),
+}
+# Letra com traço -> letra base. O traço fica 1 px acima do topo da letra base.
+MACRONS = {"ō": "o", "Ō": "O"}
+
+SAMPLES = ["início juiz Iga tribunal", "família morrer é ícone",
+           "Enma no Chō, Enma Daiō", "ŌNI ÔNIBUS óculos"]
+
+
+def cells_glyph(cells, unit):
+    # Um quadrado por pixel e nenhum sobreposto: sobreposição foi o que furou o "i" original.
+    pen = TTGlyphPen(None)
+    for column, row in cells:
+        x0, y0 = round(column * unit), round(row * unit)
+        x1, y1 = round((column + 1) * unit), round((row + 1) * unit)
+        pen.moveTo((x0, y0))
+        pen.lineTo((x0, y1))
+        pen.lineTo((x1, y1))
+        pen.lineTo((x1, y0))
+        pen.closePath()
+    return pen.glyph()
+
+
+def macron_glyph(font, base, unit):
+    glyph_set = font.getGlyphSet()
+    recording = DecomposingRecordingPen(glyph_set)
+    glyph_set[base].draw(recording)
+    bounds = BoundsPen(glyph_set)
+    glyph_set[base].draw(bounds)
+    x_min, _, x_max, y_max = bounds.bounds
+
+    pen = TTGlyphPen(None)
+    recording.replay(pen)
+    # Traço da largura da tinta da letra, com 1 px de vão acima dela.
+    y0 = round(y_max + unit)
+    pen.moveTo((x_min, y0))
+    pen.lineTo((x_min, round(y0 + unit)))
+    pen.lineTo((x_max, round(y0 + unit)))
+    pen.lineTo((x_max, y0))
+    pen.closePath()
+    return pen.glyph()
+
+
+def add_glyph(font, char, name, glyph, advance):
+    order = font.getGlyphOrder()
+    if name not in order:
+        font.setGlyphOrder(order + [name])
+    font["glyf"][name] = glyph
+    font["hmtx"][name] = (advance, 0)
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap[ord(char)] = name
+
+
+def render_preview(before_path, after_path):
+    # 15 px: 10 acima da base, 2 de descida (g, j) e margem; com menos, a imagem corta a letra.
+    scale, width, height = 6, 200, 15
+    rows = []
+    for label, path in (("antes", before_path), ("depois", after_path)):
+        face = ImageFont.truetype(str(path), GRID)
+        for text in SAMPLES:
+            image = Image.new("L", (width, height), 0)
+            draw = ImageDraw.Draw(image)
+            draw.fontmode = "1"  # sem suavização: mostra os pixels como o jogo desenha
+            draw.text((2, 2), text, font=face, fill=255)
+            rows.append((label, image))
+    out = Image.new("RGB", (width * scale + 90, len(rows) * (height * scale + 6) + 6), (40, 36, 60))
+    draw = ImageDraw.Draw(out)
+    y = 6
+    for label, image in rows:
+        draw.text((6, y + 30), label, fill=(255, 255, 255))
+        big = image.resize((width * scale, height * scale), Image.NEAREST)
+        out.paste(Image.new("RGB", big.size, (240, 235, 220)), (84, y), big)
+        y += height * scale + 6
+    PREVIEW.parent.mkdir(parents=True, exist_ok=True)
+    out.save(PREVIEW)
 
 
 def main() -> int:
@@ -28,20 +124,40 @@ def main() -> int:
 
     font = TTFont(SOURCE)
     unit = font["head"].unitsPerEm / GRID
-    space = font.getBestCmap().get(ord(" "))
+    cmap = font.getBestCmap()
+
+    space = cmap.get(ord(" "))
     if space is None:
         print("a fonte não tem o glifo de espaço")
         return 1
+    font["hmtx"][space] = (round(SPACE_PIXELS * unit), font["hmtx"][space][1])
 
-    advance, lsb = font["hmtx"][space]
-    new_advance = round(SPACE_PIXELS * unit)
-    font["hmtx"][space] = (new_advance, lsb)
+    for char, (cells, advance) in REDRAWN.items():
+        name = cmap[ord(char)]
+        font["glyf"][name] = cells_glyph(cells, unit)
+        font["hmtx"][name] = (round(advance * unit), 0)
+
+    for char, base in MACRONS.items():
+        if ord(char) in cmap:
+            print(f"'{char}' já existe na fonte; nada a criar")
+            continue
+        base_name = cmap[ord(base)]
+        name = "omacron" if char == "ō" else "Omacron"
+        add_glyph(font, char, name, macron_glyph(font, base_name, unit), font["hmtx"][base_name][0])
+
     font.save(TARGET)
 
-    check = TTFont(TARGET)["hmtx"][space][0]
-    print(f"espaço: {advance} -> {check} unidades ({advance / unit:.2f} -> {check / unit:.2f} px)")
-    print(f"gravado em {TARGET.relative_to(PROJECT)}")
-    return 0 if check == new_advance else 1
+    check = TTFont(TARGET)
+    check_cmap = check.getBestCmap()
+    for char in [" ", "i", "í", "ō", "Ō"]:
+        name = check_cmap.get(ord(char))
+        if name is None:
+            print(f"'{char}': SEM GLIFO")
+            return 1
+        print(f"'{char}' ({name}): avanço {check['hmtx'][name][0] / unit:.0f} px")
+    render_preview(SOURCE, TARGET)
+    print(f"gravado em {TARGET.relative_to(PROJECT)} e {PREVIEW.relative_to(PROJECT)}")
+    return 0
 
 
 if __name__ == "__main__":
