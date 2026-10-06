@@ -48,19 +48,18 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 ## Ordem e lotes
 
-Os Lotes 1 a 4 e 7 (Tarefas 11, 14 a 21 e 28 a 37) estão feitos. O que falta segue a
-seção 10 do design, e cada lote termina com um jogo apresentável. Primeiro o Lote 8,
-o que a conferência do Lote 7 pediu: mundos, salas conectadas e montadas a partir de
-texto, controles mais curtos e a barra do chefe embaixo. Ele vem antes da estrutura
-porque a sala do baú, a Sala 3 e a sala segura já nascem no formato novo. Depois a
-estrutura da partida (Lote 6), que traz a sala segura e o save, e por último a
-variedade (Lote 5). Enquanto a Sala 3 não existe, a sala do baú fica entre a Sala 2 e
-a arena. O poder vem junto com o atirador porque os dois usam o mesmo projétil. Se o
-tempo apertar, o primeiro corte é a Tarefa 24: o Oni já tem três ataques.
+Os Lotes 1 a 4, 7 e 8 (Tarefas 11, 14 a 21 e 28 a 44) estão feitos. O que falta segue a
+seção 10 do design, e cada lote termina com um jogo apresentável. Primeiro o Lote 9,
+a água das salas (Tarefa 45), que a conferência do Lote 8 pediu: é um defeito à vista
+em duas salas que já estão no jogo. Depois a estrutura da partida (Lote 6), que traz a
+sala segura e o save, e por último a variedade (Lote 5). Enquanto a Sala 3 não existe,
+a sala do baú fica entre a Sala 2 e a arena. O poder vem junto com o atirador porque os
+dois usam o mesmo projétil. Se o tempo apertar, o primeiro corte é a Tarefa 24: o Oni
+já tem três ataques.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
-| 8 | 38 a 44 |
+| 9 | 45 |
 | 6 | 25, 26 e 27 |
 | 5 | 22, 23 e 24 |
 | final | 13 |
@@ -397,7 +396,7 @@ Casos:
 
 - [x] O script cria o "Í" a partir do "I", com o acento do "í" (seção 7 do design), e grava o antes e depois em `Temp/font_preview.png` para o Enzo aprovar
 - [x] `NormalFontCharset.txt` passa a ter o "Í", conferido por contagem (uma letra a mais que antes) e por busca do caractere no arquivo
-- [ ] **Conferência (Enzo):** o nome "ÍTALO" entra no campo e aparece nas falas sem encostar na linha de cima
+- [x] **Conferência (Enzo):** o nome "ÍTALO" entra no campo e aparece nas falas sem encostar na linha de cima
 
 ### Tarefa 32: Play no editor começa pelo menu
 
@@ -406,7 +405,7 @@ Casos:
 - [x] Ao carregar o editor, o Play passa a abrir a primeira cena do Build Settings, lida de `EditorBuildSettings.scenes` e não escrita no código (seção 8 do design)
 - [x] Item de menu "Enma/Começar pelo menu", ligado por padrão; desligado, o Play volta a abrir a cena aberta. A escolha fica nas preferências do editor da máquina, fora do repositório
 - [x] Prova: com a `Game` aberta, o Play abre o `MainMenu`; com o item desligado, abre a `Game`; console sem erro nos dois casos
-- [ ] **Conferência (Enzo):** dar Play com qualquer cena aberta e cair no menu
+- [x] **Conferência (Enzo):** dar Play com qualquer cena aberta e cair no menu
 
 ### Tarefa 33: Passagem entre salas
 
@@ -416,7 +415,7 @@ Casos:
 - [x] Toda troca de sala passa pelo mesmo caminho do `GameFlow`: preto, sala montada por trás, nome da sala com o enfeite por cerca de 1,2 s, fade de 0,8 s e o ninja ligado só no fim. O tempo de jogo fica parado enquanto o nome está na tela, com o fade em tempo sem escala, e a pausa não abre durante a passagem (seção 3 do design). As durações ficam em campos serializados
 - [x] Cada sala de combate tem o nome da tabela da seção 3 do design num campo do `RoomController`
 - [x] Créditos com Androx, Crimson Fantasy GUI, CC BY 4.0 (seção 11 do design)
-- [ ] **Conferência (Enzo):** jogar a abertura inteira, pular a abertura, e morrer e renascer: os três caminhos chegam à Sala 1 sem piscar, e a passagem da Sala 1 para a 2 e para a arena é igual
+- [x] **Conferência (Enzo):** jogar a abertura inteira, pular a abertura, e morrer e renascer: os três caminhos chegam à Sala 1 sem piscar, e a passagem da Sala 1 para a 2 e para a arena é igual
 
 ### Tarefa 34: Controles animados
 
@@ -427,7 +426,7 @@ Casos:
 - [x] Painel da Sala 1 com mover, atacar e esquivar, só na primeira entrada da partida (seção 3 do design); cada linha some ao fazer a ação, e o painel some quando a lista termina
 - [x] O `ControlsPanel` (tribunal e pausa) usa os mesmos ícones animados
 - [x] Créditos com Vryell, Controller & Keyboard Icons (seção 11 do design)
-- [ ] **Conferência (Enzo):** dá para aprender a jogar só pelo painel, sem explicação de fora
+- [x] **Conferência (Enzo):** dá para aprender a jogar só pelo painel, sem explicação de fora
 
 ### Tarefa 35: Barra do chefe
 
@@ -436,7 +435,7 @@ Casos:
 - [x] Barra com a moldura, o nome "Oni do Sanzu" e a marca da fase 2 (seção 4 do design). A marca vem do `phaseTwoThreshold` do `OniStats`, e não de um 0,5 escrito no HUD. Largura em pixels inteiros, como hoje, e o meio repetido (Tiled), não esticado, para não borrar o pixel
 - [x] A barra entra deslizando do topo, em cerca de 0,4 s, no fim do fade da arena (seção 4 do design)
 - [x] Rastro: a parte perdida fica clara por cerca de 0,4 s e desce até o valor novo. O `Hud` continua lendo a vida do Oni a cada quadro, sem cópia; o rastro guarda só a própria posição
-- [ ] **Conferência (Enzo):** dá para ver quanto cada golpe tirou e onde começa a segunda fase
+- [x] **Conferência (Enzo):** dá para ver quanto cada golpe tirou e onde começa a segunda fase
 
 ### Tarefa 36: Cura com onigiri
 
@@ -446,7 +445,7 @@ Casos:
 - [x] Q começa a comer: o ninja fica parado pelo tempo do `PlayerStats`, com efeito e som; no fim gasta o onigiri e cura pelo `Health`. Dano ou dash no meio interrompem sem gastar (seções 4 e 5 do design)
 - [x] Onigiris no HUD, embaixo dos corações; renascer recarrega, porque a cena recarrega; o santuário recarrega na Tarefa 27
 - [x] Linha "Comer" com o Q no `ControlsPanel`
-- [ ] **Conferência (Enzo):** curar no meio da luta com o Oni é possível, mas tem risco
+- [x] **Conferência (Enzo):** curar no meio da luta com o Oni é possível, mas tem risco
 
 ### Tarefa 37: Adereços e água animada
 
@@ -455,7 +454,7 @@ Casos:
 - [x] Adereços com pivô nos pés, colisão só na base e ordenação pelo eixo Y (seção 7 do design)
 - [x] Ondulação e cachoeira animadas na palette de água
 - [x] Nenhuma sala é pintada nesta tarefa; a pintura é do Enzo, com o Claude Code fechado
-- [ ] **Conferência (Enzo):** os adereços e a água combinam com o resto ao pintar o tribunal, a arena e o menu
+- [x] **Conferência (Enzo):** os adereços e a água combinam com o resto ao pintar o tribunal, a arena e o menu
 
 ### Tarefa 38: Pausa ao perder o foco
 
@@ -463,14 +462,14 @@ Casos:
 
 - [x] Quando a janela do jogo perde o foco, a pausa abre sozinha, com as mesmas regras do Esc: não abre por cima do Game Over, da Vitória nem da entrada de um mundo
 - [x] Prova: medir que o aviso de perda de foco chega antes de o jogo congelar (o projeto tem `runInBackground` desligado, e ele continua assim)
-- [ ] **Conferência (Enzo):** trocar de janela no meio da luta com o Oni e voltar com o jogo pausado
+- [x] **Conferência (Enzo):** trocar de janela no meio da luta com o Oni e voltar com o jogo pausado
 
 ### Tarefa 39: Adereços antigos ordenados pelos pés
 
 **Arquivos:** modificar `Prefabs/Props/Pillar.prefab`, `Torii.prefab`, `Statue.prefab` e os outros adereços antigos que medirem `Sprite Sort Point = Center`
 
 - [x] Todos os adereços se ordenam pelo pivô nos pés, como os da Tarefa 37 (seção 7 do design); a lista dos que mudaram vai no relatório
-- [ ] **Conferência (Enzo):** o ninja passa na frente e atrás de pilar, torii e estátua na hora certa
+- [x] **Conferência (Enzo):** o ninja passa na frente e atrás de pilar, torii e estátua na hora certa
 
 ### Tarefa 40: Controles curtos e pausa parada
 
@@ -481,7 +480,7 @@ Casos:
 - [x] Na pausa, o mesmo painel sem animação; no tribunal, nenhum painel
 - [x] A tecla apertada é o desenho solto descido 1 px, com a letra branca (seção 3 do design)
 - [x] O `TutorialChecklist` e os 5 testes dele saem, e o que ficar sem uso por causa disso também; a suíte vai de 53 para 48
-- [ ] **Conferência (Enzo):** o painel some sozinho na Sala 1 e nada pisca na pausa
+- [x] **Conferência (Enzo):** o painel some sozinho na Sala 1 e nada pisca na pausa
 
 ### Tarefa 41: Salas em texto
 
@@ -491,7 +490,7 @@ Casos:
 - [x] O `RoomBuilder` monta chão, paredes, água e adereços de um prefab a partir do texto dele, e pode ser rodado de novo sem duplicar nada
 - [x] Formatos da seção 3 do design para Sala 1, Sala 2, sala do baú, Sala 3, arena e sala segura; a fileira de baixo da arena é parede, para a barra do chefe (Tarefa 44)
 - [x] A legenda dos caracteres fica num lugar só, o `RoomLayout`
-- [ ] **Conferência (Enzo):** cada sala tem formato próprio, e mudar um caractere no texto e remontar muda a sala
+- [x] **Conferência (Enzo):** cada sala tem formato próprio, e mudar um caractere no texto e remontar muda a sala
 
 ### Tarefa 42: Mundos
 
@@ -499,7 +498,7 @@ Casos:
 
 - [x] O asset do mundo guarda o nome e as salas em ordem; o Mundo 1, "O Portão", começa com Sala 1, Sala 2 e arena; as Tarefas 25 e 23 põem a sala do baú e a Sala 3, e a Tarefa 26 liga a sala segura depois da arena (seções 3 e 8 do design)
 - [x] O nome do mundo aparece só ao entrar no mundo, no caminho da Tarefa 33; as salas não mostram nome
-- [ ] **Conferência (Enzo):** sair do tribunal mostra "O Portão" uma vez, e trocar de sala não mostra nome
+- [x] **Conferência (Enzo):** sair do tribunal mostra "O Portão" uma vez, e trocar de sala não mostra nome
 
 ### Tarefa 43: Salas conectadas
 
@@ -509,7 +508,7 @@ Casos:
 - [x] `WorldLayout` (TDD). Casos: a sala seguinte encosta no lado da saída da anterior; as portas ficam alinhadas; saída e entrada que não se encaram são recusadas; duas salas no mesmo lugar são recusadas
 - [x] Ao cruzar a porta, o tempo para, a câmera desliza até a sala nova e o ninja aparece logo depois da porta; a porta de trás fecha (seção 3 do design)
 - [x] A entrada no mundo continua com tela preta e nome; só a troca dentro do mundo desliza
-- [ ] **Conferência (Enzo):** da Sala 1 à arena sem ver o ninja deslizar ou teleportar, e as portas fazem sentido no mapa
+- [x] **Conferência (Enzo):** da Sala 1 à arena sem ver o ninja deslizar ou teleportar, e as portas fazem sentido no mapa
 
 ### Tarefa 44: Barra do chefe embaixo
 
@@ -517,7 +516,34 @@ Casos:
 
 - [x] A barra fica embaixo, centralizada, sobre a fileira de parede de baixo da arena (Tarefa 41), com no máximo metade da largura da tela (seção 4 do design)
 - [x] Entra deslizando de baixo quando a câmera termina de chegar à arena
-- [ ] **Conferência (Enzo):** a barra não cobre a área de luta
+- [x] **Conferência (Enzo):** a barra não cobre a área de luta
+
+### Tarefa 45: Água que parece água
+
+**Arquivos:** criar `Scripts/Core/WaterAutotile.cs` (testar em `Tests/EditMode/WaterAutotileTests.cs`); modificar `Scripts/Editor/RoomBuilder.cs` (sai o `WaterPieces`, e o construtor pede a peça ao `WaterAutotile`), `Prefabs/Rooms/Room2.txt` e `Arena.txt` se a prancha pedir outro formato, os prefabs remontados e a seção 7 do design (a água escolhida)
+
+- [ ] Antes de mudar: captura da Sala 2 e da arena no Unity, em 16:9, e a lista de qual
+      célula da `TilesetWater` cada tile de água usa hoje. A medição vai no relatório e
+      confirma ou derruba as causas da seção 12 do design
+- [ ] Conferir se as células c21 a c23 (linhas 6 a 9) do bloco roxo são cantos internos,
+      montando-as ao lado do lago 3×3 numa cena de teste que não é salva
+- [ ] Prancha com os candidatos em `Temp/water_preview.png`, para o Enzo escolher antes de
+      mudar o construtor: (a) lago retangular com as peças do lago 3×3 simples (cantos
+      c13_r6, c15_r6, c13_r8, c15_r8; lados c14_r6, c14_r8, c13_r7, c15_r7; meio c14_r7),
+      repetindo lados e meio; (b) o formato atual da Sala 2 com os cantos internos, se o
+      item anterior confirmar que eles existem; para a arena, (c) o rio só nas laterais,
+      sem curva, e (d) o anel com os cantos internos; (e) o meio com a ondulação animada
+      da Tarefa 37; e, para a terra marrom que vem em toda peça, uma margem de terra em
+      volta da água ou outro bloco da folha
+- [ ] `WaterAutotile` (TDD), no desenho escolhido. Casos: o meio de um lago usa a peça do
+      meio; cada lado e cada canto de um lago retangular usam a peça própria; um canal de
+      1 tile, na vertical e na horizontal, usa as cápsulas; um formato sem peça na folha é
+      recusado com a célula na mensagem, em vez de cair numa peça qualquer
+- [ ] O `RoomBuilder` monta a água pelo `WaterAutotile` e acusa no console a célula de um
+      formato recusado, como já faz com inimigo em cima de parede
+- [ ] Salas remontadas com **Enma/Montar salas**, console sem erro e suíte inteira passando
+- [ ] **Conferência (Enzo):** a água da Sala 2 e o rio da arena se leem como água, sem
+      quadrados de terra soltos nem arcos repetidos na margem
 
 ---
 

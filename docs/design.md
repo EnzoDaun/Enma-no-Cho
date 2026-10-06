@@ -436,3 +436,11 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
   16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
   duas licenças permitem o uso num jogo, sem redistribuir os arquivos.
+- A água das salas não parece água (relatado pelo Enzo depois do Lote 8). Conferido
+  no código e na folha em 2026-10-06, ainda sem captura no Unity: o `RoomBuilder`
+  escolhe a peça só pelos 4 vizinhos e tira as bordas do molde decorativo do bloco
+  roxo (colunas 17 a 20, linhas 6 a 9), que traz os arcos brancos da ilha do meio; o
+  meio (c14_r7) é roxo chapado e parado; toda peça traz terra marrom em volta, que
+  não combina com o `TilesetInteriorFloor` das salas; e o lago da Sala 2 tem cantos
+  em degrau, que pedem canto interno. As células c21 a c23 (linhas 6 a 9) parecem ser
+  cantos internos, o que falta confirmar. A escolha sai da prancha da Tarefa 45.
