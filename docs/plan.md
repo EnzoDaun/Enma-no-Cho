@@ -369,8 +369,8 @@ Casos:
 
 **Arquivos:** modificar `Scenes/MainMenu.unity`; criar o cenário do menu com o tileset de água, o torii, as chamas espirituais e a névoa do Ninja Adventure
 
-- [ ] Fundo próprio: o rio Sanzu à noite, com a câmera andando devagar (seção 3 do design)
-- [ ] Botões "Nova jornada", "Créditos" e "Sair"; "Continuar" entra na Tarefa 27
+- [x] Fundo próprio: o rio Sanzu à noite, com a câmera andando devagar (seção 3 do design)
+- [x] Botões "Nova jornada", "Créditos" e "Sair"; "Continuar" entra na Tarefa 27
 - [ ] **Conferência (Enzo):** o menu tem cara própria e não repete o tribunal
 
 ### Tarefa 30: Abertura com prólogo, despertar e nome
