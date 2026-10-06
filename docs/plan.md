@@ -175,11 +175,11 @@ Casos:
 
 ### Tarefa 11: Oni
 
-**Arquivos:** criar `Scripts/Runtime/OniStats.cs`, `Scripts/Runtime/OniBrain.cs`, o asset `Settings/OniStats.asset` e `Prefabs/Oni.prefab` (layer Enemy), com os sprites do GiantRedSamurai; colocar o Oni no prefab da Arena
+**Arquivos:** criar `Scripts/Runtime/OniStats.cs`, `Scripts/Runtime/OniBrain.cs`, o asset `Settings/OniStats.asset` e `Prefabs/Oni.prefab` (layer Enemy), com os sprites do GiantRedSamurai; colocar o Oni no prefab da Arena; modificar `Scripts/Runtime/GameFlow.cs` (a morte do Oni abre a Vitória)
 
-- [ ] `OniBrain` com `enum` de estados, no molde do `MonkBrain`: perto do ninja, **corte** (animação de ataque e um `SlashArc` maior); longe, **investida** (animação de carga como aviso), que dá dano no contato e atordoa o Oni se ele bater na layer `Wall`. Avisos e números na seção 6 do design.
-- [ ] Segunda fase com `BossPhaseTracker`: tinta vermelha e velocidade maior (seção 6 do design)
-- [ ] Expõe `Died` e a vida só para leitura, como o monge e o ninja: a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
+- [x] `OniBrain` com `enum` de estados, no molde do `MonkBrain`: perto do ninja, **corte** (animação de ataque e um `SlashArc` maior); longe, **investida** (animação de carga como aviso), que dá dano no contato e atordoa o Oni se ele bater na layer `Wall`. Avisos e números na seção 6 do design.
+- [x] Segunda fase com `BossPhaseTracker`: tinta vermelha e velocidade maior (seção 6 do design)
+- [x] Expõe `Died` e a vida só para leitura, como o monge e o ninja: a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
 - [ ] **Conferência (Enzo):** cada ataque avisa antes, tem esquiva e tem janela para atacar; jogar do menu à Vitória
 - [ ] Opcional (seção 10 do design): pancada no chão (com o anel) e fogo da segunda fase
 

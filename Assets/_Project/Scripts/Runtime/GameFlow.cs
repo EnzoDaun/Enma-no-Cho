@@ -11,6 +11,8 @@ namespace Game.Runtime
         [SerializeField] RoomController tribunal;
         [SerializeField] DialogBox dialog;
         [SerializeField] RoomController[] rooms;
+        // A arena não tem saída: quem encerra o jogo é a morte do Oni.
+        [SerializeField] OniBrain oni;
         [SerializeField] Camera cam;
         [SerializeField] GameObject gameOverPanel;
         [SerializeField] GameObject victoryPanel;
@@ -25,6 +27,8 @@ namespace Game.Runtime
             playerBody = player.GetComponent<Rigidbody2D>();
             player.Died += OnPlayerDied;
             dialog.Finished += LeaveTribunal;
+            if (oni != null)
+                oni.Died += ShowVictory;
             foreach (var room in rooms)
             {
                 room.gameObject.SetActive(false);
