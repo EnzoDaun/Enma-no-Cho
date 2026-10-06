@@ -1,4 +1,4 @@
-# Demo boss rush ninja — Plano de Implementação (Camada 1)
+# Enma no Chō — Plano de Implementação
 
 > **Para agentes:** execute tarefa por tarefa, na ordem do cronograma (que não é
 > a ordem dos números). As etapas usam checkbox
@@ -46,15 +46,22 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 ## Ordem e lotes
 
-Ordem do que falta: **17 → 16 → 11 → 13**, e depois os opcionais da seção 10 do
-design. As salas vêm antes do Oni porque ele entra no prefab da Arena e é testado
-onde vai lutar; o build da 13 precisa do jogo inteiro.
+Os Lotes 1 e 2 (Tarefas 11, 14 a 17) estão feitos. O que falta segue a seção 10 do
+design: primeiro polir o que existe, depois variedade e poder, por último a
+estrutura da partida. Assim, cada lote termina com um jogo apresentável. O poder
+vem junto com o atirador porque os dois usam o mesmo projétil; a estrutura vem por
+último porque baú, recompensa e ferreiro precisam de armas e moedas para oferecer.
 
-| Lote | Tarefas |
+| Lote | Tarefas, nessa ordem |
 |---|---|
-| 1 | 14 e 15 |
-| 2 | 17 (parte automática), 16 e 11, nessa ordem. A pintura das salas da 17 é do Enzo, depois do lote: o MCP e ele usariam o mesmo editor do Unity ao mesmo tempo |
-| 3 | 13 |
+| 3 | 18, 19, 20 e 21 |
+| 4 | 22, 23 e 24 |
+| 5 | 25, 26 e 27 |
+| final | 13 |
+
+A pintura das salas é manual, do Enzo, sempre com o Claude Code fechado, porque o
+MCP e ele usariam o mesmo editor do Unity: Sala 1, Sala 2 e Arena depois do Lote 3;
+Sala 3, sala do baú e sala segura depois do lote que as cria.
 
 ---
 
@@ -166,7 +173,7 @@ Casos:
 - [x] Estados `Idle → Chase → Windup → Attack → Recover`, como na seção 6 do design
 - [x] **Conferência (Enzo):** o monge avisa antes de bater e dá para esquivar
 
-### Tarefa 10: Kunoichi e kunai (opcional, seção 10 do design)
+### Tarefa 10: Kunoichi e kunai (substituída pelas Tarefas 22 e 23)
 
 **Arquivos:** criar `Scripts/Runtime/KunoichiBrain.cs` e `Scripts/Runtime/Projectile.cs` (com `ObjectPool<T>`)
 
@@ -181,7 +188,7 @@ Casos:
 - [x] Segunda fase com `BossPhaseTracker`: tinta vermelha e velocidade maior (seção 6 do design)
 - [x] Expõe `Died` e a vida só para leitura, como o monge e o ninja: a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
 - [ ] **Conferência (Enzo):** cada ataque avisa antes, tem esquiva e tem janela para atacar; jogar do menu à Vitória
-- [ ] Opcional (seção 10 do design): pancada no chão (com o anel) e fogo da segunda fase
+- [ ] A pancada no chão é da Tarefa 21; o fogo depois da investida é opcional (seção 10 do design)
 
 ### Tarefa 12: Salas e fluxo do jogo
 
@@ -201,15 +208,13 @@ Casos:
 - [x] Main Camera com Pixel Perfect Camera (resolução na seção 4 do design, PPU na seção 7)
 - [x] **Conferência (Enzo):** jogar do menu até a arena e do menu à derrota (o Game Over volta ao tribunal com vida cheia). Fecha junto as conferências das tarefas 7 a 9.
 
-### Tarefa 13: HUD, música, créditos e build
+### Tarefa 13: Nome do produto e build
 
-**Arquivos:** criar `Scripts/Runtime/Hud.cs`; músicas em `Audio/Music/`; painel de créditos na `MainMenu.unity`; `ProjectSettings/ProjectSettings.asset` (nome do produto)
+**Arquivos:** `ProjectSettings/ProjectSettings.asset` (nome do produto); build em `Builds/`
 
-- [ ] Vida do ninja com os corações do pacote e barra de vida do Oni. O `Hud` lê a vida dos componentes e não guarda cópia dela.
-- [ ] Música, escolhida entre as do pacote: uma para o menu e o tribunal, uma para as salas e uma para o Oni
-- [ ] Botão Créditos no menu, com o Ninja Adventure (Pixel-boy e AAA, seção 11 do design)
-- [ ] Nome do produto "Enma no Chō" (seção 1 do design); build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui
-- [ ] **Conferência (Enzo):** a rubrica, linha por linha, contra a seção 2 do design
+- [ ] Nome do produto "Enma no Chō" (seção 1 do design)
+- [ ] Build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui
+- [ ] **Conferência (Enzo):** a rubrica, linha por linha, contra a seção 2 do design, jogando o build e não o editor
 
 ### Tarefa 14: Arte nova e orientação do ninja
 
@@ -260,9 +265,98 @@ Casos:
 - [ ] Pintura de cada sala com a forma da seção 3 do design: trabalho manual no Tile Palette, fora do lote do Claude Code
 - [ ] **Conferência (Enzo):** cada sala tem forma e tema próprios, e as portas continuam trancando e abrindo
 
+### Tarefa 18: Texto legível, Enma e fala do renascimento
+
+**Arquivos:** criar `Scripts/Core/TribunalLines.cs` (testar em `Tests/EditMode/TribunalLinesTests.cs`); modificar `Scripts/Runtime/DialogBox.cs`, `Scripts/Runtime/GameFlow.cs` e `Scenes/Game.unity`; retrato `Art/NinjaAdventure/Ui/SultanFaceset.png`
+
+- [ ] Medir antes de trocar: o tamanho em que a fonte é importada, o tamanho em que é exibida e a largura do espaço. Corrigir para a grade de 9 px e um espaço entre palavras maior (seção 7 do design); a ferramenta de texto escolhida se prova nessa medição.
+- [ ] `TribunalLines` (TDD). Casos: sem mortes, devolve as falas de abertura; com 1 morte, as de renascimento; com várias mortes, continuam as de renascimento. O contador de mortes sobrevive à recarga da cena e zera ao voltar ao menu.
+- [ ] Retrato de Enma trocado pelo do Sultan (seção 7 do design)
+- [ ] **Conferência (Enzo):** o texto se lê sem esforço, e Enma muda de fala depois de morrer
+
+### Tarefa 19: HUD
+
+**Arquivos:** criar `Scripts/Runtime/Hud.cs` e `Scripts/Runtime/EnemyHealthBar.cs`; peças de UI do pacote em `Art/NinjaAdventure/Ui/`; modificar `Scenes/Game.unity` e os prefabs dos inimigos
+
+- [ ] Corações de vida, acompanhando a vida máxima (que muda na Tarefa 26)
+- [ ] Barra do chefe no topo, com o nome dele, só na arena
+- [ ] Barrinha leve sobre cada inimigo, que só aparece depois do primeiro dano (seção 4 do design)
+- [ ] O `Hud` lê a vida dos componentes e não guarda cópia dela
+- [ ] **Conferência (Enzo):** dá para ler a vida de todos sem poluir a tela
+
+### Tarefa 20: Telas, controles e música
+
+**Arquivos:** criar `Scripts/Runtime/PauseMenu.cs` e `Scripts/Runtime/MusicPlayer.cs`; músicas em `Audio/Music/`; ícones de entrada em `Art/NinjaAdventure/Ui/`; modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
+
+- [ ] Game Over e Vitória no estilo do pacote (seção 3 do design)
+- [ ] Pausa no Esc, com os controles na tela; os mesmos ícones de teclado e mouse aparecem no tribunal (seção 4 do design)
+- [ ] Botão Créditos no menu, com o Ninja Adventure (Pixel-boy e AAA, seção 11 do design)
+- [ ] Música por lugar: menu e tribunal, salas, Oni e sala segura (seção 7 do design)
+- [ ] **Conferência (Enzo):** as telas combinam com o resto do jogo, e as músicas combinam com cada lugar
+
+### Tarefa 21: Oni justo e legível
+
+**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs`, `Settings/OniStats.asset` e `Prefabs/Oni.prefab`; criar `Scripts/Runtime/ShockwaveRing.cs` e as marcas de aviso no chão
+
+- [ ] Encostar no Oni não tira vida, exceto durante a investida (seções 4 e 6 do design)
+- [ ] A área que recebe golpes é o corpo, e não o quadro inteiro
+- [ ] Avisos no chão do tamanho exato do golpe: o arco do corte e a faixa da investida
+- [ ] Pancada no chão com o anel de onda de choque
+- [ ] **Conferência (Enzo):** cada ataque se lê pelo aviso, e a esquiva volta a ter graça
+
+### Tarefa 22: Projétil, Ki e shuriken
+
+**Arquivos:** criar `Scripts/Core/KiMeter.cs` (testar em `Tests/EditMode/KiMeterTests.cs`) e `Scripts/Runtime/Projectile.cs` (com `ObjectPool<T>`); modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs`, `Settings/GameInput.inputactions` (ações Power e Interact) e `Scripts/Runtime/Hud.cs`; sprites do shuriken e da bola de fogo
+
+- [ ] `KiMeter` (TDD). Casos: começa cheio; gastar tira 1 carga; sem carga não gasta e avisa; cada 3 acertos enchem 1 carga; nunca passa do máximo
+- [ ] `Projectile`: voa em linha reta, some ao bater em parede ou no alvo e volta ao pool; a camada que acerta é de quem atira (seção 8 do design)
+- [ ] Shuriken no botão direito, gastando Ki; cargas de Ki no HUD
+- [ ] **Conferência (Enzo):** o shuriken é útil sem substituir a espada; os projéteis não se acumulam no Hierarchy
+
+### Tarefa 23: Atirador, tanque e Sala 3
+
+**Arquivos:** criar `Scripts/Runtime/ShooterBrain.cs`, `Scripts/Runtime/TankBrain.cs`, os prefabs e os assets de stats deles, e `Prefabs/Rooms/Room3.prefab`; modificar `Prefabs/Rooms/Room2.prefab` e `Scripts/Runtime/GameFlow.cs`
+
+- [ ] Atirador e tanque como na seção 6 do design, com a barrinha de vida da Tarefa 19
+- [ ] Sala 2 com a mistura nova e Sala 3 com layout provisório (seção 3 do design)
+- [ ] **Conferência (Enzo):** cada sala pede uma tática diferente
+
+### Tarefa 24: Leque de fogo do Oni
+
+**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs` e `Settings/OniStats.asset`
+
+- [ ] Na segunda fase, o leque de 5 bolas de fogo, com as linhas marcadas no chão antes (seção 6 do design), usando o `Projectile` da Tarefa 22
+- [ ] **Conferência (Enzo):** a segunda fase é mais difícil, mas continua justa
+
+### Tarefa 25: Moedas, baús e armas
+
+**Arquivos:** criar `Scripts/Core/Wallet.cs` (testar em `Tests/EditMode/WalletTests.cs`), `Scripts/Runtime/WeaponStats.cs` com os assets da katana, da lança e do sai, `Scripts/Runtime/Coin.cs`, `Scripts/Runtime/Chest.cs`, `Scripts/Runtime/WeaponPickup.cs` e `Prefabs/Rooms/ChestRoom.prefab`; modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/Hud.cs`, os cérebros dos inimigos e `Scripts/Runtime/GameFlow.cs`
+
+- [ ] `Wallet` (TDD). Casos: começa em 0; somar aumenta o saldo; gastar com saldo suficiente baixa e confirma; sem saldo suficiente não muda nada e recusa; o saldo nunca fica negativo
+- [ ] Moedas caem dos inimigos e aparecem no HUD (seção 5 do design)
+- [ ] `PlayerController` usa a `WeaponStats` da arma atual (seção 5 do design)
+- [ ] Sala do baú com os dois baús; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
+- [ ] **Conferência (Enzo):** as três armas se sentem diferentes
+
+### Tarefa 26: Recompensa e sala segura
+
+**Arquivos:** criar `Scripts/Runtime/OniHeart.cs`, `Scripts/Runtime/Blacksmith.cs`, `Scripts/Runtime/Npc.cs` e `Prefabs/Rooms/SafeRoom.prefab`; modificar `Scripts/Runtime/GameFlow.cs`
+
+- [ ] Coração do Oni ao fim da luta (seção 5 do design)
+- [ ] Sala segura com o ferreiro, um NPC que usa a `DialogBox` e o santuário; sair dela mostra a Vitória (seção 3 do design)
+- [ ] **Conferência (Enzo):** jogar do menu até a Vitória passando pela sala segura
+
+### Tarefa 27: Salvar e continuar
+
+**Arquivos:** criar `Scripts/Core/SaveData.cs` (testar em `Tests/EditMode/SaveDataTests.cs`), `Scripts/Runtime/SaveSystem.cs` e `Scripts/Runtime/Shrine.cs`; modificar `Scenes/MainMenu.unity`
+
+- [ ] `SaveData` (TDD). Casos: o que é salvo volta igual (arma, nível no ferreiro, moedas, vida máxima); arquivo corrompido vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar
+- [ ] O santuário salva; "Continuar" no menu começa na sala segura e fica desligado sem save (seção 3 do design)
+- [ ] **Conferência (Enzo):** salvar, fechar o jogo, abrir e continuar com tudo igual
+
 ---
 
 ## Fora deste plano
 
-Tudo o que está na Camada 2 e em "Fora da demo" da seção 10 do design. Um plano
-novo será escrito para a Camada 2 só depois que a Camada 1 estiver fechada.
+O que a seção 10 do design põe em "Fora desta semana" e "Fora da demo". Um plano
+novo será escrito para a fase 2 só depois que este estiver fechado.

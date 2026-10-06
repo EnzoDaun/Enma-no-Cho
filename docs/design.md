@@ -27,58 +27,77 @@ Falas do tribunal (rascunho):
 2. "Eu sou Enma, juiz dos mortos. Sua alma ainda não tem direito à travessia."
 3. "Vença o guardião do Sanzu, e o rio se abrirá para você."
 
+Falas do renascimento (rascunho), no lugar das de cima a partir da segunda vez no
+tribunal:
+
+1. "De volta, shinobi? A morte não te livra do julgamento."
+2. "O Sanzu ainda espera. Vá."
+
 ## 2. Como a demo cobre a rubrica
 
 | Critério (pontos) | Onde aparece |
 |---|---|
-| Regras (1) | vida em pontos, invulnerabilidade curta depois de levar dano, recarga do dash, portas que trancam até a sala ser limpa |
+| Regras (1) | vida em pontos, invulnerabilidade curta depois de levar dano, recarga do dash, Ki gasto pelo poder, portas que trancam até a sala ser limpa |
 | Objetivos (1) | vencer o Oni para atravessar o Sanzu |
-| Desafios e conflitos (1) | monges (corpo a corpo) e os ataques telegrafados do Oni (corte e investida), com segunda fase; os opcionais estão na seção 10 |
-| UI — tela inicial com Start (0,5) | cena `MainMenu`, com Start e Sair |
+| Desafios e conflitos (1) | três tipos de inimigo com papéis diferentes (seção 6) e os ataques telegrafados do Oni, com segunda fase |
+| UI — tela inicial com Start (0,5) | cena `MainMenu`, com Start, Continuar, Créditos e Sair |
 | Passagem de cena (0,5) | `MainMenu` → `Game`, com fade |
-| Mecânica básica (1) | mover, mirar, atacar em combo e dash |
+| Mecânica básica (1) | mover, mirar, atacar em combo, dash e o poder (shuriken) |
 
 ## 3. Fluxo do jogo
 
 ```
-MainMenu --Start/fade--> Game: Tribunal (falas) -> Sala 1 -> Sala 2 -> Arena do Oni -> Vitória
-                                   ^                                                    |
-                                   +------------------- Game Over <----- morte ---------+
+MainMenu --Start/fade-->     Tribunal -> Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni -> Sala segura -> Vitória
+MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
+Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 ```
 
 - **Uma única cena de jogo** (`Game`), com as salas como objetos ativados uma de
-  cada vez. A vida do ninja passa de uma sala para a outra sem nenhum sistema de
-  salvamento. Descartamos uma cena por sala porque multiplicaria os carregamentos
-  sem ganho para a demo.
-- **Cada sala é um prefab** (o tribunal também). Pintar uma sala mexe só no arquivo
-  dela, e não no da cena, então duas pessoas (ou o Enzo e o Claude Code) trabalham em
-  salas diferentes ao mesmo tempo sem conflito.
-- **Game Over** e **Vitória** são painéis de UI dentro da cena `Game`. O Game Over
-  volta ao tribunal (Sala 1 com vida cheia). A Vitória mostra "Você cruzou o
-  Sanzu", com as opções voltar ao menu ou sair.
+  cada vez. A vida do ninja passa de uma sala para a outra. Descartamos uma cena por
+  sala porque multiplicaria os carregamentos sem ganho para a demo.
+- **Cada sala é um prefab** (o tribunal e a sala segura também). Pintar uma sala
+  mexe só no arquivo dela, e não no da cena.
 - **Tribunal:** salão de piso vermelho, com pilares e torii; Enma é a estátua grande
-  ao fundo. As falas aparecem numa caixa de diálogo com o retrato e o nome de quem
-  fala; o texto entra letra a letra, um clique completa a fala e outro avança, e uma
-  seta indica que há mais texto (How to Make an RPG, "What makes a good dialog box",
-  consultado em 2026-10-05).
-- **Salas:** cada uma tem forma e tema próprios, para que nenhuma se pareça com a
-  outra. As portas trancam ao entrar e abrem quando o último inimigo morre.
+  ao fundo. As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
+  de quem fala; o texto entra letra a letra, um clique completa a fala e outro
+  avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
+  dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
+  abertura; depois de cada morte, as de renascimento. O tribunal também mostra os
+  controles, com os ícones de teclado e mouse do pacote.
+- **Salas de combate:** cada uma tem forma, tema e mistura de inimigos próprios. As
+  portas trancam ao entrar e abrem quando o último inimigo morre.
 
 | Sala | Forma | Inimigos |
 |---|---|---|
 | Sala 1, o portão | corredor comprido com pilares, que servem de cobertura | 2 monges |
-| Sala 2, o pátio | anel em volta de uma estátua ou lago central | 3 monges (ou 2 monges e a kunoichi, se ela entrar; seção 10) |
+| Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 monges e 1 atirador |
+| Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
+| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 tanque e 2 atiradores |
 | Arena do Sanzu | arena larga, com o rio nas bordas e chamas espirituais | só o Oni |
 
-## 4. Controles e câmera
+- **Recompensa do chefe:** quando o Oni morre, surge o Coração do Oni (seção 5), e a
+  saída da arena leva à sala segura.
+- **Sala segura:** sempre idêntica, sem inimigos, para se repetir depois de cada
+  chefe quando houver mais fases (seção 10). Tem o ferreiro, um NPC com diálogo e o
+  santuário de salvar (seções 4 e 5). Sair dela mostra a Vitória ("Você cruzou o
+  Sanzu", fim da demo), com as opções voltar ao menu ou sair.
+- **Game Over:** tela no estilo do pacote, com o fundo escurecido, o retrato de
+  Enma, a frase "Sua alma voltou ao tribunal" e os botões "Tentar de novo" (volta ao
+  tribunal com vida cheia) e "Menu".
+- **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas e a
+  vida máxima. "Continuar", no menu, começa na sala segura com o que foi salvo.
+
+## 4. Controles, câmera e combate
 
 | Ação | Entrada |
 |---|---|
 | Mover (8 direções) | WASD |
 | Mirar | posição do mouse |
-| Atacar (combo de até 3 golpes) | botão esquerdo |
+| Atacar (combo da arma) | botão esquerdo |
+| Poder: shuriken | botão direito |
 | Dash | Espaço |
-| Pausa | Esc |
+| Interagir (baú, ferreiro, NPC, santuário) | E |
+| Pausa, com os controles na tela | Esc |
 
 - **Mira pelo mouse**, no estilo Enter the Gungeon. Descartamos atacar na direção
   do movimento, como no Zelda, porque contra o chefe o jogador precisa fugir numa
@@ -87,19 +106,36 @@ MainMenu --Start/fade--> Game: Tribunal (falas) -> Sala 1 -> Sala 2 -> Arena do 
   onde anda; atacando, vira para a mira enquanto o golpe dura; parado, olha para a
   mira. Descartamos o corpo seguir sempre a mira: quando mira e movimento divergem,
   isso pede uma animação de andar de costas (doce.sh, "Twin-stick movement and
-  directional animations", consultado em 2026-10-05), que o pacote não tem, e o
-  ninja parecia correr de costas.
+  directional animations", consultado em 2026-10-05), que o pacote não tem.
 - **Golpe e impacto:** cada golpe mostra o efeito de corte do pacote girado para a
-  mira, alternando o lado a cada passo do combo, com o 3º golpe maior. No acerto: o
-  jogo para por um instante, o inimigo fica branco por um quadro, é empurrado na
+  mira, alternando o lado a cada passo do combo, com o último golpe maior. No acerto:
+  o jogo para por um instante, o inimigo fica branco por um quadro, é empurrado na
   direção do golpe e a tela treme e assenta rápido; tudo com som. São as técnicas do
   Nuclear Throne descritas por Jan Willem Nijman em "The Art of Screenshake"
-  (resumo em infovore.org, consultado em 2026-10-05). Os valores iniciais ficam na
-  seção 5.
+  (resumo em infovore.org, consultado em 2026-10-05).
+- **Só ataque machuca.** Encostar num inimigo ou no chefe não tira vida; só os
+  ataques avisados tiram. Dano por encostar vem de quando o inimigo nem tinha
+  animação de ataque, e tira a graça da esquiva (TV Tropes, "Collision Damage",
+  consultado em 2026-10-05).
+- **Poder (shuriken):** gasta 1 carga de Ki e voa em linha reta até bater. O Ki
+  enche com acertos de espada, o que premia lutar de perto em vez de só atirar.
+- **Armas:** a espada inicial e mais duas, achadas em baú. Pegar uma arma deixa a
+  atual no chão, para o jogador poder voltar atrás. Os números ficam na seção 5.
+
+| Arma | Ideia | Combo |
+|---|---|---|
+| Katana (inicial) | equilibrada | 3 golpes |
+| Lança | alcance longo, arco estreito, mais lenta | 2 golpes |
+| Sai | alcance curto, arco largo, muito rápida | 4 golpes |
+
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
   rolagem. Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
   dá 20×11 tiles de 16 px visíveis e escala inteira para 1280×720 (4×) e
   1920×1080 (6×).
+- **HUD:** corações de vida e cargas de Ki no canto superior esquerdo, moedas abaixo
+  delas, barra do chefe no topo com o nome dele, e uma barrinha leve sobre cada
+  inimigo, que só aparece depois do primeiro dano para não poluir a tela. Tudo com
+  as peças de UI do pacote.
 
 ## 5. Regras e números iniciais
 
@@ -114,32 +150,51 @@ ponto de partida.
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | até 3 golpes; o combo volta ao início se passar 0,5 s sem atacar |
 | Dano do ninja | 1 por golpe |
-| Vida: monge / kunoichi / Oni | 3 / 2 / 40 |
+| Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
+| Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
+| Shuriken | dano 1, 10 unidades/s |
+| Katana / lança / sai | dano 1 / 1 / 1; alcance 1,2 / 2,0 / 0,9; arco 120° / 50° / 160°; recarga 0,25 / 0,4 / 0,15 s |
+| Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
+| Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
+| Coração do Oni | +1 de vida máxima e cura total |
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |
 | Tremida de tela no acerto | 0,1 s, assentando até parar |
 | Empurrão no inimigo acertado | 0,1 s |
 
 ## 6. Inimigos e chefe
 
-**Monge** (Monk e Monk2 do Ninja Adventure, corpo a corpo):
+Cada inimigo tem um papel diferente, e as salas misturam os papéis: é a combinação
+que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
+Engaging Enemy Archetypes", consultado em 2026-10-05).
+
+**Monge** (Monk e Monk2 do pacote, corpo a corpo, o que pressiona):
 `Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`.
 
-**Kunoichi** (um ninja do Ninja Adventure, à distância; opcional, seção 10): mantém
-distância média do ninja e arremessa uma kunai (projétil do próprio pacote), com um
-aviso antes de cada arremesso.
+**Atirador** (um ninja mago do pacote, à distância, o que obriga a se mexer): mantém
+distância média, brilha por 0,5 s e lança uma bola de fogo em linha reta; se o
+ninja chega perto, recua antes de atirar de novo.
 
-**Oni** (GiantRedSamurai do Ninja Adventure: quadros de 96 px, animações de parado,
-andar, ataque, carga e dano, só para a esquerda e a direita).
+**Tanque** (o Samurai do pacote, o que bloqueia o caminho): lento, 6 de vida, não é
+empurrado pelos golpes; ergue a arma por 0,8 s e acerta um arco largo na frente. A
+janela para atacar é depois do golpe.
+
+**Oni** (GiantRedSamurai do pacote: quadros de 96 px, animações de parado, andar,
+ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
+o corpo dele, e não o quadro inteiro da animação.
+
+Todo aviso mostra no chão exatamente a área que machuca, numa cor que se destaca do
+tom índigo. Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez
+de reagir (nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05).
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
-| Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão | sair do arco na frente dele | logo depois do golpe |
-| Investida | animação de carga e linha vermelha no chão por 0,8 s; depois corre a 2,5× a velocidade de andar | sair da linha | se ele bate na parede, fica atordoado por 1,5 s |
-| Pancada no chão (opcional, seção 10) | quadros do corte + anel de onda de choque que se expande | atravessar o anel com o dash | enquanto o anel se afasta |
+| Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão e o arco marcado no chão | sair do arco na frente dele | logo depois do golpe |
+| Investida | animação de carga e faixa vermelha da largura dele no chão por 0,8 s; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
+| Pancada no chão | ergue a arma por 0,6 s; um anel de onda de choque se expande a partir dele | atravessar o anel com o dash | enquanto o anel se afasta |
+| Leque de fogo (só na segunda fase) | brilha por 0,6 s e marca no chão as 5 direções | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 
 **Segunda fase** (vida ≤ 50%, dispara uma única vez): o Oni pisca em vermelho, fica
-25% mais rápido e, se o opcional entrar (seção 10), deixa fogo no chão depois de
-cada investida, com o efeito de fogo do pacote.
+25% mais rápido e ganha o leque de fogo.
 
 ## 7. Arte: Ninja Adventure com tom do além
 
@@ -152,8 +207,9 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
    pose do dash, com rastro) e morte (quadro único, seguido de fumaça do pacote).
 2. **Ninja:** NinjaDark, provisório (seção 12).
 3. **Enma:** a estátua grande do `TilesetHouse` no fundo do tribunal, e o retrato do
-   personagem "Master" na caixa de diálogo. Recolorir os dois no Aseprite (rosto
-   vermelho, coroa de juiz) é opcional (seção 10).
+   personagem "Sultan" na caixa de diálogo: rosto vermelho, barba preta e expressão
+   dura, mais perto do juiz do submundo que um velho sábio. Trocar o turbante por uma
+   coroa de juiz no Aseprite é opcional (seção 10).
 4. **Tom do além:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
    e vinheta), que o renderizador 2D suporta (manual do Unity 6, "2D Renderer asset",
    consultado em 2026-10-05), e luz 2D: ambiente fraco, luzes nas chamas e lanternas
@@ -168,23 +224,35 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 8. **UI do pacote:** caixa de diálogo, retratos, corações e botões. A fonte
    NinjaAdventure tem os acentos do português, menos "Í" e "ō" (conferido glifo por
    glifo em 2026-10-05); por isso o título "Enma no Chō" é uma imagem, e o texto do
-   jogo evita o "Í" maiúsculo.
+   jogo evita o "Í" maiúsculo. A fonte é desenhada numa grade de 9 px e o espaço
+   dela tem só 1 px (medido nas métricas do arquivo em 2026-10-06): o texto usa o
+   tamanho em múltiplos de 9 e um espaço entre palavras maior que o da fonte, senão
+   as palavras grudam e letras como o "i" perdem pixels.
+9. **Música:** do próprio pacote, uma faixa para o menu e o tribunal, uma para as
+   salas, uma para o Oni e uma para a sala segura.
 
 ## 8. Arquitetura técnica
 
 - **Lógica pura separada do Unity**: `Health`, `Cooldown`, `ComboCounter`,
-  `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4) e
-  `Typewriter` (texto letra a letra, seção 3) são classes C# comuns, sem `MonoBehaviour`.
+  `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
+  `Typewriter` (texto letra a letra, seção 3), `KiMeter` (cargas de Ki), `Wallet`
+  (moedas) e `SaveData` (o que o santuário guarda) são classes C# comuns, sem
+  `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
   embrulham essas classes.
-- **Máquina de estados**: cada cérebro (`MonkBrain`, `KunoichiBrain`, `OniBrain`)
-  usa um `enum` de estados com `switch`. Um framework genérico de estados foi
-  descartado: com três inimigos, ele custaria mais do que devolve.
-- **ScriptableObjects**: `PlayerStats`, `EnemyStats` e `OniStats` guardam os
-  números da seção 5.
-- **Object pooling**: `UnityEngine.Pool.ObjectPool<T>`, do próprio Unity, para
-  kunais, arcos de corte e efeitos. Não escrevemos um pool próprio.
-- **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Dash, Pause).
+- **Máquina de estados**: cada cérebro (`MonkBrain`, `ShooterBrain`, `TankBrain`,
+  `OniBrain`) usa um `enum` de estados com `switch`. Um framework genérico de estados
+  foi descartado: com quatro inimigos, ele custaria mais do que devolve.
+- **ScriptableObjects**: `PlayerStats`, `EnemyStats`, `OniStats` e `WeaponStats`
+  (uma por arma) guardam os números da seção 5.
+- **Projétil único**: o mesmo `Projectile`, com `UnityEngine.Pool.ObjectPool<T>`, serve
+  à bola de fogo do atirador, ao leque do Oni e ao shuriken do ninja; a camada que
+  ele acerta é configurada por quem atira. Não escrevemos um pool próprio.
+- **Salvar**: `SaveData` vira JSON num arquivo em `Application.persistentDataPath`.
+  Descartamos o `PlayerPrefs`, que serve para preferências soltas, e não para um
+  conjunto de dados que muda junto.
+- **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Dash,
+  Interact, Pause).
 - **Estrutura de pastas**: tudo do jogo em `Assets/_Project/` (`Art`, `Audio`,
   `Scenes`, `Scripts`, `Tests`), separado do que o Unity e os pacotes geram.
 
@@ -192,28 +260,30 @@ de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05).
 
 - **Testes automáticos (EditMode, Unity Test Framework)** para a lógica pura:
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
-  ninja e texto letra a letra. O Claude Code
+  ninja, texto letra a letra, Ki, moedas e o ida e volta do que é salvo. O Claude Code
   escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
 
 ## 10. Escopo
 
-**Camada 1 (a entrega):** tudo o que está nas seções 2 a 9, menos os opcionais
-abaixo.
+**Camada 1 (feita):** a demo jogável do menu à Vitória, com arte, combate, salas,
+tribunal e Oni.
 
-**Opcionais da Camada 1**, nesta ordem: recolorir Enma no Aseprite, logo desenhado
-(sem ele, o título usa uma fonte que tenha o "ō"), pancada no chão do Oni, fogo da
-segunda fase e kunoichi. A ordem segue o custo: os dois primeiros são edição de
-imagem; a pancada reaproveita os quadros do corte; a kunoichi precisa de cérebro,
-projétil e pool novos.
+**Semana extra (a entrega, prorrogada):** tudo o que as seções 2 a 9 descrevem, em
+três lotes, na ordem do plano: polir o que existe; variedade de inimigos e poder;
+estrutura da partida (baú, armas, moedas, recompensa, sala segura e salvar).
 
-**Camada 2, depois da Camada 1 fechada:** shuriken gastando Ki, moedas (mon),
-recompensa entre salas (escolher 1 de 3 relíquias, com umas 4 no total), oferendas
-de cura (onigiri e saquê) e um modelo próprio para o ninja (seção 12).
+**Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
+ele, o título usa uma fonte que tenha o "ō") e fogo no chão depois da investida.
 
-**Fora da demo:** outros chefes (Raijin, Fujin, Dragão), outras armas (katana,
-kusarigama, foice, yari), ferreiro, mais regiões e arte desenhada do zero.
+**Fora desta semana:** a fase 2, com um segundo chefe do pacote; a sala segura já é
+feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
+3), as oferendas de cura (onigiri e saquê) e um modelo próprio para o ninja
+(seção 12).
+
+**Fora da demo:** mais regiões, mais armas além das três (kusarigama, foice, yari) e
+arte desenhada do zero.
 
 ## 11. Assets e licenças
 
