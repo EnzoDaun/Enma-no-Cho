@@ -46,15 +46,14 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 ## Ordem e lotes
 
-Ordem do que falta: **14 → 15 → 16 → 17 → 11 → 13**, e depois os opcionais da
-seção 10 do design. A arte e o combate vêm primeiro porque o resto é construído em
-cima deles; as salas vêm antes do Oni para que ele seja testado na arena onde vai
-lutar; o build da 13 precisa do jogo inteiro.
+Ordem do que falta: **17 → 16 → 11 → 13**, e depois os opcionais da seção 10 do
+design. As salas vêm antes do Oni porque ele entra no prefab da Arena e é testado
+onde vai lutar; o build da 13 precisa do jogo inteiro.
 
 | Lote | Tarefas |
 |---|---|
 | 1 | 14 e 15 |
-| 2 | 16, a parte automatizável da 17, e 11; a pintura das salas da 17 é manual e corre em paralelo, fora do lote |
+| 2 | 17 (parte automática), 16 e 11, nessa ordem. A pintura das salas da 17 é do Enzo, depois do lote: o MCP e ele usariam o mesmo editor do Unity ao mesmo tempo |
 | 3 | 13 |
 
 ---
@@ -149,7 +148,7 @@ Casos:
 
 - [x] Fade que usa um `CanvasGroup`, com `alpha` de 0 a 1, e depois carrega a cena
 - [x] Menu com Start (vai para `Game` com fade) e Sair
-- [ ] **Conferência (Enzo):** Start leva à cena de jogo com fade (critérios de UI e de passagem de cena)
+- [x] **Conferência (Enzo):** Start leva à cena de jogo com fade (critérios de UI e de passagem de cena)
 
 ### Tarefa 8: Ninja (movimento, mira, combo e dash)
 
@@ -158,14 +157,14 @@ Casos:
 - [x] Mover com WASD; o corpo vira para o lado em que o mouse está
 - [x] O arco de corte gira para a mira e aplica dano (usa `ComboCounter` e `Cooldown`)
 - [x] O dash usa `roll`, fica invulnerável e respeita a recarga
-- [ ] **Conferência (Enzo):** andar nas 8 direções, atacar para cima e para baixo, dash atravessando o golpe do monge sem perder vida
+- [x] **Conferência (Enzo):** andar nas 8 direções, atacar para cima e para baixo, dash atravessando o golpe do monge sem perder vida
 
 ### Tarefa 9: Monge
 
 **Arquivos:** criar `Scripts/Runtime/MonkBrain.cs` e o asset `EnemyStats` do monge
 
 - [x] Estados `Idle → Chase → Windup → Attack → Recover`, como na seção 6 do design
-- [ ] **Conferência (Enzo):** o monge avisa antes de bater e dá para esquivar
+- [x] **Conferência (Enzo):** o monge avisa antes de bater e dá para esquivar
 
 ### Tarefa 10: Kunoichi e kunai (opcional, seção 10 do design)
 
@@ -200,7 +199,7 @@ Casos:
 - [ ] Morte do ninja, depois da animação: painel de Game Over com "Tentar de novo" (recarrega a cena `Game`, ou seja, o tribunal com vida cheia) e "Menu". Morte do Oni: painel de Vitória com "Menu" e "Sair". Os botões usam o `SceneTransition`.
 - [x] Salas em Tilemap: chão sem collider; paredes com `TilemapCollider2D` + `CompositeCollider2D` na layer `Wall`; porta é um objeto com collider na layer `Wall`. Monges por sala na seção 3 do design; a arena fica vazia até a Tarefa 11.
 - [x] Main Camera com Pixel Perfect Camera (resolução na seção 4 do design, PPU na seção 7)
-- [ ] **Conferência (Enzo):** jogar do menu até a arena e do menu à derrota (o Game Over volta ao tribunal com vida cheia). Fecha junto as conferências das tarefas 7 a 9.
+- [x] **Conferência (Enzo):** jogar do menu até a arena e do menu à derrota (o Game Over volta ao tribunal com vida cheia). Fecha junto as conferências das tarefas 7 a 9.
 
 ### Tarefa 13: HUD, música, créditos e build
 
@@ -228,7 +227,7 @@ Casos:
 - [x] Pixel Perfect Camera e salas atuais com o piso e a parede do pacote, só para o jogo rodar (resolução na seção 4 do design; a forma final das salas é da Tarefa 17)
 - [x] Volume de pós-processamento e luz 2D (seção 7 do design)
 - [x] Arte antiga removida sem referência quebrada (console sem "Missing")
-- [ ] **Conferência (Enzo):** andar nas 4 direções sem correr de costas e atacar para os 4 lados. Fecha junto as conferências pendentes das tarefas 7 a 9 e 12.
+- [x] **Conferência (Enzo):** andar nas 4 direções sem correr de costas e atacar para os 4 lados. Fecha junto as conferências pendentes das tarefas 7 a 9 e 12.
 
 ### Tarefa 15: Golpe, impacto e sons
 
@@ -239,7 +238,7 @@ Casos:
 - [x] Morte: quadro de morte, fumaça do pacote e o objeto some
 - [x] Dash com a pose de pulo e rastro
 - [x] Sons de golpe, acerto, dano, morte e dash, do próprio pacote
-- [ ] **Conferência (Enzo):** o combo é legível e cada acerto pesa
+- [x] **Conferência (Enzo):** o combo é legível e cada acerto pesa
 
 ### Tarefa 16: Tribunal, diálogo e menu
 
