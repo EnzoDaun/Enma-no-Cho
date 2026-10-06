@@ -25,8 +25,6 @@ namespace Game.Runtime
         [SerializeField] OniBrain oni;
         [SerializeField] Camera cam;
         [SerializeField] MusicPlayer music;
-        // Os controles ficam na tela só no tribunal (design, seção 3); depois, só na pausa.
-        [SerializeField] GameObject tribunalControls;
         [SerializeField] GameObject gameOverPanel;
         [SerializeField] GameObject victoryPanel;
         // O clipe é o dono da duração da morte; copiar o número aqui deixaria os dois divergirem.
@@ -85,8 +83,6 @@ namespace Game.Runtime
         IEnumerator TribunalTalk()
         {
             yield return EnterRoom(tribunal, false);
-            if (tribunalControls != null)
-                tribunalControls.SetActive(true);
             // A caixa também serve a abertura, que termina uma fala por vez: só esta conversa leva à Sala 1.
             dialog.Finished += OnTribunalTalkFinished;
             dialog.Begin(EnmaLines(new TribunalLines(openingLines, rebirthLines).For(RunProgress.Deaths)));
@@ -147,19 +143,12 @@ namespace Game.Runtime
         {
             opening.Finished -= OnOpeningFinished;
             RunProgress.MarkOpeningSeen();
-            LeaveTribunal();
+            NextRoom();
         }
 
         void OnTribunalTalkFinished()
         {
             dialog.Finished -= OnTribunalTalkFinished;
-            LeaveTribunal();
-        }
-
-        void LeaveTribunal()
-        {
-            if (tribunalControls != null)
-                tribunalControls.SetActive(false);
             NextRoom();
         }
 

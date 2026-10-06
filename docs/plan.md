@@ -474,13 +474,13 @@ Casos:
 
 ### Tarefa 40: Controles curtos e pausa parada
 
-**Arquivos:** modificar `Scripts/Runtime/ControlsHint.cs`, `Scripts/Runtime/KeyPressAnimation.cs`, `Prefabs/Ui/ControlsPanel.prefab`, `Scripts/Runtime/GameFlow.cs` (o tribunal deixa de mostrar o painel) e `Scenes/Game.unity`; apagar `Scripts/Core/TutorialChecklist.cs` e `Tests/EditMode/TutorialChecklistTests.cs` (apagar aprovado pelo Enzo em 2026-10-06)
+**Arquivos:** modificar `Scripts/Runtime/ControlsHint.cs`, `Scripts/Runtime/KeyPressAnimation.cs`, `Prefabs/Ui/ControlsPanel.prefab`, `Scripts/Runtime/GameFlow.cs` (o tribunal deixa de mostrar o painel), `Settings/Opening.asset` (sai o passo que ligava o painel no tribunal), `Scripts/Runtime/RoomController.cs` (sai o evento `Cleared`, que só o painel antigo usava), `Art/InputIcons/kb_dark_all.png.meta` (saem as fatias das teclas apertadas) e `Scenes/Game.unity`; apagar `Scripts/Core/TutorialChecklist.cs` e `Tests/EditMode/TutorialChecklistTests.cs` (apagar aprovado pelo Enzo em 2026-10-06)
 
-- [ ] Antes de mudar: medir se o painel da pausa liga e desliga sozinho ou se o pisca é só a troca da tecla (seção 12 do design); a medição vai no relatório
-- [ ] Painel da Sala 1 com todos os comandos da seção 4 do design que já existem no jogo, por cerca de 6 s, na primeira entrada da partida, e depois some (seção 3 do design)
-- [ ] Na pausa, o mesmo painel sem animação; no tribunal, nenhum painel
-- [ ] A tecla apertada é o desenho solto descido 1 px, com a letra branca (seção 3 do design)
-- [ ] O `TutorialChecklist` e os 5 testes dele saem, e o que ficar sem uso por causa disso também; a suíte vai de 53 para 48
+- [x] Antes de mudar: medir se o painel da pausa liga e desliga sozinho ou se o pisca é só a troca da tecla (seção 12 do design); a medição vai no relatório
+- [x] Painel da Sala 1 com todos os comandos da seção 4 do design que já existem no jogo, por cerca de 6 s, na primeira entrada da partida, e depois some (seção 3 do design)
+- [x] Na pausa, o mesmo painel sem animação; no tribunal, nenhum painel
+- [x] A tecla apertada é o desenho solto descido 1 px, com a letra branca (seção 3 do design)
+- [x] O `TutorialChecklist` e os 5 testes dele saem, e o que ficar sem uso por causa disso também; a suíte vai de 53 para 48
 - [ ] **Conferência (Enzo):** o painel some sozinho na Sala 1 e nada pisca na pausa
 
 ### Tarefa 41: Salas em texto

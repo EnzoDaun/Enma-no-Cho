@@ -1212,28 +1212,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: W_pressed
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 51
-        width: 9
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a1b1f8bf5badf324f912793c5cbaa694
-      internalID: 337153937
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: A
       rect:
         serializedVersion: 2
@@ -1251,28 +1229,6 @@ TextureImporter:
       bones: []
       spriteID: 6d564578e49571843b77f6fd62761447
       internalID: -440468447
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: A_pressed
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 403
-        width: 9
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8bf76a82163c060458ab9f78c8e006dd
-      internalID: 1451066092
       vertices: []
       indices: 
       edges: []
@@ -1300,28 +1256,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: S_pressed
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 115
-        width: 9
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 68d69de1c9ae72a41912e541b0a63462
-      internalID: 41632756
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: D
       rect:
         serializedVersion: 2
@@ -1339,28 +1273,6 @@ TextureImporter:
       bones: []
       spriteID: 6981e1b7136188c45955fd841078dd50
       internalID: -853167489
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: D_pressed
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 355
-        width: 9
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 71367635d71abde41b87c31bda2e3673
-      internalID: -672562034
       vertices: []
       indices: 
       edges: []
@@ -1388,28 +1300,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Q_pressed
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 147
-        width: 9
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cfab633953b6ff7428aa5443db5077db
-      internalID: 1618951238
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Space
       rect:
         serializedVersion: 2
@@ -1432,28 +1322,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Space_pressed
-      rect:
-        serializedVersion: 2
-        x: 161
-        y: 275
-        width: 14
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c25a2c0ca2f857c4cb2298143110992b
-      internalID: -1611290583
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Esc
       rect:
         serializedVersion: 2
@@ -1471,28 +1339,6 @@ TextureImporter:
       bones: []
       spriteID: 17ab659ecb612ca4ab7e40b16b4cd3ea
       internalID: -1034437763
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Esc_pressed
-      rect:
-        serializedVersion: 2
-        x: 162
-        y: 403
-        width: 12
-        height: 11
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89ec5c3422c21ce4daae4920b1c8ba39
-      internalID: 1468682728
       vertices: []
       indices: 
       edges: []

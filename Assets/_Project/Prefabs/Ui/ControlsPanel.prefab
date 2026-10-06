@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -1478638051, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: 41632756, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 2
   turns: 4
@@ -494,7 +494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -911492361, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: 1618951238, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 0
   turns: 1
@@ -666,7 +666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -1034437763, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: 1468682728, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 0
   turns: 1
@@ -759,7 +759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -1878036092, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: -1611290583, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 0
   turns: 1
@@ -1035,7 +1035,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -1996638615, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: 337153937, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 0
   turns: 4
@@ -1207,7 +1207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -440468447, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: 1451066092, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 1
   turns: 4
@@ -1379,7 +1379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.KeyPressAnimation
   released: {fileID: -853167489, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
-  pressed: {fileID: -672562034, guid: e64c1bf3ad853014186402e8b6f6b1ea, type: 3}
+  pressed: {fileID: 0}
   interval: 0.4
   turn: 3
   turns: 4

@@ -293,16 +293,6 @@ MonoBehaviour:
     color: {r: 0, g: 0, b: 0, a: 1}
     flag: 0
     clip: {fileID: 0}
-  - type: 12
-    target: controls
-    speaker: 0
-    text: 
-    duration: 0
-    amount: 0
-    position: {x: 0, y: 0}
-    color: {r: 0, g: 0, b: 0, a: 1}
-    flag: 1
-    clip: {fileID: 0}
   - type: 6
     target: 
     speaker: 1
