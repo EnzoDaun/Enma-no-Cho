@@ -242,12 +242,12 @@ Casos:
 
 ### Tarefa 16: Tribunal, diálogo e menu
 
-**Arquivos:** criar `Scripts/Core/Typewriter.cs` (testar em `Tests/EditMode/TypewriterTests.cs`), `Scripts/Runtime/DialogBox.cs` e `Prefabs/Rooms/Tribunal.prefab`; modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
+**Arquivos:** criar `Scripts/Core/Typewriter.cs` (testar em `Tests/EditMode/TypewriterTests.cs`), `Scripts/Runtime/DialogBox.cs`, `Prefabs/Rooms/Tribunal.prefab` e a UI do pacote em `Art/NinjaAdventure/Ui/` (caixa, retrato, seta, fonte e botões); modificar `Scripts/Runtime/GameFlow.cs`, `Scenes/Game.unity` e `Scenes/MainMenu.unity`
 
-- [ ] `Typewriter` (TDD). Casos: começa sem letra visível; mostra mais letras conforme o tempo passa, no ritmo configurado; completar mostra o texto inteiro na hora; só termina com o texto inteiro visível; texto vazio já começa terminado
-- [ ] `DialogBox` com a caixa e o retrato do pacote, o nome de quem fala e a seta de "tem mais"; um clique completa a fala e o seguinte avança (seção 3 do design)
-- [ ] Prefab do tribunal: piso vermelho, pilares, torii, a estátua de Enma e luzes (seções 3 e 7 do design)
-- [ ] Menu com o tribunal ao fundo, o título e os botões do tema do pacote, tingidos para o tom escuro; o logo desenhado é opcional (seção 10 do design)
+- [x] `Typewriter` (TDD). Casos: começa sem letra visível; mostra mais letras conforme o tempo passa, no ritmo configurado; completar mostra o texto inteiro na hora; só termina com o texto inteiro visível; avançar depois de completar não esconde o texto de novo; texto vazio já começa terminado
+- [x] `DialogBox` com a caixa e o retrato do pacote, o nome de quem fala e a seta de "tem mais"; um clique completa a fala e o seguinte avança (seção 3 do design)
+- [x] Prefab do tribunal: piso vermelho, pilares, torii, a estátua de Enma e luzes (seções 3 e 7 do design)
+- [x] Menu com o tribunal ao fundo, o título e os botões do tema do pacote, tingidos para o tom escuro; o logo desenhado é opcional (seção 10 do design)
 - [ ] **Conferência (Enzo):** as falas entram letra a letra, o clique completa e avança, e o menu tem fundo e botões do jogo
 
 ### Tarefa 17: Salas com forma própria
