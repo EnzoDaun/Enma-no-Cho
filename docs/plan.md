@@ -392,8 +392,8 @@ Casos:
 
 **Arquivos:** modificar `tools/widen_font_space.py`, `Art/NinjaAdventure/Ui/NormalFont.ttf` e `Art/NinjaAdventure/Ui/NormalFontCharset.txt` (os dois gerados pelo script)
 
-- [ ] O script cria o "Í" a partir do "I", com o acento do "í" (seção 7 do design), e grava o antes e depois em `Temp/font_preview.png` para o Enzo aprovar
-- [ ] `NormalFontCharset.txt` passa a ter o "Í", conferido por contagem (uma letra a mais que antes) e por busca do caractere no arquivo
+- [x] O script cria o "Í" a partir do "I", com o acento do "í" (seção 7 do design), e grava o antes e depois em `Temp/font_preview.png` para o Enzo aprovar
+- [x] `NormalFontCharset.txt` passa a ter o "Í", conferido por contagem (uma letra a mais que antes) e por busca do caractere no arquivo
 - [ ] **Conferência (Enzo):** o nome "ÍTALO" entra no campo e aparece nas falas sem encostar na linha de cima
 
 ### Tarefa 32: Play no editor começa pelo menu

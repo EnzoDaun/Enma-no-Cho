@@ -9,6 +9,8 @@ em `extraidos` (sem alterá-lo), faz só os ajustes abaixo e grava a cópia do p
   no meio da base, e a letra parece ":". Viram uma haste reta, sem base.
 - "ō" e "Ō": não existem no original. São cópias do "o" e do "O" com um traço de
   1 px acima, para o título "Enma no Chō" e o nome "Enma Daiō".
+- "Í": também falta no original. É cópia do "I" com o acento do "í", 1 px acima da
+  letra como nas outras maiúsculas acentuadas, para um nome com "Í" passar no campo.
 
 Também grava `NormalFontCharset.txt` ao lado da fonte, com as letras que ela desenha: a fonte
 é dinâmica e o Unity completa a letra ausente com uma fonte do sistema, então `Font.HasCharacter`
@@ -48,9 +50,14 @@ REDRAWN = {
 }
 # Letra com traço -> letra base. O traço fica 1 px acima do topo da letra base.
 MACRONS = {"ō": "o", "Ō": "O"}
+# O acento do "í" (as células acima da haste em REDRAWN), com a base na coluna 0.
+ACUTE = [(0, 0), (1, 0), (1, 1), (2, 1)]
+# Letra acentuada -> letra base e a coluna onde o acento começa. Na coluna 2 ele fica
+# sobre a haste do "I" (colunas 2 e 3), subindo para a direita como o do "Á".
+ACUTES = {"Í": ("I", 2)}
 
 SAMPLES = ["início juiz Iga tribunal", "família morrer é ícone",
-           "Enma no Chō, Enma Daiō", "ŌNI ÔNIBUS óculos"]
+           "Enma no Chō, Enma Daiō", "ŌNI ÔNIBUS óculos", "ÍTALO Ícaro ÉDEN ÁGUA"]
 
 
 def cells_glyph(cells, unit):
@@ -84,6 +91,28 @@ def macron_glyph(font, base, unit):
     pen.lineTo((x_max, round(y0 + unit)))
     pen.lineTo((x_max, y0))
     pen.closePath()
+    return pen.glyph()
+
+
+def acute_glyph(font, base, column, unit):
+    glyph_set = font.getGlyphSet()
+    recording = DecomposingRecordingPen(glyph_set)
+    glyph_set[base].draw(recording)
+    bounds = BoundsPen(glyph_set)
+    glyph_set[base].draw(bounds)
+    # 1 linha de vão acima do topo da letra, como no "É" e no "Á" da fonte.
+    first_row = round(bounds.bounds[3] / unit) + 1
+
+    pen = TTGlyphPen(None)
+    recording.replay(pen)
+    for dx, dy in ACUTE:
+        x0, y0 = round((column + dx) * unit), round((first_row + dy) * unit)
+        x1, y1 = round((column + dx + 1) * unit), round((first_row + dy + 1) * unit)
+        pen.moveTo((x0, y0))
+        pen.lineTo((x0, y1))
+        pen.lineTo((x1, y1))
+        pen.lineTo((x1, y0))
+        pen.closePath()
     return pen.glyph()
 
 
@@ -158,11 +187,18 @@ def main() -> int:
         name = "omacron" if char == "ō" else "Omacron"
         add_glyph(font, char, name, macron_glyph(font, base_name, unit), font["hmtx"][base_name][0])
 
+    for char, (base, column) in ACUTES.items():
+        if ord(char) in cmap:
+            print(f"'{char}' já existe na fonte; nada a criar")
+            continue
+        base_name = cmap[ord(base)]
+        add_glyph(font, char, base + "acute", acute_glyph(font, base_name, column, unit), font["hmtx"][base_name][0])
+
     font.save(TARGET)
 
     check = TTFont(TARGET)
     check_cmap = check.getBestCmap()
-    for char in [" ", "i", "í", "ō", "Ō"]:
+    for char in [" ", "i", "í", "ō", "Ō", "Í"]:
         name = check_cmap.get(ord(char))
         if name is None:
             print(f"'{char}': SEM GLIFO")
