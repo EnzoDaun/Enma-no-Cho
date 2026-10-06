@@ -25,6 +25,9 @@ MonoBehaviour:
   slashRadius: 1.2
   slashAngle: 120
   finisherScale: 1.5
+  onigiriCount: 2
+  onigiriHeal: 2
+  eatDuration: 0.6
   hitstopDuration: 0.02
   shakeDuration: 0.1
   shakeStrength: 0.125

@@ -318,7 +318,7 @@ do resto.
   Descartamos o `PlayerPrefs`, que serve para preferências soltas, e não para um
   conjunto de dados que muda junto.
 - **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Dash,
-  Interact) e um mapa separado para a pausa, que não desliga junto com o ninja.
+  Interact, Heal) e um mapa separado para a pausa, que não desliga junto com o ninja.
 - **Cenas roteirizadas**: um executor roda uma lista de passos em ordem (escurecer,
   esperar, fala, mover personagem, animação, tremor, letra grande, pedir nome), com
   os textos num asset editável fora do código. Descartamos o Timeline do Unity: traz

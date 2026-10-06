@@ -36,6 +36,9 @@ namespace Game.Runtime
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
+        // O HUD mostra os onigiris embaixo dos corações (design, seção 4).
+        public int Onigiris => provisions.Count;
+        public int MaxOnigiris => provisions.Max;
 
         [SerializeField] PlayerStats stats;
         [SerializeField] InputActionAsset actions;
@@ -45,13 +48,23 @@ namespace Game.Runtime
         [SerializeField] float blinkInterval = 0.1f;
         [SerializeField] HitFeedback feedback;
         [SerializeField] TrailRenderer dashTrail;
+        [Header("Comer (design, seções 4 e 5)")]
+        [SerializeField] SpriteRenderer eatEffect;
+        [SerializeField] Sprite[] eatEffectFrames;
+        [SerializeField] float eatEffectFrameTime = 0.1f;
+        [SerializeField] AudioSource sfx;
+        [SerializeField] AudioClip eatSound;
 
         Rigidbody2D rb;
         Camera cam;
         InputActionMap map;
-        InputAction move, aim, attack, dash;
+        InputAction move, aim, attack, dash, heal;
 
         Health health;
+        Provisions provisions;
+        float eatEndsAt = float.NegativeInfinity;
+        float eatStartedAt;
+        bool eating;
         ComboCounter combo;
         Cooldown attackCooldown, dashCooldown;
         readonly Facing facing = new Facing();
@@ -76,8 +89,13 @@ namespace Game.Runtime
             aim = map.FindAction("Aim", true);
             attack = map.FindAction("Attack", true);
             dash = map.FindAction("Dash", true);
+            heal = map.FindAction("Heal", true);
 
             health = new Health(stats.maxHealth, stats.hurtInvulnerability);
+            // Renascer recarrega a cena e cria a conta cheia de novo.
+            provisions = new Provisions(stats.onigiriCount, stats.onigiriHeal);
+            if (eatEffect != null)
+                eatEffect.enabled = false;
             health.Died += () => Died?.Invoke();
             combo = new ComboCounter(stats.comboSteps, stats.comboWindow);
             attackCooldown = new Cooldown(stats.attackCooldown);
@@ -102,6 +120,28 @@ namespace Game.Runtime
             var aimDirection = AimDirection();
 
             body.enabled = now >= hurtEndsAt || Mathf.Repeat(now, blinkInterval * 2f) < blinkInterval;
+
+            if (eating)
+            {
+                // O dash interrompe a comida sem gastar o onigiri e sai normalmente logo abaixo.
+                if (dash.WasPressedThisFrame())
+                    StopEating();
+                else
+                {
+                    if (now >= eatEndsAt)
+                        FinishEating();
+                    else
+                        AnimateEatEffect(now);
+                    // Parado: sem andar e sem atacar enquanto come.
+                    Play(CharacterAnimation.State(CharacterAction.Idle, facing.Update(0f, 0f, aimDirection.x, aimDirection.y, false)));
+                    return;
+                }
+            }
+            else if (heal.WasPressedThisFrame() && !IsDashing && provisions.CanEat(health.Current, health.Max))
+            {
+                StartEating(now);
+                return;
+            }
 
             if (dash.WasPressedThisFrame() && !IsDashing && dashCooldown.TryUse(now))
             {
@@ -140,7 +180,7 @@ namespace Game.Runtime
 
         void FixedUpdate()
         {
-            if (health.IsDead)
+            if (health.IsDead || eating)
                 rb.linearVelocity = Vector2.zero;
             else if (IsDashing)
                 rb.linearVelocity = dashDirection * stats.dashSpeed;
@@ -157,6 +197,9 @@ namespace Game.Runtime
             health.TakeDamage(amount, Time.time);
             if (health.Current == before)
                 return;
+
+            // Só golpe que tirou vida interrompe a comida; o que caiu na invulnerabilidade saiu cedo acima.
+            StopEating();
 
             if (health.IsDead)
             {
@@ -175,6 +218,40 @@ namespace Game.Runtime
             PlaySound(Sfx.Hurt);
             if (feedback != null)
                 feedback.Flash(body);
+        }
+
+        void StartEating(float now)
+        {
+            eating = true;
+            eatStartedAt = now;
+            eatEndsAt = now + stats.eatDuration;
+            if (sfx != null && eatSound != null)
+                sfx.PlayOneShot(eatSound);
+            AnimateEatEffect(now);
+        }
+
+        // O onigiri só é gasto aqui, no fim; a mesma consulta do começo decide se ainda vale comer.
+        void FinishEating()
+        {
+            health.Heal(provisions.Eat(health.Current, health.Max));
+            StopEating();
+        }
+
+        // Interromper não gasta nada: o onigiri continua na conta.
+        void StopEating()
+        {
+            eating = false;
+            if (eatEffect != null)
+                eatEffect.enabled = false;
+        }
+
+        void AnimateEatEffect(float now)
+        {
+            if (eatEffect == null || eatEffectFrames.Length == 0)
+                return;
+            int frame = Mathf.FloorToInt((now - eatStartedAt) / eatEffectFrameTime) % eatEffectFrames.Length;
+            eatEffect.sprite = eatEffectFrames[frame];
+            eatEffect.enabled = true;
         }
 
         void PlaySound(Sfx sound)

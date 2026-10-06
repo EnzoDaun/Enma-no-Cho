@@ -439,10 +439,10 @@ Casos:
 
 **Arquivos:** criar `Scripts/Core/Provisions.cs` (testar em `Tests/EditMode/ProvisionsTests.cs`); modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs` e `Settings/PlayerStats.asset`, `Settings/GameInput.inputactions` (ação Heal no Q), `Scripts/Runtime/Hud.cs`, `Prefabs/Ui/ControlsPanel.prefab` e `Scenes/Game.unity`; copiar `Items/Food/Onigiri.png` e um efeito e um som de cura do Ninja Adventure
 
-- [ ] `Provisions` (TDD). Casos: começa com o máximo de onigiris; comer com vida faltando gasta 1 e diz quanto cura; com vida cheia não gasta; sem onigiri recusa sem mudar nada; reabastecer volta ao máximo; nunca passa do máximo nem fica negativo
-- [ ] Q começa a comer: o ninja fica parado pelo tempo do `PlayerStats`, com efeito e som; no fim gasta o onigiri e cura pelo `Health`. Dano ou dash no meio interrompem sem gastar (seções 4 e 5 do design)
-- [ ] Onigiris no HUD, embaixo dos corações; renascer recarrega, porque a cena recarrega; o santuário recarrega na Tarefa 27
-- [ ] Linha "Comer" com o Q no `ControlsPanel`
+- [x] `Provisions` (TDD). Casos: começa com o máximo de onigiris; comer com vida faltando gasta 1 e diz quanto cura; com vida cheia não gasta; sem onigiri recusa sem mudar nada; reabastecer volta ao máximo; nunca passa do máximo nem fica negativo
+- [x] Q começa a comer: o ninja fica parado pelo tempo do `PlayerStats`, com efeito e som; no fim gasta o onigiri e cura pelo `Health`. Dano ou dash no meio interrompem sem gastar (seções 4 e 5 do design)
+- [x] Onigiris no HUD, embaixo dos corações; renascer recarrega, porque a cena recarrega; o santuário recarrega na Tarefa 27
+- [x] Linha "Comer" com o Q no `ControlsPanel`
 - [ ] **Conferência (Enzo):** curar no meio da luta com o Oni é possível, mas tem risco
 
 ### Tarefa 37: Adereços e água animada

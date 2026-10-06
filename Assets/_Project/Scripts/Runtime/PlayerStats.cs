@@ -26,6 +26,12 @@ namespace Game.Runtime
         // O 3º golpe do combo: efeito e alcance maiores (design, seção 4).
         public float finisherScale = 1.5f;
 
+        [Header("Onigiri (design, seção 5)")]
+        public int onigiriCount = 2;
+        public int onigiriHeal = 2;
+        // Parado comendo: é o risco que faz curar no meio da luta ser uma escolha.
+        public float eatDuration = 0.6f;
+
         [Header("Impacto (design, seção 5)")]
         public float hitstopDuration = 0.02f;
         public float shakeDuration = 0.1f;

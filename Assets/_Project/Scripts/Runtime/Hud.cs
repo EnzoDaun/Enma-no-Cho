@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    // HUD (design, seção 4): corações do ninja no canto superior esquerdo e a barra do chefe no topo.
+    // HUD (design, seção 4): corações e onigiris do ninja no canto superior esquerdo e a barra do chefe no topo.
     // Lê a vida dos componentes a cada quadro e não guarda cópia: uma cópia ficaria velha a cada golpe.
     public class Hud : MonoBehaviour
     {
@@ -14,6 +14,10 @@ namespace Game.Runtime
         [SerializeField] Sprite heartFull;
         [SerializeField] Sprite heartEmpty;
         [SerializeField] int heartSpacing = 1;
+        // Embaixo dos corações: o onigiri comido fica apagado, para o jogador ver quantos ainda tem.
+        [SerializeField] RectTransform onigiriRow;
+        [SerializeField] Sprite onigiri;
+        [SerializeField] Color spentOnigiri = new Color(1f, 1f, 1f, 0.25f);
         [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
@@ -29,6 +33,7 @@ namespace Game.Runtime
         [SerializeField] GameFlow flow;
 
         readonly List<Image> hearts = new List<Image>();
+        readonly List<Image> onigiris = new List<Image>();
         float trailWidth;
         float lastWidth;
         float trailHoldUntil;
@@ -52,6 +57,11 @@ namespace Game.Runtime
                 hearts[i].gameObject.SetActive(i < max);
                 hearts[i].sprite = i < player.CurrentHealth ? heartFull : heartEmpty;
             }
+
+            while (onigiris.Count < player.MaxOnigiris)
+                onigiris.Add(CreateIcon(onigiriRow, onigiri, "Onigiri", onigiris.Count));
+            for (int i = 0; i < onigiris.Count; i++)
+                onigiris[i].color = i < player.Onigiris ? Color.white : spentOnigiri;
 
             // Só na arena, com o Oni vivo; desligado ou fora da sala atual ele não tem vida para ler.
             bool bossVisible = oni != null && oni.isActiveAndEnabled && oni.CurrentHealth > 0
@@ -96,17 +106,20 @@ namespace Game.Runtime
             ((RectTransform)bossBar.transform).anchoredPosition = barRestPosition + new Vector2(0f, offset);
         }
 
-        Image CreateHeart(int index)
+        Image CreateHeart(int index) => CreateIcon(heartRow, heartFull, "Heart", index);
+
+        Image CreateIcon(RectTransform row, Sprite sprite, string prefix, int index)
         {
-            var go = new GameObject("Heart" + index, typeof(RectTransform), typeof(Image));
-            go.layer = heartRow.gameObject.layer;
+            var go = new GameObject(prefix + index, typeof(RectTransform), typeof(Image));
+            go.layer = row.gameObject.layer;
             var rt = (RectTransform)go.transform;
-            rt.SetParent(heartRow, false);
+            rt.SetParent(row, false);
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-            float size = heartFull.rect.width;
-            rt.sizeDelta = new Vector2(size, heartFull.rect.height);
+            float size = sprite.rect.width;
+            rt.sizeDelta = new Vector2(size, sprite.rect.height);
             rt.anchoredPosition = new Vector2(index * (size + heartSpacing), 0f);
             var image = go.GetComponent<Image>();
+            image.sprite = sprite;
             image.raycastTarget = false;
             return image;
         }
