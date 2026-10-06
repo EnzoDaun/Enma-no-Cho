@@ -400,9 +400,9 @@ Casos:
 
 **Arquivos:** criar `Scripts/Editor/PlayFromMainMenu.cs` (a pasta `Editor`, sem asmdef, já fica fora do build)
 
-- [ ] Ao carregar o editor, o Play passa a abrir a primeira cena do Build Settings, lida de `EditorBuildSettings.scenes` e não escrita no código (seção 8 do design)
-- [ ] Item de menu "Enma/Começar pelo menu", ligado por padrão; desligado, o Play volta a abrir a cena aberta. A escolha fica nas preferências do editor da máquina, fora do repositório
-- [ ] Prova: com a `Game` aberta, o Play abre o `MainMenu`; com o item desligado, abre a `Game`; console sem erro nos dois casos
+- [x] Ao carregar o editor, o Play passa a abrir a primeira cena do Build Settings, lida de `EditorBuildSettings.scenes` e não escrita no código (seção 8 do design)
+- [x] Item de menu "Enma/Começar pelo menu", ligado por padrão; desligado, o Play volta a abrir a cena aberta. A escolha fica nas preferências do editor da máquina, fora do repositório
+- [x] Prova: com a `Game` aberta, o Play abre o `MainMenu`; com o item desligado, abre a `Game`; console sem erro nos dois casos
 - [ ] **Conferência (Enzo):** dar Play com qualquer cena aberta e cair no menu
 
 ### Tarefa 33: Passagem entre salas
