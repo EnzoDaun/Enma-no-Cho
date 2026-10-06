@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 75d34534eaec52c499da2843a2030c89
+guid: 7eb8fd546e8237b4b8fe0a04c8019757
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4940253321673107601
-    second: MasterFaceset_0
+      213: 2148056644294179725
+    second: SultanFaceset_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MasterFaceset_0
+      name: SultanFaceset_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f671b3d47c1b07bb0800000000000000
-      internalID: -4940253321673107601
+      spriteID: d8b7298132e6fcd10800000000000000
+      internalID: 2148056644294179725
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      MasterFaceset_0: -4940253321673107601
+      SultanFaceset_0: 2148056644294179725
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

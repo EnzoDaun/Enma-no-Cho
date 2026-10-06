@@ -2429,6 +2429,7 @@ GameObject:
   - component: {fileID: 1078352639}
   - component: {fileID: 1078352638}
   - component: {fileID: 1078352637}
+  - component: {fileID: 1078352641}
   m_Layer: 5
   m_Name: DialogCanvas
   m_TagString: Untagged
@@ -2465,7 +2466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 1
+  m_UiScaleMode: 0
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 320, y: 180}
@@ -2520,6 +2521,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1078352641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078352636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b760356d389594ab483ecb2ae05e35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.IntegerCanvasScale
+  reference: {x: 320, y: 180}
 --- !u!1 &1126262658
 GameObject:
   m_ObjectHideFlags: 0
@@ -3024,6 +3038,13 @@ MonoBehaviour:
   player: {fileID: 894971233}
   tribunal: {fileID: 1817848867955043565}
   dialog: {fileID: 1593559808}
+  openingLines:
+  - "Voc\xEA caiu em batalha, shinobi."
+  - "Eu sou Enma, juiz dos mortos. Sua alma ainda n\xE3o tem direito \xE0 travessia."
+  - "Ven\xE7a o guardi\xE3o do Sanzu, e o rio se abrir\xE1 para voc\xEA."
+  rebirthLines:
+  - "De volta, shinobi? A morte n\xE3o te livra do julgamento."
+  - "O Sanzu ainda espera. V\xE1."
   rooms:
   - {fileID: 893866120}
   - {fileID: 490927475}
@@ -3183,15 +3204,15 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
+    x: 0.0011337869
     y: 0
-    width: 1
-    height: 0.99999994
+    width: 0.99773246
+    height: 0.9973753
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5.875
+  orthographic size: 5.9375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -3576,11 +3597,7 @@ MonoBehaviour:
   portrait: {fileID: 238769121}
   moreArrow: {fileID: 501036393}
   speakerName: Enma
-  speakerPortrait: {fileID: 21300000, guid: 75d34534eaec52c499da2843a2030c89, type: 3}
-  lines:
-  - "Voc\xEA caiu em batalha, shinobi."
-  - "Eu sou Enma, juiz dos mortos. Sua alma ainda n\xE3o tem direito \xE0 travessia."
-  - "Ven\xE7a o guardi\xE3o do Sanzu, e o rio se abrir\xE1 para voc\xEA."
+  speakerPortrait: {fileID: 21300000, guid: 7eb8fd546e8237b4b8fe0a04c8019757, type: 3}
   charactersPerSecond: 30
   arrowBlinkInterval: 0.4
 --- !u!114 &1593559809

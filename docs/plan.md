@@ -267,11 +267,11 @@ Casos:
 
 ### Tarefa 18: Texto legível, Enma e fala do renascimento
 
-**Arquivos:** criar `Scripts/Core/TribunalLines.cs` (testar em `Tests/EditMode/TribunalLinesTests.cs`); modificar `Scripts/Runtime/DialogBox.cs`, `Scripts/Runtime/GameFlow.cs` e `Scenes/Game.unity`; retrato `Art/NinjaAdventure/Ui/SultanFaceset.png`
+**Arquivos:** criar `Scripts/Core/TribunalLines.cs` (testar em `Tests/EditMode/TribunalLinesTests.cs`); criar `Scripts/Runtime/RunProgress.cs` (contador de mortes da partida) e `Scripts/Runtime/IntegerCanvasScale.cs` (Canvas em escala inteira); `tools/widen_font_space.py` regrava `Art/NinjaAdventure/Ui/NormalFont.ttf` com o espaço de 3 px; modificar `Scripts/Runtime/DialogBox.cs`, `Scripts/Runtime/GameFlow.cs` e `Scenes/Game.unity`; retrato `Art/NinjaAdventure/Ui/SultanFaceset.png`
 
-- [ ] Medir antes de trocar: o tamanho em que a fonte é importada, o tamanho em que é exibida e a largura do espaço. Corrigir para a grade de 9 px e um espaço entre palavras maior (seção 7 do design); a ferramenta de texto escolhida se prova nessa medição.
-- [ ] `TribunalLines` (TDD). Casos: sem mortes, devolve as falas de abertura; com 1 morte, as de renascimento; com várias mortes, continuam as de renascimento. O contador de mortes sobrevive à recarga da cena e zera ao voltar ao menu.
-- [ ] Retrato de Enma trocado pelo do Sultan (seção 7 do design)
+- [x] Medir antes de trocar: o tamanho em que a fonte é importada, o tamanho em que é exibida e a largura do espaço. Corrigir para a grade de 9 px e um espaço entre palavras maior (seção 7 do design); a ferramenta de texto escolhida se prova nessa medição.
+- [x] `TribunalLines` (TDD). Casos: sem mortes, devolve as falas de abertura; com 1 morte, as de renascimento; com várias mortes, continuam as de renascimento. O contador de mortes sobrevive à recarga da cena e zera ao voltar ao menu.
+- [x] Retrato de Enma trocado pelo do Sultan (seção 7 do design)
 - [ ] **Conferência (Enzo):** o texto se lê sem esforço, e Enma muda de fala depois de morrer
 
 ### Tarefa 19: HUD

@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime
@@ -10,6 +11,9 @@ namespace Game.Runtime
         // O tribunal é uma sala sem inimigos e sem saída: o diálogo é que leva à Sala 1.
         [SerializeField] RoomController tribunal;
         [SerializeField] DialogBox dialog;
+        // Falas de Enma (design, seção 1): abertura na primeira vez, renascimento depois de cada morte.
+        [SerializeField, TextArea] string[] openingLines;
+        [SerializeField, TextArea] string[] rebirthLines;
         [SerializeField] RoomController[] rooms;
         // A arena não tem saída: quem encerra o jogo é a morte do Oni.
         [SerializeField] OniBrain oni;
@@ -44,7 +48,7 @@ namespace Game.Runtime
             // Só o componente desliga, nunca o GameObject: o MonkBrain acha o ninja com FindAnyObjectByType, que ignora objeto inativo.
             player.enabled = false;
             Enter(tribunal);
-            dialog.Begin();
+            dialog.Begin(new TribunalLines(openingLines, rebirthLines).For(RunProgress.Deaths));
         }
 
         public void ShowVictory()
@@ -83,7 +87,12 @@ namespace Game.Runtime
             room.gameObject.SetActive(true);
         }
 
-        void OnPlayerDied() => StartCoroutine(ShowGameOverAfterDeath());
+        void OnPlayerDied()
+        {
+            // Contada antes da recarga: o "Tentar de novo" recarrega a cena e o tribunal lê o contador no Start.
+            RunProgress.RecordDeath();
+            StartCoroutine(ShowGameOverAfterDeath());
+        }
 
         IEnumerator ShowGameOverAfterDeath()
         {

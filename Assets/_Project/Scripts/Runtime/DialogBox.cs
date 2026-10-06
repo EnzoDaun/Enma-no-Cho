@@ -17,15 +17,17 @@ namespace Game.Runtime
         [SerializeField] GameObject moreArrow;
         [SerializeField] string speakerName = "Enma";
         [SerializeField] Sprite speakerPortrait;
-        [SerializeField, TextArea] string[] lines;
         [SerializeField] float charactersPerSecond = 30f;
         [SerializeField] float arrowBlinkInterval = 0.4f;
 
         Typewriter typewriter;
+        string[] lines;
         int lineIndex;
 
-        public void Begin()
+        // As falas vêm de quem abre a caixa: o tribunal escolhe entre abertura e renascimento.
+        public void Begin(string[] lines)
         {
+            this.lines = lines;
             gameObject.SetActive(true);
             speakerLabel.text = speakerName;
             portrait.sprite = speakerPortrait;
