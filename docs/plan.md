@@ -449,9 +449,9 @@ Casos:
 
 **Arquivos:** copiar `JapanProps-02.png` para `Art/JapanProps/` e fatiar; criar os prefabs em `Prefabs/Props/` (torii grande, duas nobori, suporte de katana, armadura, komainu, caixa de oferenda, poste com sino e banco); copiar a ondulação (`Backgrounds/Animated/Water Ripples`) e a cachoeira (`Backgrounds/Animated/Waterfall`) do Ninja Adventure para `Art/NinjaAdventure/Tiles/`; criar os tiles animados (`AnimatedTile`, do Tilemap Extras já instalado) e pô-los na palette de água em `Art/NinjaAdventure/Palettes/`
 
-- [ ] Adereços com pivô nos pés, colisão só na base e ordenação pelo eixo Y (seção 7 do design)
-- [ ] Ondulação e cachoeira animadas na palette de água
-- [ ] Nenhuma sala é pintada nesta tarefa; a pintura é do Enzo, com o Claude Code fechado
+- [x] Adereços com pivô nos pés, colisão só na base e ordenação pelo eixo Y (seção 7 do design)
+- [x] Ondulação e cachoeira animadas na palette de água
+- [x] Nenhuma sala é pintada nesta tarefa; a pintura é do Enzo, com o Claude Code fechado
 - [ ] **Conferência (Enzo):** os adereços e a água combinam com o resto ao pintar o tribunal, a arena e o menu
 
 ---
