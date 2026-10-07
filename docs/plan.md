@@ -619,11 +619,11 @@ Casos:
 
 ### Tarefa 51: Cursor de shuriken
 
-**Arquivos:** criar `Scripts/Runtime/GameCursor.cs` e o sprite do cursor em `Art/Ui/`; modificar `Scenes/MainMenu.unity` e `Scenes/Game.unity` (ou um prefab de UI comum às duas)
+**Arquivos:** criar `Scripts/Runtime/GameCursor.cs`, o sprite `Art/Ui/Cursor.png` (o quadro 0 do `FX/Projectile/Shuriken.png`, 16 px, clareado e com contorno claro de 1 px: 18 px) e o prefab `Prefabs/Ui/GameCursor.prefab`, com uma instância em `Scenes/MainMenu.unity` e outra em `Scenes/Game.unity`
 
-- [ ] Sprite: um quadro do shuriken de `FX/Projectile/Shuriken`, clareado e com contorno de 1 px; imagem de antes e depois em `Temp/cursor_preview.png`, sobre o chão escuro e sobre a UI
-- [ ] O jogo desenha o cursor na UI, acima de tudo, na escala inteira da tela, com a mira no centro; o cursor do sistema some enquanto o jogo tem o foco e volta ao perder o foco (Tarefa 38)
-- [ ] Vale no menu, na abertura, na pausa, no Game Over e na Vitória; ao atacar, giro curto, que não trava na pausa do acerto (seção 5 do design)
+- [x] Sprite: um quadro do shuriken de `FX/Projectile/Shuriken`, clareado e com contorno de 1 px; imagem de antes e depois em `Temp/cursor_preview.png`, sobre o chão escuro e sobre a UI
+- [x] O jogo desenha o cursor na UI, acima de tudo, na escala inteira da tela, com a mira no centro; o cursor do sistema some enquanto o jogo tem o foco e volta ao perder o foco (Tarefa 38)
+- [x] Vale no menu, na abertura, na pausa, no Game Over e na Vitória; ao atacar, giro curto, que não trava na pausa do acerto (seção 5 do design)
 - [ ] **Conferência (Enzo):** o cursor não some em nenhuma tela e acompanha o mouse sem atraso visível
 
 ### Tarefa 52: Combo da lança
