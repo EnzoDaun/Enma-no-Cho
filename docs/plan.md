@@ -631,6 +631,15 @@ Casos:
 - [x] Vale no menu, na abertura, na pausa, no Game Over e na Vitória; ao atacar, giro curto, que não trava na pausa do acerto (seção 5 do design)
 - [x] **Conferência (Miguel, 2026-10-07):** aprovada. O cursor não some em nenhuma tela e acompanha o mouse sem atraso visível
 
+### Tarefa 53: Play sem foco no editor
+
+**Arquivos:** criar `Scripts/Editor/PlayWithoutFocus.cs`; modificar `Scripts/Runtime/PauseMenu.cs`
+
+O "Run In Background" está desligado no projeto (`runInBackground: 0`), então o Play congela quando o Unity perde o foco, e o `PauseMenu` abre a pausa sozinho ao perder o foco (Tarefa 38): quem testa não podia usar o computador com o jogo rodando.
+
+- [x] Item "Enma/Rodar sem foco", só do editor, no molde do "Enma/Começar pelo menu" (marca e desmarca, guardado no EditorPrefs). Marcado, ao entrar no Play: `Application.runInBackground` ligado só naquele Play e o `PauseMenu` sem a pausa ao perder o foco. O Player Settings e o build não mudam, e no build a pausa ao perder o foco continua
+- [x] Prova (2026-10-07), com outra janela na frente: o Play rodou 696 quadros em 5 s, a perda de foco não abriu a pausa e o D simulado pelo Input System chegou (o ninja andou 4,90 em 1 s), sem mudar nada no Input System; com a pausa por foco ligada de novo, ela abre. O Player Settings continua com `runInBackground: 0`
+
 ### Tarefa 52: Combo da lança
 
 **Arquivos:** modificar `Scripts/Core/ComboCounter.cs` (testar em `Tests/EditMode/ComboCounterTests.cs`), `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/WeaponStats.cs` e `Settings/Weapons/Lance.asset`, e o `SlashArc.cs` se o giro pedir; copiar do conjunto de arte `FX/Attack/CircularSlash`
