@@ -252,8 +252,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.GroundMark
   segments: 32
-  arrowAlpha: 0.9
-  arrowSpacing: 0.8
+  outlineWidth: 0.125
+  fillAlpha: 0.55
+  arrowSpacingPerWidth: 1.3
   arrowSpeed: 4
 --- !u!114 &6749842797888358874
 MonoBehaviour:
@@ -274,9 +275,8 @@ MonoBehaviour:
   - {fileID: -3720741105640939110, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
   - {fileID: -5028619769241241208, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
   flameFrameTime: 0.08
-  flameSpacing: 0.5
-  flameScale: 0.35
-  maxFlames: 64
+  flameSpacing: 0.45
+  flameScale: 0.5
 --- !u!1 &6748406064937153392
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,8 +381,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.GroundMark
   segments: 32
-  arrowAlpha: 0.9
-  arrowSpacing: 0.8
+  outlineWidth: 0.125
+  fillAlpha: 0.55
+  arrowSpacingPerWidth: 1.3
   arrowSpeed: 4
 --- !u!1 &6786465977380147882
 GameObject:
@@ -489,8 +490,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.GroundMark
   segments: 32
-  arrowAlpha: 0.9
-  arrowSpacing: 0.8
+  outlineWidth: 0.125
+  fillAlpha: 0.55
+  arrowSpacingPerWidth: 1.3
   arrowSpeed: 4
 --- !u!114 &212476106465267938
 MonoBehaviour:
@@ -511,9 +513,8 @@ MonoBehaviour:
   - {fileID: -3720741105640939110, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
   - {fileID: -5028619769241241208, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
   flameFrameTime: 0.08
-  flameSpacing: 0.5
-  flameScale: 0.35
-  maxFlames: 64
+  flameSpacing: 0.45
+  flameScale: 0.5
 --- !u!1 &7457276662726660612
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,21 +3,18 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    // Onda de choque da pancada no chão (design, seção 6): um anel de fogo que se expande a partir do Oni.
-    // A faixa laranja do GroundMark continua embaixo, porque é ela a área exata que machuca; as chamas andam
-    // em cima dela, no mesmo raio.
+    // Onda de choque da pancada no chão (design, seção 6): um anel só de fogo que se expande a partir do Oni,
+    // sem marca no chão. As chamas, encostadas umas nas outras e sem buraco em nenhum raio, são a faixa que
+    // machuca: a faixa laranja embaixo delas ficava bege no chão escuro (conferência do Lote 11).
     // Acerta uma vez quando o ninja está na faixa do anel; o dash atravessa porque o ninja está invulnerável.
-    [RequireComponent(typeof(GroundMark))]
     public class ShockwaveRing : MonoBehaviour
     {
         [SerializeField] Sprite[] flameFrames;
         [SerializeField] float flameFrameTime = 0.08f;
-        // Uma chama a cada tanto de arco; pequenas, para o fogo não passar da faixa que machuca.
-        [SerializeField] float flameSpacing = 0.5f;
-        [SerializeField] float flameScale = 0.35f;
-        [SerializeField] int maxFlames = 64;
-
-        GroundMark mark;
+        // Na escala 0,5 a chama tem 0,78 de largura e 0,94 de altura, do tamanho da faixa de 0,8 que machuca.
+        // A cada 0,45 de arco elas se encostam e se cobrem: sem teto de quantidade, o anel grande não abre buraco.
+        [SerializeField] float flameSpacing = 0.45f;
+        [SerializeField] float flameScale = 0.5f;
         readonly List<FxSprite> flames = new List<FxSprite>();
         ContactFilter2D filter;
         readonly Collider2D[] hits = new Collider2D[4];
@@ -29,11 +26,6 @@ namespace Game.Runtime
         bool resolved;
 
         public bool IsActive => active;
-
-        void Awake()
-        {
-            mark = GetComponent<GroundMark>();
-        }
 
         public void Launch(Vector2 center, float speed, float maxRadius, float thickness, int damage, LayerMask targets)
         {
@@ -53,7 +45,6 @@ namespace Game.Runtime
         public void Stop()
         {
             active = false;
-            mark.Hide();
             foreach (var flame in flames)
                 flame.Stop();
             flames.Clear();
@@ -72,7 +63,6 @@ namespace Game.Runtime
                 return;
             }
 
-            mark.ShowRing(center, Mathf.Max(0f, inner), radius + thickness / 2f);
             PlaceFlames();
             if (!resolved)
                 CheckHit(inner, radius + thickness / 2f);
@@ -83,7 +73,7 @@ namespace Game.Runtime
         {
             if (flameFrames == null || flameFrames.Length == 0)
                 return;
-            int count = Mathf.Clamp(Mathf.CeilToInt(2f * Mathf.PI * radius / flameSpacing), 6, maxFlames);
+            int count = Mathf.Max(6, Mathf.CeilToInt(2f * Mathf.PI * radius / flameSpacing));
             while (flames.Count < count)
                 flames.Add(FxSprite.Play(flameFrames, flameFrameTime, center, flameScale, loop: true));
             for (int i = 0; i < flames.Count; i++)

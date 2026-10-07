@@ -113,7 +113,7 @@ namespace Game.Runtime
                     {
                         // A direção trava aqui: o aviso mostra onde o golpe vai cair.
                         attackDirection = toTarget.normalized;
-                        warning.ShowSector(slash.transform.position, attackDirection, stats.slashRadius, stats.slashAngle);
+                        warning.ShowSector(slash.transform.position, attackDirection, stats.slashRadius, stats.slashAngle, stats.windupDuration);
                         Enter(State.Windup, stats.windupDuration);
                     }
                     break;

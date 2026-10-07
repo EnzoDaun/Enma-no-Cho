@@ -292,7 +292,7 @@ namespace Game.Runtime
             animator.speed = 0f;
             nextFlashAt = Time.time;
             // Mesmo centro, raio e ângulo que o SlashArc usa para acertar.
-            warning.ShowSector(slash.transform.position, direction, stats.slashRadius, stats.slashAngle);
+            warning.ShowSector(slash.transform.position, direction, stats.slashRadius, stats.slashAngle, stateEndsAt - Time.time);
             if (smokeFrames != null && smokeFrames.Length > 0)
                 feetSmoke = FxSprite.Play(smokeFrames, fxFrameTime, transform.position, 1f, loop: true);
         }
@@ -301,9 +301,8 @@ namespace Game.Runtime
         {
             lockedDirection = direction;
             Enter(State.SlamWindup, Warning(stats.slamWindup));
-            // Os quadros de carga são a arma erguida; a marca é o anel no tamanho em que ele nasce.
+            // O aviso é a arma erguida (os quadros de carga): o anel de fogo é o próprio golpe, sem marca no chão.
             Restart(Side("charge"));
-            warning.ShowRing(transform.position, 0f, stats.ringThickness);
         }
 
         void StartCharge(Vector2 direction)
@@ -311,10 +310,11 @@ namespace Game.Runtime
             lockedDirection = direction;
             Enter(State.ChargeWindup, Warning(stats.chargeWarning));
             Restart(Side("charge"));
-            warning.ShowPolygon(ChargeSweep(direction, out float travel));
+            var sweep = ChargeSweep(direction, out float travel);
+            warning.ShowPolygon(sweep);
             // As setas correm pelo meio da faixa, que é a área varrida pelo corpo, e não pelos pés: saindo dos
-            // pés, elas corriam na borda de baixo da faixa.
-            warning.ShowArrows(bodyHitbox.bounds.center, direction, travel);
+            // pés, elas corriam na borda de baixo da faixa. Elas têm a largura da faixa.
+            warning.ShowArrows(bodyHitbox.bounds.center, direction, travel, SweepWidth(sweep, direction));
         }
 
         // A área que o corpo varre até os pés baterem na parede. O corpo é convexo, então essa área é
@@ -335,6 +335,20 @@ namespace Game.Runtime
                 points.Add(world + offset);
             }
             return ConvexHull(points);
+        }
+
+        // A largura da faixa, de um lado ao outro, medida na perpendicular da corrida.
+        static float SweepWidth(List<Vector2> sweep, Vector2 direction)
+        {
+            var side = new Vector2(-direction.y, direction.x);
+            float min = float.MaxValue, max = float.MinValue;
+            foreach (var p in sweep)
+            {
+                float d = Vector2.Dot(p, side);
+                min = Mathf.Min(min, d);
+                max = Mathf.Max(max, d);
+            }
+            return max - min;
         }
 
         void TryContactDamage()
