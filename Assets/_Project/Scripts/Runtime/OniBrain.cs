@@ -288,7 +288,7 @@ namespace Game.Runtime
         {
             lockedDirection = direction;
             Enter(State.SlashWindup, Warning(stats.slashWindup));
-            Play(Side("attack"));
+            Restart(Side("attack"));
             animator.speed = 0f;
             nextFlashAt = Time.time;
             // Mesmo centro, raio e ângulo que o SlashArc usa para acertar.
@@ -302,7 +302,7 @@ namespace Game.Runtime
             lockedDirection = direction;
             Enter(State.SlamWindup, Warning(stats.slamWindup));
             // Os quadros de carga são a arma erguida; a marca é o anel no tamanho em que ele nasce.
-            Play(Side("charge"));
+            Restart(Side("charge"));
             warning.ShowRing(transform.position, 0f, stats.ringThickness);
         }
 
@@ -310,7 +310,7 @@ namespace Game.Runtime
         {
             lockedDirection = direction;
             Enter(State.ChargeWindup, Warning(stats.chargeWarning));
-            Play(Side("charge"));
+            Restart(Side("charge"));
             warning.ShowPolygon(ChargeSweep(direction, out float travel));
             // As setas correm pelo meio da faixa, que é a área varrida pelo corpo, e não pelos pés: saindo dos
             // pés, elas corriam na borda de baixo da faixa.
@@ -478,6 +478,15 @@ namespace Game.Runtime
 
         // O GiantRedSamurai só tem ataque e carga para a esquerda e a direita (design, seção 6).
         string Side(string action) => action + (lockedDirection.x < 0f ? "_left" : "_right");
+
+        // Todo começo de golpe recomeça a animação do quadro 0 (design, seção 6). O Play pula o estado que já
+        // está tocando, e o corte segura o quadro com a velocidade zero: com o ninja ainda no alcance, o Oni
+        // saía do Recover direto para outro corte, e a animação ficava parada num quadro qualquer.
+        void Restart(string animState)
+        {
+            playingState = animState;
+            animator.Play(animState, 0, 0f);
+        }
 
         void Play(string animState)
         {
