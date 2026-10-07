@@ -158,7 +158,7 @@ MonoBehaviour:
   pickupPrefab: {fileID: 3401853201986836636, guid: cd7821f249522d44c9b127b8e9588297, type: 3}
   body: {fileID: 3684745860855113110}
   openSprite: {fileID: 1414835543990328847, guid: b425d93e523bc5844b002e02e8ac7f80, type: 3}
-  dropOffset: {x: 0, y: -0.5}
+  dropOffset: {x: 1, y: 0.5}
 --- !u!1 &4209701666592594826
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,14 +13,17 @@ namespace Game.Runtime
         [SerializeField] float duration = 6f;
 
         float hideAt = float.PositiveInfinity;
+        bool showing;
 
         void Awake() => panel.SetActive(false);
 
         void Update()
         {
-            if (panel.activeSelf)
+            if (showing)
             {
-                // Tempo de jogo: a pausa congela o prazo, e o painel não some com o jogo parado.
+                // Tempo de jogo: a pausa congela o prazo. Escondido enquanto ela está aberta, porque a pausa
+                // já mostra os controles, e os dois painéis juntos se cobriam (correção da Tarefa 25).
+                panel.SetActive(!PauseMenu.IsPaused);
                 if (Time.time >= hideAt)
                 {
                     panel.SetActive(false);
@@ -40,6 +43,7 @@ namespace Game.Runtime
             if (room.isActiveAndEnabled && !flow.InPassage)
             {
                 RunProgress.MarkControlsHintSeen();
+                showing = true;
                 panel.SetActive(true);
                 hideAt = Time.time + duration;
             }

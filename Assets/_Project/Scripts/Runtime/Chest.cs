@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    // Baú da sala do baú (design, seções 3 e 4): o E abre, e a arma de dentro aparece no chão logo abaixo.
+    // Baú da sala do baú (design, seções 3 e 4): o E abre, e a arma de dentro aparece no chão ao lado.
     // Abrir não equipa: o jogador vê a arma antes de decidir trocar.
     public class Chest : Interactable
     {
@@ -10,8 +10,9 @@ namespace Game.Runtime
         [SerializeField] WeaponPickup pickupPrefab;
         [SerializeField] SpriteRenderer body;
         [SerializeField] Sprite openSprite;
-        // A arma cai na célula de baixo: o pivô do baú fica nos pés, e o centro da célula vizinha está meio tile abaixo.
-        [SerializeField] Vector2 dropOffset = new Vector2(0f, -0.5f);
+        // A arma cai na célula de chão à direita (design, seção 4): embaixo, o ícone do E dela cobria o baú aberto.
+        // O pivô do baú fica nos pés, então o centro da célula vizinha está a 1 tile para o lado e meio para cima.
+        [SerializeField] Vector2 dropOffset = new Vector2(1f, 0.5f);
 
         bool opened;
 
