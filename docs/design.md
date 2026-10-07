@@ -274,6 +274,20 @@ Adventure não tem:
 A água animada é do próprio Ninja Adventure (ondulação e cachoeira), na mesma paleta
 do resto.
 
+**Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
+da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
+meio repetidos, e por isso o lago é retangular, sem degraus; a Sala 2 tem um lago 8×5 com
+pelo menos 2 tiles de chão em volta, por onde os inimigos circulam. Canal de 1 tile usa as
+cápsulas (c16 e a linha 9) e, nas curvas, os cantos sem arco do molde decorativo (c17 e
+c20 das linhas 6 e 9); é o anel da arena. A peça sai da vizinhança de 8 (o
+`WaterAutotile`): com só 4 vizinhos, canto de lago e curva de canal ficam iguais, e o que
+os separa é a diagonal. Fica de fora o resto do molde decorativo (c17 a c20 e as linhas
+6 a 10), que traz os arcos brancos da ilha do meio. As células c21 a c23 (linhas 6 a 9)
+também não servem de canto interno: são peças desse molde, com arcos e círculos, e c23_r6
+e c23_r7 são vazias (montadas ao lado do lago 3×3 em 2026-10-06). Como a folha não tem
+canto interno para a água lisa, lago com canto côncavo é recusado ao montar a sala, assim
+como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
+
 
 1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar
    (4 quadros), ataque (pose única, completada pelo efeito de corte), pulo (vira a
@@ -436,11 +450,5 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
   16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
   duas licenças permitem o uso num jogo, sem redistribuir os arquivos.
-- A água das salas não parece água (relatado pelo Enzo depois do Lote 8). Conferido
-  no código e na folha em 2026-10-06, ainda sem captura no Unity: o `RoomBuilder`
-  escolhe a peça só pelos 4 vizinhos e tira as bordas do molde decorativo do bloco
-  roxo (colunas 17 a 20, linhas 6 a 9), que traz os arcos brancos da ilha do meio; o
-  meio (c14_r7) é roxo chapado e parado; toda peça traz terra marrom em volta, que
-  não combina com o `TilesetInteriorFloor` das salas; e o lago da Sala 2 tem cantos
-  em degrau, que pedem canto interno. As células c21 a c23 (linhas 6 a 9) parecem ser
-  cantos internos, o que falta confirmar. A escolha sai da prancha da Tarefa 45.
+- O meio do lago é roxo liso e parado. A ondulação roxa animada (a do menu) é candidata,
+  mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.

@@ -24,27 +24,21 @@ namespace Game.EditorTools
             { "TL", "WallTL" }, { "TR", "WallTR" }, { "BL", "WallBL" }, { "BR", "WallBR" },
         };
 
-        // Água roxa do Sanzu (a do menu): vizinhos de água em cima, à direita, embaixo e à esquerda -> célula da folha.
-        static readonly Dictionary<int, string> WaterPieces = new Dictionary<int, string>
-        {
-            { Mask(0, 0, 0, 0), "c16_r9" }, { Mask(1, 0, 0, 0), "c16_r8" }, { Mask(0, 0, 1, 0), "c16_r6" }, { Mask(1, 0, 1, 0), "c16_r7" },
-            { Mask(0, 1, 0, 0), "c13_r9" }, { Mask(0, 0, 0, 1), "c15_r9" }, { Mask(0, 1, 0, 1), "c14_r9" },
-            { Mask(0, 1, 1, 0), "c17_r6" }, { Mask(0, 0, 1, 1), "c20_r6" }, { Mask(0, 1, 1, 1), "c18_r6" },
-            { Mask(1, 1, 0, 0), "c17_r9" }, { Mask(1, 0, 0, 1), "c20_r9" }, { Mask(1, 1, 0, 1), "c18_r9" },
-            { Mask(1, 1, 1, 0), "c17_r7" }, { Mask(1, 0, 1, 1), "c20_r7" }, { Mask(1, 1, 1, 1), "c14_r7" },
-        };
-
         static readonly Dictionary<TileKind, string> PropPrefabs = new Dictionary<TileKind, string>
         {
             { TileKind.Pillar, "Pillar" }, { TileKind.Statue, "Statue" },
             { TileKind.SpiritFlame, "SpiritFlame" }, { TileKind.Lantern, "Lantern" },
         };
 
-        static int Mask(int north, int east, int south, int west) => north << 3 | east << 2 | south << 1 | west;
-
         [MenuItem("Enma/Montar salas")]
         public static void BuildAll()
         {
+            // Em Play, gravar prefab e cena registraria o estado do jogo rodando, e não o do texto.
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Enma: saia do Play Mode antes de montar as salas.");
+                return;
+            }
             foreach (var textPath in Directory.GetFiles(RoomsFolder, "*.txt"))
                 Build(textPath.Replace('\\', '/'));
             AssetDatabase.SaveAssets();
@@ -98,7 +92,7 @@ namespace Game.EditorTools
                         if (kind == TileKind.Wall)
                             walls.SetTile(cell, WallTile(layout, column, row));
                         else if (kind == TileKind.Water)
-                            water.SetTile(cell, WaterTile(layout, column, row));
+                            water.SetTile(cell, WaterTile(name, layout, column, row));
                         else
                             floor.SetTile(cell, floorTile);
                     }
@@ -152,11 +146,20 @@ namespace Game.EditorTools
             return piece != null ? Load<TileBase>(Tiles + WallPieces[piece] + ".asset") : SolidWall();
         }
 
-        static TileBase WaterTile(RoomLayout layout, int column, int row)
+        // A peça vem do WaterAutotile (design, seção 7). Formato sem peça na folha fica sem água e é acusado no
+        // console com a célula, como o inimigo fora do chão: uma peça qualquer ali voltaria a parecer terra solta.
+        static TileBase WaterTile(string room, RoomLayout layout, int column, int row)
         {
-            int Is(int c, int r) => c >= 0 && r >= 0 && c < RoomLayout.Width && r < RoomLayout.Height && layout[c, r] == TileKind.Water ? 1 : 0;
-            int mask = Mask(Is(column, row - 1), Is(column + 1, row), Is(column, row + 1), Is(column - 1, row));
-            return Load<TileBase>(Tiles + "Water/TilesetWater_" + WaterPieces[mask] + ".asset");
+            bool IsWater(int c, int r) => c >= 0 && r >= 0 && c < RoomLayout.Width && r < RoomLayout.Height && layout[c, r] == TileKind.Water;
+            try
+            {
+                return Load<TileBase>(Tiles + "Water/TilesetWater_" + WaterAutotile.Piece(IsWater, column, row) + ".asset");
+            }
+            catch (System.FormatException error)
+            {
+                Debug.LogError($"Enma: em {room}, {error.Message}");
+                return null;
+            }
         }
 
         // Parede sem chão em volta: escura e só com colisão. Vazia, ela mostraria o azul do fundo da câmera.

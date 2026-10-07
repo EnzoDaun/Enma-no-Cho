@@ -520,14 +520,14 @@ Casos:
 
 ### Tarefa 45: Água que parece água
 
-**Arquivos:** criar `Scripts/Core/WaterAutotile.cs` (testar em `Tests/EditMode/WaterAutotileTests.cs`); modificar `Scripts/Editor/RoomBuilder.cs` (sai o `WaterPieces`, e o construtor pede a peça ao `WaterAutotile`), `Prefabs/Rooms/Room2.txt` e `Arena.txt` se a prancha pedir outro formato, os prefabs remontados e a seção 7 do design (a água escolhida)
+**Arquivos:** criar `Scripts/Core/WaterAutotile.cs` (testar em `Tests/EditMode/WaterAutotileTests.cs`); modificar `Scripts/Editor/RoomBuilder.cs` (sai o `WaterPieces`, e o construtor pede a peça ao `WaterAutotile`), `Prefabs/Rooms/Room2.txt` (lago retangular; o `Arena.txt` não mudou), o prefab da Sala 2 remontado e as seções 7 (a água escolhida) e 12 do design
 
-- [ ] Antes de mudar: captura da Sala 2 e da arena no Unity, em 16:9, e a lista de qual
+- [x] Antes de mudar: captura da Sala 2 e da arena no Unity, em 16:9, e a lista de qual
       célula da `TilesetWater` cada tile de água usa hoje. A medição vai no relatório e
       confirma ou derruba as causas da seção 12 do design
-- [ ] Conferir se as células c21 a c23 (linhas 6 a 9) do bloco roxo são cantos internos,
+- [x] Conferir se as células c21 a c23 (linhas 6 a 9) do bloco roxo são cantos internos,
       montando-as ao lado do lago 3×3 numa cena de teste que não é salva
-- [ ] Prancha com os candidatos em `Temp/water_preview.png`, para o Enzo escolher antes de
+- [x] Prancha com os candidatos em `Temp/water_preview.png`, para o Enzo escolher antes de
       mudar o construtor: (a) lago retangular com as peças do lago 3×3 simples (cantos
       c13_r6, c15_r6, c13_r8, c15_r8; lados c14_r6, c14_r8, c13_r7, c15_r7; meio c14_r7),
       repetindo lados e meio; (b) o formato atual da Sala 2 com os cantos internos, se o
@@ -535,13 +535,15 @@ Casos:
       sem curva, e (d) o anel com os cantos internos; (e) o meio com a ondulação animada
       da Tarefa 37; e, para a terra marrom que vem em toda peça, uma margem de terra em
       volta da água ou outro bloco da folha
-- [ ] `WaterAutotile` (TDD), no desenho escolhido. Casos: o meio de um lago usa a peça do
-      meio; cada lado e cada canto de um lago retangular usam a peça própria; um canal de
-      1 tile, na vertical e na horizontal, usa as cápsulas; um formato sem peça na folha é
-      recusado com a célula na mensagem, em vez de cair numa peça qualquer
-- [ ] O `RoomBuilder` monta a água pelo `WaterAutotile` e acusa no console a célula de um
+- [x] `WaterAutotile` (TDD), no desenho escolhido, pela vizinhança de 8. Casos: o meio de
+      um lago usa a peça do meio; cada lado e cada canto de um lago retangular usam a peça
+      própria; a curva de um canal (a diagonal entre os dois lados seca) usa o canto sem
+      arco; um canal de 1 tile, na vertical e na horizontal, e as pontas usam as cápsulas;
+      água isolada, canto côncavo e formato sem peça na folha são recusados com a célula na
+      mensagem, em vez de cair numa peça qualquer
+- [x] O `RoomBuilder` monta a água pelo `WaterAutotile` e acusa no console a célula de um
       formato recusado, como já faz com inimigo em cima de parede
-- [ ] Salas remontadas com **Enma/Montar salas**, console sem erro e suíte inteira passando
+- [x] Salas remontadas com **Enma/Montar salas**, console sem erro e suíte inteira passando
 - [ ] **Conferência (Enzo):** a água da Sala 2 e o rio da arena se leem como água, sem
       quadrados de terra soltos nem arcos repetidos na margem
 
