@@ -10,6 +10,8 @@ namespace Game.Runtime
         public float moveSpeed = 2.5f;
         public float detectRange = 6f;
         public float attackRange = 1f;
+        // De quanto em quanto tempo o caminho pela grade é refeito quando o ninja some da vista (design, seção 5).
+        public float repathInterval = 0.25f;
 
         [Header("Golpe")]
         public int damage = 1;

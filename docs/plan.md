@@ -589,10 +589,10 @@ Casos:
 
 **Arquivos:** criar `Scripts/Core/GridPath.cs` (testar em `Tests/EditMode/GridPathTests.cs`); modificar `Scripts/Core/RoomLayout.cs` (que tipos de tile bloqueiam, junto da legenda; teste em `RoomLayoutTests.cs`), `Scripts/Runtime/RoomController.cs` (lê o texto da sala ao começar), `Scripts/Editor/RoomBuilder.cs` (liga o texto ao prefab da sala), `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/EnemyStats.cs` e os prefabs das salas remontados
 
-- [ ] Antes de mudar: reproduzir o monge parado no pilar da Sala 1 e no lago da Sala 2, com captura no relatório
-- [ ] `GridPath` (TDD), A* na grade da sala. Casos: caminho reto sem obstáculo; contorna um pilar; contorna o lago da Sala 2; não corta quina na diagonal (diagonal só com os dois lados livres); destino cercado devolve caminho vazio, sem exceção; começo igual ao destino devolve só a célula; começo ou destino numa célula bloqueada (os pés na beira de um pilar) usam a célula livre mais perto
-- [ ] O `RoomLayout` diz se um tipo de tile bloqueia; o relatório confere essa lista contra os colliders de cada sala montada
-- [ ] O monge vai reto com o ninja à vista e, sem vista, segue o caminho, recalculado no intervalo da seção 5 do design
+- [x] Antes de mudar: reproduzir o monge parado no pilar da Sala 1 e no lago da Sala 2, com captura no relatório
+- [x] `GridPath` (TDD), A* na grade da sala. Casos: caminho reto sem obstáculo; contorna um pilar; contorna o lago da Sala 2; não corta quina na diagonal (diagonal só com os dois lados livres); destino cercado devolve caminho vazio, sem exceção; começo igual ao destino devolve só a célula; começo ou destino numa célula bloqueada (os pés na beira de um pilar) usam a célula livre mais perto
+- [x] O `RoomLayout` diz se um tipo de tile bloqueia; o relatório confere essa lista contra os colliders de cada sala montada (2026-10-07: as 4 salas montadas batem 220 de 220 células; só o chão deixa passar, porque todo adereço tem colisor sólido na layer Wall)
+- [x] O monge vai reto com o ninja à vista e, sem vista, segue o caminho, recalculado no intervalo da seção 5 do design
 - [ ] **Conferência (Enzo):** escondido atrás de um pilar da Sala 1 ou do outro lado do lago da Sala 2, os monges dão a volta e chegam; nenhum fica parado empurrando o obstáculo
 
 ### Tarefa 49: Avisos de fogo e fumaça

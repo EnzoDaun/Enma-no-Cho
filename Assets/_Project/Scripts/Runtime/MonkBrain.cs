@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 
@@ -30,6 +31,15 @@ namespace Game.Runtime
         Health health;
         // Opcional: sem ele o monge luta igual, só sem flash, fumaça e som.
         HitFeedback feedback;
+        // Os pés: largura do círculo que testa a vista e ponto de onde ele sai.
+        BoxCollider2D feet;
+        RoomController room;
+        List<Vector2> path = new List<Vector2>();
+        int pathIndex;
+        float repathAt;
+        Vector2 chaseDirection;
+        ContactFilter2D wallFilter;
+        readonly RaycastHit2D[] sightHits = new RaycastHit2D[1];
         Vector2 knockback;
         float knockbackEndsAt = float.NegativeInfinity;
         float vanishAt = float.PositiveInfinity;
@@ -54,6 +64,13 @@ namespace Game.Runtime
             }
 
             target = player.transform;
+            room = GetComponentInParent<RoomController>(true);
+            wallFilter = ContactFilter2D.noFilter;
+            wallFilter.SetLayerMask(LayerMask.GetMask("Wall"));
+            wallFilter.useTriggers = false;
+            foreach (var box in GetComponents<BoxCollider2D>())
+                if (!box.isTrigger)
+                    feet = box;
             feedback = FindAnyObjectByType<HitFeedback>();
             // Sem invulnerabilidade: cada golpe do combo do ninja conta.
             health = new Health(stats.maxHealth, 0f);
@@ -85,6 +102,7 @@ namespace Game.Runtime
                     break;
 
                 case State.Chase:
+                    chaseDirection = ChaseDirection(now);
                     if (toTarget.magnitude <= stats.attackRange)
                     {
                         // A direção trava aqui: o aviso mostra onde o golpe vai cair.
@@ -127,9 +145,7 @@ namespace Game.Runtime
             if (Time.time < knockbackEndsAt)
                 rb.linearVelocity = knockback;
             else
-                rb.linearVelocity = state == State.Chase
-                    ? ((Vector2)(target.position - transform.position)).normalized * stats.moveSpeed
-                    : Vector2.zero;
+                rb.linearVelocity = state == State.Chase ? chaseDirection * stats.moveSpeed : Vector2.zero;
         }
 
         public void TakeDamage(int amount, Vector2 direction, float knockbackScale = 1f)
@@ -176,6 +192,42 @@ namespace Game.Runtime
                 return;
             for (int i = 0; i < stats.coins; i++)
                 Instantiate(coinPrefab, (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * coinSpread, Quaternion.identity, transform.parent);
+        }
+
+        // Com o ninja à vista, reto até ele; sem vista, pelo caminho da grade da sala (design, seção 6). Indo
+        // sempre reto, o monge parava empurrando o pilar da Sala 1 e a beira do lago da Sala 2.
+        Vector2 ChaseDirection(float now)
+        {
+            Vector2 toTarget = target.position - transform.position;
+            if (room == null || CanSee(toTarget))
+            {
+                path.Clear();
+                return toTarget.normalized;
+            }
+            if (now >= repathAt)
+            {
+                path = room.Path(transform.position, target.position);
+                // O primeiro ponto é a célula onde o monge já está.
+                pathIndex = path.Count > 1 ? 1 : 0;
+                repathAt = now + stats.repathInterval;
+            }
+            while (pathIndex < path.Count - 1 && Vector2.Distance(transform.position, path[pathIndex]) < 0.1f)
+                pathIndex++;
+            // Sem caminho (ninja cercado), espera em vez de empurrar a parede.
+            if (path.Count == 0)
+                return Vector2.zero;
+            return (path[pathIndex] - (Vector2)transform.position).normalized;
+        }
+
+        // Um círculo da largura dos pés, lançado até o ninja, que não bate em nada da sala (design, seção 5):
+        // uma linha fina passaria rente ao pilar onde o corpo do monge não passa.
+        bool CanSee(Vector2 toTarget)
+        {
+            if (feet == null)
+                return true;
+            Vector2 origin = (Vector2)transform.position + feet.offset;
+            float radius = feet.size.x / 2f;
+            return Physics2D.CircleCast(origin, radius, toTarget.normalized, wallFilter, sightHits, toTarget.magnitude) == 0;
         }
 
         void Enter(State next, float duration)

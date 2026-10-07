@@ -45,6 +45,11 @@ namespace Game.Core
             { '2', TileKind.SaiChest },
         };
 
+        // Se o tipo bloqueia o caminho dos inimigos (design, seção 8). Só o chão deixa passar: a água e as
+        // paredes têm colisor no tilemap, as portas ficam fechadas enquanto há inimigo, e todo adereço tem
+        // colisor sólido na layer Wall (conferido nos prefabs em 2026-10-07).
+        public static bool Blocks(TileKind kind) => kind != TileKind.Floor;
+
         readonly TileKind[,] tiles;
 
         public Door? Entrance { get; private set; }

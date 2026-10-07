@@ -2730,6 +2730,7 @@ MonoBehaviour:
   exitTrigger: {fileID: 5764033533268026646}
   entryPoint: {fileID: 2214243303442286659}
   music: {fileID: 0}
+  layoutText: {fileID: 4900000, guid: f782dbc9818db5e4f855f88a486ab2fd, type: 3}
 --- !u!61 &5764033533268026646
 BoxCollider2D:
   m_ObjectHideFlags: 0

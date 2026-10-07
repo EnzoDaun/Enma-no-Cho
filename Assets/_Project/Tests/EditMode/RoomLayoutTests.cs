@@ -112,5 +112,13 @@ namespace Game.Tests.EditMode
             corner[0][0] = 'E';
             Assert.Throws<FormatException>(() => RoomLayout.Parse(Text(corner)), "porta no canto não tem lado e deveria ser recusada");
         }
+
+        // Só o chão deixa passar: parede, água, portas e todo adereço (com colisor na layer Wall) bloqueiam.
+        [Test]
+        public void OnlyFloor_LetsEnemiesThrough()
+        {
+            foreach (TileKind kind in Enum.GetValues(typeof(TileKind)))
+                Assert.AreEqual(kind != TileKind.Floor, RoomLayout.Blocks(kind), $"{kind} deveria {(kind == TileKind.Floor ? "deixar passar" : "bloquear")}");
+        }
     }
 }

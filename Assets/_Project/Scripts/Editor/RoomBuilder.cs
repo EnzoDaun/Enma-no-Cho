@@ -106,6 +106,8 @@ namespace Game.EditorTools
                 DoorAt(root.transform, "BackDoor", layout.Entrance);
                 so.FindProperty("exitTrigger").objectReferenceValue = ExitTrigger(root, layout.Exit);
                 so.FindProperty("entryPoint").objectReferenceValue = EntryPoint(root.transform, layout.Entrance);
+                // O caminho dos inimigos lê o mesmo texto que montou a sala.
+                so.FindProperty("layoutText").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(textPath);
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 CheckStandingOnFloor(name, root.transform, layout);

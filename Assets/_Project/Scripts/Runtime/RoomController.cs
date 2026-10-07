@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 
@@ -12,18 +13,24 @@ namespace Game.Runtime
         [SerializeField] Collider2D exitTrigger;
         [SerializeField] Transform entryPoint;
         [SerializeField] AudioClip music;
+        // O texto que montou a sala: dele sai a grade do caminho dos inimigos (design, seção 8). Uma grade
+        // gravada pronta no prefab seria uma cópia do texto, e ficaria velha na primeira sala remontada.
+        [SerializeField] TextAsset layoutText;
 
         public event Action Exited;
         public Transform EntryPoint => entryPoint;
         // Cada sala diz a própria música (design, seção 7); o GameFlow toca ao entrar.
         public AudioClip Music => music;
 
+        RoomLayout layout;
         RoomState state;
         // O ninja tem dois colliders (pés e corpo): sem a trava, a saída dispararia duas vezes e pularia uma sala.
         bool exited;
 
         void Awake()
         {
+            if (layoutText != null)
+                layout = RoomLayout.Parse(layoutText.text);
             var monks = GetComponentsInChildren<MonkBrain>(true);
             state = new RoomState(monks.Length);
             state.Cleared += Open;
@@ -47,6 +54,27 @@ namespace Game.Runtime
                 door.SetActive(false);
             if (exitTrigger != null)
                 exitTrigger.enabled = true;
+        }
+
+        // Os pontos do caminho, do monge ao ninja, em coordenadas do mundo; vazio sem texto ou sem caminho.
+        public List<Vector2> Path(Vector2 from, Vector2 to)
+        {
+            var points = new List<Vector2>();
+            if (layout == null)
+                return points;
+            var cells = GridPath.Find((c, r) => RoomLayout.Blocks(layout[c, r]), RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
+            foreach (var cell in cells)
+                points.Add(transform.TransformPoint(new Vector3(cell.Column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - cell.Row, 0f)));
+            return points;
+        }
+
+        // A mesma conta do RoomBuilder: coluna e linha do texto, com a sala centrada na origem e o Grid meio tile abaixo.
+        GridCell CellOf(Vector2 world)
+        {
+            Vector2 local = transform.InverseTransformPoint(world);
+            int column = Mathf.Clamp(Mathf.FloorToInt(local.x) + RoomLayout.Width / 2, 0, RoomLayout.Width - 1);
+            int row = Mathf.Clamp(RoomLayout.Height / 2 - Mathf.RoundToInt(local.y), 0, RoomLayout.Height - 1);
+            return new GridCell(column, row);
         }
 
         void OnTriggerEnter2D(Collider2D other)
