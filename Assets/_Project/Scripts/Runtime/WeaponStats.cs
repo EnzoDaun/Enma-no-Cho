@@ -30,6 +30,16 @@ namespace Game.Runtime
         // Fração da velocidade de andar enquanto o golpe dura: 0 para, 1 anda normal.
         public float moveWhileAttacking = 0.6f;
 
+        [Header("Giro (o 3º golpe da lança)")]
+        // Ligado, o último golpe do combo é um giro em volta toda, em vez do golpe 1,5 vez maior (design, seção 4).
+        public bool finisherSpin;
+        public float spinRadius = 1.5f;
+        public int spinDamage = 1;
+        // Vezes o empurrão normal: o giro joga quem chegou perto para a distância da estocada.
+        public float spinKnockback = 2f;
+        // O CircularSlash desenha ~0,94 de raio; este fator faz o desenho cobrir o alcance do giro.
+        public float spinEffectScale = 1.5f;
+
         [Header("Efeito e som")]
         public Sprite[] effectFrames;
         public Sprite[] finisherFrames;

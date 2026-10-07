@@ -171,15 +171,17 @@ namespace Game.Runtime
             {
                 int step = combo.Advance(now);
                 bool finisher = step == weapon.comboSteps;
-                float scale = finisher ? stats.finisherScale : 1f;
+                bool spin = finisher && weapon.finisherSpin;
+                // O giro não segue a regra do 1,5 vez maior: tem alcance e empurrão próprios (design, seção 5).
+                float scale = finisher && !spin ? stats.finisherScale : 1f;
                 attackDirection = SnapTo8(aimDirection);
-                var strike = new Strike
+                var strike = spin ? SpinStrike() : new Strike
                 {
                     Reach = weapon.slashRadius,
                     Angle = weapon.slashAngle,
                     StripWidth = weapon.strip ? weapon.stripWidth : 0f,
                     Damage = weapon.damage,
-                    // O golpe final empurra mais, como sai maior: é o que faz a estocada final da lança afastar.
+                    // O golpe final empurra mais, como sai maior.
                     Knockback = weapon.knockback * scale,
                     Frames = finisher && weapon.finisherFrames.Length > 0 ? weapon.finisherFrames : weapon.effectFrames,
                     EffectAngle = weapon.effectAngle,
@@ -188,7 +190,8 @@ namespace Game.Runtime
                 // Os cortes em arco alternam o lado a cada passo, para o combo ser legível (design, seção 4).
                 int hits = slash.Swing(attackDirection, strike, weapon.alternateSides && step % 2 == 0, scale);
                 attackEndsAt = now + weapon.attackCooldown;
-                if (weapon.stepForward > 0f)
+                // O giro é parado, sem o passo da estocada.
+                if (weapon.stepForward > 0f && !spin)
                 {
                     stepVelocity = attackDirection * (weapon.stepForward / stats.stepDuration);
                     stepEndsAt = now + stats.stepDuration;
@@ -231,13 +234,25 @@ namespace Game.Runtime
             }
         }
 
+        // Em volta toda, centrado no ninja; o desenho cresce para cobrir o alcance sem mudar a área.
+        Strike SpinStrike() => new Strike
+        {
+            Reach = weapon.spinRadius,
+            Angle = 360f,
+            Damage = weapon.spinDamage,
+            Knockback = weapon.spinKnockback,
+            Frames = weapon.finisherFrames,
+            EffectScale = weapon.spinEffectScale,
+        };
+
         // Troca a arma e devolve a que estava na mão, para ficar no chão (design, seção 4). O combo e a
         // recarga nascem de novo: com os da arma velha, a lança herdaria o 3º golpe da katana.
         public WeaponStats Equip(WeaponStats next)
         {
             var previous = weapon;
             weapon = next;
-            combo = new ComboCounter(weapon.comboSteps, stats.comboWindow);
+            // A recarga entra no contador: a janela do combo conta de quando o próximo golpe já pode sair.
+            combo = new ComboCounter(weapon.comboSteps, stats.comboWindow, weapon.attackCooldown);
             attackCooldown = new Cooldown(weapon.attackCooldown);
             return previous;
         }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WeaponStats
   displayName: "Lan\xE7a"
   damage: 2
-  comboSteps: 2
+  comboSteps: 3
   attackCooldown: 0.5
   slashRadius: 2
   slashAngle: 50
@@ -23,16 +23,21 @@ MonoBehaviour:
   knockback: 1.6
   stepForward: 0.35
   moveWhileAttacking: 0
+  finisherSpin: 1
+  spinRadius: 1.5
+  spinDamage: 1
+  spinKnockback: 2
+  spinEffectScale: 1.5
   effectFrames:
   - {fileID: 1509163340474212072, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
   - {fileID: 3420901247331605307, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
   - {fileID: -8550949073526619542, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
   - {fileID: -3530373137291384134, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
   finisherFrames:
-  - {fileID: 1509163340474212072, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
-  - {fileID: 3420901247331605307, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
-  - {fileID: -8550949073526619542, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
-  - {fileID: -3530373137291384134, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: 4827978971673497447, guid: 52f75562690ae3d4986a26bcc663e63a, type: 3}
+  - {fileID: -8761229434671265042, guid: 52f75562690ae3d4986a26bcc663e63a, type: 3}
+  - {fileID: -5474394675328212953, guid: 52f75562690ae3d4986a26bcc663e63a, type: 3}
+  - {fileID: 2248574191351514589, guid: 52f75562690ae3d4986a26bcc663e63a, type: 3}
   effectAngle: -45
   effectForward: 1.2
   alternateSides: 0

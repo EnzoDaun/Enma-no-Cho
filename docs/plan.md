@@ -630,10 +630,10 @@ Casos:
 
 **Arquivos:** modificar `Scripts/Core/ComboCounter.cs` (testar em `Tests/EditMode/ComboCounterTests.cs`), `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/WeaponStats.cs` e `Settings/Weapons/Lance.asset`, e o `SlashArc.cs` se o giro pedir; copiar do conjunto de arte `FX/Attack/CircularSlash`
 
-- [ ] Antes de mudar: provar o defeito em Play. Com a lança, clicar no ritmo da recarga e anotar no relatório em que golpe do combo cada clique caiu. Pela leitura do código, todos caem no 1º: o `ComboCounter` zera quando passam 0,5 s do golpe anterior, e a recarga da lança também é 0,5 s
-- [ ] `ComboCounter` (TDD): a janela conta a partir de quando o próximo golpe fica pronto, e a regra fica no Core, e não na conta de quem cria o contador (seção 5 do design). Casos: com recarga igual à janela (a lança, 0,5 e 0,5), o golpe dado assim que a recarga acaba continua o combo, e é este o caso que falha hoje; passada a recarga mais a janela, o combo volta ao 1º; os casos de hoje continuam passando
-- [ ] A lança tem 3 golpes: estocada, estocada e giro (seção 4 do design), com os números da seção 5 no asset dela, sem número de arma no código. O giro acerta em volta toda e não segue a regra do 1,5 vez maior; a katana e o sai não mudam
-- [ ] Captura do giro no meio, com a área desenhada por cima, no relatório
+- [x] Antes de mudar: provar o defeito em Play. Com a lança, clicar no ritmo da recarga e anotar no relatório em que golpe do combo cada clique caiu. Medido em 2026-10-07: os 6 cliques caíram no 1º golpe, com 0,51 a 0,52 s entre eles. Pela leitura do código: o `ComboCounter` zera quando passam 0,5 s do golpe anterior, e a recarga da lança também é 0,5 s
+- [x] `ComboCounter` (TDD): a janela conta a partir de quando o próximo golpe fica pronto, e a regra fica no Core, e não na conta de quem cria o contador (seção 5 do design). Casos: com recarga igual à janela (a lança, 0,5 e 0,5), o golpe dado assim que a recarga acaba continua o combo, e é este o caso que falha hoje; passada a recarga mais a janela, o combo volta ao 1º; os casos de hoje continuam passando
+- [x] A lança tem 3 golpes: estocada, estocada e giro (seção 4 do design), com os números da seção 5 no asset dela, sem número de arma no código. O giro acerta em volta toda e não segue a regra do 1,5 vez maior; a katana e o sai não mudam
+- [x] Captura do giro no meio, com a área desenhada por cima, no relatório
 - [ ] **Conferência (Enzo):** com a lança, o combo inteiro sai clicando no ritmo, e o giro afasta quem chegou perto
 
 ---

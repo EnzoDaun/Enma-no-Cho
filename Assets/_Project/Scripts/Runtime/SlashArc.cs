@@ -23,6 +23,9 @@ namespace Game.Runtime
         public Sprite[] Frames;
         public float EffectAngle;
         public float EffectForward;
+        // Só o desenho, sem mudar a área: o giro da lança alcança 1,5 e o CircularSlash desenha ~0,94 de raio.
+        // Zero vale 1.
+        public float EffectScale;
     }
 
     // Arco de corte: gira para a mira e acerta tudo dentro do setor (raio + ângulo) ou, na estocada, da faixa.
@@ -115,7 +118,8 @@ namespace Game.Runtime
         {
             // Espelhar alterna o lado do corte a cada passo do combo.
             effect.flipY = mirrored;
-            effect.transform.localScale = new Vector3(scale, scale, 1f);
+            float drawn = scale * (strike.EffectScale > 0f ? strike.EffectScale : 1f);
+            effect.transform.localScale = new Vector3(drawn, drawn, 1f);
             effect.transform.localPosition = new Vector3(strike.EffectForward * scale, 0f, 0f);
             effect.transform.localRotation = Quaternion.Euler(0f, 0f, strike.EffectAngle);
             effect.enabled = true;

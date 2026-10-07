@@ -23,6 +23,11 @@ MonoBehaviour:
   knockback: 1
   stepForward: 0
   moveWhileAttacking: 0.6
+  finisherSpin: 0
+  spinRadius: 1.5
+  spinDamage: 1
+  spinKnockback: 2
+  spinEffectScale: 1.5
   effectFrames:
   - {fileID: -3524260867818888614, guid: 85d964e85a804024592890231bb136b7, type: 3}
   - {fileID: -752654896264024628, guid: 85d964e85a804024592890231bb136b7, type: 3}
