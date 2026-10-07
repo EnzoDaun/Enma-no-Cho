@@ -235,7 +235,7 @@ Casos:
 
 **Arquivos:** `ProjectSettings/ProjectSettings.asset` (nome do produto); build em `Builds/`
 
-- [ ] Nome do produto "Enma no Chō" (seção 1 do design)
+- [x] Nome do produto "Enma no Chō" (seção 1 do design)
 - [ ] Build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui, com o arquivo sem acento (`Builds/EnmaNoCho/EnmaNoCho.exe`); o "Chō" fica no nome do produto, que aparece na janela. No Lote 12 o build sai duas vezes: o de segurança, antes de tudo, e o final, no fim; os dois abrem e chegam ao menu sem erro
 - [ ] **Conferência (Enzo):** a rubrica, linha por linha, contra a seção 2 do design, jogando o build e não o editor
 
