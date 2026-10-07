@@ -33,6 +33,9 @@ namespace Game.Runtime
         [SerializeField] float compareHeight = 1.5f;
         [SerializeField] Color better = new Color(0.45f, 0.9f, 0.4f);
         [SerializeField] Color worse = new Color(1f, 0.4f, 0.35f);
+        // O que a comparação nunca cobre: corações, onigiris, moedas e o quadro da arma.
+        [SerializeField] RectTransform[] keepClear;
+        [SerializeField] float compareMargin = 4f;
         [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
@@ -62,6 +65,7 @@ namespace Game.Runtime
         Camera cam;
         RectTransform rect;
         readonly StringBuilder compare = new StringBuilder();
+        readonly Vector3[] corners = new Vector3[4];
 
         void Awake()
         {
@@ -117,6 +121,10 @@ namespace Game.Runtime
                 // Um pixel do desenho por pixel do Canvas, como os corações: o SetNativeSize usa a referência
                 // de 100 px por unidade do Canvas e deixava a arma 6,25 vezes maior.
                 weaponIcon.rectTransform.sizeDelta = shownWeapon.groundSprite.rect.size;
+                // O quadro acompanha a arma: a lança tem 23 px e vazava do quadro fixo. O ícone fica a 2 px da
+                // moldura de dentro do nine_path_panel (borda de 6 em cima e à esquerda, 5 embaixo e à direita).
+                weaponIcon.rectTransform.anchoredPosition = new Vector2(8f, -8f);
+                weaponFrame.sizeDelta = shownWeapon.groundSprite.rect.size + new Vector2(15f, 15f);
             }
 
             var pickup = Interactable.FocusedNow as WeaponPickup;
@@ -130,29 +138,62 @@ namespace Game.Runtime
                 comparedOther = pickup.Weapon;
                 compareText.text = Comparison(comparedHeld, comparedOther);
             }
-            // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra.
             Vector2 screen = cam.WorldToScreenPoint(pickup.transform.position + Vector3.up * compareHeight);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screen, null, out var local);
+            local.x = KeepClearOfHud(local, compareText.preferredWidth, compareText.preferredHeight);
+            // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra.
             ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y));
         }
 
-        // "Lança" e, embaixo, "Dano +1 Alc +3 Vel -2 Área -2" em verde ou vermelho; sem diferença, "igual".
+        // O texto nasce centrado em cima da arma; se encostar no HUD (na sala do baú, "Dano +1" caía embaixo do
+        // quadro da arma), anda para a direita até passar dele. Para a direita, e não para baixo, para continuar
+        // em cima da arma e não cobrir o ninja, que está parado logo embaixo dela.
+        float KeepClearOfHud(Vector2 bottomCenter, float width, float height)
+        {
+            var text = new Rect(bottomCenter.x - width / 2f, bottomCenter.y, width, height);
+            foreach (var part in keepClear)
+            {
+                if (part == null || !part.gameObject.activeInHierarchy)
+                    continue;
+                var r = LocalRect(part);
+                if (r.Overlaps(text))
+                    text.x = r.xMax + compareMargin;
+            }
+            return text.center.x;
+        }
+
+        Rect LocalRect(RectTransform part)
+        {
+            part.GetWorldCorners(corners);
+            Vector2 min = rect.InverseTransformPoint(corners[0]), max = rect.InverseTransformPoint(corners[2]);
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        // "Lança", embaixo o que melhora (verde) e na outra linha o que piora (vermelho); sem diferença, "igual".
+        // Numa linha só, as quatro notas passavam da largura da arma e iam para cima do HUD.
         string Comparison(WeaponStats held, WeaponStats other)
         {
             compare.Clear();
-            compare.Append(other.displayName).Append('\n');
+            compare.Append(other.displayName);
             var changes = WeaponRating.Difference(held.Scores, other.Scores);
             if (changes.Count == 0)
-                compare.Append("igual");
-            for (int i = 0; i < changes.Count; i++)
-            {
-                var c = changes[i];
-                if (i > 0)
-                    compare.Append(' ');
-                compare.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(c.Delta > 0 ? better : worse)).Append('>')
-                    .Append(ShortName(c.Stat)).Append(c.Delta > 0 ? " +" : " ").Append(c.Delta).Append("</color>");
-            }
+                compare.Append("\nigual");
+            AppendChanges(changes, true);
+            AppendChanges(changes, false);
             return compare.ToString();
+        }
+
+        void AppendChanges(List<StatChange> changes, bool gains)
+        {
+            bool first = true;
+            foreach (var c in changes)
+            {
+                if (c.Delta > 0 != gains)
+                    continue;
+                compare.Append(first ? "\n<color=#" : " <color=#").Append(ColorUtility.ToHtmlStringRGB(gains ? better : worse)).Append('>')
+                    .Append(ShortName(c.Stat)).Append(gains ? " +" : " ").Append(c.Delta).Append("</color>");
+                first = false;
+            }
         }
 
         static string ShortName(WeaponStat stat) =>

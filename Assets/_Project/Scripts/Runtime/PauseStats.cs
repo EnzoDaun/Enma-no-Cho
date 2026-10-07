@@ -35,6 +35,12 @@ namespace Game.Runtime
             var scores = new[] { s.Damage, s.Reach, s.Speed, s.Area };
             for (int i = 0; i < squares.Length; i++)
                 squares[i].color = i % 5 < scores[i / 5] ? filled : empty;
+
+            // Mede o painel depois de trocar o ícone e os textos: a lança é mais alta e o sai mais largo.
+            // Sem esta chamada, a medida dependeria de qual OnEnable o Unity roda primeiro.
+            var fit = GetComponent<PanelFit>();
+            if (fit != null)
+                fit.Fit();
         }
     }
 }

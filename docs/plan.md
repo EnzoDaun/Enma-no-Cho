@@ -580,7 +580,7 @@ Casos:
 - [x] Pausa: o ninja (vida, onigiris e moedas) e a arma (ícone, nome e as quatro notas em quadradinhos), sem cobrir os controles nem quebrar o painel da correção da Tarefa 25
 - [x] Arma no chão: com ela no foco do E, o nome e as notas que mudam, em verde ou vermelho; sem diferença, "igual" (seção 4 do design)
 - [x] Capturas da pausa e da comparação da lança no chão, em 1280×720 e 1920×1080, no relatório
-- [ ] Correção (verificação das capturas do Lote 10): no painel da pausa, as linhas ficam com o mesmo espaçamento, sem o buraco entre o nome da arma e o Dano, e os quadradinhos começam depois do rótulo mais largo, com folga ("Velocidade" encosta neles). A comparação no chão quebra em até duas linhas de notas, o que melhora numa e o que piora na outra, e nunca cobre o HUD: na sala do baú, "Dano +1" fica embaixo do quadro da arma
+- [x] Correção (verificação das capturas do Lote 10): no painel da pausa, as linhas ficam com o mesmo espaçamento, sem o buraco entre o nome da arma e o Dano, e os quadradinhos começam depois do rótulo mais largo, com folga ("Velocidade" encosta neles). A comparação no chão quebra em até duas linhas de notas, o que melhora numa e o que piora na outra, e nunca cobre o HUD: na sala do baú, "Dano +1" fica embaixo do quadro da arma. O ícone da arma foi para o canto de cima do painel, ao lado das linhas do ninja, porque a lança tem 23 px e quebraria o espaçamento numa linha própria; o quadro da arma no HUD acompanha o tamanho dela, pela mesma razão; e a comparação anda para a direita do HUD quando encosta nele
 - [ ] **Conferência (Enzo):** dá para decidir a troca de arma lendo a comparação no chão, sem abrir a pausa
 
 ### Tarefa 48: Inimigos contornam obstáculos
