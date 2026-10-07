@@ -331,9 +331,9 @@ Casos:
 
 **Arquivos:** criar `Scripts/Core/KiMeter.cs` (testar em `Tests/EditMode/KiMeterTests.cs`) e `Scripts/Runtime/Projectile.cs` (com `ObjectPool<T>`); modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs`, `Settings/GameInput.inputactions` (ação Power; a Interact entrou na Tarefa 25) e `Scripts/Runtime/Hud.cs`; sprites do shuriken e da bola de fogo
 
-- [ ] `KiMeter` (TDD). Casos: começa cheio; gastar tira 1 carga; sem carga não gasta e avisa; cada 3 acertos enchem 1 carga; nunca passa do máximo
-- [ ] `Projectile`: voa em linha reta, some ao bater em parede ou no alvo e volta ao pool; a camada que acerta é de quem atira (seção 8 do design)
-- [ ] Shuriken no botão direito, gastando Ki; cargas de Ki no HUD
+- [x] `KiMeter` (TDD). Casos: começa cheio; gastar tira 1 carga; sem carga não gasta e avisa; cada 3 acertos enchem 1 carga; nunca passa do máximo
+- [x] `Projectile`: voa em linha reta, some ao bater em parede ou no alvo e volta ao pool; a camada que acerta é de quem atira (seção 8 do design)
+- [x] Shuriken no botão direito, gastando Ki; cargas de Ki no HUD
 - [x] A pausa é reorganizada para caber a linha do Poder: com ela, o painel de controles chega a 137 px e não cabe entre o título e os botões (relatório do Lote 10)
 - [ ] **Conferência (Enzo):** o shuriken é útil sem substituir a espada; os projéteis não se acumulam no Hierarchy
 
