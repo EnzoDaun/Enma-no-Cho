@@ -570,13 +570,13 @@ Casos:
 
 ### Tarefa 47: Stats na tela
 
-**Arquivos:** criar `Scripts/Core/WeaponRating.cs` (testar em `Tests/EditMode/WeaponRatingTests.cs`) e o painel da comparação; modificar `Scripts/Runtime/WeaponPickup.cs`, `Scripts/Runtime/Hud.cs`, `Scripts/Runtime/PauseMenu.cs`, `Scenes/Game.unity` e os prefabs de UI que mudarem
+**Arquivos:** criar `Scripts/Core/WeaponRating.cs` (testar em `Tests/EditMode/WeaponRatingTests.cs`) e `Scripts/Runtime/PauseStats.cs` (o painel do ninja e da arma na pausa); modificar `Scripts/Runtime/WeaponStats.cs` (as notas saem dos números), `Scripts/Runtime/WeaponPickup.cs`, `Scripts/Runtime/Interactable.cs` (o objeto do E neste quadro), `Scripts/Runtime/Hud.cs` (o quadro da arma e a comparação da arma no chão) e `Scenes/Game.unity`. O `PauseMenu` não mudou: o painel novo se atualiza sozinho ao abrir
 
-- [ ] `WeaponRating` (TDD), sem Unity: recebe dano, alcance, recarga, se a área é faixa e o arco, e devolve as quatro notas pelas faixas da seção 5 do design. Casos: as pontas de cada faixa dão 1 e 5; fora delas, 1 ou 5; o ,5 arredonda para cima (o `Math.Round` padrão do C# arredonda para o par, e 2,5 viraria 2); a faixa da lança vale 1 de Área; as três armas dão katana 1/2/3/3, lança 2/5/1/1 e sai 1/1/5/4 (Dano/Alcance/Velocidade/Área); a diferença entre duas armas devolve só as notas que mudam, com o sinal
-- [ ] HUD: a arma equipada num quadro ao lado dos corações, que troca junto com a arma (seção 4 do design); o nível no ferreiro entra com a Tarefa 26
-- [ ] Pausa: o ninja (vida, onigiris e moedas) e a arma (ícone, nome e as quatro notas em quadradinhos), sem cobrir os controles nem quebrar o painel da correção da Tarefa 25
-- [ ] Arma no chão: com ela no foco do E, o nome e as notas que mudam, em verde ou vermelho; sem diferença, "igual" (seção 4 do design)
-- [ ] Capturas da pausa e da comparação da lança no chão, em 1280×720 e 1920×1080, no relatório
+- [x] `WeaponRating` (TDD), sem Unity: recebe dano, alcance, recarga, se a área é faixa e o arco, e devolve as quatro notas pelas faixas da seção 5 do design. Casos: as pontas de cada faixa dão 1 e 5; fora delas, 1 ou 5; o ,5 arredonda para cima (o `Math.Round` padrão do C# arredonda para o par, e 2,5 viraria 2); a faixa da lança vale 1 de Área; as três armas dão katana 1/2/3/3, lança 2/5/1/1 e sai 1/1/5/4 (Dano/Alcance/Velocidade/Área); a diferença entre duas armas devolve só as notas que mudam, com o sinal
+- [x] HUD: a arma equipada num quadro ao lado dos corações, que troca junto com a arma (seção 4 do design); o nível no ferreiro entra com a Tarefa 26
+- [x] Pausa: o ninja (vida, onigiris e moedas) e a arma (ícone, nome e as quatro notas em quadradinhos), sem cobrir os controles nem quebrar o painel da correção da Tarefa 25
+- [x] Arma no chão: com ela no foco do E, o nome e as notas que mudam, em verde ou vermelho; sem diferença, "igual" (seção 4 do design)
+- [x] Capturas da pausa e da comparação da lança no chão, em 1280×720 e 1920×1080, no relatório
 - [ ] **Conferência (Enzo):** dá para decidir a troca de arma lendo a comparação no chão, sem abrir a pausa
 
 ### Tarefa 48: Inimigos contornam obstáculos

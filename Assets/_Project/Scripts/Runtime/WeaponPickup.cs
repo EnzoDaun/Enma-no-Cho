@@ -9,6 +9,9 @@ namespace Game.Runtime
 
         WeaponStats weapon;
 
+        // O HUD compara esta arma com a da mão quando ela é o objeto do E (design, seção 4).
+        public WeaponStats Weapon => weapon;
+
         public override bool CanInteract => weapon != null;
 
         public void Show(WeaponStats shown)

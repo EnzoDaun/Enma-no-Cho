@@ -1,3 +1,4 @@
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime
@@ -45,5 +46,8 @@ namespace Game.Runtime
         public Sprite groundSprite;
         // A arma na mão enquanto o golpe dura, com a lâmina para baixo na folha.
         public Sprite inHandSprite;
+
+        // As quatro notas saem dos números acima, nunca gravadas à parte (design, seção 4).
+        public WeaponScores Scores => WeaponRating.Rate(damage, slashRadius, attackCooldown, strip, slashAngle);
     }
 }

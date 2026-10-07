@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Text;
+using Game.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,6 +23,16 @@ namespace Game.Runtime
         [SerializeField] Color spentOnigiri = new Color(1f, 1f, 1f, 0.25f);
         // Embaixo dos onigiris: o ícone da moeda fica na cena, e só o número muda.
         [SerializeField] Text coinCount;
+        [Header("Arma (design, seção 4)")]
+        // O quadro da arma fica logo depois do último coração, e anda junto quando a vida máxima cresce.
+        [SerializeField] RectTransform weaponFrame;
+        [SerializeField] Image weaponIcon;
+        [SerializeField] float weaponFrameGap = 2f;
+        // Em cima da arma no chão, quando ela é o objeto do E: o nome e só as notas que mudam.
+        [SerializeField] Text compareText;
+        [SerializeField] float compareHeight = 1.5f;
+        [SerializeField] Color better = new Color(0.45f, 0.9f, 0.4f);
+        [SerializeField] Color worse = new Color(1f, 0.4f, 0.35f);
         [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
@@ -45,10 +57,17 @@ namespace Game.Runtime
         bool barWasVisible;
         // O texto só é refeito quando o saldo muda: montar a string a cada quadro geraria lixo à toa.
         int shownCoins = -1;
+        WeaponStats shownWeapon;
+        WeaponStats comparedHeld, comparedOther;
+        Camera cam;
+        RectTransform rect;
+        readonly StringBuilder compare = new StringBuilder();
 
         void Awake()
         {
             barRestPosition = ((RectTransform)bossBar.transform).anchoredPosition;
+            cam = Camera.main;
+            rect = (RectTransform)transform;
         }
 
         void LateUpdate()
@@ -68,6 +87,8 @@ namespace Game.Runtime
             for (int i = 0; i < onigiris.Count; i++)
                 onigiris[i].color = i < player.Onigiris ? Color.white : spentOnigiri;
 
+            UpdateWeapon(max);
+
             if (player.Wallet.Coins != shownCoins)
             {
                 shownCoins = player.Wallet.Coins;
@@ -82,6 +103,60 @@ namespace Game.Runtime
                 UpdateBossBar();
             barWasVisible = bossVisible;
         }
+
+        void UpdateWeapon(int maxHearts)
+        {
+            if (weaponFrame == null)
+                return;
+            var heartSize = heartFull.rect.width + heartSpacing;
+            weaponFrame.anchoredPosition = new Vector2(heartRow.anchoredPosition.x + maxHearts * heartSize + weaponFrameGap, weaponFrame.anchoredPosition.y);
+            if (player.Weapon != shownWeapon)
+            {
+                shownWeapon = player.Weapon;
+                weaponIcon.sprite = shownWeapon.groundSprite;
+                // Um pixel do desenho por pixel do Canvas, como os corações: o SetNativeSize usa a referência
+                // de 100 px por unidade do Canvas e deixava a arma 6,25 vezes maior.
+                weaponIcon.rectTransform.sizeDelta = shownWeapon.groundSprite.rect.size;
+            }
+
+            var pickup = Interactable.FocusedNow as WeaponPickup;
+            bool comparing = pickup != null && pickup.Weapon != null;
+            compareText.gameObject.SetActive(comparing);
+            if (!comparing)
+                return;
+            if (pickup.Weapon != comparedOther || player.Weapon != comparedHeld)
+            {
+                comparedHeld = player.Weapon;
+                comparedOther = pickup.Weapon;
+                compareText.text = Comparison(comparedHeld, comparedOther);
+            }
+            // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra.
+            Vector2 screen = cam.WorldToScreenPoint(pickup.transform.position + Vector3.up * compareHeight);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screen, null, out var local);
+            ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y));
+        }
+
+        // "Lança" e, embaixo, "Dano +1 Alc +3 Vel -2 Área -2" em verde ou vermelho; sem diferença, "igual".
+        string Comparison(WeaponStats held, WeaponStats other)
+        {
+            compare.Clear();
+            compare.Append(other.displayName).Append('\n');
+            var changes = WeaponRating.Difference(held.Scores, other.Scores);
+            if (changes.Count == 0)
+                compare.Append("igual");
+            for (int i = 0; i < changes.Count; i++)
+            {
+                var c = changes[i];
+                if (i > 0)
+                    compare.Append(' ');
+                compare.Append("<color=#").Append(ColorUtility.ToHtmlStringRGB(c.Delta > 0 ? better : worse)).Append('>')
+                    .Append(ShortName(c.Stat)).Append(c.Delta > 0 ? " +" : " ").Append(c.Delta).Append("</color>");
+            }
+            return compare.ToString();
+        }
+
+        static string ShortName(WeaponStat stat) =>
+            stat == WeaponStat.Damage ? "Dano" : stat == WeaponStat.Reach ? "Alc" : stat == WeaponStat.Speed ? "Vel" : "Área";
 
         void UpdateBossBar()
         {

@@ -18,6 +18,9 @@ namespace Game.Runtime
         // e um ícone guardado de antes ficaria aceso sobre um baú que o E não abre.
         static int focusedFrame = -1;
 
+        // O que o E acionaria neste quadro; null quando o ninja não perguntou (comendo, morto, na passagem).
+        public static Interactable FocusedNow => focusedFrame == Time.frameCount ? Focused : null;
+
         public virtual bool CanInteract => true;
 
         public abstract void Interact(PlayerController player);
