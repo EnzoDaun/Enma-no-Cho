@@ -3753,6 +3753,7 @@ GameObject:
   - component: {fileID: 894971234}
   - component: {fileID: 894971233}
   - component: {fileID: 894971240}
+  - component: {fileID: 894971241}
   m_Layer: 6
   m_Name: Ninja
   m_TagString: Untagged
@@ -4131,6 +4132,19 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
+--- !u!210 &894971241
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 894971232}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &899323772
 GameObject:
   m_ObjectHideFlags: 0

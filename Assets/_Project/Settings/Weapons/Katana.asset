@@ -34,7 +34,7 @@ MonoBehaviour:
   - {fileID: 3568872421160381870, guid: 71016289f0b61a24a8c94a5f78e1d5c2, type: 3}
   - {fileID: -2766876351937278189, guid: 71016289f0b61a24a8c94a5f78e1d5c2, type: 3}
   effectAngle: 0
-  effectForward: 0
+  effectForward: 0.3
   alternateSides: 1
   swingSound: {fileID: 8300000, guid: cd86bbb7641daf64086446a3f8b30f46, type: 3}
   groundSprite: {fileID: 21300000, guid: 1984db601c3383945afd8afd580754e3, type: 3}
