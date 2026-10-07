@@ -39,8 +39,14 @@ namespace Game.Runtime
         [SerializeField] float roarExplosionScale = 3f;
         [SerializeField] float roarShakeDuration = 0.6f;
         [SerializeField] float roarShakeStrength = 0.25f;
-        // Chamas nos pés da virada até morrer.
-        [SerializeField] Sprite[] feetFlameFrames;
+        // Luz 2D vermelha em volta dele, da virada até morrer: avermelha o chão perto e pulsa devagar. As chamas
+        // nos pés que vinham antes cobriam os pés e pareciam um efeito preso nele (conferência do Lote 11).
+        // Behaviour, e a intensidade por reflexão: a Light2D fica no módulo 2D do URP, que o Game.Runtime não
+        // referencia (o mesmo caminho do CutscenePlayer).
+        [SerializeField] Behaviour rageLight;
+        [SerializeField] float rageLightIntensity = 1.2f;
+        [SerializeField] float rageLightPulse = 0.4f;
+        [SerializeField] float rageLightPeriod = 1.6f;
         [Header("Fogo e fumaça (design, seção 6)")]
         // A pancada explode em chamas em volta dele.
         [SerializeField] Sprite[] explosionFrames;
@@ -78,7 +84,7 @@ namespace Game.Runtime
         float vanishAt = float.PositiveInfinity;
         bool contactDone;
         FxSprite feetSmoke;
-        FxSprite feetFlames;
+        System.Reflection.PropertyInfo rageLightIntensityProperty;
         PlayerController player;
         // Combo de cortes da segunda fase: 1 e 2 são os cortes; depois do 2º vem a investida.
         int comboStep;
@@ -128,8 +134,7 @@ namespace Game.Runtime
             }
 
             UpdateTint(now);
-            if (feetFlames != null)
-                feetFlames.transform.position = transform.position;
+            PulseRageLight(now);
             if (now >= secondRingAt)
             {
                 secondRingAt = float.PositiveInfinity;
@@ -239,8 +244,7 @@ namespace Game.Runtime
                     if (now >= stateEndsAt)
                     {
                         state = State.Chase;
-                        if (feetFlameFrames != null && feetFlameFrames.Length > 0)
-                            feetFlames = FxSprite.Play(feetFlameFrames, fxFrameTime, transform.position, 0.6f, loop: true);
+                        SetRageLight(true);
                     }
                     break;
             }
@@ -425,7 +429,7 @@ namespace Game.Runtime
             animator.speed = 1f;
             warning.Hide();
             StopFeetSmoke();
-            StopFeetFlames();
+            SetRageLight(false);
             shockwave.Stop();
             if (secondShockwave != null)
                 secondShockwave.Stop();
@@ -448,7 +452,7 @@ namespace Game.Runtime
         void OnDisable()
         {
             StopFeetSmoke();
-            StopFeetFlames();
+            SetRageLight(false);
             if (shockwave != null)
                 shockwave.Stop();
             if (secondShockwave != null)
@@ -456,11 +460,21 @@ namespace Game.Runtime
             secondRingAt = float.PositiveInfinity;
         }
 
-        void StopFeetFlames()
+        void SetRageLight(bool on)
         {
-            if (feetFlames != null)
-                feetFlames.Stop();
-            feetFlames = null;
+            if (rageLight != null)
+                rageLight.enabled = on;
+        }
+
+        // Seno lento em volta da intensidade base: com a luz parada, o vermelho no chão parecia uma mancha.
+        void PulseRageLight(float now)
+        {
+            if (rageLight == null || !rageLight.enabled)
+                return;
+            if (rageLightIntensityProperty == null)
+                rageLightIntensityProperty = rageLight.GetType().GetProperty("intensity");
+            float wave = Mathf.Sin(now * 2f * Mathf.PI / rageLightPeriod);
+            rageLightIntensityProperty.SetValue(rageLight, rageLightIntensity + rageLightPulse * wave, null);
         }
 
         void StopFeetSmoke()

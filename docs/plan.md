@@ -619,7 +619,7 @@ Casos:
 - [x] Pancada dupla, com o segundo anel no intervalo da seção 5 do design
 - [x] Os ataques novos entram na escolha de ataque que o Oni já usa, só na segunda fase; cada golpe continua tirando 1 (perto, o combo de cortes entra no lugar do corte; no meio, a pancada dupla entra no lugar da pancada; longe, a investida continua)
 - [x] **Conferência (Miguel, 2026-10-07):** aprovada, com uma observação: as chamas nos pés parecem fogo solto embaixo dele
-- [ ] Correção (`tarefa 50: corrige ...`): saem as chamas nos pés; no lugar, uma luz 2D vermelha em volta do Oni, que pulsa devagar e avermelha o chão perto dele, da virada até a morte (seção 6 do design). Ela some com ele ao morrer e quando a arena é desligada. Captura do Oni na segunda fase no relatório
+- [x] Correção (`tarefa 50: corrige ...`): saem as chamas nos pés; no lugar, uma luz 2D vermelha em volta do Oni, que pulsa devagar e avermelha o chão perto dele, da virada até a morte (seção 6 do design). Ela some com ele ao morrer e quando a arena é desligada. Captura do Oni na segunda fase no relatório
 - [ ] **Conferência da correção (Enzo):** a segunda fase se reconhece pela luz, sem fogo solto embaixo dele
 
 ### Tarefa 51: Cursor de shuriken

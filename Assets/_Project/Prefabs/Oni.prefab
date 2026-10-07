@@ -55,6 +55,107 @@ MonoBehaviour:
   - {fileID: -2961194919966046656, guid: 85d964e85a804024592890231bb136b7, type: 3}
   - {fileID: 5513974957210779052, guid: 85d964e85a804024592890231bb136b7, type: 3}
   effectFrameTime: 0.05
+--- !u!1 &1715600962638481936
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5518581968456962745}
+  - component: {fileID: 3039827583491083851}
+  m_Layer: 0
+  m_Name: RageLight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5518581968456962745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715600962638481936}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7109173486918162112}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3039827583491083851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715600962638481936}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 6474854782629839050
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.15, b: 0.1, a: 1}
+  m_Intensity: 2
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 1
+  m_PointLightOuterRadius: 4
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6474854782629839050
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 0
+        m_SelectedSource:
+          rid: -2
+        m_Provider2DCache:
+          rid: -2
 --- !u!1 &2782489735654554666
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,6 +655,7 @@ Transform:
   - {fileID: 2858953782738214813}
   - {fileID: 696194815644509491}
   - {fileID: 4913427855512350601}
+  - {fileID: 5518581968456962745}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4979652875223322493
@@ -736,12 +838,10 @@ MonoBehaviour:
   roarExplosionScale: 3
   roarShakeDuration: 0.6
   roarShakeStrength: 0.25
-  feetFlameFrames:
-  - {fileID: 3284579759395547131, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
-  - {fileID: -705927362766635407, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
-  - {fileID: -2799280940826336849, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
-  - {fileID: -3720741105640939110, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
-  - {fileID: -5028619769241241208, guid: 2361a54b29cb4ed4f962a95a213e434f, type: 3}
+  rageLight: {fileID: 3039827583491083851}
+  rageLightIntensity: 2
+  rageLightPulse: 0.6
+  rageLightPeriod: 1.6
   explosionFrames:
   - {fileID: 5986030973748356752, guid: 0df4a1fe2792a614a89c3101d387e864, type: 3}
   - {fileID: -5600206312213581617, guid: 0df4a1fe2792a614a89c3101d387e864, type: 3}
