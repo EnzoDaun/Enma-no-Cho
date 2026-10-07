@@ -34,11 +34,16 @@ namespace Game.Runtime
     {
         // Sem este evento o GameFlow não sabe da morte, que só tocaria a animação.
         public event Action Died;
+        // O HUD pisca as cargas de Ki quando o shuriken é recusado por falta de carga.
+        public event Action KiRefused;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
         // O HUD mostra os onigiris embaixo dos corações (design, seção 4).
         public int Onigiris => provisions.Count;
         public int MaxOnigiris => provisions.Max;
+        // O HUD mostra as cargas de Ki ao lado dos onigiris (design, seção 4).
+        public int Ki => ki.Charges;
+        public int MaxKi => ki.Max;
         // O HUD mostra as moedas; a Coin soma aqui ao ser tocada.
         public Wallet Wallet { get; } = new Wallet();
         public WeaponStats Weapon => weapon;
@@ -62,14 +67,19 @@ namespace Game.Runtime
         [SerializeField] float eatEffectFrameTime = 0.1f;
         [SerializeField] AudioSource sfx;
         [SerializeField] AudioClip eatSound;
+        [Header("Poder: shuriken (design, seção 4)")]
+        [SerializeField] Sprite[] shurikenFrames;
+        [SerializeField] AudioClip shurikenSound;
 
         Rigidbody2D rb;
         Camera cam;
         InputActionMap map;
-        InputAction move, aim, attack, dash, heal, interact;
+        InputAction move, aim, attack, dash, heal, interact, power;
 
         Health health;
         Provisions provisions;
+        KiMeter ki;
+        int enemyMask;
         float eatEndsAt = float.NegativeInfinity;
         float eatStartedAt;
         bool eating;
@@ -106,10 +116,13 @@ namespace Game.Runtime
             dash = map.FindAction("Dash", true);
             heal = map.FindAction("Heal", true);
             interact = map.FindAction("Interact", true);
+            power = map.FindAction("Power", true);
 
             health = new Health(stats.maxHealth, stats.hurtInvulnerability);
             // Renascer recarrega a cena e cria a conta cheia de novo.
             provisions = new Provisions(stats.onigiriCount, stats.onigiriHeal);
+            ki = new KiMeter(stats.kiCharges, stats.kiHitsPerCharge);
+            enemyMask = LayerMask.GetMask("Enemy");
             if (eatEffect != null)
                 eatEffect.enabled = false;
             health.Died += () => Died?.Invoke();
@@ -201,12 +214,18 @@ namespace Game.Runtime
                 }
                 if (feedback != null)
                     feedback.PlayClip(weapon.swingSound);
+                // Cada inimigo acertado conta para o Ki, como no design: "cada 3 acertos de espada".
+                for (int i = 0; i < hits; i++)
+                    ki.RegisterHit();
                 if (hits > 0 && feedback != null)
                 {
                     feedback.Impact(stats.hitstopDuration, stats.shakeDuration, stats.shakeStrength);
                     feedback.Play(Sfx.Hit);
                 }
             }
+
+            else if (power.WasPressedThisFrame() && !IsDashing)
+                ThrowShuriken(aimDirection);
 
             if (dashTrail != null)
                 dashTrail.emitting = IsDashing;
@@ -239,6 +258,31 @@ namespace Game.Runtime
                 float speed = Time.time < attackEndsAt ? stats.moveSpeed * weapon.moveWhileAttacking : stats.moveSpeed;
                 rb.linearVelocity = move.ReadValue<Vector2>() * speed;
             }
+        }
+
+        // Sem carga o tiro é recusado e o HUD pisca o Ki vazio: sem aviso, o botão parece quebrado.
+        void ThrowShuriken(Vector2 aimDirection)
+        {
+            if (!ki.TrySpend())
+            {
+                KiRefused?.Invoke();
+                return;
+            }
+            var shot = new Projectile.Shot
+            {
+                Frames = shurikenFrames,
+                FrameTime = 0.08f,
+                Speed = stats.shurikenSpeed,
+                Damage = stats.shurikenDamage,
+                Knockback = 0.5f,
+                Targets = enemyMask,
+                Radius = stats.shurikenRadius,
+                Spin = stats.shurikenSpin,
+            };
+            // Sai do mesmo ponto do golpe, no meio do corpo, e não dos pés.
+            Projectile.Fire(shot, slash.transform.position, aimDirection);
+            if (feedback != null)
+                feedback.PlayClip(shurikenSound);
         }
 
         // Em volta toda, centrado no ninja; o desenho cresce para cobrir o alcance sem mudar a área.

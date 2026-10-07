@@ -334,7 +334,7 @@ Casos:
 - [ ] `KiMeter` (TDD). Casos: começa cheio; gastar tira 1 carga; sem carga não gasta e avisa; cada 3 acertos enchem 1 carga; nunca passa do máximo
 - [ ] `Projectile`: voa em linha reta, some ao bater em parede ou no alvo e volta ao pool; a camada que acerta é de quem atira (seção 8 do design)
 - [ ] Shuriken no botão direito, gastando Ki; cargas de Ki no HUD
-- [ ] A pausa é reorganizada para caber a linha do Poder: com ela, o painel de controles chega a 137 px e não cabe entre o título e os botões (relatório do Lote 10)
+- [x] A pausa é reorganizada para caber a linha do Poder: com ela, o painel de controles chega a 137 px e não cabe entre o título e os botões (relatório do Lote 10)
 - [ ] **Conferência (Enzo):** o shuriken é útil sem substituir a espada; os projéteis não se acumulam no Hierarchy
 
 ### Tarefa 23: Atirador, tanque e Sala 3

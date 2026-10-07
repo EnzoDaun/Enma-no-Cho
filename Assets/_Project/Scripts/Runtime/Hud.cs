@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    // HUD (design, seção 4): corações, onigiris e moedas do ninja no canto superior esquerdo e a barra do chefe embaixo,
+    // HUD (design, seção 4): corações, onigiris, Ki e moedas do ninja no canto superior esquerdo e a barra do chefe embaixo,
     // sobre a fileira de parede de baixo da arena: no topo e larga, ela cobria a área de luta.
     // Lê a vida dos componentes a cada quadro e não guarda cópia: uma cópia ficaria velha a cada golpe.
     public class Hud : MonoBehaviour
@@ -21,6 +21,13 @@ namespace Game.Runtime
         [SerializeField] RectTransform onigiriRow;
         [SerializeField] Sprite onigiri;
         [SerializeField] Color spentOnigiri = new Color(1f, 1f, 1f, 0.25f);
+        // Na linha dos onigiris, logo depois do último: as cargas de Ki do shuriken, com a gasta apagada como o
+        // onigiri comido. Sem carga, o tiro é recusado e elas piscam em vermelho, para o botão não parecer quebrado.
+        [SerializeField] RectTransform kiRow;
+        [SerializeField] Sprite kiIcon;
+        [SerializeField] float kiGap = 4f;
+        [SerializeField] Color kiRefused = new Color(1f, 0.3f, 0.25f);
+        [SerializeField] float kiRefusedDuration = 0.3f;
         // Embaixo dos onigiris: o ícone da moeda fica na cena, e só o número muda.
         [SerializeField] Text coinCount;
         [Header("Arma (design, seção 4)")]
@@ -52,6 +59,8 @@ namespace Game.Runtime
 
         readonly List<Image> hearts = new List<Image>();
         readonly List<Image> onigiris = new List<Image>();
+        readonly List<Image> kiIcons = new List<Image>();
+        float kiRefusedUntil = float.NegativeInfinity;
         float trailWidth;
         float lastWidth;
         float trailHoldUntil;
@@ -74,6 +83,12 @@ namespace Game.Runtime
             rect = (RectTransform)transform;
         }
 
+        void OnEnable() => player.KiRefused += FlashKi;
+        void OnDisable() => player.KiRefused -= FlashKi;
+
+        // Em tempo real, como o cursor: a pausa do acerto não pode segurar o aviso.
+        void FlashKi() => kiRefusedUntil = Time.unscaledTime + kiRefusedDuration;
+
         void LateUpdate()
         {
             // A vida máxima muda com o Coração do Oni (Tarefa 26): os corações acompanham.
@@ -91,6 +106,7 @@ namespace Game.Runtime
             for (int i = 0; i < onigiris.Count; i++)
                 onigiris[i].color = i < player.Onigiris ? Color.white : spentOnigiri;
 
+            UpdateKi();
             UpdateWeapon(max);
 
             if (player.Wallet.Coins != shownCoins)
@@ -106,6 +122,19 @@ namespace Game.Runtime
             if (bossVisible)
                 UpdateBossBar();
             barWasVisible = bossVisible;
+        }
+
+        void UpdateKi()
+        {
+            if (kiRow == null)
+                return;
+            float onigiriSize = onigiri.rect.width + heartSpacing;
+            kiRow.anchoredPosition = new Vector2(onigiriRow.anchoredPosition.x + player.MaxOnigiris * onigiriSize + kiGap, onigiriRow.anchoredPosition.y);
+            while (kiIcons.Count < player.MaxKi)
+                kiIcons.Add(CreateIcon(kiRow, kiIcon, "Ki", kiIcons.Count));
+            bool refused = Time.unscaledTime < kiRefusedUntil;
+            for (int i = 0; i < kiIcons.Count; i++)
+                kiIcons[i].color = refused ? kiRefused : i < player.Ki ? Color.white : spentOnigiri;
         }
 
         void UpdateWeapon(int maxHearts)

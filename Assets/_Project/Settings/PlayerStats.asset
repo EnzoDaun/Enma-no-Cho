@@ -27,6 +27,12 @@ MonoBehaviour:
   onigiriCount: 2
   onigiriHeal: 2
   eatDuration: 0.6
+  kiCharges: 3
+  kiHitsPerCharge: 3
+  shurikenDamage: 1
+  shurikenSpeed: 10
+  shurikenRadius: 0.25
+  shurikenSpin: 900
   hitstopDuration: 0.02
   shakeDuration: 0.1
   shakeStrength: 0.125

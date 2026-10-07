@@ -40,6 +40,16 @@ namespace Game.Runtime
         // Parado comendo: é o risco que faz curar no meio da luta ser uma escolha.
         public float eatDuration = 0.6f;
 
+        [Header("Poder: shuriken (design, seções 4 e 5)")]
+        public int kiCharges = 3;
+        // Acertos de espada para encher 1 carga: o Ki premia lutar de perto.
+        public int kiHitsPerCharge = 3;
+        public int shurikenDamage = 1;
+        public float shurikenSpeed = 10f;
+        // Meio tile: o shuriken desenhado tem 16 px, e um corpo menor que o desenho passaria raspando sem acertar.
+        public float shurikenRadius = 0.25f;
+        public float shurikenSpin = 900f;
+
         [Header("Impacto (design, seção 5)")]
         public float hitstopDuration = 0.02f;
         public float shakeDuration = 0.1f;
