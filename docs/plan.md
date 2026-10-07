@@ -323,6 +323,7 @@ Casos:
 - [ ] `KiMeter` (TDD). Casos: começa cheio; gastar tira 1 carga; sem carga não gasta e avisa; cada 3 acertos enchem 1 carga; nunca passa do máximo
 - [ ] `Projectile`: voa em linha reta, some ao bater em parede ou no alvo e volta ao pool; a camada que acerta é de quem atira (seção 8 do design)
 - [ ] Shuriken no botão direito, gastando Ki; cargas de Ki no HUD
+- [ ] A pausa é reorganizada para caber a linha do Poder: com ela, o painel de controles chega a 137 px e não cabe entre o título e os botões (relatório do Lote 10)
 - [ ] **Conferência (Enzo):** o shuriken é útil sem substituir a espada; os projéteis não se acumulam no Hierarchy
 
 ### Tarefa 23: Atirador, tanque e Sala 3
@@ -350,6 +351,7 @@ Casos:
 - [x] Sala do baú, montada do texto da Tarefa 41, com os dois baús, entra no asset do Mundo 1 entre a Sala 2 e a arena; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
 - [x] **Conferência (Miguel, 2026-10-07):** reprovada. As três armas parecem a mesma (vira a Tarefa 46); o painel de controles quebra na pausa e na Sala 1, porque a linha "Interagir" entrou sem o painel crescer (print da pausa na conferência). O relatório da tarefa trouxe mais dois pontos: o ícone do E cobre o baú logo depois de abrir, e a moeda de 7 px não se lê como moeda
 - [x] Correção (`tarefa 25: corrige ...`): o painel de controles, na pausa e na Sala 1, cresce com o número de linhas, e a coluna dos nomes cabe "Interagir" numa linha só; a arma sai do baú para a célula de chão ao lado dele, e não embaixo (seção 4 do design); a moeda passa à `Coin2` animada no chão e ao primeiro quadro dela no HUD (seção 4 do design). Capturas da pausa e da Sala 1 em 1280×720 e 1920×1080 no relatório. A causa: as duas instâncias do painel guardavam a altura antiga, e o prefab crescia sem elas verem. Agora o `Scripts/Runtime/PanelFit.cs` mede o painel pelos filhos, as linhas ficam a cada 16 px para a pausa caber entre o título e os botões, e o `ControlsHint` esconde o painel da Sala 1 enquanto a pausa está aberta, porque os dois se cobriam
+- [ ] Segunda correção (verificação das capturas do Lote 10, 2026-10-07): o painel ainda aparece com uma faixa marrom em L em cima e à esquerda. A causa está no `nine_path_panel.png`: o miolo dele (6×6 px) tem a linha de sombra de cima e da esquerda, e com a borda de 5 px essa linha fica no meio esticado e vira uma faixa de 1/6 do painel. A borda passa a 6 em cima e à esquerda (5 embaixo e à direita), e o relatório traz a captura de cada lugar que usa o sprite (pausa, Sala 1, painel da pausa da Tarefa 47, quadro da arma no HUD, menu e o que mais usar). O conteúdo fica a pelo menos 2 px da moldura de dentro em todos os lados: na Sala 1, "Interagir" encosta na borda direita. O `GoldCoin.png`, sem uso, sai do projeto
 - [ ] **Conferência da correção (Enzo):** o painel cabe inteiro nas duas telas, o baú aberto fica à vista e a moeda se lê como moeda
 
 ### Tarefa 26: Recompensa e sala segura
@@ -566,6 +568,7 @@ Casos:
 - [x] O sai empurra pouco e deixa andar; a katana anda mais devagar enquanto ataca (seção 5 do design)
 - [x] A arma aparece na mão do ninja, girada para a mira, enquanto o golpe dura, e some depois
 - [x] Um som de golpe por arma; o relatório diz qual foi para qual (katana `Slash.wav`, lança `Whoosh2.wav`, sai `Slash4.wav`)
+- [ ] Correção (verificação das capturas do Lote 10): no `Temp/t46_zoom.png`, o efeito da lança e o do sai aparecem do lado oposto ao da arma na mão, atrás da cabeça. Prancha das três armas mirando nas 8 direções, com a direção da mira marcada, mostrando efeito, arma na mão e área do golpe do mesmo lado. A arma na mão entra na ordem pelos pés junto com o ninja (um `SortingGroup` no ninja), em vez de ficar sempre por cima, como o pilar no relatório
 - [ ] **Conferência (Enzo):** na Sala 1, cada arma pede um jeito de lutar: a lança de longe, o sai colado, a katana no meio; dá para dizer qual arma está na mão só pelo som e pelo ritmo
 
 ### Tarefa 47: Stats na tela
@@ -577,6 +580,7 @@ Casos:
 - [x] Pausa: o ninja (vida, onigiris e moedas) e a arma (ícone, nome e as quatro notas em quadradinhos), sem cobrir os controles nem quebrar o painel da correção da Tarefa 25
 - [x] Arma no chão: com ela no foco do E, o nome e as notas que mudam, em verde ou vermelho; sem diferença, "igual" (seção 4 do design)
 - [x] Capturas da pausa e da comparação da lança no chão, em 1280×720 e 1920×1080, no relatório
+- [ ] Correção (verificação das capturas do Lote 10): no painel da pausa, as linhas ficam com o mesmo espaçamento, sem o buraco entre o nome da arma e o Dano, e os quadradinhos começam depois do rótulo mais largo, com folga ("Velocidade" encosta neles). A comparação no chão quebra em até duas linhas de notas, o que melhora numa e o que piora na outra, e nunca cobre o HUD: na sala do baú, "Dano +1" fica embaixo do quadro da arma
 - [ ] **Conferência (Enzo):** dá para decidir a troca de arma lendo a comparação no chão, sem abrir a pausa
 
 ### Tarefa 48: Inimigos contornam obstáculos
