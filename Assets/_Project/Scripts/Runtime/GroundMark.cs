@@ -12,6 +12,17 @@ namespace Game.Runtime
         public static readonly Color WarningColor = new Color(1f, 0.55f, 0.15f, 0.5f);
 
         [SerializeField] int segments = 32;
+        [Header("Setas da investida (design, seção 6)")]
+        // Mais opacas que a faixa, na mesma cor: uma cor por aviso obrigaria a decorar o que cada uma quer dizer.
+        [SerializeField] float arrowAlpha = 0.9f;
+        [SerializeField] float arrowSpacing = 0.8f;
+        [SerializeField] float arrowSpeed = 4f;
+
+        // O conjunto de arte não tem seta: ela é desenhada aqui, em pixels, na cor dos avisos.
+        static Sprite arrowSprite;
+        readonly List<SpriteRenderer> arrows = new List<SpriteRenderer>();
+        Vector2 arrowStart, arrowDirection;
+        float arrowLength;
 
         Mesh mesh;
         MeshRenderer meshRenderer;
@@ -79,6 +90,72 @@ namespace Game.Runtime
         {
             if (meshRenderer != null)
                 meshRenderer.enabled = false;
+            arrowLength = 0f;
+            foreach (var arrow in arrows)
+                arrow.enabled = false;
+        }
+
+        // Setas correndo dentro da faixa, no sentido da corrida, enquanto o aviso dura.
+        public void ShowArrows(Vector2 start, Vector2 direction, float length)
+        {
+            arrowStart = start;
+            arrowDirection = direction.normalized;
+            arrowLength = length;
+        }
+
+        void Update()
+        {
+            if (arrowLength <= 0f)
+                return;
+            int count = Mathf.CeilToInt(arrowLength / arrowSpacing);
+            while (arrows.Count < count)
+                arrows.Add(CreateArrow());
+            float offset = Mathf.Repeat(Time.time * arrowSpeed, arrowSpacing);
+            float angle = Mathf.Atan2(arrowDirection.y, arrowDirection.x) * Mathf.Rad2Deg;
+            for (int i = 0; i < arrows.Count; i++)
+            {
+                float along = offset + i * arrowSpacing;
+                bool inside = i < count && along <= arrowLength;
+                arrows[i].enabled = inside;
+                if (!inside)
+                    continue;
+                arrows[i].transform.position = arrowStart + arrowDirection * along;
+                arrows[i].transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            }
+        }
+
+        SpriteRenderer CreateArrow()
+        {
+            var go = new GameObject("Arrow");
+            go.transform.SetParent(transform, false);
+            var arrow = go.AddComponent<SpriteRenderer>();
+            arrow.sprite = ArrowSprite();
+            // O mesmo material da marca: sem luz 2D, para a seta não apagar no tom índigo.
+            arrow.sharedMaterial = meshRenderer.sharedMaterial;
+            arrow.sortingLayerID = meshRenderer.sortingLayerID;
+            arrow.sortingOrder = meshRenderer.sortingOrder + 1;
+            arrow.color = new Color(WarningColor.r, WarningColor.g, WarningColor.b, arrowAlpha);
+            return arrow;
+        }
+
+        // Um ">" de 7x7 px, apontando para a direita; a cor vem do SpriteRenderer.
+        static Sprite ArrowSprite()
+        {
+            if (arrowSprite != null)
+                return arrowSprite;
+            const int size = 7;
+            var texture = new Texture2D(size, size) { filterMode = FilterMode.Point };
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    // A ponta fica à direita, na linha do meio; as pontas de cima e de baixo recuam para a esquerda.
+                    int fromMiddle = Mathf.Abs(y - size / 2);
+                    bool on = x >= size - 3 - fromMiddle && x <= size - 2 - fromMiddle;
+                    texture.SetPixel(x, y, on ? Color.white : Color.clear);
+                }
+            texture.Apply();
+            arrowSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
+            return arrowSprite;
         }
 
         void Begin()

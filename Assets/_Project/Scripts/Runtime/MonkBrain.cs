@@ -18,6 +18,12 @@ namespace Game.Runtime
 
         [SerializeField] EnemyStats stats;
         [SerializeField] SlashArc slash;
+        // O aviso é o arco do golpe no chão, na cor dos avisos (design, seção 6).
+        [SerializeField] GroundMark warning;
+        // O golpe levanta fumaça no arco.
+        [SerializeField] Sprite[] smokeFrames;
+        [SerializeField] float smokeFrameTime = 0.08f;
+        [SerializeField] float smokeScale = 0.75f;
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer body;
         [SerializeField] Color windupTint = Color.red;
@@ -107,7 +113,7 @@ namespace Game.Runtime
                     {
                         // A direção trava aqui: o aviso mostra onde o golpe vai cair.
                         attackDirection = toTarget.normalized;
-                        slash.Preview(attackDirection, stats.slashRadius, stats.slashAngle);
+                        warning.ShowSector(slash.transform.position, attackDirection, stats.slashRadius, stats.slashAngle);
                         Enter(State.Windup, stats.windupDuration);
                     }
                     break;
@@ -116,7 +122,9 @@ namespace Game.Runtime
                     if (now >= stateEndsAt)
                     {
                         // Attack dura um quadro: o golpe acerta na hora e o Recover segura a pose de ataque.
+                        warning.Hide();
                         slash.Swing(attackDirection, stats.slashRadius, stats.slashAngle, stats.damage);
+                        RaiseSmoke();
                         if (feedback != null)
                             feedback.Play(Sfx.Swing);
                         Enter(State.Recover, stats.recoverDuration);
@@ -159,6 +167,7 @@ namespace Game.Runtime
             if (health.IsDead)
             {
                 state = State.Dead;
+                warning.Hide();
                 body.color = Color.white;
                 slash.gameObject.SetActive(false);
                 foreach (var hitbox in GetComponents<Collider2D>())
@@ -228,6 +237,20 @@ namespace Game.Runtime
             Vector2 origin = (Vector2)transform.position + feet.offset;
             float radius = feet.size.x / 2f;
             return Physics2D.CircleCast(origin, radius, toTarget.normalized, wallFilter, sightHits, toTarget.magnitude) == 0;
+        }
+
+        // Três nuvens no arco, nas pontas e no meio, a dois terços do alcance: a poeira mostra onde o golpe pegou.
+        void RaiseSmoke()
+        {
+            if (smokeFrames == null || smokeFrames.Length == 0)
+                return;
+            float baseAngle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
+            for (int i = -1; i <= 1; i++)
+            {
+                float a = (baseAngle + i * stats.slashAngle / 3f) * Mathf.Deg2Rad;
+                var at = (Vector2)slash.transform.position + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * stats.slashRadius * 0.66f;
+                FxSprite.Play(smokeFrames, smokeFrameTime, at, smokeScale);
+            }
         }
 
         void Enter(State next, float duration)

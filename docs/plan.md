@@ -597,13 +597,13 @@ Casos:
 
 ### Tarefa 49: Avisos de fogo e fumaça
 
-**Arquivos:** modificar `Scripts/Runtime/ShockwaveRing.cs` (o anel vira fogo), `Scripts/Runtime/GroundMark.cs` (as setas da investida), `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/SlashArc.cs` (sai a linha do aviso do monge), `Prefabs/Oni.prefab` e os prefabs dos monges; copiar do conjunto de arte `FX/Elemental/Explosion`, `FX/Elemental/Flam` e as fumaças de `FX/Smoke`; a seta é um sprite pequeno desenhado por script na cor dos avisos, porque o conjunto não tem seta
+**Arquivos:** criar `Scripts/Runtime/FxSprite.cs` (os efeitos de quadros, reaproveitados); modificar `Scripts/Runtime/ShockwaveRing.cs` (o anel vira fogo), `Scripts/Runtime/GroundMark.cs` (as setas da investida), `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/SlashArc.cs` (sai a linha do aviso do monge), `Prefabs/Oni.prefab` e os prefabs dos monges; copiar do conjunto de arte `FX/Elemental/Explosion`, `FX/Elemental/Flam` e as fumaças de `FX/Smoke`; a seta é um sprite pequeno desenhado por script na cor dos avisos, porque o conjunto não tem seta
 
-- [ ] Pancada: explosão de chamas em volta do Oni ao bater e um anel de fogo que se expande; o fogo desenha exatamente a faixa que machuca (seção 6 do design)
-- [ ] Investida: setas correndo dentro da faixa, no sentido da corrida, mais opacas que ela
-- [ ] Corte do Oni: fumaça nos pés durante o aviso; o golpe é um corte grande do tamanho do arco, com poeira
-- [ ] Monge: o aviso é o arco no chão (`GroundMark`) e o golpe levanta fumaça no arco
-- [ ] Captura de cada aviso no meio dele, no relatório
+- [x] Pancada: explosão de chamas em volta do Oni ao bater e um anel de fogo que se expande; o fogo desenha exatamente a faixa que machuca (seção 6 do design)
+- [x] Investida: setas correndo dentro da faixa, no sentido da corrida, mais opacas que ela
+- [x] Corte do Oni: fumaça nos pés durante o aviso; o golpe é um corte grande do tamanho do arco, com poeira (o `SlashArc` do Oni estava sem quadros de efeito desde a Tarefa 21: o corte dele nunca aparecia)
+- [x] Monge: o aviso é o arco no chão (`GroundMark`) e o golpe levanta fumaça no arco
+- [x] Captura de cada aviso no meio dele, no relatório
 - [ ] **Conferência (Enzo):** cada aviso diz o que vai acontecer e onde, sem precisar decorar
 
 ### Tarefa 50: Segunda fase do Oni

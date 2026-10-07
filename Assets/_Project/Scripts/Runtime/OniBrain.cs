@@ -30,6 +30,16 @@ namespace Game.Runtime
         [SerializeField] Collider2D feet;
         [SerializeField] GroundMark warning;
         [SerializeField] ShockwaveRing shockwave;
+        [Header("Fogo e fumaça (design, seção 6)")]
+        // A pancada explode em chamas em volta dele.
+        [SerializeField] Sprite[] explosionFrames;
+        [SerializeField] float explosionScale = 2f;
+        // Fumaça nos pés enquanto o corte é avisado, e poeira no arco quando ele cai.
+        [SerializeField] Sprite[] smokeFrames;
+        [SerializeField] Sprite[] dustFrames;
+        [SerializeField] float fxFrameTime = 0.08f;
+        // O desenho do corte cresce até o tamanho do arco que acerta: o SlashCurved tem ~0,9 de alcance.
+        [SerializeField] float slashEffectScale = 2.4f;
         [SerializeField] Color phaseTwoTint = new Color(1f, 0.6f, 0.6f);
         [SerializeField] float flashInterval = 0.1f;
         [SerializeField] float phaseTwoBlinkDuration = 1f;
@@ -56,6 +66,7 @@ namespace Game.Runtime
         float slamReadyAt;
         float vanishAt = float.PositiveInfinity;
         bool contactDone;
+        FxSprite feetSmoke;
         string playingState;
 
         void Awake()
@@ -123,7 +134,17 @@ namespace Game.Runtime
                     {
                         animator.speed = 1f;
                         warning.Hide();
-                        slash.Swing(lockedDirection, stats.slashRadius, stats.slashAngle, stats.damage);
+                        StopFeetSmoke();
+                        slash.Swing(lockedDirection, new Strike
+                        {
+                            Reach = stats.slashRadius,
+                            Angle = stats.slashAngle,
+                            Damage = stats.damage,
+                            Knockback = 1f,
+                            Frames = slash.EffectFrames,
+                            EffectScale = slashEffectScale,
+                        }, false, 1f);
+                        RaiseDust();
                         if (feedback != null)
                             feedback.Play(Sfx.Swing);
                         Enter(State.Recover, stats.slashRecover);
@@ -135,6 +156,8 @@ namespace Game.Runtime
                     {
                         warning.Hide();
                         shockwave.Launch(transform.position, stats.ringSpeed, stats.ringMaxRadius, stats.ringThickness, stats.damage, playerMask);
+                        if (explosionFrames != null && explosionFrames.Length > 0)
+                            FxSprite.Play(explosionFrames, fxFrameTime, transform.position, explosionScale);
                         if (feedback != null)
                             feedback.Play(Sfx.Hit);
                         slamReadyAt = now + stats.slamCooldown;
@@ -217,6 +240,8 @@ namespace Game.Runtime
             nextFlashAt = Time.time;
             // Mesmo centro, raio e ângulo que o SlashArc usa para acertar.
             warning.ShowSector(slash.transform.position, direction, stats.slashRadius, stats.slashAngle);
+            if (smokeFrames != null && smokeFrames.Length > 0)
+                feetSmoke = FxSprite.Play(smokeFrames, fxFrameTime, transform.position, 1f, loop: true);
         }
 
         void StartSlam(Vector2 direction)
@@ -233,15 +258,18 @@ namespace Game.Runtime
             lockedDirection = direction;
             Enter(State.ChargeWindup, stats.chargeWarning);
             Play(Side("charge"));
-            warning.ShowPolygon(ChargeSweep(direction));
+            warning.ShowPolygon(ChargeSweep(direction, out float travel));
+            // As setas correm pelo meio da faixa, que é a área varrida pelo corpo, e não pelos pés: saindo dos
+            // pés, elas corriam na borda de baixo da faixa.
+            warning.ShowArrows(bodyHitbox.bounds.center, direction, travel);
         }
 
         // A área que o corpo varre até os pés baterem na parede. O corpo é convexo, então essa área é
         // exatamente o envoltório convexo do corpo no começo e no fim do caminho.
-        List<Vector2> ChargeSweep(Vector2 direction)
+        List<Vector2> ChargeSweep(Vector2 direction, out float travel)
         {
             int count = feet.Cast(direction, wallFilter, wallHits, 50f);
-            float travel = 50f;
+            travel = 50f;
             for (int i = 0; i < count; i++)
                 travel = Mathf.Min(travel, wallHits[i].distance);
 
@@ -300,6 +328,7 @@ namespace Game.Runtime
             state = State.Dead;
             animator.speed = 1f;
             warning.Hide();
+            StopFeetSmoke();
             shockwave.Stop();
             slash.gameObject.SetActive(false);
             foreach (var hitbox in GetComponents<Collider2D>())
@@ -313,6 +342,35 @@ namespace Game.Runtime
                 vanishAt += feedback.SpawnSmoke(transform.position);
             }
             Died?.Invoke();
+        }
+
+        // Desligado no meio de um aviso (a arena some no Game Over), a fumaça e o anel ficariam no ar sozinhos.
+        void OnDisable()
+        {
+            StopFeetSmoke();
+            if (shockwave != null)
+                shockwave.Stop();
+        }
+
+        void StopFeetSmoke()
+        {
+            if (feetSmoke != null)
+                feetSmoke.Stop();
+            feetSmoke = null;
+        }
+
+        // Poeira ao longo do arco do corte, nas pontas e no meio, onde a lâmina passou.
+        void RaiseDust()
+        {
+            if (dustFrames == null || dustFrames.Length == 0)
+                return;
+            float baseAngle = Mathf.Atan2(lockedDirection.y, lockedDirection.x) * Mathf.Rad2Deg;
+            for (int i = -1; i <= 1; i++)
+            {
+                float a = (baseAngle + i * stats.slashAngle / 3f) * Mathf.Deg2Rad;
+                var at = (Vector2)slash.transform.position + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * stats.slashRadius * 0.7f;
+                FxSprite.Play(dustFrames, fxFrameTime, at);
+            }
         }
 
         void Enter(State next, float duration)

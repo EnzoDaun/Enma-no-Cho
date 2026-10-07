@@ -30,41 +30,29 @@ namespace Game.Runtime
 
     // Arco de corte: gira para a mira e acerta tudo dentro do setor (raio + ângulo) ou, na estocada, da faixa.
     // ponytail: um arco só, reaproveitado a cada golpe; pool só se houver vários ao mesmo tempo.
-    [RequireComponent(typeof(LineRenderer))]
     public class SlashArc : MonoBehaviour
     {
-        [SerializeField] int segments = 12;
-        [SerializeField] float previewAlpha = 0.3f;
         // Quem este arco acerta: o do ninja mira Enemy, o do monge mira Player (sem fogo amigo).
         [SerializeField] LayerMask targets;
-        // Efeito de corte do conjunto de arte (design, seção 4) dos golpes sem arma (monge); a linha fica só para o aviso.
+        // Efeito de corte do conjunto de arte (design, seção 4) dos golpes sem arma (monge e Oni). O aviso antes do
+        // golpe é o arco no chão, no GroundMark de quem bate: a linha fraca de antes não seguia a regra dos avisos.
         [SerializeField] SpriteRenderer effect;
         [SerializeField] Sprite[] effectFrames;
         [SerializeField] float effectFrameTime = 0.05f;
 
-        LineRenderer line;
         readonly Collider2D[] results = new Collider2D[16];
         readonly List<IDamageable> alreadyHit = new List<IDamageable>();
         ContactFilter2D filter;
 
         void Awake()
         {
-            line = GetComponent<LineRenderer>();
-            line.useWorldSpace = false;
-            line.enabled = false;
             effect.enabled = false;
             filter = ContactFilter2D.noFilter;
             filter.SetLayerMask(targets);
         }
 
-        // Aviso antes do golpe: o arco fraco fica na tela até o Swing.
-        public void Preview(Vector2 direction, float radius, float angle)
-        {
-            transform.right = direction;
-            DrawArc(radius, angle);
-            SetAlpha(previewAlpha);
-            line.enabled = true;
-        }
+        // O efeito deste componente, para quem monta o golpe com o desenho maior (o corte do Oni).
+        public Sprite[] EffectFrames => effectFrames;
 
         // O golpe do monge: arco com o efeito deste componente.
         public int Swing(Vector2 direction, float radius, float angle, int damage, bool mirrored = false, float scale = 1f)
@@ -77,7 +65,6 @@ namespace Game.Runtime
         public int Swing(Vector2 direction, Strike strike, bool mirrored, float scale)
         {
             transform.right = direction;
-            line.enabled = false;
             StopAllCoroutines();
             StartCoroutine(PlayEffect(strike, mirrored, scale));
 
@@ -129,23 +116,6 @@ namespace Game.Runtime
                 yield return new WaitForSeconds(effectFrameTime);
             }
             effect.enabled = false;
-        }
-
-        void DrawArc(float radius, float angle)
-        {
-            line.positionCount = segments + 1;
-            for (int i = 0; i <= segments; i++)
-            {
-                float a = Mathf.Deg2Rad * Mathf.Lerp(-angle / 2f, angle / 2f, (float)i / segments);
-                line.SetPosition(i, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * radius);
-            }
-        }
-
-        void SetAlpha(float alpha)
-        {
-            var color = line.startColor;
-            color.a = alpha;
-            line.startColor = line.endColor = color;
         }
     }
 }
