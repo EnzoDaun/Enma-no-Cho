@@ -312,7 +312,7 @@ Casos:
 
 ### Tarefa 22: Projétil, Ki e shuriken
 
-**Arquivos:** criar `Scripts/Core/KiMeter.cs` (testar em `Tests/EditMode/KiMeterTests.cs`) e `Scripts/Runtime/Projectile.cs` (com `ObjectPool<T>`); modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs`, `Settings/GameInput.inputactions` (ações Power e Interact) e `Scripts/Runtime/Hud.cs`; sprites do shuriken e da bola de fogo
+**Arquivos:** criar `Scripts/Core/KiMeter.cs` (testar em `Tests/EditMode/KiMeterTests.cs`) e `Scripts/Runtime/Projectile.cs` (com `ObjectPool<T>`); modificar `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs`, `Settings/GameInput.inputactions` (ação Power; a Interact entrou na Tarefa 25) e `Scripts/Runtime/Hud.cs`; sprites do shuriken e da bola de fogo
 
 - [ ] `KiMeter` (TDD). Casos: começa cheio; gastar tira 1 carga; sem carga não gasta e avisa; cada 3 acertos enchem 1 carga; nunca passa do máximo
 - [ ] `Projectile`: voa em linha reta, some ao bater em parede ou no alvo e volta ao pool; a camada que acerta é de quem atira (seção 8 do design)
@@ -336,12 +336,12 @@ Casos:
 
 ### Tarefa 25: Moedas, baús e armas
 
-**Arquivos:** criar `Scripts/Core/Wallet.cs` (testar em `Tests/EditMode/WalletTests.cs`), `Scripts/Runtime/WeaponStats.cs` com os assets da katana, da lança e do sai, `Scripts/Runtime/Coin.cs`, `Scripts/Runtime/Chest.cs`, `Scripts/Runtime/WeaponPickup.cs`; modificar o prefab da sala do baú (o formato vem da Tarefa 41), `Settings/World1.asset`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/Hud.cs`, os cérebros dos inimigos e `Scripts/Runtime/GameFlow.cs`
+**Arquivos:** criar `Scripts/Core/Wallet.cs` (testar em `Tests/EditMode/WalletTests.cs`), `Scripts/Runtime/WeaponStats.cs` com os assets em `Settings/Weapons/` (katana, lança e sai), `Scripts/Runtime/Interactable.cs` (a regra do E), `Scripts/Runtime/Coin.cs`, `Scripts/Runtime/Chest.cs`, `Scripts/Runtime/WeaponPickup.cs`, os prefabs `Prefabs/Coin.prefab`, `Prefabs/WeaponPickup.prefab` e `Prefabs/Props/LanceChest.prefab` e `SaiChest.prefab`; copiar do conjunto de arte a moeda, o baú, as três armas e o `Coin.wav`; modificar `Scripts/Core/RoomLayout.cs` (`1` e `2` são os baús; teste em `RoomLayoutTests.cs`), `Scripts/Editor/RoomBuilder.cs`, `Prefabs/Rooms/ChestRoom.txt` e o prefab dela, `Settings/World1.asset`, `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/PlayerStats.cs` e o asset (os números do ataque foram para as armas; entra o alcance do E), `Scripts/Runtime/EnemyStats.cs`, `Scripts/Runtime/MonkBrain.cs` e os prefabs dos monges, `Scripts/Runtime/HitFeedback.cs` (som da moeda), `Scripts/Runtime/Hud.cs`, `Settings/GameInput.inputactions` (ação Interact no E), a fatia do E em `Art/InputIcons/kb_dark_all.png.meta`, `Prefabs/Ui/ControlsPanel.prefab` (linha "Interagir"), `Tests/EditMode/ComboCounterTests.cs` (combos de 2 e 4 golpes) e `Scenes/Game.unity`. O `GameFlow` não mudou: ele já percorre o asset do mundo
 
-- [ ] `Wallet` (TDD). Casos: começa em 0; somar aumenta o saldo; gastar com saldo suficiente baixa e confirma; sem saldo suficiente não muda nada e recusa; o saldo nunca fica negativo
-- [ ] Moedas caem dos inimigos e aparecem no HUD (seção 5 do design)
-- [ ] `PlayerController` usa a `WeaponStats` da arma atual (seção 5 do design)
-- [ ] Sala do baú, montada do texto da Tarefa 41, com os dois baús, entra no asset do Mundo 1 entre a Sala 2 e a arena; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
+- [x] `Wallet` (TDD). Casos: começa em 0; somar aumenta o saldo; gastar com saldo suficiente baixa e confirma; sem saldo suficiente devolve false e não muda nada; valor negativo em somar ou gastar é erro de programação e lança `ArgumentOutOfRangeException`
+- [x] Moedas caem dos inimigos e aparecem no HUD (seção 5 do design)
+- [x] `PlayerController` usa a `WeaponStats` da arma atual (seção 5 do design)
+- [x] Sala do baú, montada do texto da Tarefa 41, com os dois baús, entra no asset do Mundo 1 entre a Sala 2 e a arena; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
 - [ ] **Conferência (Enzo):** as três armas se sentem diferentes
 
 ### Tarefa 26: Recompensa e sala segura

@@ -16,15 +16,15 @@ namespace Game.Runtime
         public float dashDuration = 0.15f;
         public float dashCooldown = 0.6f;
 
+        // Dano, golpes, alcance, arco e recarga são de cada arma (WeaponStats); aqui fica o que vale para todas.
         [Header("Ataque")]
-        public int damage = 1;
-        public int comboSteps = 3;
         public float comboWindow = 0.5f;
-        public float attackCooldown = 0.25f;
-        public float slashRadius = 1.2f;
-        public float slashAngle = 120f;
-        // O 3º golpe do combo: efeito e alcance maiores (design, seção 4).
+        // O último golpe do combo da arma: efeito e alcance maiores (design, seção 4).
         public float finisherScale = 1.5f;
+
+        [Header("Interagir (design, seção 5)")]
+        // Distância do ninja até o baú, a arma no chão, o ferreiro ou o santuário para o E valer.
+        public float interactRange = 1f;
 
         [Header("Onigiri (design, seção 5)")]
         public int onigiriCount = 2;

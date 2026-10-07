@@ -4,14 +4,14 @@ using UnityEngine.Pool;
 
 namespace Game.Runtime
 {
-    public enum Sfx { Swing, Hit, Hurt, Death, Dash }
+    public enum Sfx { Swing, Hit, Hurt, Death, Dash, Coin }
 
     // Sensação de golpe (design, seção 4): pausa, flash branco, tremida, fumaça e sons, num lugar só da cena.
     public class HitFeedback : MonoBehaviour
     {
         [SerializeField] CameraShake cameraShake;
         [SerializeField] AudioSource audioSource;
-        [SerializeField] AudioClip swing, hit, hurt, death, dash;
+        [SerializeField] AudioClip swing, hit, hurt, death, dash, coin;
         // O material base é o Sprite-Lit-Default: é para ele que o sprite volta, para continuar recebendo a luz 2D.
         [SerializeField] Material litMaterial;
         [SerializeField] Material flashMaterial;
@@ -62,7 +62,8 @@ namespace Game.Runtime
                 : sound == Sfx.Hit ? hit
                 : sound == Sfx.Hurt ? hurt
                 : sound == Sfx.Death ? death
-                : dash;
+                : sound == Sfx.Dash ? dash
+                : coin;
             if (clip != null)
                 audioSource.PlayOneShot(clip);
         }

@@ -1278,6 +1278,28 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: E
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 339
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2dfd2d7f2b14934bbd652a66827aa08
+      internalID: 343686150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: Q
       rect:
         serializedVersion: 2
@@ -1361,6 +1383,7 @@ TextureImporter:
       A_pressed: 1451066092
       D: -853167489
       D_pressed: -672562034
+      E: 343686150
       Esc: -1034437763
       Esc_pressed: 1468682728
       Q: -911492361

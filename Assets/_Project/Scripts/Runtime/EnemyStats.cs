@@ -18,6 +18,9 @@ namespace Game.Runtime
         public float slashRadius = 1.2f;
         public float slashAngle = 120f;
 
+        // Moedas que caem ao morrer, sempre (design, seção 5): sorte não dá para planejar.
+        public int coins = 1;
+
         [Header("Ao ser acertado (design, seção 5)")]
         public float knockbackDuration = 0.1f;
         public float knockbackSpeed = 6f;

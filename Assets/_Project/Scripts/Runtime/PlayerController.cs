@@ -39,8 +39,14 @@ namespace Game.Runtime
         // O HUD mostra os onigiris embaixo dos corações (design, seção 4).
         public int Onigiris => provisions.Count;
         public int MaxOnigiris => provisions.Max;
+        // O HUD mostra as moedas; a Coin soma aqui ao ser tocada.
+        public Wallet Wallet { get; } = new Wallet();
+        public WeaponStats Weapon => weapon;
+        public float InteractRange => stats.interactRange;
 
         [SerializeField] PlayerStats stats;
+        // A katana: toda partida e todo renascimento começam com ela (design, seção 3).
+        [SerializeField] WeaponStats weapon;
         [SerializeField] InputActionAsset actions;
         [SerializeField] SlashArc slash;
         [SerializeField] Animator animator;
@@ -58,7 +64,7 @@ namespace Game.Runtime
         Rigidbody2D rb;
         Camera cam;
         InputActionMap map;
-        InputAction move, aim, attack, dash, heal;
+        InputAction move, aim, attack, dash, heal, interact;
 
         Health health;
         Provisions provisions;
@@ -90,6 +96,7 @@ namespace Game.Runtime
             attack = map.FindAction("Attack", true);
             dash = map.FindAction("Dash", true);
             heal = map.FindAction("Heal", true);
+            interact = map.FindAction("Interact", true);
 
             health = new Health(stats.maxHealth, stats.hurtInvulnerability);
             // Renascer recarrega a cena e cria a conta cheia de novo.
@@ -97,8 +104,7 @@ namespace Game.Runtime
             if (eatEffect != null)
                 eatEffect.enabled = false;
             health.Died += () => Died?.Invoke();
-            combo = new ComboCounter(stats.comboSteps, stats.comboWindow);
-            attackCooldown = new Cooldown(stats.attackCooldown);
+            Equip(weapon);
             dashCooldown = new Cooldown(stats.dashCooldown);
         }
 
@@ -143,6 +149,11 @@ namespace Game.Runtime
                 return;
             }
 
+            // O mais perto dentro do alcance ganha o ícone do E; comendo, o ícone não aparece.
+            var target = Interactable.Focus(transform.position, stats.interactRange);
+            if (target != null && interact.WasPressedThisFrame() && !IsDashing)
+                target.Interact(this);
+
             if (dash.WasPressedThisFrame() && !IsDashing && dashCooldown.TryUse(now))
             {
                 // Parado, o dash vai para a mira.
@@ -153,11 +164,11 @@ namespace Game.Runtime
             else if (attack.WasPressedThisFrame() && !IsDashing && attackCooldown.TryUse(now))
             {
                 int step = combo.Advance(now);
-                bool finisher = step == stats.comboSteps;
+                bool finisher = step == weapon.comboSteps;
                 // O lado do corte alterna a cada passo, para o combo ser legível (design, seção 4).
-                int hits = slash.Swing(SnapTo8(aimDirection), stats.slashRadius, stats.slashAngle, stats.damage,
+                int hits = slash.Swing(SnapTo8(aimDirection), weapon.slashRadius, weapon.slashAngle, weapon.damage,
                     mirrored: step % 2 == 0, scale: finisher ? stats.finisherScale : 1f);
-                attackEndsAt = now + stats.attackCooldown;
+                attackEndsAt = now + weapon.attackCooldown;
                 PlaySound(Sfx.Swing);
                 if (hits > 0 && feedback != null)
                 {
@@ -186,6 +197,17 @@ namespace Game.Runtime
                 rb.linearVelocity = dashDirection * stats.dashSpeed;
             else
                 rb.linearVelocity = move.ReadValue<Vector2>() * stats.moveSpeed;
+        }
+
+        // Troca a arma e devolve a que estava na mão, para ficar no chão (design, seção 4). O combo e a
+        // recarga nascem de novo: com os da arma velha, a lança herdaria o 3º golpe da katana.
+        public WeaponStats Equip(WeaponStats next)
+        {
+            var previous = weapon;
+            weapon = next;
+            combo = new ComboCounter(weapon.comboSteps, stats.comboWindow);
+            attackCooldown = new Cooldown(weapon.attackCooldown);
+            return previous;
         }
 
         public void TakeDamage(int amount, Vector2 direction)

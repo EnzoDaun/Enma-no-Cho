@@ -21,5 +21,6 @@ MonoBehaviour:
   recoverDuration: 0.6
   slashRadius: 1.2
   slashAngle: 120
+  coins: 1
   knockbackDuration: 0.1
   knockbackSpeed: 6

@@ -35,5 +35,21 @@ namespace Game.Tests.EditMode
 
             Assert.AreEqual(1, combo.Advance(0.8f), "passados 0,6 s sem atacar, o combo deveria voltar ao 1");
         }
+        // A lança tem 2 golpes e o sai tem 4 (design, seção 4): o combo volta ao 1 depois do último de cada arma.
+        [Test]
+        public void TwoStepCombo_WrapsAfterTheSecondHit()
+        {
+            var combo = new ComboCounter(maxSteps: 2, window: 0.5f);
+            var steps = new[] { combo.Advance(0f), combo.Advance(0.2f), combo.Advance(0.4f) };
+            CollectionAssert.AreEqual(new[] { 1, 2, 1 }, steps, "com 2 golpes, o 3º toque deveria voltar ao 1");
+        }
+
+        [Test]
+        public void FourStepCombo_WrapsAfterTheFourthHit()
+        {
+            var combo = new ComboCounter(maxSteps: 4, window: 0.5f);
+            var steps = new[] { combo.Advance(0f), combo.Advance(0.2f), combo.Advance(0.4f), combo.Advance(0.6f), combo.Advance(0.8f) };
+            CollectionAssert.AreEqual(new[] { 1, 2, 3, 4, 1 }, steps, "com 4 golpes, o 5º toque deveria voltar ao 1");
+        }
     }
 }

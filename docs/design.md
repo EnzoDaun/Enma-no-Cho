@@ -121,7 +121,11 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   menu ou sair.
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
-  tribunal com vida cheia) e "Menu".
+  tribunal com vida cheia) e "Menu". Morrer zera as moedas e volta à katana: o que
+  passa de uma vida para a outra é só o que o santuário salvou. Guardar moedas e arma
+  fora do save deixaria morrer de graça e criaria um segundo jeito de salvar, que
+  brigaria com o santuário. A sala do baú volta com os dois baús fechados, então a
+  arma perdida pode ser achada de novo.
 - **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas e a
   vida máxima. "Continuar", no menu, começa na sala segura com o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
@@ -170,6 +174,15 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   disputariam o mesmo recurso.
 - **Armas:** a espada inicial e mais duas, achadas em baú. Pegar uma arma deixa a
   atual no chão, para o jogador poder voltar atrás. Os números ficam na seção 5.
+  Trocar de arma recria o combo com o tamanho da arma nova, e o golpe maior é sempre o
+  último dele.
+- **Interagir (E):** abre o baú, troca a arma no chão e, depois, fala com o ferreiro,
+  o NPC e o santuário. Vale o objeto mais perto dentro do alcance (seção 5), que mostra
+  o ícone do E em cima. Abrir o baú só põe a arma no chão; equipar é outro E, para o
+  jogador ver a arma antes de trocar.
+- **Moedas:** caem sempre, na quantidade da seção 5, e se pegam encostando, sem o E.
+  Uma tecla por moeda no meio da luta atrapalharia. O HUD mostra o total embaixo dos
+  onigiris.
 
 | Arma | Ideia | Combo |
 |---|---|---|
@@ -204,7 +217,7 @@ ponto de partida.
 | Vida do ninja | 5 pontos; cada golpe recebido tira 1 |
 | Invulnerabilidade depois de dano | 1,0 s, com o sprite piscando |
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
-| Combo | até 3 golpes; o combo volta ao início se passar 0,5 s sem atacar |
+| Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s sem atacar; o último golpe sai 1,5 vez maior |
 | Dano do ninja | 1 por golpe |
 | Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
@@ -212,6 +225,8 @@ ponto de partida.
 | Katana / lança / sai | dano 1 / 1 / 1; alcance 1,2 / 2,0 / 0,9; arco 120° / 50° / 160°; recarga 0,25 / 0,4 / 0,15 s |
 | Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
+| Alcance do E | 1 unidade do ninja até o objeto |
+| Morrer | zera as moedas e volta à katana (seção 3) |
 | Coração do Oni | +1 de vida máxima e cura total |
 | Onigiri | 2 por vida; cada um cura 2; comer leva 0,6 s, parado; levar dano ou dar dash interrompe sem gastar o onigiri |
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |

@@ -21,6 +21,9 @@ namespace Game.Runtime
         [SerializeField] SpriteRenderer body;
         [SerializeField] Color windupTint = Color.red;
         [SerializeField] float blinkInterval = 0.1f;
+        [SerializeField] Coin coinPrefab;
+        // As moedas se espalham um pouco em volta do corpo, para se ver quantas caíram.
+        [SerializeField] float coinSpread = 0.3f;
 
         Rigidbody2D rb;
         Transform target;
@@ -147,6 +150,7 @@ namespace Game.Runtime
                 rb.linearVelocity = Vector2.zero;
                 knockbackEndsAt = float.NegativeInfinity;
                 Play(CharacterAnimation.Death);
+                DropCoins();
                 if (feedback != null)
                 {
                     feedback.Play(Sfx.Death);
@@ -163,6 +167,15 @@ namespace Game.Runtime
             // Golpe não interrompe o ataque do monge: parado, ele passa a perseguir quem bateu.
             if (state == State.Idle)
                 state = State.Chase;
+        }
+
+        // Filhas da sala: somem com ela, como o monge.
+        void DropCoins()
+        {
+            if (coinPrefab == null)
+                return;
+            for (int i = 0; i < stats.coins; i++)
+                Instantiate(coinPrefab, (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * coinSpread, Quaternion.identity, transform.parent);
         }
 
         void Enter(State next, float duration)

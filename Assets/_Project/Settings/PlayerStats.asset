@@ -18,13 +18,9 @@ MonoBehaviour:
   dashSpeed: 15
   dashDuration: 0.15
   dashCooldown: 0.6
-  damage: 1
-  comboSteps: 3
   comboWindow: 0.5
-  attackCooldown: 0.25
-  slashRadius: 1.2
-  slashAngle: 120
   finisherScale: 1.5
+  interactRange: 1
   onigiriCount: 2
   onigiriHeal: 2
   eatDuration: 0.6

@@ -47,6 +47,11 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(TileKind.Statue, room[6, 3], "'T' deveria ser estátua");
             Assert.AreEqual(TileKind.SpiritFlame, room[7, 3], "'F' deveria ser chama espiritual");
             Assert.AreEqual(TileKind.Lantern, room[8, 3], "'L' deveria ser lanterna");
+            rows[4][4] = '1';
+            rows[4][5] = '2';
+            room = RoomLayout.Parse(Text(rows));
+            Assert.AreEqual(TileKind.LanceChest, room[4, 4], "'1' deveria ser o baú da lança");
+            Assert.AreEqual(TileKind.SaiChest, room[5, 4], "'2' deveria ser o baú do sai");
         }
 
         [Test]

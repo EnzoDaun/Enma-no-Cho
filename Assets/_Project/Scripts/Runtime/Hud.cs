@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    // HUD (design, seção 4): corações e onigiris do ninja no canto superior esquerdo e a barra do chefe embaixo,
+    // HUD (design, seção 4): corações, onigiris e moedas do ninja no canto superior esquerdo e a barra do chefe embaixo,
     // sobre a fileira de parede de baixo da arena: no topo e larga, ela cobria a área de luta.
     // Lê a vida dos componentes a cada quadro e não guarda cópia: uma cópia ficaria velha a cada golpe.
     public class Hud : MonoBehaviour
@@ -19,6 +19,8 @@ namespace Game.Runtime
         [SerializeField] RectTransform onigiriRow;
         [SerializeField] Sprite onigiri;
         [SerializeField] Color spentOnigiri = new Color(1f, 1f, 1f, 0.25f);
+        // Embaixo dos onigiris: o ícone da moeda fica na cena, e só o número muda.
+        [SerializeField] Text coinCount;
         [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
@@ -41,6 +43,8 @@ namespace Game.Runtime
         float shownAt = float.NegativeInfinity;
         Vector2 barRestPosition;
         bool barWasVisible;
+        // O texto só é refeito quando o saldo muda: montar a string a cada quadro geraria lixo à toa.
+        int shownCoins = -1;
 
         void Awake()
         {
@@ -63,6 +67,12 @@ namespace Game.Runtime
                 onigiris.Add(CreateIcon(onigiriRow, onigiri, "Onigiri", onigiris.Count));
             for (int i = 0; i < onigiris.Count; i++)
                 onigiris[i].color = i < player.Onigiris ? Color.white : spentOnigiri;
+
+            if (player.Wallet.Coins != shownCoins)
+            {
+                shownCoins = player.Wallet.Coins;
+                coinCount.text = shownCoins.ToString();
+            }
 
             // Só na arena, com o Oni vivo; desligado ou fora da sala atual ele não tem vida para ler.
             bool bossVisible = oni != null && oni.isActiveAndEnabled && oni.CurrentHealth > 0

@@ -28,6 +28,7 @@ namespace Game.EditorTools
         {
             { TileKind.Pillar, "Pillar" }, { TileKind.Statue, "Statue" },
             { TileKind.SpiritFlame, "SpiritFlame" }, { TileKind.Lantern, "Lantern" },
+            { TileKind.LanceChest, "LanceChest" }, { TileKind.SaiChest, "SaiChest" },
         };
 
         [MenuItem("Enma/Montar salas")]

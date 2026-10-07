@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Game.Core
 {
-    public enum TileKind { Wall, Floor, Water, Entrance, Exit, Pillar, Statue, SpiritFlame, Lantern }
+    public enum TileKind { Wall, Floor, Water, Entrance, Exit, Pillar, Statue, SpiritFlame, Lantern, LanceChest, SaiChest }
 
     public enum DoorSide { Left, Right, Top, Bottom }
 
@@ -40,6 +40,9 @@ namespace Game.Core
             { 'T', TileKind.Statue },
             { 'F', TileKind.SpiritFlame },
             { 'L', TileKind.Lantern },
+            // Os dois baús da sala do baú (design, seção 3): o número diz a arma de dentro.
+            { '1', TileKind.LanceChest },
+            { '2', TileKind.SaiChest },
         };
 
         readonly TileKind[,] tiles;
