@@ -544,7 +544,7 @@ Casos:
 - [x] O `RoomBuilder` monta a água pelo `WaterAutotile` e acusa no console a célula de um
       formato recusado, como já faz com inimigo em cima de parede
 - [x] Salas remontadas com **Enma/Montar salas**, console sem erro e suíte inteira passando
-- [ ] **Conferência (Enzo):** a água da Sala 2 e o rio da arena se leem como água, sem
+- [x] **Conferência (Enzo):** a água da Sala 2 e o rio da arena se leem como água, sem
       quadrados de terra soltos nem arcos repetidos na margem
 
 ---
