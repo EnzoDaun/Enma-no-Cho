@@ -291,8 +291,8 @@ Engaging Enemy Archetypes", consultado em 2026-10-05).
 
 **Monge** (Monk e Monk2 do Ninja Adventure, corpo a corpo, o que pressiona):
 `Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`. O aviso
-é o arco do golpe marcado no chão, na cor dos avisos (abaixo), e o golpe levanta fumaça
-no arco. A linha fraca que marcava o arco antes não seguia a regra dos avisos.
+é o arco do golpe no chão, como o do corte do Oni (abaixo): o contorno, e por dentro um
+preenchimento que enche até o golpe sair. O golpe levanta fumaça no arco.
 
 **Atirador** (um ninja mago do Ninja Adventure, à distância, o que obriga a se mexer): mantém
 distância média, brilha por 0,5 s e lança uma bola de fogo em linha reta; se o
@@ -313,31 +313,40 @@ o inimigo pararia de novo. O Oni não usa a grade: a arena é aberta.
 
 **Oni** (GiantRedSamurai do Ninja Adventure: quadros de 96 px, animações de parado, andar,
 ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
-o corpo dele, e não o quadro inteiro da animação.
+o corpo dele, e não o quadro inteiro da animação. Cada golpe recomeça a animação do
+primeiro quadro, mesmo quando repete o golpe anterior.
 
-Todo aviso mostra no chão exatamente a área que machuca, em laranja translúcido, a
-mesma cor em todos os avisos, que se destaca do tom índigo e não recebe a luz 2D (o
-valor exato fica no `GroundMark`). Aviso maior ou mais apagado que o golpe obriga a
-decorar o padrão em vez de reagir (nex-3, "Hades II Has a Legibility Problem",
-consultado em 2026-10-05).
+Todo aviso mostra no chão exatamente a área que machuca, na mesma cor laranja em todos
+os avisos, que se destaca do tom índigo e não recebe a luz 2D (o valor exato fica no
+`GroundMark`). Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez
+de reagir (nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05). A área
+é um contorno fino e opaco, sem mancha parada por dentro: a mancha translúcida ficava
+bege no chão escuro e parecia um rastro (conferência do Lote 11, 2026-10-07). Por dentro
+do contorno vai o que mostra o tempo: no arco, um preenchimento que cresce do corpo até
+a borda e enche quando o golpe sai; na investida, setas que correm no sentido da corrida.
+Descartamos só trocar a cor da mancha para vermelho: ela continuaria parada no chão.
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
-| Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão, fumaça nos pés e o arco marcado no chão; o golpe é um corte grande do tamanho do arco, que levanta poeira | sair do arco na frente dele | logo depois do golpe |
-| Investida | animação de carga e faixa laranja da largura dele no chão por 0,8 s, com setas laranja correndo dentro dela no sentido da corrida; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
-| Pancada no chão | ergue a arma por 0,6 s; ao bater, uma explosão de chamas em volta dele e um anel de fogo que se expande; o fogo desenha exatamente a faixa que machuca | atravessar o anel com o dash | enquanto o anel se afasta |
-| Leque de fogo (só na segunda fase) | brilha por 0,6 s e marca no chão as 5 direções | ficar entre as linhas ou atravessar com o dash | depois do disparo |
+| Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão, fumaça nos pés e o contorno do arco no chão, que enche do corpo até a borda; quando enche, sai o golpe: um corte grande do tamanho do arco, que levanta poeira | sair do arco na frente dele | logo depois do golpe |
+| Investida | animação de carga e o contorno da faixa da largura dele por 0,8 s, com setas largas e opacas, da largura da faixa, correndo no sentido da corrida; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
+| Pancada no chão | ergue a arma por 0,6 s; ao bater, uma explosão de chamas em volta dele e um anel só de fogo, sem marca no chão, que se expande: as chamas, encostadas umas nas outras e sem buraco, são a faixa que machuca | atravessar o anel com o dash | enquanto o anel se afasta |
+| Leque de fogo (só na segunda fase) | brilha por 0,6 s e marca com contorno as 5 linhas | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 
-As setas da investida são da mesma cor dos avisos, mais opacas que a faixa, e não
-vermelhas: uma cor por aviso obrigaria a decorar o que cada cor quer dizer (escolha do
-Miguel em 2026-10-07). O fogo e a fumaça são dos efeitos do Ninja Adventure
+As setas da investida são da mesma cor dos avisos, opacas, e não vermelhas: uma cor por
+aviso obrigaria a decorar o que cada cor quer dizer (escolha do Miguel em 2026-10-07).
+O anel da pancada não tem marca no chão porque ele é o próprio golpe, e o aviso dele é
+o Oni erguer a arma. O fogo e a fumaça são dos efeitos do Ninja Adventure
 (`FX/Elemental/Explosion`, `FX/Elemental/Flam`, `FX/Smoke`).
 
 **Segunda fase** (vida ≤ 50%, dispara uma única vez; números na seção 5): a virada é
 um momento, e não só uma troca de cor. O Oni para, ruge, a tela treme e uma explosão de
 chamas em volta dele empurra o ninja para longe, sem dano; durante a transição ele não
-leva golpe. Depois fica com o tom vermelho e chamas nos pés até morrer, mais rápido e
-com avisos mais curtos, e ganha três ataques:
+leva golpe. Depois fica com o tom vermelho e uma luz vermelha em volta dele, que pulsa
+devagar e avermelha o chão perto dele até morrer, mais rápido e com avisos mais curtos,
+e ganha três ataques. A luz substituiu as chamas nos pés, que pareciam fogo solto
+embaixo dele (conferência do Lote 11, 2026-10-07, escolha do Miguel); ela usa a luz 2D
+que o jogo já tem nas chamas e lanternas (seção 7). Os ataques novos:
 
 - **Combo de cortes:** corte, corte e investida em sequência, cada um com o próprio
   aviso; o segundo corte mira de novo.

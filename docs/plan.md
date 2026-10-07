@@ -67,7 +67,7 @@ o combo de cortes já mudam a segunda fase.
 | Lote | Tarefas, nessa ordem |
 |---|---|
 | 10 (feito) | correção da 25, 46 e 47 |
-| 11 | 52, 48, 49, 50 e 51 |
+| 11 | 52, 48, 49, 50 e 51 (feitas); correções da 11, 49 e 50, da conferência de 2026-10-07 |
 | 6 | 26 e 27 |
 | 5 | 22, 23 e 24 |
 | final | 13 |
@@ -201,6 +201,7 @@ Casos:
 - [x] `OniBrain` com `enum` de estados, no molde do `MonkBrain`: perto do ninja, **corte** (animação de ataque e um `SlashArc` maior); longe, **investida** (animação de carga como aviso), que dá dano no contato e atordoa o Oni se ele bater na layer `Wall`. Avisos e números na seção 6 do design.
 - [x] Segunda fase com `BossPhaseTracker`: tinta vermelha e velocidade maior (seção 6 do design)
 - [x] Expõe `Died` e a vida só para leitura, como o monge e o ninja: a morte dele abre a Vitória do `GameFlow`, e a vida alimenta a barra da Tarefa 13
+- [ ] Correção (conferência do Lote 11, 2026-10-07): às vezes o Oni fica com a animação parada num quadro do ataque e segue cortando. Pela leitura do código, a causa é o `Play` do `OniBrain`, que não recomeça um estado que já está tocando: o corte segura o quadro com `animator.speed = 0`, e, com o ninja ainda no alcance, o Oni sai do Recover direto para outro corte sem passar pelo andar, então a animação nunca volta ao quadro 0. Todo começo de golpe (corte, pancada e investida) recomeça a animação do quadro 0 (seção 6 do design). Antes de mudar, reproduzir em Play com o ninja parado no alcance; depois, três cortes seguidos com a animação recomeçando a cada um, no relatório
 - [ ] **Conferência (Enzo):** cada ataque avisa antes, tem esquiva e tem janela para atacar; jogar do menu à Vitória
 - [ ] A pancada no chão é da Tarefa 21; o fogo depois da investida é opcional (seção 10 do design)
 
@@ -593,7 +594,7 @@ Casos:
 - [x] `GridPath` (TDD), A* na grade da sala. Casos: caminho reto sem obstáculo; contorna um pilar; contorna o lago da Sala 2; não corta quina na diagonal (diagonal só com os dois lados livres); destino cercado devolve caminho vazio, sem exceção; começo igual ao destino devolve só a célula; começo ou destino numa célula bloqueada (os pés na beira de um pilar) usam a célula livre mais perto
 - [x] O `RoomLayout` diz se um tipo de tile bloqueia; o relatório confere essa lista contra os colliders de cada sala montada (2026-10-07: as 4 salas montadas batem 220 de 220 células; só o chão deixa passar, porque todo adereço tem colisor sólido na layer Wall)
 - [x] O monge vai reto com o ninja à vista e, sem vista, segue o caminho, recalculado no intervalo da seção 5 do design
-- [ ] **Conferência (Enzo):** escondido atrás de um pilar da Sala 1 ou do outro lado do lago da Sala 2, os monges dão a volta e chegam; nenhum fica parado empurrando o obstáculo
+- [x] **Conferência (Miguel, 2026-10-07):** aprovada. Escondido atrás de um pilar da Sala 1 ou do outro lado do lago da Sala 2, os monges dão a volta e chegam
 
 ### Tarefa 49: Avisos de fogo e fumaça
 
@@ -604,7 +605,9 @@ Casos:
 - [x] Corte do Oni: fumaça nos pés durante o aviso; o golpe é um corte grande do tamanho do arco, com poeira (o `SlashArc` do Oni estava sem quadros de efeito desde a Tarefa 21: o corte dele nunca aparecia)
 - [x] Monge: o aviso é o arco no chão (`GroundMark`) e o golpe levanta fumaça no arco
 - [x] Captura de cada aviso no meio dele, no relatório
-- [ ] **Conferência (Enzo):** cada aviso diz o que vai acontecer e onde, sem precisar decorar
+- [x] **Conferência (Miguel, 2026-10-07):** reprovada. Os avisos do Oni ainda têm um "rastro amarelo": a mancha do `GroundMark` (laranja com 50% de transparência) fica bege no chão escuro. No anel, as chamas pequenas (escala 0,35, no máximo 64) ficam espaçadas quando ele cresce, e o que se lê é a faixa bege. Na investida, as setas de 7 px laranja sobre a faixa laranja viram rabiscos. O desenho mandava manter as faixas; ele mudou na seção 6 do design
+- [ ] Correção (`tarefa 49: corrige ...`), pela seção 6 do design: nenhum aviso com mancha parada. O `GroundMark` desenha o contorno fino e opaco da área. No arco (corte do Oni e golpe do monge), por dentro, um preenchimento cresce do corpo até a borda durante o aviso e enche quando o golpe sai. Na investida, sem preenchimento: setas largas e opacas, da largura da faixa, correndo no sentido da corrida. Na pancada, sem marca no chão: o anel é só de chamas, encostadas umas nas outras e sem buraco em nenhum raio (sem teto de quantidade que abra buracos), do tamanho da faixa que machuca; a faixa só cresce se as chamas ficarem pequenas demais para ler, e o dash continua atravessando. Prancha com cada aviso no começo, no meio e no fim, e o anel pequeno e grande, no relatório
+- [ ] **Conferência da correção (Enzo):** nenhum aviso deixa rastro no chão, e cada um diz o que vai acontecer e onde
 
 ### Tarefa 50: Segunda fase do Oni
 
@@ -615,7 +618,9 @@ Casos:
 - [x] Combo de cortes: corte, corte e investida, cada um com o próprio aviso; o segundo corte mira de novo
 - [x] Pancada dupla, com o segundo anel no intervalo da seção 5 do design
 - [x] Os ataques novos entram na escolha de ataque que o Oni já usa, só na segunda fase; cada golpe continua tirando 1 (perto, o combo de cortes entra no lugar do corte; no meio, a pancada dupla entra no lugar da pancada; longe, a investida continua)
-- [ ] **Conferência (Enzo):** dá para perceber a virada sem olhar a barra, e a segunda fase é mais difícil mas continua justa
+- [x] **Conferência (Miguel, 2026-10-07):** aprovada, com uma observação: as chamas nos pés parecem fogo solto embaixo dele
+- [ ] Correção (`tarefa 50: corrige ...`): saem as chamas nos pés; no lugar, uma luz 2D vermelha em volta do Oni, que pulsa devagar e avermelha o chão perto dele, da virada até a morte (seção 6 do design). Ela some com ele ao morrer e quando a arena é desligada. Captura do Oni na segunda fase no relatório
+- [ ] **Conferência da correção (Enzo):** a segunda fase se reconhece pela luz, sem fogo solto embaixo dele
 
 ### Tarefa 51: Cursor de shuriken
 
@@ -624,7 +629,7 @@ Casos:
 - [x] Sprite: um quadro do shuriken de `FX/Projectile/Shuriken`, clareado e com contorno de 1 px; imagem de antes e depois em `Temp/cursor_preview.png`, sobre o chão escuro e sobre a UI
 - [x] O jogo desenha o cursor na UI, acima de tudo, na escala inteira da tela, com a mira no centro; o cursor do sistema some enquanto o jogo tem o foco e volta ao perder o foco (Tarefa 38)
 - [x] Vale no menu, na abertura, na pausa, no Game Over e na Vitória; ao atacar, giro curto, que não trava na pausa do acerto (seção 5 do design)
-- [ ] **Conferência (Enzo):** o cursor não some em nenhuma tela e acompanha o mouse sem atraso visível
+- [x] **Conferência (Miguel, 2026-10-07):** aprovada. O cursor não some em nenhuma tela e acompanha o mouse sem atraso visível
 
 ### Tarefa 52: Combo da lança
 
@@ -634,7 +639,7 @@ Casos:
 - [x] `ComboCounter` (TDD): a janela conta a partir de quando o próximo golpe fica pronto, e a regra fica no Core, e não na conta de quem cria o contador (seção 5 do design). Casos: com recarga igual à janela (a lança, 0,5 e 0,5), o golpe dado assim que a recarga acaba continua o combo, e é este o caso que falha hoje; passada a recarga mais a janela, o combo volta ao 1º; os casos de hoje continuam passando
 - [x] A lança tem 3 golpes: estocada, estocada e giro (seção 4 do design), com os números da seção 5 no asset dela, sem número de arma no código. O giro acerta em volta toda e não segue a regra do 1,5 vez maior; a katana e o sai não mudam
 - [x] Captura do giro no meio, com a área desenhada por cima, no relatório
-- [ ] **Conferência (Enzo):** com a lança, o combo inteiro sai clicando no ritmo, e o giro afasta quem chegou perto
+- [x] **Conferência (Miguel, 2026-10-07):** aprovada. Com a lança, o combo inteiro sai clicando no ritmo, e o giro afasta quem chegou perto
 
 ---
 
