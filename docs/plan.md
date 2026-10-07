@@ -608,13 +608,13 @@ Casos:
 
 ### Tarefa 50: Segunda fase do Oni
 
-**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs`, `Settings/OniStats.asset`, `Scripts/Runtime/PlayerController.cs` (o empurrão sem dano) e `Prefabs/Oni.prefab`; um som grave do conjunto de arte para o rugido
+**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs`, `Settings/OniStats.asset`, `Scripts/Runtime/PlayerController.cs` (o empurrão sem dano) e `Prefabs/Oni.prefab`; um som grave do conjunto de arte para o rugido (`Audio/Sfx/Roar.wav`, que é o `Magic5.wav`: o conjunto não tem rugido, e este é o som curto mais grave dele)
 
-- [ ] Transição (seção 6 do design): o Oni para, ruge, a tela treme e a explosão de chamas empurra o ninja para longe, sem dano; não leva golpe durante a transição; depois, tom vermelho e chamas nos pés até morrer
-- [ ] Mais rápido e com avisos mais curtos na segunda fase (seção 5 do design)
-- [ ] Combo de cortes: corte, corte e investida, cada um com o próprio aviso; o segundo corte mira de novo
-- [ ] Pancada dupla, com o segundo anel no intervalo da seção 5 do design
-- [ ] Os ataques novos entram na escolha de ataque que o Oni já usa, só na segunda fase; cada golpe continua tirando 1
+- [x] Transição (seção 6 do design): o Oni para, ruge, a tela treme e a explosão de chamas empurra o ninja para longe, sem dano; não leva golpe durante a transição; depois, tom vermelho e chamas nos pés até morrer
+- [x] Mais rápido e com avisos mais curtos na segunda fase (seção 5 do design)
+- [x] Combo de cortes: corte, corte e investida, cada um com o próprio aviso; o segundo corte mira de novo
+- [x] Pancada dupla, com o segundo anel no intervalo da seção 5 do design
+- [x] Os ataques novos entram na escolha de ataque que o Oni já usa, só na segunda fase; cada golpe continua tirando 1 (perto, o combo de cortes entra no lugar do corte; no meio, a pancada dupla entra no lugar da pancada; longe, a investida continua)
 - [ ] **Conferência (Enzo):** dá para perceber a virada sem olhar a barra, e a segunda fase é mais difícil mas continua justa
 
 ### Tarefa 51: Cursor de shuriken

@@ -6,12 +6,14 @@ using UnityEngine;
 namespace Game.Runtime
 {
     // Chefe (design, seção 6): perto, corta; no meio, pancada no chão; longe, investe. Bater na parede
-    // durante a investida o atordoa, e essa é a janela para atacar. Na segunda fase fica vermelho e mais rápido.
+    // durante a investida o atordoa, e essa é a janela para atacar. Na segunda fase, depois de uma virada em
+    // que não leva golpe, fica vermelho, mais rápido e com avisos mais curtos; perto, o corte vira o combo de
+    // cortes (corte, corte e investida) e, no meio, a pancada vira dupla. A distância continua escolhendo.
     // Só ataque machuca (design, seção 4): encostar nele fora da investida não tira vida.
     [RequireComponent(typeof(Rigidbody2D))]
     public class OniBrain : MonoBehaviour, IDamageable, IHealthView
     {
-        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, Stunned, Dead }
+        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, Stunned, Transition, Dead }
 
         // A morte do Oni abre a Vitória; a vida alimenta a barra do HUD.
         public event Action Died;
@@ -30,6 +32,15 @@ namespace Game.Runtime
         [SerializeField] Collider2D feet;
         [SerializeField] GroundMark warning;
         [SerializeField] ShockwaveRing shockwave;
+        // O segundo anel da pancada dupla: um anel por vez em cada componente.
+        [SerializeField] ShockwaveRing secondShockwave;
+        [Header("Virada da segunda fase (design, seção 6)")]
+        [SerializeField] AudioClip roarSound;
+        [SerializeField] float roarExplosionScale = 3f;
+        [SerializeField] float roarShakeDuration = 0.6f;
+        [SerializeField] float roarShakeStrength = 0.25f;
+        // Chamas nos pés da virada até morrer.
+        [SerializeField] Sprite[] feetFlameFrames;
         [Header("Fogo e fumaça (design, seção 6)")]
         // A pancada explode em chamas em volta dele.
         [SerializeField] Sprite[] explosionFrames;
@@ -67,6 +78,11 @@ namespace Game.Runtime
         float vanishAt = float.PositiveInfinity;
         bool contactDone;
         FxSprite feetSmoke;
+        FxSprite feetFlames;
+        PlayerController player;
+        // Combo de cortes da segunda fase: 1 e 2 são os cortes; depois do 2º vem a investida.
+        int comboStep;
+        float secondRingAt = float.PositiveInfinity;
         string playingState;
 
         void Awake()
@@ -83,6 +99,7 @@ namespace Game.Runtime
             }
 
             target = player.transform;
+            this.player = player;
             feedback = FindAnyObjectByType<HitFeedback>();
             // Sem invulnerabilidade: cada golpe do combo do ninja conta.
             health = new Health(stats.maxHealth, 0f);
@@ -111,6 +128,13 @@ namespace Game.Runtime
             }
 
             UpdateTint(now);
+            if (feetFlames != null)
+                feetFlames.transform.position = transform.position;
+            if (now >= secondRingAt)
+            {
+                secondRingAt = float.PositiveInfinity;
+                LaunchRing(secondShockwave);
+            }
             Vector2 toTarget = target.position - transform.position;
 
             switch (state)
@@ -118,7 +142,10 @@ namespace Game.Runtime
                 case State.Chase:
                     float distance = toTarget.magnitude;
                     if (distance <= stats.slashRange)
+                    {
+                        comboStep = phases.Phase == 2 ? 1 : 0;
                         StartSlash(toTarget.normalized);
+                    }
                     else if (distance >= stats.chargeMinDistance)
                         StartCharge(toTarget.normalized);
                     else if (now >= slamReadyAt)
@@ -147,7 +174,20 @@ namespace Game.Runtime
                         RaiseDust();
                         if (feedback != null)
                             feedback.Play(Sfx.Swing);
-                        Enter(State.Recover, stats.slashRecover);
+                        // No combo, o 2º corte mira de novo e o 3º passo é a investida, cada um com o próprio aviso.
+                        Vector2 aim = ((Vector2)(target.position - transform.position)).normalized;
+                        if (comboStep == 1)
+                        {
+                            comboStep = 2;
+                            StartSlash(aim);
+                        }
+                        else if (comboStep == 2)
+                        {
+                            comboStep = 0;
+                            StartCharge(aim);
+                        }
+                        else
+                            Enter(State.Recover, stats.slashRecover);
                     }
                     break;
 
@@ -155,13 +195,16 @@ namespace Game.Runtime
                     if (now >= stateEndsAt)
                     {
                         warning.Hide();
-                        shockwave.Launch(transform.position, stats.ringSpeed, stats.ringMaxRadius, stats.ringThickness, stats.damage, playerMask);
-                        if (explosionFrames != null && explosionFrames.Length > 0)
-                            FxSprite.Play(explosionFrames, fxFrameTime, transform.position, explosionScale);
-                        if (feedback != null)
-                            feedback.Play(Sfx.Hit);
+                        LaunchRing(shockwave);
                         slamReadyAt = now + stats.slamCooldown;
-                        Enter(State.Recover, stats.slamRecover);
+                        // Na segunda fase a pancada é dupla: ele fica parado até o segundo anel sair.
+                        float extra = 0f;
+                        if (phases.Phase == 2)
+                        {
+                            secondRingAt = now + stats.doubleSlamDelay;
+                            extra = stats.doubleSlamDelay;
+                        }
+                        Enter(State.Recover, stats.slamRecover + extra);
                     }
                     break;
 
@@ -191,6 +234,15 @@ namespace Game.Runtime
                     if (now >= stateEndsAt)
                         state = State.Chase;
                     break;
+
+                case State.Transition:
+                    if (now >= stateEndsAt)
+                    {
+                        state = State.Chase;
+                        if (feetFlameFrames != null && feetFlameFrames.Length > 0)
+                            feetFlames = FxSprite.Play(feetFlameFrames, fxFrameTime, transform.position, 0.6f, loop: true);
+                    }
+                    break;
             }
         }
 
@@ -218,7 +270,8 @@ namespace Game.Runtime
         public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
         {
             // Desligado no Awake, o Oni não tem Health; o arco do ninja ainda pode acertá-lo.
-            if (!enabled || state == State.Dead)
+            // Na virada ele não leva golpe (design, seção 6).
+            if (!enabled || state == State.Dead || state == State.Transition)
                 return;
 
             health.TakeDamage(amount, Time.time);
@@ -234,7 +287,7 @@ namespace Game.Runtime
         void StartSlash(Vector2 direction)
         {
             lockedDirection = direction;
-            Enter(State.SlashWindup, stats.slashWindup);
+            Enter(State.SlashWindup, Warning(stats.slashWindup));
             Play(Side("attack"));
             animator.speed = 0f;
             nextFlashAt = Time.time;
@@ -247,7 +300,7 @@ namespace Game.Runtime
         void StartSlam(Vector2 direction)
         {
             lockedDirection = direction;
-            Enter(State.SlamWindup, stats.slamWindup);
+            Enter(State.SlamWindup, Warning(stats.slamWindup));
             // Os quadros de carga são a arma erguida; a marca é o anel no tamanho em que ele nasce.
             Play(Side("charge"));
             warning.ShowRing(transform.position, 0f, stats.ringThickness);
@@ -256,7 +309,7 @@ namespace Game.Runtime
         void StartCharge(Vector2 direction)
         {
             lockedDirection = direction;
-            Enter(State.ChargeWindup, stats.chargeWarning);
+            Enter(State.ChargeWindup, Warning(stats.chargeWarning));
             Play(Side("charge"));
             warning.ShowPolygon(ChargeSweep(direction, out float travel));
             // As setas correm pelo meio da faixa, que é a área varrida pelo corpo, e não pelos pés: saindo dos
@@ -307,10 +360,39 @@ namespace Game.Runtime
             nextFlashAt = now + flashInterval;
         }
 
+        // A virada (design, seção 6): para o que estava fazendo, ruge, a tela treme e a explosão de chamas
+        // empurra o ninja para longe, sem dano. Durante a transição ele não leva golpe.
         void EnterPhaseTwo()
         {
             speedMultiplier = stats.phaseTwoSpeedMultiplier;
             phaseTwoBlinkEndsAt = Time.time + phaseTwoBlinkDuration;
+            warning.Hide();
+            StopFeetSmoke();
+            animator.speed = 1f;
+            comboStep = 0;
+            Enter(State.Transition, stats.phaseTwoTransition);
+            Play("idle");
+            if (feedback != null)
+            {
+                feedback.PlayClip(roarSound);
+                feedback.Impact(0f, roarShakeDuration, roarShakeStrength);
+            }
+            if (explosionFrames != null && explosionFrames.Length > 0)
+                FxSprite.Play(explosionFrames, fxFrameTime, transform.position, roarExplosionScale);
+            Vector2 away = target.position - transform.position;
+            player.Shove(away.sqrMagnitude > 0.0001f ? away : Vector2.left, stats.phaseTwoPush);
+        }
+
+        // Na segunda fase todo aviso dura menos (design, seção 5).
+        float Warning(float duration) => phases.Phase == 2 ? duration * stats.phaseTwoWarningScale : duration;
+
+        void LaunchRing(ShockwaveRing ring)
+        {
+            ring.Launch(transform.position, stats.ringSpeed, stats.ringMaxRadius, stats.ringThickness, stats.damage, playerMask);
+            if (explosionFrames != null && explosionFrames.Length > 0)
+                FxSprite.Play(explosionFrames, fxFrameTime, transform.position, explosionScale);
+            if (feedback != null)
+                feedback.Play(Sfx.Hit);
         }
 
         void UpdateTint(float now)
@@ -329,7 +411,11 @@ namespace Game.Runtime
             animator.speed = 1f;
             warning.Hide();
             StopFeetSmoke();
+            StopFeetFlames();
             shockwave.Stop();
+            if (secondShockwave != null)
+                secondShockwave.Stop();
+            secondRingAt = float.PositiveInfinity;
             slash.gameObject.SetActive(false);
             foreach (var hitbox in GetComponents<Collider2D>())
                 hitbox.enabled = false;
@@ -348,8 +434,19 @@ namespace Game.Runtime
         void OnDisable()
         {
             StopFeetSmoke();
+            StopFeetFlames();
             if (shockwave != null)
                 shockwave.Stop();
+            if (secondShockwave != null)
+                secondShockwave.Stop();
+            secondRingAt = float.PositiveInfinity;
+        }
+
+        void StopFeetFlames()
+        {
+            if (feetFlames != null)
+                feetFlames.Stop();
+            feetFlames = null;
         }
 
         void StopFeetSmoke()

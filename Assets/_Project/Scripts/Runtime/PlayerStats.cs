@@ -26,6 +26,10 @@ namespace Game.Runtime
         // A arma na mão fica a esta distância da origem do golpe, na direção da mira.
         public float handDistance = 0.35f;
 
+        [Header("Empurrão sem dano (design, seção 6)")]
+        // Quanto dura o empurrão da virada do Oni; a distância vem de quem empurra.
+        public float shoveDuration = 0.25f;
+
         [Header("Interagir (design, seção 5)")]
         // Distância do ninja até o baú, a arma no chão, o ferreiro ou o santuário para o E valer.
         public float interactRange = 1f;

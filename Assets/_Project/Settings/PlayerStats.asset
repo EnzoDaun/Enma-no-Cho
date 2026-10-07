@@ -22,6 +22,7 @@ MonoBehaviour:
   finisherScale: 1.5
   stepDuration: 0.1
   handDistance: 0.35
+  shoveDuration: 0.25
   interactRange: 1
   onigiriCount: 2
   onigiriHeal: 2

@@ -10,6 +10,13 @@ namespace Game.Runtime
         public int maxHealth = 40;
         public float phaseTwoThreshold = 0.5f;
         public float phaseTwoSpeedMultiplier = 1.25f;
+        // A virada (design, seções 5 e 6): parado e sem levar golpe, com a explosão que afasta o ninja.
+        public float phaseTwoTransition = 1.2f;
+        public float phaseTwoPush = 3f;
+        // Na segunda fase os avisos duram esta fração do normal.
+        public float phaseTwoWarningScale = 0.8f;
+        // Na pancada dupla, o segundo anel sai este tempo depois do primeiro: mais que a recarga do dash.
+        public float doubleSlamDelay = 0.8f;
 
         [Header("Movimento")]
         public float moveSpeed = 1.5f;

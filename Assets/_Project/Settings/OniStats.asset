@@ -15,6 +15,10 @@ MonoBehaviour:
   maxHealth: 40
   phaseTwoThreshold: 0.5
   phaseTwoSpeedMultiplier: 1.25
+  phaseTwoTransition: 1.2
+  phaseTwoPush: 3
+  phaseTwoWarningScale: 0.8
+  doubleSlamDelay: 0.8
   moveSpeed: 1.5
   damage: 1
   slashRange: 2.5

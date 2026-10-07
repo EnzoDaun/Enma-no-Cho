@@ -84,6 +84,9 @@ namespace Game.Runtime
         float attackEndsAt = float.NegativeInfinity;
         // O passo à frente da estocada: a física move o corpo, e a parede segura como em qualquer passo.
         float stepEndsAt = float.NegativeInfinity;
+        // O empurrão sem dano (a explosão da virada do Oni): a física move o corpo, e a parede segura.
+        float shoveEndsAt = float.NegativeInfinity;
+        Vector2 shoveVelocity;
         Vector2 stepVelocity;
         Vector2 attackDirection;
         float hideAt = float.PositiveInfinity;
@@ -220,7 +223,11 @@ namespace Game.Runtime
 
         void FixedUpdate()
         {
-            if (health.IsDead || eating)
+            if (health.IsDead)
+                rb.linearVelocity = Vector2.zero;
+            else if (Time.time < shoveEndsAt)
+                rb.linearVelocity = shoveVelocity;
+            else if (eating)
                 rb.linearVelocity = Vector2.zero;
             else if (IsDashing)
                 rb.linearVelocity = dashDirection * stats.dashSpeed;
@@ -255,6 +262,15 @@ namespace Game.Runtime
             combo = new ComboCounter(weapon.comboSteps, stats.comboWindow, weapon.attackCooldown);
             attackCooldown = new Cooldown(weapon.attackCooldown);
             return previous;
+        }
+
+        // Empurra o ninja sem tirar vida: o Oni afasta o ninja na virada da fase (design, seção 6).
+        public void Shove(Vector2 direction, float distance)
+        {
+            if (health.IsDead)
+                return;
+            shoveVelocity = direction.normalized * (distance / stats.shoveDuration);
+            shoveEndsAt = Time.time + stats.shoveDuration;
         }
 
         public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
