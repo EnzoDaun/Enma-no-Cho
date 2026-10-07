@@ -193,11 +193,27 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 | Arma | Papel | Golpe | Golpe final | Combo |
 |---|---|---|---|---|
 | Katana (inicial) | equilibrada | corte em arco (`SlashCurved`) | corte duplo em arco (`SlashDoubleCurved`) | 3 golpes |
-| Lança | alcance e dano, mas lenta: o ninja para na estocada e dá um passo à frente | estocada reta (`Cut`); acerta numa faixa estreita, e não num arco | estocada que empurra longe | 2 golpes |
+| Lança | alcance e dano, mas lenta: o ninja para na estocada e dá um passo à frente; o giro afasta quem chegou perto | estocada reta (`Cut`); acerta numa faixa estreita, e não num arco | giro em volta toda (`CircularSlash`), que joga os inimigos para a distância da estocada | 3 golpes: estocada, estocada e giro |
 | Sai | rapidez colada no inimigo: empurra pouco, para ele continuar ao alcance | corte curto duplo (`CutDouble`) | corte em X (`CutX`) | 4 golpes |
 
 Os efeitos são da pasta `FX/Attack` do Ninja Adventure, e a arma na mão é o
 `SpriteInHand` de cada uma. Os números ficam na seção 5.
+
+A lança ganhou o giro como 3º golpe (escolha do Miguel em 2026-10-07): com 2 estocadas
+ela parecia não ter combo, e o 2º golpe nem saía (seção 5, linha do combo). As duas
+estocadas primeiro mantêm o papel de arma de longe: o monge cai com duas. O giro
+resolve o ponto fraco dela, o inimigo que chega perto ou pelo lado. Descartamos
+estocada, balanço e giro: o balanço no meio dá menos dano, o monge passaria a pedir 3
+golpes, e o combo de todas as armas teria de ser escrito golpe a golpe. Descartamos
+também abrir com balanço: com alcance 2,0 num arco largo, a lança vira uma katana mais
+longa.
+
+Cada arma tem um papel, e é ele que as mantém equilibradas, e não golpes novos em
+todas. A katana anda enquanto ataca e fica no meio-termo; a lança controla a
+distância, com menos dano por segundo contra um alvo só; o sai tem o maior dano por
+segundo, mas obriga a ficar colado. A katana e o sai não mudaram com o giro. Se uma
+arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe novo; o sai
+é o candidato, e o número a mexer é a recarga.
 
 - **Stats das armas:** quatro notas de 1 a 5 (Dano, Alcance, Velocidade e Área),
   calculadas dos números da arma pelas faixas da seção 5, e não gravadas à parte: uma
@@ -247,13 +263,14 @@ ponto de partida.
 | Vida do ninja | 5 pontos; cada golpe recebido tira 1 |
 | Invulnerabilidade depois de dano | 1,0 s, com o sprite piscando |
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
-| Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s sem atacar; o último golpe sai 1,5 vez maior e empurra 1,5 vez mais |
+| Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s depois que o próximo golpe já podia sair, e não 0,5 s depois do golpe anterior: contada assim, a janela era igual à recarga da lança, e o 2º golpe dela nunca saía (achado em 2026-10-07). O último golpe sai 1,5 vez maior e empurra 1,5 vez mais, menos na lança, cujo último golpe é o giro (abaixo) |
 | Dano do ninja | o da arma (abaixo), mais o ferreiro |
 | Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
-| Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4 |
+| Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
+| Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
 | Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Alcance do E | 1 unidade do ninja até o objeto |

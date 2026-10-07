@@ -52,9 +52,11 @@ Os Lotes 1 a 4 e 7 a 9 (Tarefas 11, 14 a 21 e 28 a 45) estão feitos, e a Tarefa
 Lote 6 também. O que falta segue a seção 10 do design, e cada lote termina com um jogo
 apresentável. A conferência da Tarefa 25 (2026-10-07) pediu dois lotes novos, que vêm
 antes do resto do Lote 6, porque o que ela achou aparece em qualquer partida. O Lote 10
-corrige a Tarefa 25 e dá a cada arma um jeito próprio, com os stats na tela; é o que
-reprovou a conferência. O Lote 11 faz os inimigos contornarem obstáculos, troca os
-avisos do Oni por fogo e fumaça, dá a ele uma segunda fase de verdade e põe o cursor.
+corrige a Tarefa 25 e dá a cada arma um jeito próprio, com os stats na tela, que era o
+que tinha reprovado a conferência; ele foi aprovado em 2026-10-07. O Lote 11 começa pelo
+combo da lança (Tarefa 52), pequena, que conserta o 2º golpe dela, que nunca saía, e depois faz
+os inimigos contornarem obstáculos, troca os avisos do Oni por fogo e fumaça, dá a ele
+uma segunda fase de verdade e põe o cursor.
 Depois vem o resto da estrutura da partida (Lote 6), que traz a sala segura e o save, e
 por último a variedade (Lote 5). Enquanto a Sala 3 não existe, a sala do baú fica entre a
 Sala 2 e a arena. O poder vem junto com o atirador porque os dois usam o mesmo projétil,
@@ -64,8 +66,8 @@ o combo de cortes já mudam a segunda fase.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
-| 10 | correção da 25, 46 e 47 |
-| 11 | 48, 49, 50 e 51 |
+| 10 (feito) | correção da 25, 46 e 47 |
+| 11 | 52, 48, 49, 50 e 51 |
 | 6 | 26 e 27 |
 | 5 | 22, 23 e 24 |
 | final | 13 |
@@ -352,7 +354,7 @@ Casos:
 - [x] **Conferência (Miguel, 2026-10-07):** reprovada. As três armas parecem a mesma (vira a Tarefa 46); o painel de controles quebra na pausa e na Sala 1, porque a linha "Interagir" entrou sem o painel crescer (print da pausa na conferência). O relatório da tarefa trouxe mais dois pontos: o ícone do E cobre o baú logo depois de abrir, e a moeda de 7 px não se lê como moeda
 - [x] Correção (`tarefa 25: corrige ...`): o painel de controles, na pausa e na Sala 1, cresce com o número de linhas, e a coluna dos nomes cabe "Interagir" numa linha só; a arma sai do baú para a célula de chão ao lado dele, e não embaixo (seção 4 do design); a moeda passa à `Coin2` animada no chão e ao primeiro quadro dela no HUD (seção 4 do design). Capturas da pausa e da Sala 1 em 1280×720 e 1920×1080 no relatório. A causa: as duas instâncias do painel guardavam a altura antiga, e o prefab crescia sem elas verem. Agora o `Scripts/Runtime/PanelFit.cs` mede o painel pelos filhos, as linhas ficam a cada 16 px para a pausa caber entre o título e os botões, e o `ControlsHint` esconde o painel da Sala 1 enquanto a pausa está aberta, porque os dois se cobriam
 - [x] Segunda correção (verificação das capturas do Lote 10, 2026-10-07): o painel ainda aparece com uma faixa marrom em L em cima e à esquerda. A causa está no `nine_path_panel.png`: o miolo dele (6×6 px) tem a linha de sombra de cima e da esquerda, e com a borda de 5 px essa linha fica no meio esticado e vira uma faixa de 1/6 do painel. A borda passa a 6 em cima e à esquerda (5 embaixo e à direita), e o relatório traz a captura de cada lugar que usa o sprite (pausa, Sala 1, painel da pausa da Tarefa 47, quadro da arma no HUD, menu e o que mais usar). O conteúdo fica a pelo menos 2 px da moldura de dentro em todos os lados: na Sala 1, "Interagir" encosta na borda direita. O `GoldCoin.png`, sem uso, sai do projeto
-- [ ] **Conferência da correção (Enzo):** o painel cabe inteiro nas duas telas, o baú aberto fica à vista e a moeda se lê como moeda
+- [x] **Conferência da correção (Miguel, 2026-10-07):** aprovada. O painel cabe inteiro nas duas telas, o baú aberto fica à vista e a moeda se lê como moeda
 
 ### Tarefa 26: Recompensa e sala segura
 
@@ -569,7 +571,7 @@ Casos:
 - [x] A arma aparece na mão do ninja, girada para a mira, enquanto o golpe dura, e some depois
 - [x] Um som de golpe por arma; o relatório diz qual foi para qual (katana `Slash.wav`, lança `Whoosh2.wav`, sai `Slash4.wav`)
 - [x] Correção (verificação das capturas do Lote 10): no `Temp/t46_zoom.png`, o efeito da lança e o do sai aparecem do lado oposto ao da arma na mão, atrás da cabeça. Prancha das três armas mirando nas 8 direções, com a direção da mira marcada, mostrando efeito, arma na mão e área do golpe do mesmo lado. A arma na mão entra na ordem pelos pés junto com o ninja (um `SortingGroup` no ninja), em vez de ficar sempre por cima, como o pilar no relatório. O giro estava certo nas 8 direções; o defeito era a posição: as folhas do conjunto de arte desenham parte do golpe na metade de trás da célula, e com a célula centrada no ninja o começo do sai (e o do arco da katana) caía atrás dele. O `effectForward` de cada arma empurra o desenho para a frente (katana 0,3, lança 1,2, sai 0,45)
-- [ ] **Conferência (Enzo):** na Sala 1, cada arma pede um jeito de lutar: a lança de longe, o sai colado, a katana no meio; dá para dizer qual arma está na mão só pelo som e pelo ritmo
+- [x] **Conferência (Miguel, 2026-10-07):** aprovada. Ficou a observação de que a lança só estoca, sem combo; o 2º golpe dela nunca saía, e o combo novo dela é a Tarefa 52
 
 ### Tarefa 47: Stats na tela
 
@@ -581,7 +583,7 @@ Casos:
 - [x] Arma no chão: com ela no foco do E, o nome e as notas que mudam, em verde ou vermelho; sem diferença, "igual" (seção 4 do design)
 - [x] Capturas da pausa e da comparação da lança no chão, em 1280×720 e 1920×1080, no relatório
 - [x] Correção (verificação das capturas do Lote 10): no painel da pausa, as linhas ficam com o mesmo espaçamento, sem o buraco entre o nome da arma e o Dano, e os quadradinhos começam depois do rótulo mais largo, com folga ("Velocidade" encosta neles). A comparação no chão quebra em até duas linhas de notas, o que melhora numa e o que piora na outra, e nunca cobre o HUD: na sala do baú, "Dano +1" fica embaixo do quadro da arma. O ícone da arma foi para o canto de cima do painel, ao lado das linhas do ninja, porque a lança tem 23 px e quebraria o espaçamento numa linha própria; o quadro da arma no HUD acompanha o tamanho dela, pela mesma razão; e a comparação anda para a direita do HUD quando encosta nele
-- [ ] **Conferência (Enzo):** dá para decidir a troca de arma lendo a comparação no chão, sem abrir a pausa
+- [x] **Conferência (Miguel, 2026-10-07):** aprovada. Dá para decidir a troca de arma lendo a comparação no chão, sem abrir a pausa
 
 ### Tarefa 48: Inimigos contornam obstáculos
 
@@ -623,6 +625,16 @@ Casos:
 - [ ] O jogo desenha o cursor na UI, acima de tudo, na escala inteira da tela, com a mira no centro; o cursor do sistema some enquanto o jogo tem o foco e volta ao perder o foco (Tarefa 38)
 - [ ] Vale no menu, na abertura, na pausa, no Game Over e na Vitória; ao atacar, giro curto, que não trava na pausa do acerto (seção 5 do design)
 - [ ] **Conferência (Enzo):** o cursor não some em nenhuma tela e acompanha o mouse sem atraso visível
+
+### Tarefa 52: Combo da lança
+
+**Arquivos:** modificar `Scripts/Core/ComboCounter.cs` (testar em `Tests/EditMode/ComboCounterTests.cs`), `Scripts/Runtime/PlayerController.cs`, `Scripts/Runtime/WeaponStats.cs` e `Settings/Weapons/Lance.asset`, e o `SlashArc.cs` se o giro pedir; copiar do conjunto de arte `FX/Attack/CircularSlash`
+
+- [ ] Antes de mudar: provar o defeito em Play. Com a lança, clicar no ritmo da recarga e anotar no relatório em que golpe do combo cada clique caiu. Pela leitura do código, todos caem no 1º: o `ComboCounter` zera quando passam 0,5 s do golpe anterior, e a recarga da lança também é 0,5 s
+- [ ] `ComboCounter` (TDD): a janela conta a partir de quando o próximo golpe fica pronto, e a regra fica no Core, e não na conta de quem cria o contador (seção 5 do design). Casos: com recarga igual à janela (a lança, 0,5 e 0,5), o golpe dado assim que a recarga acaba continua o combo, e é este o caso que falha hoje; passada a recarga mais a janela, o combo volta ao 1º; os casos de hoje continuam passando
+- [ ] A lança tem 3 golpes: estocada, estocada e giro (seção 4 do design), com os números da seção 5 no asset dela, sem número de arma no código. O giro acerta em volta toda e não segue a regra do 1,5 vez maior; a katana e o sai não mudam
+- [ ] Captura do giro no meio, com a área desenhada por cima, no relatório
+- [ ] **Conferência (Enzo):** com a lança, o combo inteiro sai clicando no ritmo, e o giro afasta quem chegou perto
 
 ---
 
