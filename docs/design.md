@@ -247,12 +247,12 @@ ponto de partida.
 | Vida do ninja | 5 pontos; cada golpe recebido tira 1 |
 | Invulnerabilidade depois de dano | 1,0 s, com o sprite piscando |
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
-| Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s sem atacar; o último golpe sai 1,5 vez maior |
+| Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s sem atacar; o último golpe sai 1,5 vez maior e empurra 1,5 vez mais |
 | Dano do ninja | o da arma (abaixo), mais o ferreiro |
 | Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
-| Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0; anda enquanto ataca a 60% / 0% / 100% da velocidade |
+| Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
 | Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4 |
 | Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |

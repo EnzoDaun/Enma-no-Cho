@@ -19,8 +19,12 @@ namespace Game.Runtime
         // Dano, golpes, alcance, arco e recarga são de cada arma (WeaponStats); aqui fica o que vale para todas.
         [Header("Ataque")]
         public float comboWindow = 0.5f;
-        // O último golpe do combo da arma: efeito e alcance maiores (design, seção 4).
+        // O último golpe do combo da arma: efeito, alcance e empurrão maiores (design, seção 4).
         public float finisherScale = 1.5f;
+        // Quanto dura o passo à frente da estocada; o tamanho do passo é da arma.
+        public float stepDuration = 0.1f;
+        // A arma na mão fica a esta distância da origem do golpe, na direção da mira.
+        public float handDistance = 0.35f;
 
         [Header("Interagir (design, seção 5)")]
         // Distância do ninja até o baú, a arma no chão, o ferreiro ou o santuário para o E valer.

@@ -49,6 +49,8 @@ namespace Game.Runtime
         [SerializeField] WeaponStats weapon;
         [SerializeField] InputActionAsset actions;
         [SerializeField] SlashArc slash;
+        // A arma na mão enquanto o golpe dura (design, seção 4); some fora dele.
+        [SerializeField] SpriteRenderer weaponInHand;
         [SerializeField] Animator animator;
         [SerializeField] SpriteRenderer body;
         [SerializeField] float blinkInterval = 0.1f;
@@ -80,6 +82,10 @@ namespace Game.Runtime
         float hurtEndsAt = float.NegativeInfinity;
         // A pose de ataque dura até o próximo golpe ser possível; enquanto isso o ninja olha para a mira.
         float attackEndsAt = float.NegativeInfinity;
+        // O passo à frente da estocada: a física move o corpo, e a parede segura como em qualquer passo.
+        float stepEndsAt = float.NegativeInfinity;
+        Vector2 stepVelocity;
+        Vector2 attackDirection;
         float hideAt = float.PositiveInfinity;
         string playingState;
 
@@ -165,11 +171,30 @@ namespace Game.Runtime
             {
                 int step = combo.Advance(now);
                 bool finisher = step == weapon.comboSteps;
-                // O lado do corte alterna a cada passo, para o combo ser legível (design, seção 4).
-                int hits = slash.Swing(SnapTo8(aimDirection), weapon.slashRadius, weapon.slashAngle, weapon.damage,
-                    mirrored: step % 2 == 0, scale: finisher ? stats.finisherScale : 1f);
+                float scale = finisher ? stats.finisherScale : 1f;
+                attackDirection = SnapTo8(aimDirection);
+                var strike = new Strike
+                {
+                    Reach = weapon.slashRadius,
+                    Angle = weapon.slashAngle,
+                    StripWidth = weapon.strip ? weapon.stripWidth : 0f,
+                    Damage = weapon.damage,
+                    // O golpe final empurra mais, como sai maior: é o que faz a estocada final da lança afastar.
+                    Knockback = weapon.knockback * scale,
+                    Frames = finisher && weapon.finisherFrames.Length > 0 ? weapon.finisherFrames : weapon.effectFrames,
+                    EffectAngle = weapon.effectAngle,
+                    EffectForward = weapon.effectForward,
+                };
+                // Os cortes em arco alternam o lado a cada passo, para o combo ser legível (design, seção 4).
+                int hits = slash.Swing(attackDirection, strike, weapon.alternateSides && step % 2 == 0, scale);
                 attackEndsAt = now + weapon.attackCooldown;
-                PlaySound(Sfx.Swing);
+                if (weapon.stepForward > 0f)
+                {
+                    stepVelocity = attackDirection * (weapon.stepForward / stats.stepDuration);
+                    stepEndsAt = now + stats.stepDuration;
+                }
+                if (feedback != null)
+                    feedback.PlayClip(weapon.swingSound);
                 if (hits > 0 && feedback != null)
                 {
                     feedback.Impact(stats.hitstopDuration, stats.shakeDuration, stats.shakeStrength);
@@ -181,6 +206,7 @@ namespace Game.Runtime
                 dashTrail.emitting = IsDashing;
 
             bool attacking = now < attackEndsAt;
+            ShowWeaponInHand(attacking);
             var direction = facing.Update(input.x, input.y, aimDirection.x, aimDirection.y, attacking);
             var action = IsDashing ? CharacterAction.Jump
                 : attacking ? CharacterAction.Attack
@@ -195,8 +221,14 @@ namespace Game.Runtime
                 rb.linearVelocity = Vector2.zero;
             else if (IsDashing)
                 rb.linearVelocity = dashDirection * stats.dashSpeed;
+            else if (Time.time < stepEndsAt)
+                rb.linearVelocity = stepVelocity;
             else
-                rb.linearVelocity = move.ReadValue<Vector2>() * stats.moveSpeed;
+            {
+                // Atacando, o ninja anda na fração da arma: a katana mais devagar, a lança parada, o sai solto.
+                float speed = Time.time < attackEndsAt ? stats.moveSpeed * weapon.moveWhileAttacking : stats.moveSpeed;
+                rb.linearVelocity = move.ReadValue<Vector2>() * speed;
+            }
         }
 
         // Troca a arma e devolve a que estava na mão, para ficar no chão (design, seção 4). O combo e a
@@ -210,7 +242,7 @@ namespace Game.Runtime
             return previous;
         }
 
-        public void TakeDamage(int amount, Vector2 direction)
+        public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
         {
             if (IsDashing || health.IsDead)
                 return;
@@ -240,6 +272,22 @@ namespace Game.Runtime
             PlaySound(Sfx.Hurt);
             if (feedback != null)
                 feedback.Flash(body);
+        }
+
+        // A arma na mão aponta para onde o golpe foi; atrás do corpo quando a mira é para cima.
+        void ShowWeaponInHand(bool attacking)
+        {
+            if (weaponInHand == null)
+                return;
+            weaponInHand.enabled = attacking && weapon.inHandSprite != null;
+            if (!weaponInHand.enabled)
+                return;
+            weaponInHand.sprite = weapon.inHandSprite;
+            weaponInHand.transform.position = slash.transform.position + (Vector3)(attackDirection * stats.handDistance);
+            // A lâmina aponta para baixo na folha: girar 90° a mais deixa ela na direção do golpe.
+            float degrees = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg + 90f;
+            weaponInHand.transform.rotation = Quaternion.Euler(0f, 0f, degrees);
+            weaponInHand.sortingOrder = body.sortingOrder + (attackDirection.y > 0.1f ? -1 : 1);
         }
 
         void StartEating(float now)

@@ -560,12 +560,12 @@ Casos:
 
 **Arquivos:** modificar `Scripts/Runtime/WeaponStats.cs` e os três assets em `Settings/Weapons/`, `Scripts/Runtime/SlashArc.cs` (a estocada acerta numa faixa), `Scripts/Runtime/PlayerController.cs` (passo à frente, andar enquanto ataca, arma na mão, som por arma), o prefab do ninja e, se o empurrão por arma pedir, o `IDamageable` com quem o implementa (`MonkBrain.cs`, `OniBrain.cs`); copiar do conjunto de arte os efeitos de `FX/Attack` da tabela da seção 4 do design que ainda não estão no projeto, o `SpriteInHand.png` da katana, da lança e do sai e um som de golpe por arma (`Audio/Sounds/Whoosh & Slash`)
 
-- [ ] Antes de mudar: dizer no relatório que efeito e que som o golpe usa hoje
-- [ ] Cada arma com o efeito, o golpe final, a área e o ritmo da tabela da seção 4 do design e os números da seção 5, todos no asset da arma, sem número de arma no código
-- [ ] A lança acerta numa faixa reta (comprimento = alcance, largura da seção 5); o ninja para durante a estocada e dá o passo à frente, que não atravessa parede; o golpe final empurra longe
-- [ ] O sai empurra pouco e deixa andar; a katana anda mais devagar enquanto ataca (seção 5 do design)
-- [ ] A arma aparece na mão do ninja, girada para a mira, enquanto o golpe dura, e some depois
-- [ ] Um som de golpe por arma; o relatório diz qual foi para qual
+- [x] Antes de mudar: dizer no relatório que efeito e que som o golpe usa hoje (era o `SlashCurved` e o `Slash.wav` para as três)
+- [x] Cada arma com o efeito, o golpe final, a área e o ritmo da tabela da seção 4 do design e os números da seção 5, todos no asset da arma, sem número de arma no código
+- [x] A lança acerta numa faixa reta (comprimento = alcance, largura da seção 5); o ninja para durante a estocada e dá o passo à frente, que não atravessa parede; o golpe final empurra longe
+- [x] O sai empurra pouco e deixa andar; a katana anda mais devagar enquanto ataca (seção 5 do design)
+- [x] A arma aparece na mão do ninja, girada para a mira, enquanto o golpe dura, e some depois
+- [x] Um som de golpe por arma; o relatório diz qual foi para qual (katana `Slash.wav`, lança `Whoosh2.wav`, sai `Slash4.wav`)
 - [ ] **Conferência (Enzo):** na Sala 1, cada arma pede um jeito de lutar: a lança de longe, o sai colado, a katana no meio; dá para dizer qual arma está na mão só pelo som e pelo ritmo
 
 ### Tarefa 47: Stats na tela

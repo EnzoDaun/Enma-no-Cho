@@ -192,7 +192,7 @@ namespace Game.Runtime
             Play("hit");
         }
 
-        public void TakeDamage(int amount, Vector2 direction)
+        public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
         {
             // Desligado no Awake, o Oni não tem Health; o arco do ninja ainda pode acertá-lo.
             if (!enabled || state == State.Dead)

@@ -20,6 +20,8 @@ MonoBehaviour:
   dashCooldown: 0.6
   comboWindow: 0.5
   finisherScale: 1.5
+  stepDuration: 0.1
+  handDistance: 0.35
   interactRange: 1
   onigiriCount: 2
   onigiriHeal: 2

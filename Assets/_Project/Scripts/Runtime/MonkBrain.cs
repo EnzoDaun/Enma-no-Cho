@@ -132,7 +132,7 @@ namespace Game.Runtime
                     : Vector2.zero;
         }
 
-        public void TakeDamage(int amount, Vector2 direction)
+        public void TakeDamage(int amount, Vector2 direction, float knockbackScale = 1f)
         {
             // Desligado no Awake, o monge não tem Health; o arco do ninja ainda pode acertá-lo.
             if (!enabled || state == State.Dead)
@@ -159,7 +159,7 @@ namespace Game.Runtime
                 return;
             }
 
-            knockback = direction.normalized * stats.knockbackSpeed;
+            knockback = direction.normalized * stats.knockbackSpeed * knockbackScale;
             knockbackEndsAt = Time.time + stats.knockbackDuration;
             if (feedback != null)
                 feedback.Flash(body);

@@ -56,6 +56,13 @@ namespace Game.Runtime
 
         public void Flash(SpriteRenderer body) => StartCoroutine(FlashOneFrame(body));
 
+        // O som do golpe é da arma (design, seção 4): pelo enum, as três soariam iguais.
+        public void PlayClip(AudioClip clip)
+        {
+            if (clip != null)
+                audioSource.PlayOneShot(clip);
+        }
+
         public void Play(Sfx sound)
         {
             var clip = sound == Sfx.Swing ? swing

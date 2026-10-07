@@ -4,13 +4,28 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    // Quem pode levar golpe. A direção é a do golpe: é ela que empurra o inimigo acertado.
+    // Quem pode levar golpe. A direção é a do golpe: é ela que empurra o inimigo acertado. O empurrão é
+    // quantas vezes o normal de quem leva: a lança empurra longe e o sai pouco (design, seção 5).
     public interface IDamageable
     {
-        void TakeDamage(int amount, Vector2 direction);
+        void TakeDamage(int amount, Vector2 direction, float knockback = 1f);
     }
 
-    // Arco de corte: gira para a mira e acerta tudo dentro do setor (raio + ângulo).
+    // Um golpe de arma do ninja: a área (arco ou faixa), o dano, o empurrão e o desenho (design, seção 4).
+    public struct Strike
+    {
+        public float Reach;
+        public float Angle;
+        // Maior que zero, a área é uma faixa reta dessa largura, do ninja até o alcance (a estocada da lança).
+        public float StripWidth;
+        public int Damage;
+        public float Knockback;
+        public Sprite[] Frames;
+        public float EffectAngle;
+        public float EffectForward;
+    }
+
+    // Arco de corte: gira para a mira e acerta tudo dentro do setor (raio + ângulo) ou, na estocada, da faixa.
     // ponytail: um arco só, reaproveitado a cada golpe; pool só se houver vários ao mesmo tempo.
     [RequireComponent(typeof(LineRenderer))]
     public class SlashArc : MonoBehaviour
@@ -19,7 +34,7 @@ namespace Game.Runtime
         [SerializeField] float previewAlpha = 0.3f;
         // Quem este arco acerta: o do ninja mira Enemy, o do monge mira Player (sem fogo amigo).
         [SerializeField] LayerMask targets;
-        // Efeito de corte do pacote (design, seção 4); a linha fica só para o aviso antes do golpe do monge.
+        // Efeito de corte do conjunto de arte (design, seção 4) dos golpes sem arma (monge); a linha fica só para o aviso.
         [SerializeField] SpriteRenderer effect;
         [SerializeField] Sprite[] effectFrames;
         [SerializeField] float effectFrameTime = 0.05f;
@@ -48,24 +63,42 @@ namespace Game.Runtime
             line.enabled = true;
         }
 
-        // Devolve quantos alvos acertou: quem bate decide se o acerto pausa o jogo e treme a tela.
+        // O golpe do monge: arco com o efeito deste componente.
         public int Swing(Vector2 direction, float radius, float angle, int damage, bool mirrored = false, float scale = 1f)
+        {
+            var strike = new Strike { Reach = radius, Angle = angle, Damage = damage, Knockback = 1f, Frames = effectFrames };
+            return Swing(direction, strike, mirrored, scale);
+        }
+
+        // Devolve quantos alvos acertou: quem bate decide se o acerto pausa o jogo e treme a tela.
+        public int Swing(Vector2 direction, Strike strike, bool mirrored, float scale)
         {
             transform.right = direction;
             line.enabled = false;
             StopAllCoroutines();
-            StartCoroutine(PlayEffect(mirrored, scale));
+            StartCoroutine(PlayEffect(strike, mirrored, scale));
+
+            Vector2 origin = transform.position;
+            float reach = strike.Reach * scale;
+            int count;
+            if (strike.StripWidth > 0f)
+            {
+                // A faixa é uma caixa do ninja até o alcance: a física mede o corpo de quem está nela,
+                // e um inimigo de lado, com o centro fora mas o corpo dentro, também leva.
+                var center = origin + direction * (reach / 2f);
+                float degrees = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                count = Physics2D.OverlapBox(center, new Vector2(reach, strike.StripWidth), degrees, filter, results);
+            }
+            else
+                count = Physics2D.OverlapCircle(origin, reach, filter, results);
 
             // O mesmo alvo pode ter dois colliders (pés e corpo): cada um leva no máximo um golpe por corte.
             alreadyHit.Clear();
-            Vector2 origin = transform.position;
-            float reach = radius * scale;
-            int count = Physics2D.OverlapCircle(origin, reach, filter, results);
             for (int i = 0; i < count; i++)
             {
                 var hit = results[i];
                 var toTarget = (Vector2)hit.bounds.center - origin;
-                if (Vector2.Angle(direction, toTarget) > angle / 2f)
+                if (strike.StripWidth <= 0f && Vector2.Angle(direction, toTarget) > strike.Angle / 2f)
                     continue;
 
                 var target = hit.GetComponentInParent<IDamageable>();
@@ -73,18 +106,20 @@ namespace Game.Runtime
                     continue;
 
                 alreadyHit.Add(target);
-                target.TakeDamage(damage, direction);
+                target.TakeDamage(strike.Damage, direction, strike.Knockback);
             }
             return alreadyHit.Count;
         }
 
-        IEnumerator PlayEffect(bool mirrored, float scale)
+        IEnumerator PlayEffect(Strike strike, bool mirrored, float scale)
         {
             // Espelhar alterna o lado do corte a cada passo do combo.
             effect.flipY = mirrored;
             effect.transform.localScale = new Vector3(scale, scale, 1f);
+            effect.transform.localPosition = new Vector3(strike.EffectForward * scale, 0f, 0f);
+            effect.transform.localRotation = Quaternion.Euler(0f, 0f, strike.EffectAngle);
             effect.enabled = true;
-            foreach (var frame in effectFrames)
+            foreach (var frame in strike.Frames)
             {
                 effect.sprite = frame;
                 yield return new WaitForSeconds(effectFrameTime);

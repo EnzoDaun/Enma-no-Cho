@@ -13,9 +13,29 @@ MonoBehaviour:
   m_Name: Lance
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WeaponStats
   displayName: "Lan\xE7a"
-  damage: 1
+  damage: 2
   comboSteps: 2
+  attackCooldown: 0.5
   slashRadius: 2
   slashAngle: 50
-  attackCooldown: 0.4
+  strip: 1
+  stripWidth: 0.5
+  knockback: 1.6
+  stepForward: 0.35
+  moveWhileAttacking: 0
+  effectFrames:
+  - {fileID: 1509163340474212072, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: 3420901247331605307, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: -8550949073526619542, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: -3530373137291384134, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  finisherFrames:
+  - {fileID: 1509163340474212072, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: 3420901247331605307, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: -8550949073526619542, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  - {fileID: -3530373137291384134, guid: 2a8866dc46c246e418431c6b73ddb28f, type: 3}
+  effectAngle: -45
+  effectForward: 1
+  alternateSides: 0
+  swingSound: {fileID: 8300000, guid: 767ecebf8907d2244bc0168fdbcd393c, type: 3}
   groundSprite: {fileID: 21300000, guid: 1683743c60d5ecd4b98a29920d322573, type: 3}
+  inHandSprite: {fileID: 21300000, guid: 900fd7bc8ab1d60498c8f4f569afe0af, type: 3}
