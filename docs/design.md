@@ -154,8 +154,9 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   mira. Descartamos o corpo seguir sempre a mira: quando mira e movimento divergem,
   isso pede uma animação de andar de costas (doce.sh, "Twin-stick movement and
   directional animations", consultado em 2026-10-05), que o Ninja Adventure não tem.
-- **Golpe e impacto:** cada golpe mostra o efeito de corte do Ninja Adventure girado para a
-  mira, alternando o lado a cada passo do combo, com o último golpe maior. No acerto:
+- **Golpe e impacto:** cada golpe mostra o efeito de corte da arma (tabela abaixo) girado
+  para a mira, alternando o lado a cada passo do combo, com o último golpe maior, e a arma
+  aparece na mão do ninja enquanto o golpe dura. No acerto:
   o jogo para por um instante, o inimigo fica branco por um quadro, é empurrado na
   direção do golpe e a tela treme e assenta rápido; tudo com som. São as técnicas do
   Nuclear Throne descritas por Jan Willem Nijman em "The Art of Screenshake"
@@ -175,29 +176,52 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 - **Armas:** a espada inicial e mais duas, achadas em baú. Pegar uma arma deixa a
   atual no chão, para o jogador poder voltar atrás. Os números ficam na seção 5.
   Trocar de arma recria o combo com o tamanho da arma nova, e o golpe maior é sempre o
-  último dele.
+  último dele. Cada arma muda o jeito de lutar, e não só os números: tem efeito, som,
+  área e ritmo próprios. Com o mesmo dano e o mesmo efeito de corte, as três pareciam
+  uma arma só (conferência da Tarefa 25 em 2026-10-07).
 - **Interagir (E):** abre o baú, troca a arma no chão e, depois, fala com o ferreiro,
   o NPC e o santuário. Vale o objeto mais perto dentro do alcance (seção 5), que mostra
-  o ícone do E em cima. Abrir o baú só põe a arma no chão; equipar é outro E, para o
-  jogador ver a arma antes de trocar.
+  o ícone do E em cima. Abrir o baú só põe a arma no chão, ao lado dele, onde o ícone do
+  E da arma não cobre o baú; equipar é outro E, para o jogador ver a arma antes de
+  trocar.
 - **Moedas:** caem sempre, na quantidade da seção 5, e se pegam encostando, sem o E.
   Uma tecla por moeda no meio da luta atrapalharia. O HUD mostra o total embaixo dos
-  onigiris.
+  onigiris. A moeda é a `Coin2` do Ninja Adventure, redonda e girando no chão, e parada
+  no HUD: a `GoldCoin` é um quadrado de 7 px que não se lê como moeda (relatório da
+  Tarefa 25).
 
-| Arma | Ideia | Combo |
-|---|---|---|
-| Katana (inicial) | equilibrada | 3 golpes |
-| Lança | alcance longo, arco estreito, mais lenta | 2 golpes |
-| Sai | alcance curto, arco largo, muito rápida | 4 golpes |
+| Arma | Papel | Golpe | Golpe final | Combo |
+|---|---|---|---|---|
+| Katana (inicial) | equilibrada | corte em arco (`SlashCurved`) | corte duplo em arco (`SlashDoubleCurved`) | 3 golpes |
+| Lança | alcance e dano, mas lenta: o ninja para na estocada e dá um passo à frente | estocada reta (`Cut`); acerta numa faixa estreita, e não num arco | estocada que empurra longe | 2 golpes |
+| Sai | rapidez colada no inimigo: empurra pouco, para ele continuar ao alcance | corte curto duplo (`CutDouble`) | corte em X (`CutX`) | 4 golpes |
+
+Os efeitos são da pasta `FX/Attack` do Ninja Adventure, e a arma na mão é o
+`SpriteInHand` de cada uma. Os números ficam na seção 5.
+
+- **Stats das armas:** quatro notas de 1 a 5 (Dano, Alcance, Velocidade e Área),
+  calculadas dos números da arma pelas faixas da seção 5, e não gravadas à parte: uma
+  nota escrita no asset ficaria errada no primeiro ajuste. Nota se lê de relance na
+  fonte de 9 px; descartamos mostrar os números reais (alcance 2,0, recarga 0,5 s), que
+  ninguém compara no meio da luta (escolha do Miguel em 2026-10-07).
+  - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, onigiris, moedas e
+    nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
+    quadradinhos).
+  - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
+    mudam em relação à arma da mão, verde para mais e vermelho para menos ("Dano +1
+    Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
+    `NormalFontCharset.txt` em 2026-10-07).
 
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
   rolagem; a câmera só se move na troca de sala, deslizando até a vizinha (seção 3). Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
   dá 20×11 tiles de 16 px visíveis e escala inteira para 1280×720 (4×) e
   1920×1080 (6×).
 - **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
-  moedas abaixo deles, barra do chefe embaixo e uma barrinha leve sobre cada
-  inimigo, que só aparece depois do primeiro dano para não poluir a tela. Corações,
-  onigiris e moedas são do Ninja Adventure.
+  moedas abaixo deles, a arma equipada num quadro ao lado dos corações (com o nível do
+  ferreiro, +1 ou +2, no canto do quadro), barra do chefe embaixo e uma barrinha leve
+  sobre cada inimigo, que só aparece depois do primeiro dano para não poluir a tela.
+  Corações, onigiris e moedas são do Ninja Adventure. Os únicos itens equipáveis da demo
+  são a arma e os onigiris; as relíquias ficam fora (seção 10).
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
   "Oni do Sanzu". Fica embaixo, centralizada, sobre a fileira de parede de baixo da
   arena, e ocupa no máximo metade da largura da tela: no topo e larga, ela cobria a
@@ -205,6 +229,12 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   e o ninja ganha o controle. Depois de cada golpe, a parte perdida fica clara por
   um instante e desce devagar até o valor novo, para o jogador ver quanto tirou. Uma
   marca nos 50% avisa onde começa a segunda fase (seção 6).
+- **Cursor:** o shuriken do Ninja Adventure, clareado e com contorno de 1 px para não
+  sumir no chão escuro, com a mira no centro (escolha do Miguel em 2026-10-07). O jogo o
+  desenha numa camada da UI, na mesma escala inteira da tela, em todas as telas, e
+  esconde o cursor do sistema enquanto tem o foco; ao atacar, o shuriken dá um giro
+  curto. Descartamos só trocar a imagem do cursor do sistema (`Cursor.SetCursor`): ele
+  não passa pela câmera do jogo, e cada escala (4×, 6×) pediria um arquivo próprio.
 
 ## 5. Regras e números iniciais
 
@@ -218,11 +248,12 @@ ponto de partida.
 | Invulnerabilidade depois de dano | 1,0 s, com o sprite piscando |
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s sem atacar; o último golpe sai 1,5 vez maior |
-| Dano do ninja | 1 por golpe |
+| Dano do ninja | o da arma (abaixo), mais o ferreiro |
 | Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
-| Katana / lança / sai | dano 1 / 1 / 1; alcance 1,2 / 2,0 / 0,9; arco 120° / 50° / 160°; recarga 0,25 / 0,4 / 0,15 s |
+| Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0; anda enquanto ataca a 60% / 0% / 100% da velocidade |
+| Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4 |
 | Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Alcance do E | 1 unidade do ninja até o objeto |
@@ -232,6 +263,8 @@ ponto de partida.
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |
 | Tremida de tela no acerto | 0,1 s, assentando até parar |
 | Empurrão no inimigo acertado | 0,1 s |
+| Caminho dos inimigos (seção 6) | recalculado a cada 0,25 s; "à vista" é um círculo da largura dos pés do inimigo, lançado até o ninja, que não bate em nada da sala |
+| Segunda fase do Oni | com vida ≤ 50%, uma vez; transição de 1,2 s sem levar golpe; a explosão empurra o ninja 3 unidades, sem dano; 25% mais rápido; avisos 20% mais curtos; na pancada dupla, o segundo anel sai 0,8 s depois do primeiro, mais que a recarga do dash |
 
 ## 6. Inimigos e chefe
 
@@ -240,7 +273,9 @@ que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
 Engaging Enemy Archetypes", consultado em 2026-10-05).
 
 **Monge** (Monk e Monk2 do Ninja Adventure, corpo a corpo, o que pressiona):
-`Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`.
+`Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`. O aviso
+é o arco do golpe marcado no chão, na cor dos avisos (abaixo), e o golpe levanta fumaça
+no arco. A linha fraca que marcava o arco antes não seguia a regra dos avisos.
 
 **Atirador** (um ninja mago do Ninja Adventure, à distância, o que obriga a se mexer): mantém
 distância média, brilha por 0,5 s e lança uma bola de fogo em linha reta; se o
@@ -249,6 +284,15 @@ ninja chega perto, recua antes de atirar de novo.
 **Tanque** (o Samurai do Ninja Adventure, o que bloqueia o caminho): lento, 6 de vida, não é
 empurrado pelos golpes; ergue a arma por 0,8 s e acerta um arco largo na frente. A
 janela para atacar é depois do golpe.
+
+**Navegação** (o monge agora; o atirador e o tanque usam a mesma): com o ninja à vista,
+o inimigo vai reto até ele; com parede, água ou adereço no meio, segue o caminho mais
+curto pela grade da sala, lida do mesmo texto que montou a sala (seção 8), e contorna o
+obstáculo. Indo sempre reto, os monges travavam nos pilares da Sala 1 e no lago da Sala
+2 (conferência da Tarefa 25 em 2026-10-07). Descartamos uma patrulha quando o ninja some
+da vista: a sala cabe na tela, o ninja nunca está longe, e patrulhar tiraria a pressão
+da sala. Descartamos também ir só até o último ponto onde o viu: chegando lá sem vê-lo,
+o inimigo pararia de novo. O Oni não usa a grade: a arena é aberta.
 
 **Oni** (GiantRedSamurai do Ninja Adventure: quadros de 96 px, animações de parado, andar,
 ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
@@ -262,13 +306,31 @@ consultado em 2026-10-05).
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
-| Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão e o arco marcado no chão | sair do arco na frente dele | logo depois do golpe |
-| Investida | animação de carga e faixa laranja da largura dele no chão por 0,8 s; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
-| Pancada no chão | ergue a arma por 0,6 s; um anel de onda de choque se expande a partir dele | atravessar o anel com o dash | enquanto o anel se afasta |
+| Corte | primeiro quadro do ataque segurado por 0,5 s, com clarão, fumaça nos pés e o arco marcado no chão; o golpe é um corte grande do tamanho do arco, que levanta poeira | sair do arco na frente dele | logo depois do golpe |
+| Investida | animação de carga e faixa laranja da largura dele no chão por 0,8 s, com setas laranja correndo dentro dela no sentido da corrida; depois corre a 2,5× a velocidade de andar; é o único momento em que encostar machuca | sair da faixa | se ele bate na parede, fica atordoado por 1,5 s |
+| Pancada no chão | ergue a arma por 0,6 s; ao bater, uma explosão de chamas em volta dele e um anel de fogo que se expande; o fogo desenha exatamente a faixa que machuca | atravessar o anel com o dash | enquanto o anel se afasta |
 | Leque de fogo (só na segunda fase) | brilha por 0,6 s e marca no chão as 5 direções | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 
-**Segunda fase** (vida ≤ 50%, dispara uma única vez): o Oni pisca em vermelho, fica
-25% mais rápido e ganha o leque de fogo.
+As setas da investida são da mesma cor dos avisos, mais opacas que a faixa, e não
+vermelhas: uma cor por aviso obrigaria a decorar o que cada cor quer dizer (escolha do
+Miguel em 2026-10-07). O fogo e a fumaça são dos efeitos do Ninja Adventure
+(`FX/Elemental/Explosion`, `FX/Elemental/Flam`, `FX/Smoke`).
+
+**Segunda fase** (vida ≤ 50%, dispara uma única vez; números na seção 5): a virada é
+um momento, e não só uma troca de cor. O Oni para, ruge, a tela treme e uma explosão de
+chamas em volta dele empurra o ninja para longe, sem dano; durante a transição ele não
+leva golpe. Depois fica com o tom vermelho e chamas nos pés até morrer, mais rápido e
+com avisos mais curtos, e ganha três ataques:
+
+- **Combo de cortes:** corte, corte e investida em sequência, cada um com o próprio
+  aviso; o segundo corte mira de novo.
+- **Pancada dupla:** dois anéis de fogo, o segundo pouco depois do primeiro, que pedem
+  dois dashes ou um dash na hora certa.
+- **Leque de fogo** (tabela acima), que usa o projétil do shuriken (seção 8).
+
+Cada golpe continua tirando 1 de vida: a segunda fase fica mais difícil pela pressão, e
+não por dano maior, que encurtaria a luta e puniria sem ensinar (escolha do Miguel em
+2026-10-07).
 
 ## 7. Arte: Ninja Adventure com tom do além
 
@@ -347,8 +409,9 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
   `Typewriter` (texto letra a letra, seção 3), `RoomLayout` (o formato de uma sala,
   lido do texto), `WorldLayout` (onde cada sala do mundo fica, para as portas se
-  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1) e `SaveData` (o que
-  o santuário guarda) são classes C# comuns, sem `MonoBehaviour`.
+  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1), `WeaponRating` (as notas
+  das armas, seção 4), `GridPath` (o caminho dos inimigos pela grade, seção 6) e
+  `SaveData` (o que o santuário guarda) são classes C# comuns, sem `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
   embrulham essas classes.
 - **Máquina de estados**: cada cérebro (`MonkBrain`, `ShooterBrain`, `TankBrain`,
@@ -380,6 +443,12 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   Claude Code pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar
   depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
   sala é remontada do texto.
+- **Grade de caminho lida do texto**: a sala guarda o texto dela, e o `RoomController`
+  lê o `RoomLayout` ao começar; o `RoomLayout` diz, junto da legenda, que tipos de tile
+  bloqueiam o caminho. Descartamos gravar a grade pronta no prefab: seria uma cópia do
+  texto, que ficaria velha na primeira sala remontada sem ela. O `GridPath` (A*) anda em
+  8 direções, mas só corta na diagonal com os dois lados livres, para o inimigo não
+  raspar na quina.
 - **Tela preta única**: o mesmo `ScreenFader` escurece e clareia a tela na abertura e
   na entrada de cada mundo (seção 3). Dois donos da mesma camada preta brigariam pelo
   valor dela, e foi um deles apagando o preto na hora que fazia a tela só piscar.
@@ -396,7 +465,8 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
 - **Testes automáticos (EditMode, Unity Test Framework)** para a lógica pura:
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
   ninja, texto letra a letra, regras do nome, formato das salas e encaixe delas no
-  mundo, onigiris, Ki, moedas e o ida e volta do que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
+  mundo, onigiris, Ki, moedas, notas das armas, caminho dos inimigos e o ida e volta do
+  que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
 
@@ -409,7 +479,9 @@ tribunal e Oni.
 lotes, na ordem do plano: polir o que existe; a abertura; a passagem entre salas,
 os controles animados, a barra do chefe, a cura e os adereços; os mundos, as salas
 conectadas e montadas a partir de texto; a estrutura da partida (baú, armas, moedas,
-recompensa, sala segura e salvar); a variedade de inimigos e o poder.
+recompensa, sala segura e salvar); o que a conferência de 2026-10-07 pediu (armas com
+jeito próprio, stats na tela, inimigos que contornam obstáculos, avisos de fogo e
+fumaça, segunda fase do Oni e cursor); a variedade de inimigos e o poder.
 
 **Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
 ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.

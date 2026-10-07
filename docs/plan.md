@@ -48,19 +48,25 @@ Framework 1.7 (EditMode), importador de Aseprite 5.0.3, MCP for Unity 10.0.0 (st
 
 ## Ordem e lotes
 
-Os Lotes 1 a 4, 7 e 8 (Tarefas 11, 14 a 21 e 28 a 44) estão feitos. O que falta segue a
-seção 10 do design, e cada lote termina com um jogo apresentável. Primeiro o Lote 9,
-a água das salas (Tarefa 45), que a conferência do Lote 8 pediu: é um defeito à vista
-em duas salas que já estão no jogo. Depois a estrutura da partida (Lote 6), que traz a
-sala segura e o save, e por último a variedade (Lote 5). Enquanto a Sala 3 não existe,
-a sala do baú fica entre a Sala 2 e a arena. O poder vem junto com o atirador porque os
-dois usam o mesmo projétil. Se o tempo apertar, o primeiro corte é a Tarefa 24: o Oni
-já tem três ataques.
+Os Lotes 1 a 4 e 7 a 9 (Tarefas 11, 14 a 21 e 28 a 45) estão feitos, e a Tarefa 25 do
+Lote 6 também. O que falta segue a seção 10 do design, e cada lote termina com um jogo
+apresentável. A conferência da Tarefa 25 (2026-10-07) pediu dois lotes novos, que vêm
+antes do resto do Lote 6, porque o que ela achou aparece em qualquer partida. O Lote 10
+corrige a Tarefa 25 e dá a cada arma um jeito próprio, com os stats na tela; é o que
+reprovou a conferência. O Lote 11 faz os inimigos contornarem obstáculos, troca os
+avisos do Oni por fogo e fumaça, dá a ele uma segunda fase de verdade e põe o cursor.
+Depois vem o resto da estrutura da partida (Lote 6), que traz a sala segura e o save, e
+por último a variedade (Lote 5). Enquanto a Sala 3 não existe, a sala do baú fica entre a
+Sala 2 e a arena. O poder vem junto com o atirador porque os dois usam o mesmo projétil,
+e o leque de fogo (Tarefa 24) vem depois dele pelo mesmo motivo. Se o tempo apertar, o
+primeiro corte é a pancada dupla da Tarefa 50 e o segundo é a Tarefa 24: a transição e
+o combo de cortes já mudam a segunda fase.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
-| 9 | 45 |
-| 6 | 25, 26 e 27 |
+| 10 | correção da 25, 46 e 47 |
+| 11 | 48, 49, 50 e 51 |
+| 6 | 26 e 27 |
 | 5 | 22, 23 e 24 |
 | final | 13 |
 
@@ -331,7 +337,7 @@ Casos:
 
 **Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs` e `Settings/OniStats.asset`
 
-- [ ] Na segunda fase, o leque de 5 bolas de fogo, com as linhas marcadas no chão antes (seção 6 do design), usando o `Projectile` da Tarefa 22
+- [ ] Na segunda fase, o leque de 5 bolas de fogo, com as linhas marcadas no chão antes (seção 6 do design), usando o `Projectile` da Tarefa 22; entra junto dos ataques novos da Tarefa 50
 - [ ] **Conferência (Enzo):** a segunda fase é mais difícil, mas continua justa
 
 ### Tarefa 25: Moedas, baús e armas
@@ -342,7 +348,9 @@ Casos:
 - [x] Moedas caem dos inimigos e aparecem no HUD (seção 5 do design)
 - [x] `PlayerController` usa a `WeaponStats` da arma atual (seção 5 do design)
 - [x] Sala do baú, montada do texto da Tarefa 41, com os dois baús, entra no asset do Mundo 1 entre a Sala 2 e a arena; pegar uma arma deixa a atual no chão (seções 3 e 4 do design)
-- [ ] **Conferência (Enzo):** as três armas se sentem diferentes
+- [x] **Conferência (Miguel, 2026-10-07):** reprovada. As três armas parecem a mesma (vira a Tarefa 46); o painel de controles quebra na pausa e na Sala 1, porque a linha "Interagir" entrou sem o painel crescer (print da pausa na conferência). O relatório da tarefa trouxe mais dois pontos: o ícone do E cobre o baú logo depois de abrir, e a moeda de 7 px não se lê como moeda
+- [ ] Correção (`tarefa 25: corrige ...`): o painel de controles, na pausa e na Sala 1, cresce com o número de linhas, e a coluna dos nomes cabe "Interagir" numa linha só; a arma sai do baú para a célula de chão ao lado dele, e não embaixo (seção 4 do design); a moeda passa à `Coin2` animada no chão e ao primeiro quadro dela no HUD (seção 4 do design). Capturas da pausa e da Sala 1 em 1280×720 e 1920×1080 no relatório
+- [ ] **Conferência da correção (Enzo):** o painel cabe inteiro nas duas telas, o baú aberto fica à vista e a moeda se lê como moeda
 
 ### Tarefa 26: Recompensa e sala segura
 
@@ -350,6 +358,7 @@ Casos:
 
 - [ ] Coração do Oni ao fim da luta (seção 5 do design)
 - [ ] Sala segura com o ferreiro, um NPC que usa a `DialogBox` e o santuário, ligada pela porta depois da arena; sair dela mostra a Vitória (seção 3 do design)
+- [ ] O nível no ferreiro aparece no quadro da arma do HUD e na pausa, e a nota de Dano conta o ferreiro (Tarefa 47, seção 4 do design)
 - [ ] **Conferência (Enzo):** jogar do menu até a Vitória passando pela sala segura
 
 ### Tarefa 27: Salvar e continuar
@@ -546,6 +555,70 @@ Casos:
 - [x] Salas remontadas com **Enma/Montar salas**, console sem erro e suíte inteira passando
 - [x] **Conferência (Enzo):** a água da Sala 2 e o rio da arena se leem como água, sem
       quadrados de terra soltos nem arcos repetidos na margem
+
+### Tarefa 46: Armas com jeito próprio
+
+**Arquivos:** modificar `Scripts/Runtime/WeaponStats.cs` e os três assets em `Settings/Weapons/`, `Scripts/Runtime/SlashArc.cs` (a estocada acerta numa faixa), `Scripts/Runtime/PlayerController.cs` (passo à frente, andar enquanto ataca, arma na mão, som por arma), o prefab do ninja e, se o empurrão por arma pedir, o `IDamageable` com quem o implementa (`MonkBrain.cs`, `OniBrain.cs`); copiar do conjunto de arte os efeitos de `FX/Attack` da tabela da seção 4 do design que ainda não estão no projeto, o `SpriteInHand.png` da katana, da lança e do sai e um som de golpe por arma (`Audio/Sounds/Whoosh & Slash`)
+
+- [ ] Antes de mudar: dizer no relatório que efeito e que som o golpe usa hoje
+- [ ] Cada arma com o efeito, o golpe final, a área e o ritmo da tabela da seção 4 do design e os números da seção 5, todos no asset da arma, sem número de arma no código
+- [ ] A lança acerta numa faixa reta (comprimento = alcance, largura da seção 5); o ninja para durante a estocada e dá o passo à frente, que não atravessa parede; o golpe final empurra longe
+- [ ] O sai empurra pouco e deixa andar; a katana anda mais devagar enquanto ataca (seção 5 do design)
+- [ ] A arma aparece na mão do ninja, girada para a mira, enquanto o golpe dura, e some depois
+- [ ] Um som de golpe por arma; o relatório diz qual foi para qual
+- [ ] **Conferência (Enzo):** na Sala 1, cada arma pede um jeito de lutar: a lança de longe, o sai colado, a katana no meio; dá para dizer qual arma está na mão só pelo som e pelo ritmo
+
+### Tarefa 47: Stats na tela
+
+**Arquivos:** criar `Scripts/Core/WeaponRating.cs` (testar em `Tests/EditMode/WeaponRatingTests.cs`) e o painel da comparação; modificar `Scripts/Runtime/WeaponPickup.cs`, `Scripts/Runtime/Hud.cs`, `Scripts/Runtime/PauseMenu.cs`, `Scenes/Game.unity` e os prefabs de UI que mudarem
+
+- [ ] `WeaponRating` (TDD), sem Unity: recebe dano, alcance, recarga, se a área é faixa e o arco, e devolve as quatro notas pelas faixas da seção 5 do design. Casos: as pontas de cada faixa dão 1 e 5; fora delas, 1 ou 5; o ,5 arredonda para cima (o `Math.Round` padrão do C# arredonda para o par, e 2,5 viraria 2); a faixa da lança vale 1 de Área; as três armas dão katana 1/2/3/3, lança 2/5/1/1 e sai 1/1/5/4 (Dano/Alcance/Velocidade/Área); a diferença entre duas armas devolve só as notas que mudam, com o sinal
+- [ ] HUD: a arma equipada num quadro ao lado dos corações, que troca junto com a arma (seção 4 do design); o nível no ferreiro entra com a Tarefa 26
+- [ ] Pausa: o ninja (vida, onigiris e moedas) e a arma (ícone, nome e as quatro notas em quadradinhos), sem cobrir os controles nem quebrar o painel da correção da Tarefa 25
+- [ ] Arma no chão: com ela no foco do E, o nome e as notas que mudam, em verde ou vermelho; sem diferença, "igual" (seção 4 do design)
+- [ ] Capturas da pausa e da comparação da lança no chão, em 1280×720 e 1920×1080, no relatório
+- [ ] **Conferência (Enzo):** dá para decidir a troca de arma lendo a comparação no chão, sem abrir a pausa
+
+### Tarefa 48: Inimigos contornam obstáculos
+
+**Arquivos:** criar `Scripts/Core/GridPath.cs` (testar em `Tests/EditMode/GridPathTests.cs`); modificar `Scripts/Core/RoomLayout.cs` (que tipos de tile bloqueiam, junto da legenda; teste em `RoomLayoutTests.cs`), `Scripts/Runtime/RoomController.cs` (lê o texto da sala ao começar), `Scripts/Editor/RoomBuilder.cs` (liga o texto ao prefab da sala), `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/EnemyStats.cs` e os prefabs das salas remontados
+
+- [ ] Antes de mudar: reproduzir o monge parado no pilar da Sala 1 e no lago da Sala 2, com captura no relatório
+- [ ] `GridPath` (TDD), A* na grade da sala. Casos: caminho reto sem obstáculo; contorna um pilar; contorna o lago da Sala 2; não corta quina na diagonal (diagonal só com os dois lados livres); destino cercado devolve caminho vazio, sem exceção; começo igual ao destino devolve só a célula; começo ou destino numa célula bloqueada (os pés na beira de um pilar) usam a célula livre mais perto
+- [ ] O `RoomLayout` diz se um tipo de tile bloqueia; o relatório confere essa lista contra os colliders de cada sala montada
+- [ ] O monge vai reto com o ninja à vista e, sem vista, segue o caminho, recalculado no intervalo da seção 5 do design
+- [ ] **Conferência (Enzo):** escondido atrás de um pilar da Sala 1 ou do outro lado do lago da Sala 2, os monges dão a volta e chegam; nenhum fica parado empurrando o obstáculo
+
+### Tarefa 49: Avisos de fogo e fumaça
+
+**Arquivos:** modificar `Scripts/Runtime/ShockwaveRing.cs` (o anel vira fogo), `Scripts/Runtime/GroundMark.cs` (as setas da investida), `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/MonkBrain.cs`, `Scripts/Runtime/SlashArc.cs` (sai a linha do aviso do monge), `Prefabs/Oni.prefab` e os prefabs dos monges; copiar do conjunto de arte `FX/Elemental/Explosion`, `FX/Elemental/Flam` e as fumaças de `FX/Smoke`; a seta é um sprite pequeno desenhado por script na cor dos avisos, porque o conjunto não tem seta
+
+- [ ] Pancada: explosão de chamas em volta do Oni ao bater e um anel de fogo que se expande; o fogo desenha exatamente a faixa que machuca (seção 6 do design)
+- [ ] Investida: setas correndo dentro da faixa, no sentido da corrida, mais opacas que ela
+- [ ] Corte do Oni: fumaça nos pés durante o aviso; o golpe é um corte grande do tamanho do arco, com poeira
+- [ ] Monge: o aviso é o arco no chão (`GroundMark`) e o golpe levanta fumaça no arco
+- [ ] Captura de cada aviso no meio dele, no relatório
+- [ ] **Conferência (Enzo):** cada aviso diz o que vai acontecer e onde, sem precisar decorar
+
+### Tarefa 50: Segunda fase do Oni
+
+**Arquivos:** modificar `Scripts/Runtime/OniBrain.cs`, `Scripts/Runtime/OniStats.cs`, `Settings/OniStats.asset`, `Scripts/Runtime/PlayerController.cs` (o empurrão sem dano) e `Prefabs/Oni.prefab`; um som grave do conjunto de arte para o rugido
+
+- [ ] Transição (seção 6 do design): o Oni para, ruge, a tela treme e a explosão de chamas empurra o ninja para longe, sem dano; não leva golpe durante a transição; depois, tom vermelho e chamas nos pés até morrer
+- [ ] Mais rápido e com avisos mais curtos na segunda fase (seção 5 do design)
+- [ ] Combo de cortes: corte, corte e investida, cada um com o próprio aviso; o segundo corte mira de novo
+- [ ] Pancada dupla, com o segundo anel no intervalo da seção 5 do design
+- [ ] Os ataques novos entram na escolha de ataque que o Oni já usa, só na segunda fase; cada golpe continua tirando 1
+- [ ] **Conferência (Enzo):** dá para perceber a virada sem olhar a barra, e a segunda fase é mais difícil mas continua justa
+
+### Tarefa 51: Cursor de shuriken
+
+**Arquivos:** criar `Scripts/Runtime/GameCursor.cs` e o sprite do cursor em `Art/Ui/`; modificar `Scenes/MainMenu.unity` e `Scenes/Game.unity` (ou um prefab de UI comum às duas)
+
+- [ ] Sprite: um quadro do shuriken de `FX/Projectile/Shuriken`, clareado e com contorno de 1 px; imagem de antes e depois em `Temp/cursor_preview.png`, sobre o chão escuro e sobre a UI
+- [ ] O jogo desenha o cursor na UI, acima de tudo, na escala inteira da tela, com a mira no centro; o cursor do sistema some enquanto o jogo tem o foco e volta ao perder o foco (Tarefa 38)
+- [ ] Vale no menu, na abertura, na pausa, no Game Over e na Vitória; ao atacar, giro curto, que não trava na pausa do acerto (seção 5 do design)
+- [ ] **Conferência (Enzo):** o cursor não some em nenhuma tela e acompanha o mouse sem atraso visível
 
 ---
 
