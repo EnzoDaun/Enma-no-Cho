@@ -61,16 +61,24 @@ Depois vem o resto da estrutura da partida (Lote 6), que traz a sala segura e o 
 por último a variedade (Lote 5). Enquanto a Sala 3 não existe, a sala do baú fica entre a
 Sala 2 e a arena. O poder vem junto com o atirador porque os dois usam o mesmo projétil,
 e o leque de fogo (Tarefa 24) vem depois dele pelo mesmo motivo. Se o tempo apertar, o
-primeiro corte é a pancada dupla da Tarefa 50 e o segundo é a Tarefa 24: a transição e
-o combo de cortes já mudam a segunda fase.
+primeiro corte é a Tarefa 24: a transição, o combo de cortes e a pancada dupla já mudam
+a segunda fase.
 
 | Lote | Tarefas, nessa ordem |
 |---|---|
 | 10 (feito) | correção da 25, 46 e 47 |
 | 11 | 52, 48, 49, 50 e 51 (feitas); correções da 11, 49 e 50, da conferência de 2026-10-07 |
-| 6 | 26 e 27 |
-| 5 | 22, 23 e 24 |
-| final | 13 |
+| 12, o último | 13 (build de segurança), 22, 23, 26, 27, 24 e 13 (build final) |
+
+**Lote 12 (2026-10-07):** a apresentação é hoje às 21:00, e o Miguel pediu uma rodada só
+para o que falta, e depois só correções do que ele conferir jogando. O Lote 12 junta os
+Lotes 6 e 5 e o build, na ordem do que a rubrica (seção 2 do design) mais pede: o
+shuriken com Ki (regras e mecânica básica) e os três tipos de inimigo (desafios) vêm
+antes da sala segura e do save, e o leque, que é o primeiro corte, fica por último. O
+build de segurança sai antes de tudo, para haver um jogo para apresentar mesmo que o
+lote não termine. Às 19:00, o Claude Code termina a tarefa em curso, não começa outra e
+gera o build final; o que ficar de fora volta para depois da apresentação, até a
+entrega.
 
 As salas dos mundos e a sala segura são montadas pelo Claude Code a partir do texto
 da Tarefa 41. Retocar uma sala à mão no Tile Palette é opcional, do Enzo, sempre com
@@ -228,7 +236,7 @@ Casos:
 **Arquivos:** `ProjectSettings/ProjectSettings.asset` (nome do produto); build em `Builds/`
 
 - [ ] Nome do produto "Enma no Chō" (seção 1 do design)
-- [ ] Build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui
+- [ ] Build de Windows gerado sem erros em `Builds/`, que o `.gitignore` já exclui, com o arquivo sem acento (`Builds/EnmaNoCho/EnmaNoCho.exe`); o "Chō" fica no nome do produto, que aparece na janela. No Lote 12 o build sai duas vezes: o de segurança, antes de tudo, e o final, no fim; os dois abrem e chegam ao menu sem erro
 - [ ] **Conferência (Enzo):** a rubrica, linha por linha, contra a seção 2 do design, jogando o build e não o editor
 
 ### Tarefa 14: Arte nova e orientação do ninja
