@@ -1,0 +1,430 @@
+using System;
+using Game.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Game.Runtime
+{
+    internal enum CharacterAction { Idle, Walk, Attack, Jump }
+
+    // Nomes dos estados dos Animators do ninja e do monge: "ação_direção", e "death" sem direção.
+    // A tabela pronta evita montar uma string nova a cada quadro.
+    internal static class CharacterAnimation
+    {
+        public const string Death = "death";
+
+        static readonly string[,] names = Build();
+
+        public static string State(CharacterAction action, Direction direction) => names[(int)action, (int)direction];
+
+        static string[,] Build()
+        {
+            var actions = new[] { "idle", "walk", "attack", "jump" };
+            var directions = new[] { "down", "up", "left", "right" };
+            var table = new string[actions.Length, directions.Length];
+            for (int a = 0; a < actions.Length; a++)
+                for (int d = 0; d < directions.Length; d++)
+                    table[a, d] = actions[a] + "_" + directions[d];
+            return table;
+        }
+    }
+
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class PlayerController : MonoBehaviour, IDamageable
+    {
+        // Sem este evento o GameFlow não sabe da morte, que só tocaria a animação.
+        public event Action Died;
+        // O HUD pisca as cargas de Ki quando o shuriken é recusado por falta de carga.
+        public event Action KiRefused;
+        public int CurrentHealth => health.Current;
+        public int MaxHealth => health.Max;
+        // O HUD mostra os onigiris embaixo dos corações (design, seção 4).
+        public int Onigiris => provisions.Count;
+        public int MaxOnigiris => provisions.Max;
+        // O HUD mostra as cargas de Ki ao lado dos onigiris (design, seção 4).
+        public int Ki => ki.Charges;
+        public int MaxKi => ki.Max;
+        // O HUD mostra as moedas; a Coin soma aqui ao ser tocada.
+        public Wallet Wallet { get; } = new Wallet();
+        public WeaponStats Weapon => weapon;
+        public float InteractRange => stats.interactRange;
+
+        [SerializeField] PlayerStats stats;
+        // A katana: toda partida e todo renascimento começam com ela (design, seção 3).
+        [SerializeField] WeaponStats weapon;
+        [SerializeField] InputActionAsset actions;
+        [SerializeField] SlashArc slash;
+        // A arma na mão enquanto o golpe dura (design, seção 4); some fora dele.
+        [SerializeField] SpriteRenderer weaponInHand;
+        [SerializeField] Animator animator;
+        [SerializeField] SpriteRenderer body;
+        [SerializeField] float blinkInterval = 0.1f;
+        [SerializeField] HitFeedback feedback;
+        [SerializeField] TrailRenderer dashTrail;
+        [Header("Comer (design, seções 4 e 5)")]
+        [SerializeField] SpriteRenderer eatEffect;
+        [SerializeField] Sprite[] eatEffectFrames;
+        [SerializeField] float eatEffectFrameTime = 0.1f;
+        [SerializeField] AudioSource sfx;
+        [SerializeField] AudioClip eatSound;
+        [Header("Poder: shuriken (design, seção 4)")]
+        [SerializeField] Sprite[] shurikenFrames;
+        [SerializeField] AudioClip shurikenSound;
+
+        Rigidbody2D rb;
+        Camera cam;
+        InputActionMap map;
+        InputAction move, aim, attack, dash, heal, interact, power;
+
+        Health health;
+        Provisions provisions;
+        KiMeter ki;
+        int enemyMask;
+        float eatEndsAt = float.NegativeInfinity;
+        float eatStartedAt;
+        bool eating;
+        ComboCounter combo;
+        Cooldown attackCooldown, dashCooldown;
+        readonly Facing facing = new Facing();
+
+        Vector2 dashDirection;
+        float dashEndsAt = float.NegativeInfinity;
+        float hurtEndsAt = float.NegativeInfinity;
+        // A pose de ataque dura até o próximo golpe ser possível; enquanto isso o ninja olha para a mira.
+        float attackEndsAt = float.NegativeInfinity;
+        // O passo à frente da estocada: a física move o corpo, e a parede segura como em qualquer passo.
+        float stepEndsAt = float.NegativeInfinity;
+        // O empurrão sem dano (a explosão da virada do Oni): a física move o corpo, e a parede segura.
+        float shoveEndsAt = float.NegativeInfinity;
+        Vector2 shoveVelocity;
+        Vector2 stepVelocity;
+        Vector2 attackDirection;
+        float hideAt = float.PositiveInfinity;
+        string playingState;
+
+        bool IsDashing => Time.time < dashEndsAt;
+
+        void Awake()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            cam = Camera.main;
+
+            map = actions.FindActionMap("Player", true);
+            move = map.FindAction("Move", true);
+            aim = map.FindAction("Aim", true);
+            attack = map.FindAction("Attack", true);
+            dash = map.FindAction("Dash", true);
+            heal = map.FindAction("Heal", true);
+            interact = map.FindAction("Interact", true);
+            power = map.FindAction("Power", true);
+
+            health = new Health(stats.maxHealth, stats.hurtInvulnerability);
+            // Renascer recarrega a cena e cria a conta cheia de novo.
+            provisions = new Provisions(stats.onigiriCount, stats.onigiriHeal);
+            ki = new KiMeter(stats.kiCharges, stats.kiHitsPerCharge);
+            enemyMask = LayerMask.GetMask("Enemy");
+            if (eatEffect != null)
+                eatEffect.enabled = false;
+            health.Died += () => Died?.Invoke();
+            Equip(weapon);
+            dashCooldown = new Cooldown(stats.dashCooldown);
+        }
+
+        void OnEnable() => map.Enable();
+        void OnDisable() => map.Disable();
+
+        void Update()
+        {
+            if (health.IsDead)
+            {
+                // Some junto com a fumaça; o GameFlow abre o Game Over pela duração do clipe de morte.
+                if (Time.time >= hideAt)
+                    body.enabled = false;
+                return;
+            }
+
+            float now = Time.time;
+            var input = move.ReadValue<Vector2>();
+            var aimDirection = AimDirection();
+
+            body.enabled = now >= hurtEndsAt || Mathf.Repeat(now, blinkInterval * 2f) < blinkInterval;
+
+            if (eating)
+            {
+                // O dash interrompe a comida sem gastar o onigiri e sai normalmente logo abaixo.
+                if (dash.WasPressedThisFrame())
+                    StopEating();
+                else
+                {
+                    if (now >= eatEndsAt)
+                        FinishEating();
+                    else
+                        AnimateEatEffect(now);
+                    // Parado: sem andar e sem atacar enquanto come.
+                    Play(CharacterAnimation.State(CharacterAction.Idle, facing.Update(0f, 0f, aimDirection.x, aimDirection.y, false)));
+                    return;
+                }
+            }
+            else if (heal.WasPressedThisFrame() && !IsDashing && provisions.CanEat(health.Current, health.Max))
+            {
+                StartEating(now);
+                return;
+            }
+
+            // O mais perto dentro do alcance ganha o ícone do E; comendo, o ícone não aparece.
+            var target = Interactable.Focus(transform.position, stats.interactRange);
+            if (target != null && interact.WasPressedThisFrame() && !IsDashing)
+                target.Interact(this);
+
+            if (dash.WasPressedThisFrame() && !IsDashing && dashCooldown.TryUse(now))
+            {
+                // Parado, o dash vai para a mira.
+                dashDirection = input != Vector2.zero ? input.normalized : aimDirection;
+                dashEndsAt = now + stats.dashDuration;
+                PlaySound(Sfx.Dash);
+            }
+            else if (attack.WasPressedThisFrame() && !IsDashing && attackCooldown.TryUse(now))
+            {
+                int step = combo.Advance(now);
+                bool finisher = step == weapon.comboSteps;
+                bool spin = finisher && weapon.finisherSpin;
+                // O giro não segue a regra do 1,5 vez maior: tem alcance e empurrão próprios (design, seção 5).
+                float scale = finisher && !spin ? stats.finisherScale : 1f;
+                attackDirection = SnapTo8(aimDirection);
+                var strike = spin ? SpinStrike() : new Strike
+                {
+                    Reach = weapon.slashRadius,
+                    Angle = weapon.slashAngle,
+                    StripWidth = weapon.strip ? weapon.stripWidth : 0f,
+                    Damage = weapon.damage,
+                    // O golpe final empurra mais, como sai maior.
+                    Knockback = weapon.knockback * scale,
+                    Frames = finisher && weapon.finisherFrames.Length > 0 ? weapon.finisherFrames : weapon.effectFrames,
+                    EffectAngle = weapon.effectAngle,
+                    EffectForward = weapon.effectForward,
+                };
+                // Os cortes em arco alternam o lado a cada passo, para o combo ser legível (design, seção 4).
+                int hits = slash.Swing(attackDirection, strike, weapon.alternateSides && step % 2 == 0, scale);
+                attackEndsAt = now + weapon.attackCooldown;
+                // O giro é parado, sem o passo da estocada.
+                if (weapon.stepForward > 0f && !spin)
+                {
+                    stepVelocity = attackDirection * (weapon.stepForward / stats.stepDuration);
+                    stepEndsAt = now + stats.stepDuration;
+                }
+                if (feedback != null)
+                    feedback.PlayClip(weapon.swingSound);
+                // Cada inimigo acertado conta para o Ki, como no design: "cada 3 acertos de espada".
+                for (int i = 0; i < hits; i++)
+                    ki.RegisterHit();
+                if (hits > 0 && feedback != null)
+                {
+                    feedback.Impact(stats.hitstopDuration, stats.shakeDuration, stats.shakeStrength);
+                    feedback.Play(Sfx.Hit);
+                }
+            }
+
+            else if (power.WasPressedThisFrame() && !IsDashing)
+                ThrowShuriken(aimDirection);
+
+            if (dashTrail != null)
+                dashTrail.emitting = IsDashing;
+
+            bool attacking = now < attackEndsAt;
+            ShowWeaponInHand(attacking);
+            var direction = facing.Update(input.x, input.y, aimDirection.x, aimDirection.y, attacking);
+            var action = IsDashing ? CharacterAction.Jump
+                : attacking ? CharacterAction.Attack
+                : input != Vector2.zero ? CharacterAction.Walk
+                : CharacterAction.Idle;
+            Play(CharacterAnimation.State(action, direction));
+        }
+
+        void FixedUpdate()
+        {
+            if (health.IsDead)
+                rb.linearVelocity = Vector2.zero;
+            else if (Time.time < shoveEndsAt)
+                rb.linearVelocity = shoveVelocity;
+            else if (eating)
+                rb.linearVelocity = Vector2.zero;
+            else if (IsDashing)
+                rb.linearVelocity = dashDirection * stats.dashSpeed;
+            else if (Time.time < stepEndsAt)
+                rb.linearVelocity = stepVelocity;
+            else
+            {
+                // Atacando, o ninja anda na fração da arma: a katana mais devagar, a lança parada, o sai solto.
+                float speed = Time.time < attackEndsAt ? stats.moveSpeed * weapon.moveWhileAttacking : stats.moveSpeed;
+                rb.linearVelocity = move.ReadValue<Vector2>() * speed;
+            }
+        }
+
+        // Sem carga o tiro é recusado e o HUD pisca o Ki vazio: sem aviso, o botão parece quebrado.
+        void ThrowShuriken(Vector2 aimDirection)
+        {
+            if (!ki.TrySpend())
+            {
+                KiRefused?.Invoke();
+                return;
+            }
+            var shot = new Projectile.Shot
+            {
+                Frames = shurikenFrames,
+                FrameTime = 0.08f,
+                Speed = stats.shurikenSpeed,
+                Damage = stats.shurikenDamage,
+                Knockback = 0.5f,
+                Targets = enemyMask,
+                Radius = stats.shurikenRadius,
+                Spin = stats.shurikenSpin,
+            };
+            // Sai do mesmo ponto do golpe, no meio do corpo, e não dos pés.
+            Projectile.Fire(shot, slash.transform.position, aimDirection);
+            if (feedback != null)
+                feedback.PlayClip(shurikenSound);
+        }
+
+        // Em volta toda, centrado no ninja; o desenho cresce para cobrir o alcance sem mudar a área.
+        Strike SpinStrike() => new Strike
+        {
+            Reach = weapon.spinRadius,
+            Angle = 360f,
+            Damage = weapon.spinDamage,
+            Knockback = weapon.spinKnockback,
+            Frames = weapon.finisherFrames,
+            EffectScale = weapon.spinEffectScale,
+        };
+
+        // Troca a arma e devolve a que estava na mão, para ficar no chão (design, seção 4). O combo e a
+        // recarga nascem de novo: com os da arma velha, a lança herdaria o 3º golpe da katana.
+        public WeaponStats Equip(WeaponStats next)
+        {
+            var previous = weapon;
+            weapon = next;
+            // A recarga entra no contador: a janela do combo conta de quando o próximo golpe já pode sair.
+            combo = new ComboCounter(weapon.comboSteps, stats.comboWindow, weapon.attackCooldown);
+            attackCooldown = new Cooldown(weapon.attackCooldown);
+            return previous;
+        }
+
+        // Empurra o ninja sem tirar vida: o Oni afasta o ninja na virada da fase (design, seção 6).
+        public void Shove(Vector2 direction, float distance)
+        {
+            if (health.IsDead)
+                return;
+            shoveVelocity = direction.normalized * (distance / stats.shoveDuration);
+            shoveEndsAt = Time.time + stats.shoveDuration;
+        }
+
+        public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
+        {
+            if (IsDashing || health.IsDead)
+                return;
+
+            int before = health.Current;
+            health.TakeDamage(amount, Time.time);
+            if (health.Current == before)
+                return;
+
+            // Só golpe que tirou vida interrompe a comida; o que caiu na invulnerabilidade saiu cedo acima.
+            StopEating();
+
+            if (health.IsDead)
+            {
+                body.enabled = true;
+                if (dashTrail != null)
+                    dashTrail.emitting = false;
+                Play(CharacterAnimation.Death);
+                PlaySound(Sfx.Death);
+                if (feedback != null)
+                    hideAt = Time.time + feedback.SpawnSmoke(transform.position);
+                return;
+            }
+
+            // O pacote não tem animação de dano: flash branco no golpe e piscada durante a invulnerabilidade.
+            hurtEndsAt = Time.time + stats.hurtInvulnerability;
+            PlaySound(Sfx.Hurt);
+            if (feedback != null)
+                feedback.Flash(body);
+        }
+
+        // A arma na mão aponta para onde o golpe foi; atrás do corpo quando a mira é para cima.
+        void ShowWeaponInHand(bool attacking)
+        {
+            if (weaponInHand == null)
+                return;
+            weaponInHand.enabled = attacking && weapon.inHandSprite != null;
+            if (!weaponInHand.enabled)
+                return;
+            weaponInHand.sprite = weapon.inHandSprite;
+            weaponInHand.transform.position = slash.transform.position + (Vector3)(attackDirection * stats.handDistance);
+            // A lâmina aponta para baixo na folha: girar 90° a mais deixa ela na direção do golpe.
+            float degrees = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg + 90f;
+            weaponInHand.transform.rotation = Quaternion.Euler(0f, 0f, degrees);
+            weaponInHand.sortingOrder = body.sortingOrder + (attackDirection.y > 0.1f ? -1 : 1);
+        }
+
+        void StartEating(float now)
+        {
+            eating = true;
+            eatStartedAt = now;
+            eatEndsAt = now + stats.eatDuration;
+            if (sfx != null && eatSound != null)
+                sfx.PlayOneShot(eatSound);
+            AnimateEatEffect(now);
+        }
+
+        // O onigiri só é gasto aqui, no fim; a mesma consulta do começo decide se ainda vale comer.
+        void FinishEating()
+        {
+            health.Heal(provisions.Eat(health.Current, health.Max));
+            StopEating();
+        }
+
+        // Interromper não gasta nada: o onigiri continua na conta.
+        void StopEating()
+        {
+            eating = false;
+            if (eatEffect != null)
+                eatEffect.enabled = false;
+        }
+
+        void AnimateEatEffect(float now)
+        {
+            if (eatEffect == null || eatEffectFrames.Length == 0)
+                return;
+            int frame = Mathf.FloorToInt((now - eatStartedAt) / eatEffectFrameTime) % eatEffectFrames.Length;
+            eatEffect.sprite = eatEffectFrames[frame];
+            eatEffect.enabled = true;
+        }
+
+        void PlaySound(Sfx sound)
+        {
+            if (feedback != null)
+                feedback.Play(sound);
+        }
+
+        void Play(string state)
+        {
+            if (state == playingState)
+                return;
+
+            playingState = state;
+            animator.Play(state, 0, 0f);
+        }
+
+        Vector2 AimDirection()
+        {
+            Vector2 mouse = cam.ScreenToWorldPoint(aim.ReadValue<Vector2>());
+            var direction = mouse - (Vector2)slash.transform.position;
+            return direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
+        }
+
+        static Vector2 SnapTo8(Vector2 direction)
+        {
+            float angle = Mathf.Round(Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg / 45f) * 45f * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+        }
+    }
+}

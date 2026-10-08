@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e3ec97537641114ead18348aacd04b0, type: 3}
+  m_Name: Katana
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WeaponStats
+  displayName: Katana
+  damage: 1
+  comboSteps: 3
+  attackCooldown: 0.25
+  slashRadius: 1.2
+  slashAngle: 120
+  strip: 0
+  stripWidth: 0.5
+  knockback: 1
+  stepForward: 0
+  moveWhileAttacking: 0.6
+  finisherSpin: 0
+  spinRadius: 1.5
+  spinDamage: 1
+  spinKnockback: 2
+  spinEffectScale: 1.5
+  effectFrames:
+  - {fileID: -3524260867818888614, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  - {fileID: -752654896264024628, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  - {fileID: -2961194919966046656, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  - {fileID: 5513974957210779052, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  finisherFrames:
+  - {fileID: 3353002964519945900, guid: 71016289f0b61a24a8c94a5f78e1d5c2, type: 3}
+  - {fileID: 1403930328485459923, guid: 71016289f0b61a24a8c94a5f78e1d5c2, type: 3}
+  - {fileID: 3568872421160381870, guid: 71016289f0b61a24a8c94a5f78e1d5c2, type: 3}
+  - {fileID: -2766876351937278189, guid: 71016289f0b61a24a8c94a5f78e1d5c2, type: 3}
+  effectAngle: 0
+  effectForward: 0.3
+  alternateSides: 1
+  swingSound: {fileID: 8300000, guid: cd86bbb7641daf64086446a3f8b30f46, type: 3}
+  groundSprite: {fileID: 21300000, guid: 1984db601c3383945afd8afd580754e3, type: 3}
+  inHandSprite: {fileID: 21300000, guid: ea60900d7be220c4680a070db1f939c3, type: 3}

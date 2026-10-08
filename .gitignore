@@ -36,3 +36,6 @@ sysinfo.txt
 
 # Permissões locais do Claude Code: são da máquina, não do projeto.
 .claude/settings.local.json
+
+# Preferência de editor que o Unity recria a cada cena nova.
+ProjectSettings/SceneTemplateSettings.json

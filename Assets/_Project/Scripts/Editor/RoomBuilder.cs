@@ -1,0 +1,425 @@
+using System.Collections.Generic;
+using System.IO;
+using Game.Core;
+using Game.Runtime;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+namespace Game.EditorTools
+{
+    // Monta cada prefab de sala a partir do texto ao lado dele (design, seção 8): Room1.txt -> Room1.prefab.
+    // Rodar de novo refaz tudo do texto sem duplicar: os tilemaps são limpos e o contêiner de adereços,
+    // que é só do construtor, é recriado. Retoque à mão nos tilemaps se perde aqui.
+    static class RoomBuilder
+    {
+        const string RoomsFolder = "Assets/_Project/Prefabs/Rooms";
+        const string Tiles = "Assets/_Project/Art/NinjaAdventure/Tiles/";
+        const string Props = "Assets/_Project/Prefabs/Props/";
+
+        // Peças do anel de parede da TilesetWallSimple; não há canto interno, então quina côncava usa um lado.
+        static readonly Dictionary<string, string> WallPieces = new Dictionary<string, string>
+        {
+            { "T", "WallT" }, { "B", "WallB" }, { "L", "WallL" }, { "R", "WallR" },
+            { "TL", "WallTL" }, { "TR", "WallTR" }, { "BL", "WallBL" }, { "BR", "WallBR" },
+        };
+
+        static readonly Dictionary<TileKind, string> PropPrefabs = new Dictionary<TileKind, string>
+        {
+            { TileKind.Pillar, "Pillar" }, { TileKind.Statue, "Statue" },
+            { TileKind.SpiritFlame, "SpiritFlame" }, { TileKind.Lantern, "Lantern" },
+            { TileKind.LanceChest, "LanceChest" }, { TileKind.SaiChest, "SaiChest" },
+        };
+
+        [MenuItem("Enma/Montar salas")]
+        public static void BuildAll()
+        {
+            // Em Play, gravar prefab e cena registraria o estado do jogo rodando, e não o do texto.
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Enma: saia do Play Mode antes de montar as salas.");
+                return;
+            }
+            foreach (var textPath in Directory.GetFiles(RoomsFolder, "*.txt"))
+                Build(textPath.Replace('\\', '/'));
+            AssetDatabase.SaveAssets();
+            PlaceWorld();
+        }
+
+        public static void Build(string textPath)
+        {
+            string name = Path.GetFileNameWithoutExtension(textPath);
+            string prefabPath = $"{RoomsFolder}/{name}.prefab";
+            RoomLayout layout;
+            try
+            {
+                layout = RoomLayout.Parse(File.ReadAllText(textPath));
+            }
+            catch (System.FormatException error)
+            {
+                Debug.LogError($"Enma: {name}.txt não foi montado: {error.Message}");
+                return;
+            }
+
+            // Sala nova (sala do baú, Sala 3, sala segura) nasce só com o controlador; o resto vem do texto.
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) == null)
+            {
+                var fresh = new GameObject(name);
+                fresh.AddComponent<RoomController>();
+                PrefabUtility.SaveAsPrefabAsset(fresh, prefabPath);
+                Object.DestroyImmediate(fresh);
+            }
+
+            var root = PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                var grid = Child(root.transform, "Grid", new Vector3(0f, -0.5f, 0f));
+                if (grid.GetComponent<Grid>() == null)
+                    grid.gameObject.AddComponent<Grid>();
+                var floor = TilemapIn(grid, "Floor", "Default", -10, false);
+                var walls = TilemapIn(grid, "Walls", "Wall", -5, true);
+                var water = TilemapIn(grid, "Water", "Wall", -6, true);
+                floor.ClearAllTiles();
+                walls.ClearAllTiles();
+                water.ClearAllTiles();
+
+                var floorTile = Load<TileBase>(Tiles + "Floor.asset");
+                for (int row = 0; row < RoomLayout.Height; row++)
+                {
+                    for (int column = 0; column < RoomLayout.Width; column++)
+                    {
+                        var cell = Cell(column, row);
+                        var kind = layout[column, row];
+                        if (kind == TileKind.Wall)
+                            walls.SetTile(cell, WallTile(layout, column, row));
+                        else if (kind == TileKind.Water)
+                            water.SetTile(cell, WaterTile(name, layout, column, row));
+                        else
+                            floor.SetTile(cell, floorTile);
+                    }
+                }
+
+                BuildProps(root.transform, layout);
+                var controller = root.GetComponent<RoomController>();
+                var so = new SerializedObject(controller);
+                so.FindProperty("door").objectReferenceValue = DoorAt(root.transform, "Door", layout.Exit);
+                DoorAt(root.transform, "BackDoor", layout.Entrance);
+                so.FindProperty("exitTrigger").objectReferenceValue = ExitTrigger(root, layout.Exit);
+                so.FindProperty("entryPoint").objectReferenceValue = EntryPoint(root.transform, layout.Entrance);
+                // O caminho dos inimigos lê o mesmo texto que montou a sala.
+                so.FindProperty("layoutText").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(textPath);
+                so.ApplyModifiedPropertiesWithoutUndo();
+
+                CheckStandingOnFloor(name, root.transform, layout);
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                Debug.Log($"Enma: {name} montada de {name}.txt");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        // Coluna e linha do texto (linha 0 em cima) -> célula do tilemap, com a sala centrada na origem.
+        static Vector3Int Cell(int column, int row) => new Vector3Int(column - RoomLayout.Width / 2, RoomLayout.Height / 2 - row, 0);
+
+        // Centro da célula em coordenadas da sala; o Grid fica meio tile abaixo, como nas salas da Tarefa 17.
+        static Vector2 CellCenter(int column, int row) => new Vector2(column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - row);
+
+        static TileBase WallTile(RoomLayout layout, int column, int row)
+        {
+            // A porta conta como parede: senão a parede acima de uma porta lateral viraria peça de topo.
+            bool Open(int c, int r)
+            {
+                if (c < 0 || r < 0 || c >= RoomLayout.Width || r >= RoomLayout.Height)
+                    return false;
+                var k = layout[c, r];
+                return k != TileKind.Wall && k != TileKind.Entrance && k != TileKind.Exit;
+            }
+
+            string piece = Open(column, row + 1) ? "T"
+                : Open(column, row - 1) ? "B"
+                : Open(column + 1, row) ? "L"
+                : Open(column - 1, row) ? "R"
+                : Open(column + 1, row + 1) ? "TL"
+                : Open(column - 1, row + 1) ? "TR"
+                : Open(column + 1, row - 1) ? "BL"
+                : Open(column - 1, row - 1) ? "BR"
+                : null;
+            return piece != null ? Load<TileBase>(Tiles + WallPieces[piece] + ".asset") : SolidWall();
+        }
+
+        // A peça vem do WaterAutotile (design, seção 7). Formato sem peça na folha fica sem água e é acusado no
+        // console com a célula, como o inimigo fora do chão: uma peça qualquer ali voltaria a parecer terra solta.
+        static TileBase WaterTile(string room, RoomLayout layout, int column, int row)
+        {
+            bool IsWater(int c, int r) => c >= 0 && r >= 0 && c < RoomLayout.Width && r < RoomLayout.Height && layout[c, r] == TileKind.Water;
+            try
+            {
+                return Load<TileBase>(Tiles + "Water/TilesetWater_" + WaterAutotile.Piece(IsWater, column, row) + ".asset");
+            }
+            catch (System.FormatException error)
+            {
+                Debug.LogError($"Enma: em {room}, {error.Message}");
+                return null;
+            }
+        }
+
+        // Parede sem chão em volta: escura e só com colisão. Vazia, ela mostraria o azul do fundo da câmera.
+        static TileBase SolidWall()
+        {
+            string path = Tiles + "WallSolid.asset";
+            var tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
+            if (tile != null)
+                return tile;
+            tile = ScriptableObject.CreateInstance<Tile>();
+            tile.sprite = Load<Sprite>(Tiles + "Water/TilesetWater_c13_r5.asset", true);
+            tile.color = new Color(0.07f, 0.06f, 0.09f, 1f);
+            tile.colliderType = Tile.ColliderType.Grid;
+            AssetDatabase.CreateAsset(tile, path);
+            return tile;
+        }
+
+        static void BuildProps(Transform room, RoomLayout layout)
+        {
+            var wanted = new List<KeyValuePair<GameObject, Vector2>>();
+            for (int row = 0; row < RoomLayout.Height; row++)
+            {
+                for (int column = 0; column < RoomLayout.Width; column++)
+                {
+                    if (!PropPrefabs.TryGetValue(layout[column, row], out var prefabName))
+                        continue;
+                    // Pivô nos pés: o adereço fica de pé na base da célula.
+                    wanted.Add(new KeyValuePair<GameObject, Vector2>(Load<GameObject>(Props + prefabName + ".prefab"), CellCenter(column, row) + new Vector2(0f, -0.5f)));
+                }
+            }
+
+            // Iguais ao texto, os adereços ficam: recriá-los trocaria os ids do prefab e sujaria o diff a cada rodada.
+            var old = room.Find("Props");
+            if (old != null && SameProps(old, wanted))
+                return;
+            if (old != null)
+                Object.DestroyImmediate(old.gameObject);
+            var container = new GameObject("Props").transform;
+            container.SetParent(room, false);
+            foreach (var w in wanted)
+            {
+                var prop = (GameObject)PrefabUtility.InstantiatePrefab(w.Key, container);
+                prop.transform.localPosition = w.Value;
+            }
+        }
+
+        static bool SameProps(Transform container, List<KeyValuePair<GameObject, Vector2>> wanted)
+        {
+            if (container.childCount != wanted.Count)
+                return false;
+            for (int i = 0; i < wanted.Count; i++)
+            {
+                var child = container.GetChild(i);
+                if (PrefabUtility.GetCorrespondingObjectFromSource(child.gameObject) != wanted[i].Key)
+                    return false;
+                if ((Vector2)child.localPosition != wanted[i].Value)
+                    return false;
+            }
+            return true;
+        }
+
+        // Põe as salas do mundo da cena aberta lado a lado (design, seção 3), com as portas alinhadas pelo
+        // WorldLayout, e grava no GameFlow a lista da cena na ordem do asset do mundo, que é o dono dela.
+        // A primeira sala fica onde está; as outras se encaixam a partir dela.
+        static void PlaceWorld()
+        {
+            var flow = Object.FindAnyObjectByType<GameFlow>(FindObjectsInactive.Include);
+            if (flow == null)
+                return;
+            var flowSo = new SerializedObject(flow);
+            var world = flowSo.FindProperty("world").objectReferenceValue as WorldDefinition;
+            var parent = GameObject.Find("Rooms");
+            if (world == null || parent == null)
+            {
+                Debug.LogError("Enma: a cena aberta não tem GameFlow com mundo ou o objeto Rooms; as salas não foram encaixadas.");
+                return;
+            }
+
+            var layouts = new List<RoomLayout>();
+            foreach (var prefab in world.Rooms)
+                layouts.Add(RoomLayout.Parse(File.ReadAllText($"{RoomsFolder}/{prefab.name}.txt")));
+            TilePoint[] places;
+            try
+            {
+                places = WorldLayout.Place(layouts);
+            }
+            catch (System.FormatException error)
+            {
+                Debug.LogError($"Enma: o mundo {world.name} não se encaixa: {error.Message}");
+                return;
+            }
+
+            var instances = new List<RoomController>();
+            Vector3 firstPosition = Vector3.zero;
+            for (int i = 0; i < world.Rooms.Count; i++)
+            {
+                var prefab = world.Rooms[i];
+                var existing = parent.transform.Find(prefab.name);
+                GameObject instance;
+                if (existing != null)
+                    instance = existing.gameObject;
+                else
+                {
+                    instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab.gameObject, parent.transform);
+                    instance.name = prefab.name;
+                }
+                if (i == 0)
+                    firstPosition = instance.transform.position;
+                else
+                    instance.transform.position = firstPosition + new Vector3(places[i].X - places[0].X, places[i].Y - places[0].Y, 0f);
+                instances.Add(instance.GetComponent<RoomController>());
+            }
+
+            var list = flowSo.FindProperty("rooms");
+            list.arraySize = instances.Count;
+            for (int i = 0; i < instances.Count; i++)
+                list.GetArrayElementAtIndex(i).objectReferenceValue = instances[i];
+            flowSo.ApplyModifiedPropertiesWithoutUndo();
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(flow.gameObject.scene);
+            Debug.Log($"Enma: mundo {world.name} encaixado com {instances.Count} salas");
+        }
+
+        // A porta trancável fica na saída; a de trás, na entrada, fica sempre fechada: só se anda para a frente.
+        static GameObject DoorAt(Transform room, string name, Door? door)
+        {
+            var existing = room.Find(name);
+            if (!door.HasValue)
+            {
+                if (existing != null)
+                    Object.DestroyImmediate(existing.gameObject);
+                return null;
+            }
+
+            GameObject go;
+            if (existing != null)
+                go = existing.gameObject;
+            else
+            {
+                go = new GameObject(name);
+                go.transform.SetParent(room, false);
+                go.layer = LayerMask.NameToLayer("Wall");
+                var renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = Load<Sprite>(Tiles + "Wall/TilesetWallSimple_c1_r7.asset", true);
+                renderer.sortingOrder = -5;
+                go.AddComponent<BoxCollider2D>().size = Vector2.one;
+            }
+            go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row);
+            return go;
+        }
+
+        // O gatilho de saída fica na raiz: o OnTriggerEnter2D só chega ao RoomController por colliders do próprio objeto.
+        static Collider2D ExitTrigger(GameObject room, Door? exit)
+        {
+            var trigger = room.GetComponent<BoxCollider2D>();
+            if (!exit.HasValue)
+            {
+                if (trigger != null)
+                    Object.DestroyImmediate(trigger);
+                return null;
+            }
+            if (trigger == null)
+                trigger = room.AddComponent<BoxCollider2D>();
+            trigger.isTrigger = true;
+            trigger.size = Vector2.one;
+            trigger.offset = CellCenter(exit.Value.Column, exit.Value.Row);
+            return trigger;
+        }
+
+        // O ninja aparece no primeiro tile depois da porta de entrada.
+        static Transform EntryPoint(Transform room, Door? entrance)
+        {
+            var point = room.Find("EntryPoint");
+            if (point == null)
+            {
+                point = new GameObject("EntryPoint").transform;
+                point.SetParent(room, false);
+            }
+            if (entrance.HasValue)
+            {
+                var e = entrance.Value;
+                int column = e.Column + (e.Side == DoorSide.Left ? 1 : e.Side == DoorSide.Right ? -1 : 0);
+                int row = e.Row + (e.Side == DoorSide.Top ? 1 : e.Side == DoorSide.Bottom ? -1 : 0);
+                point.localPosition = CellCenter(column, row);
+            }
+            return point;
+        }
+
+        // Um monge dentro da parede ou da água nunca alcança o ninja e trava a sala fechada.
+        static void CheckStandingOnFloor(string name, Transform room, RoomLayout layout)
+        {
+            var standing = new List<Transform>();
+            foreach (var monk in room.GetComponentsInChildren<MonkBrain>(true))
+                standing.Add(monk.transform);
+            foreach (var oni in room.GetComponentsInChildren<OniBrain>(true))
+                standing.Add(oni.transform);
+            var entry = room.Find("EntryPoint");
+            if (entry != null)
+                standing.Add(entry);
+
+            foreach (var t in standing)
+            {
+                Vector2 local = room.InverseTransformPoint(t.position);
+                int column = Mathf.FloorToInt(local.x) + RoomLayout.Width / 2;
+                int row = RoomLayout.Height / 2 - Mathf.RoundToInt(local.y);
+                bool inside = column >= 0 && row >= 0 && column < RoomLayout.Width && row < RoomLayout.Height;
+                if (!inside || layout[column, row] != TileKind.Floor)
+                    Debug.LogError($"Enma: em {name}, {t.name} em {local} não está em cima de chão (coluna {column}, linha {row})");
+            }
+        }
+
+        static Transform Child(Transform parent, string name, Vector3 localPosition)
+        {
+            var child = parent.Find(name);
+            if (child == null)
+            {
+                child = new GameObject(name).transform;
+                child.SetParent(parent, false);
+                child.localPosition = localPosition;
+            }
+            return child;
+        }
+
+        // Paredes e água bloqueiam como as salas da Tarefa 17: layer Wall, colisor do tilemap juntado num composto.
+        static Tilemap TilemapIn(Transform grid, string name, string layer, int order, bool solid)
+        {
+            var go = Child(grid, name, Vector3.zero).gameObject;
+            go.layer = LayerMask.NameToLayer(layer);
+            // Sem "??": um componente ausente pode voltar como objeto falso-nulo do Unity, que o "??" não reconhece.
+            var tilemap = go.GetComponent<Tilemap>();
+            if (tilemap == null)
+                tilemap = go.AddComponent<Tilemap>();
+            var renderer = go.GetComponent<TilemapRenderer>();
+            if (renderer == null)
+                renderer = go.AddComponent<TilemapRenderer>();
+            renderer.sortingOrder = order;
+            if (solid && go.GetComponent<TilemapCollider2D>() == null)
+            {
+                var body = go.AddComponent<Rigidbody2D>();
+                body.bodyType = RigidbodyType2D.Static;
+                go.AddComponent<TilemapCollider2D>().compositeOperation = Collider2D.CompositeOperation.Merge;
+                go.AddComponent<CompositeCollider2D>().geometryType = CompositeCollider2D.GeometryType.Polygons;
+            }
+            return tilemap;
+        }
+
+        static T Load<T>(string path, bool spriteFromTile = false) where T : Object
+        {
+            if (spriteFromTile && typeof(T) == typeof(Sprite))
+            {
+                var tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
+                if (tile != null)
+                    return tile.sprite as T;
+            }
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset == null)
+                throw new System.IO.FileNotFoundException($"Enma: asset não encontrado: {path}");
+            return asset;
+        }
+    }
+}
