@@ -66,7 +66,7 @@ Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Aren
 Mundo 2:                     salas a desenhar -> Arena do Raijin
 Mundo 3:                     salas a desenhar -> Arena do Sanzu, com o Oni
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
-Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
+Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo em que morreu
 ```
 
 - **Uma única cena de jogo** (`Game`), com as salas como objetos ativados conforme
@@ -148,8 +148,14 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   fora do save deixaria morrer de graça e criaria um segundo jeito de salvar, que
   brigaria com o santuário. A sala do baú volta com os dois baús fechados, então a
   arma perdida pode ser achada de novo.
-- **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas e a
-  vida máxima. "Continuar", no menu, começa na sala segura com o que foi salvo.
+- **Onde se renasce** (aprovado em 2026-11-17): depois do tribunal, o ninja volta ao
+  começo do mundo em que morreu, com vida cheia e com o que o santuário salvou. Chefe
+  vencido continua vencido, e as salas desse mundo voltam do zero, com inimigos e baús.
+  Descartamos voltar ao Mundo 1 zerando tudo: uma morte no Oni jogaria fora a partida
+  inteira, e o santuário perderia a função. Renascer na porta da arena de quem morre na
+  luta do chefe fica como candidata, se a volta até a arena cansar jogando.
+- **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas, a vida
+  máxima e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
   título é texto normal na fonte do jogo, em tamanho grande; o "ō" faz parte da fonte
@@ -683,8 +689,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: o que a morte desfaz e onde se
-  renasce, agora com três mundos; atributos; espaços de equipáveis e de amuletos; como se
+- Decisões da versão final que faltam, nesta ordem: atributos; espaços de equipáveis e de amuletos; como se
   ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
