@@ -97,7 +97,7 @@ Cada chefe luta sozinho. Descartamos Raijin e Fujin juntos numa luta de dupla: d
 chefes com avisos ao mesmo tempo são muito mais difíceis de deixar justos e legíveis.
 Descartamos também Gozu e Mezu, os carcereiros de Enma, pouco conhecidos, e o
 Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
-2026-11-17). Os ataques do Fujin estão na seção 6; os do Raijin estão em aberto (seção 12).
+2026-11-17). Os ataques do Fujin e do Raijin estão na seção 6.
 
 - **Entrar num mundo:** a tela fica preta, a primeira sala é montada por trás, o
   nome do mundo aparece em letras grandes com o enfeite do Crimson Fantasy GUI
@@ -287,7 +287,7 @@ ponto de partida.
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s depois que o próximo golpe já podia sair, e não 0,5 s depois do golpe anterior: contada assim, a janela era igual à recarga da lança, e o 2º golpe dela nunca saía (achado em 2026-10-07). O último golpe sai 1,5 vez maior e empurra 1,5 vez mais, menos na lança, cujo último golpe é o giro (abaixo) |
 | Dano do ninja | o da arma (abaixo), mais o ferreiro |
-| Vida: monge / atirador / tanque / Fujin / Oni | 3 / 2 / 6 / 30 / 40 |
+| Vida: monge / atirador / tanque / Fujin / Raijin / Oni | 3 / 2 / 6 / 30 / 35 / 40 |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
@@ -401,6 +401,29 @@ Descartamos puxar e empurrar (o saco sugando o ninja e soltando um anel de vento
 perto): uma sucção mais forte que o andar do ninja vira frustração e pede muito ajuste;
 fica como candidata a segunda fase, se sobrar tempo. Descartamos também voar alto e
 ficar intocável por um tempo: tempo sem poder atacar vira espera, e o jogo é de reação.
+
+**Raijin** (arte própria, seção 7; animações de parado, flutuar, tocar tambores, batida
+forte, apontar a baqueta, rugido da troca de fase, dano e morte; ataques aprovados em
+2026-11-17). É o chefe do Mundo 2 e pune mais que o Fujin pela pressão, com menos tempo
+para reagir, e não por dano maior: cada golpe continua tirando 1. São três golpes, todos
+com avisos que o jogo já tem:
+
+| Ataque | Aviso | Como se esquiva | Janela para atacar |
+|---|---|---|---|
+| Raios marcados | toca os tambores; 3 círculos no chão, um em cima do ninja e dois em volta, que se enchem em 0,8 s; quando enchem, cai o raio | sair do círculo | logo depois do raio |
+| Anel de trovão | uma batida forte; 3 anéis elétricos saem dele, 0,8 s um depois do outro, como o anel da pancada do Oni | atravessar cada anel com o dash; os 0,8 s são mais que a recarga do dash, como na pancada dupla | enquanto os anéis se afastam |
+| Linha de raios | aponta a baqueta; uma fila de 6 círculos corre pelo chão até onde o ninja estava, um a cada 0,15 s | sair da linha pelo lado | parado 1,5 s depois da linha |
+
+**Segunda fase do Raijin** (vida ≤ 50%, uma vez): ele para e ruge por 1,2 s, sem levar
+golpe, como na transição do Oni, e depois os avisos ficam 20% mais curtos e os raios
+marcados ganham um círculo. Não ganha golpe novo: a segunda fase com golpes novos é a do
+Oni, e a dificuldade sobe nessa ordem (Fujin sem segunda fase, Raijin com uma só de
+números, Oni com golpes novos).
+
+Descartamos o teleporte (virar raio e reaparecer em outro ponto): pediria um aviso novo
+para ser justo, e um chefe que some atrapalha a leitura que o Fujin ensina. Descartamos
+também o chão elétrico (poças que conduzem o raio): pede uma arena desenhada em volta da
+mecânica e código novo para a água conduzir.
 
 ## 7. Arte: Ninja Adventure com tom do além
 
@@ -642,8 +665,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   renasce, agora com três mundos; atributos; espaços de equipáveis e de amuletos; como se
   ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); inimigos
   novos; a sala segura (NPCs e bonecos de treino); o final do Oni (drop, morte e
-  créditos); os ataques do Raijin; as arenas do Fujin e do Raijin; as salas dos Mundos 2
-  e 3.
+  créditos); as arenas do Fujin e do Raijin; as salas dos Mundos 2 e 3.
 - Enma e os inimigos também destoam: Enma não parece o juiz, e os inimigos são humanos
   comuns (o Enzo, em 2026-11-16). Candidatos: para Enma, o caminho da arte da seção 7;
   para os inimigos, os yokai do Ninja Adventure, sem custo.
