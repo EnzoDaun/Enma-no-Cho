@@ -402,9 +402,11 @@ perto): uma sucção mais forte que o andar do ninja vira frustração e pede mu
 fica como candidata a segunda fase, se sobrar tempo. Descartamos também voar alto e
 ficar intocável por um tempo: tempo sem poder atacar vira espera, e o jogo é de reação.
 
-**Raijin** (arte própria, seção 7; animações de parado, flutuar, tocar tambores, batida
-forte, apontar a baqueta, rugido da troca de fase, dano e morte; ataques aprovados em
-2026-11-17). É o chefe do Mundo 2 e pune mais que o Fujin pela pressão, com menos tempo
+**Raijin** (arte própria, seção 7: pele vermelha, cabelo branco, chifres dourados, uma
+baqueta em cada mão, o anel de tambores com tomoe atrás e uma nuvem de tempestade embaixo;
+o tomoe é desenhado à parte, como a arma dos chefes; animações de parado, flutuar, tocar
+tambores, batida forte, apontar a baqueta, rugido da troca de fase, dano e morte; ataques
+e aparência aprovados em 2026-11-17). É o chefe do Mundo 2 e pune mais que o Fujin pela pressão, com menos tempo
 para reagir, e não por dano maior: cada golpe continua tirando 1. São três golpes, todos
 com avisos que o jogo já tem:
 
