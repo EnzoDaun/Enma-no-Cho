@@ -123,10 +123,10 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 
 | Sala | Forma | Inimigos |
 |---|---|---|
-| Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 monges |
-| Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 monges e 1 atirador |
+| Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 tengus |
+| Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 tengus e 1 lanterna |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
-| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 tanque e 2 atiradores |
+| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
 | Arena do Fujin | a desenhar (seção 12) | só o Fujin |
 
 A Arena do Sanzu, larga, com o rio nas bordas e chamas espirituais, é a do Mundo 3,
@@ -223,9 +223,9 @@ Os efeitos são da pasta `FX/Attack` do Ninja Adventure, e a arma na mão é o
 
 A lança ganhou o giro como 3º golpe (escolha do Miguel em 2026-10-07): com 2 estocadas
 ela parecia não ter combo, e o 2º golpe nem saía (seção 5, linha do combo). As duas
-estocadas primeiro mantêm o papel de arma de longe: o monge cai com duas. O giro
+estocadas primeiro mantêm o papel de arma de longe: o lutador cai com duas. O giro
 resolve o ponto fraco dela, o inimigo que chega perto ou pelo lado. Descartamos
-estocada, balanço e giro: o balanço no meio dá menos dano, o monge passaria a pedir 3
+estocada, balanço e giro: o balanço no meio dá menos dano, o lutador passaria a pedir 3
 golpes, e o combo de todas as armas teria de ser escrito golpe a golpe. Descartamos
 também abrir com balanço: com alcance 2,0 num arco largo, a lança vira uma katana mais
 longa.
@@ -287,13 +287,13 @@ ponto de partida.
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s depois que o próximo golpe já podia sair, e não 0,5 s depois do golpe anterior: contada assim, a janela era igual à recarga da lança, e o 2º golpe dela nunca saía (achado em 2026-10-07). O último golpe sai 1,5 vez maior e empurra 1,5 vez mais, menos na lança, cujo último golpe é o giro (abaixo) |
 | Dano do ninja | o da arma (abaixo), mais o ferreiro |
-| Vida: monge / atirador / tanque / Fujin / Raijin / Oni | 3 / 2 / 6 / 30 / 35 / 40 |
+| Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; quanto os inimigos sobem nos Mundos 2 e 3 está em aberto (seção 12) |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
 | Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
 | Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
-| Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
+| Moedas por inimigo: lutador / atirador / tanque / explosivo | 1 / 2 / 3 / 1 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Alcance do E | 1 unidade do ninja até o objeto |
 | Morrer | zera as moedas e volta à katana (seção 3) |
@@ -311,23 +311,43 @@ Cada inimigo tem um papel diferente, e as salas misturam os papéis: é a combin
 que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
 Engaging Enemy Archetypes", consultado em 2026-10-05).
 
-**Monge** (Monk e Monk2 do Ninja Adventure, corpo a corpo, o que pressiona):
+Os inimigos são yokai do Ninja Adventure, um por papel e com uma variação por mundo
+(aprovado em 2026-11-17). Os humanos (monge, ninja mago e samurai) saíram: pareciam fora
+do lugar no reino de Enma. Descartamos gerar yokai próprios: cada um pediria 4 direções e
+todas as animações, e o conjunto já os tem no mesmo tamanho e na mesma paleta.
+
+| Papel | Mundo 1 | Mundo 2 | Mundo 3 |
+|---|---|---|---|
+| Lutador | tengu | tengu-corvo | esqueleto |
+| Atirador | lanterna vermelha (chōchin-obake) | lanterna verde | caveira azul |
+| Tanque | kappa verde | kappa vermelho | esqueleto-demônio |
+| Explosivo | fogo-fátuo (onibi) | chama laranja | alma branca (hitodama) |
+
+Lanternas, kappas, chamas e caveiras só têm a animação de andar no conjunto: o aviso do
+golpe deles é o piscar e a marca no chão, que já são o aviso que vale no jogo, e a morte
+é a fumaça (seção 7).
+
+**Lutador** (corpo a corpo, o que pressiona):
 `Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`. O aviso
 é o arco do golpe no chão, como o do corte do Oni (abaixo): o contorno, e por dentro um
 preenchimento que enche até o golpe sair. O golpe levanta fumaça no arco.
 
-**Atirador** (um ninja mago do Ninja Adventure, à distância, o que obriga a se mexer): mantém
+**Atirador** (à distância, o que obriga a se mexer): mantém
 distância média, brilha por 0,5 s e lança uma bola de fogo em linha reta; se o
 ninja chega perto, recua antes de atirar de novo.
 
-**Tanque** (o Samurai do Ninja Adventure, o que bloqueia o caminho): lento, 6 de vida, não é
-empurrado pelos golpes; ergue a arma por 0,8 s e acerta um arco largo na frente. A
-janela para atacar é depois do golpe.
+**Tanque** (o que bloqueia o caminho; no folclore, o kappa é o lutador forte): lento, 6 de
+vida, não é empurrado pelos golpes; pisca por 0,8 s com o contorno de um arco largo no
+chão à frente e acerta o arco. A janela para atacar é depois do golpe.
 
-**Navegação** (o monge agora; o atirador e o tanque usam a mesma): com o ninja à vista,
+**Explosivo** (o que pede o dash): vem flutuando até o ninja, para, pisca por 0,6 s com um
+círculo no chão e explode; tem 1 de vida. O círculo é o mesmo dos raios do Raijin, e a
+explosão é a do Ninja Adventure (`FX/Elemental/Explosion`).
+
+**Navegação** (todos os inimigos comuns usam a mesma): com o ninja à vista,
 o inimigo vai reto até ele; com parede, água ou adereço no meio, segue o caminho mais
 curto pela grade da sala, lida do mesmo texto que montou a sala (seção 8), e contorna o
-obstáculo. Indo sempre reto, os monges travavam nos pilares da Sala 1 e no lago da Sala
+obstáculo. Indo sempre reto, os inimigos travavam nos pilares da Sala 1 e no lago da Sala
 2 (conferência da Tarefa 25 em 2026-10-07). Descartamos uma patrulha quando o ninja some
 da vista: a sala cabe na tela, o ninja nunca está longe, e patrulhar tiraria a pressão
 da sala. Descartamos também ir só até o último ponto onde o viu: chegando lá sem vê-lo,
@@ -665,9 +685,9 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
 - Decisões da versão final que faltam, nesta ordem: o que a morte desfaz e onde se
   renasce, agora com três mundos; atributos; espaços de equipáveis e de amuletos; como se
-  ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); inimigos
-  novos; a sala segura (NPCs e bonecos de treino); o final do Oni (drop, morte e
-  créditos); as arenas do Fujin e do Raijin; as salas dos Mundos 2 e 3.
-- Enma e os inimigos também destoam: Enma não parece o juiz, e os inimigos são humanos
-  comuns (o Enzo, em 2026-11-16). Candidatos: para Enma, o caminho da arte da seção 7;
-  para os inimigos, os yokai do Ninja Adventure, sem custo.
+  ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
+  segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
+  Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
+  quanto os inimigos sobem de um mundo para o outro.
+- Enma também destoa: não parece o juiz (o Enzo, em 2026-11-16). Candidato: o caminho da
+  arte da seção 7.
