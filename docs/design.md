@@ -31,8 +31,8 @@ responsivo e legível, e não a quantidade de conteúdo.
    tela: "Nas montanhas de Iga, uma emboscada." O shinobi está cercado por ninjas
    inimigos, cai, a tela pisca vermelha e escurece.
 2. No escuro e em silêncio, "ACORDE!" em letras grandes, com tremor de tela e voz.
-3. No tribunal, o shinobi se levanta: "Onde... onde estou?" Os olhos da estátua
-   acendem. Enma: "No meu tribunal. Eu sou Enma Daiō, juiz dos mortos."
+3. No tribunal, o shinobi se levanta: "Onde... onde estou?" Enma, sentado à mesa de
+   juiz ao fundo, abre os olhos. Enma: "No meu tribunal. Eu sou Enma Daiō, juiz dos mortos."
 4. Enma: "Diga seu nome, alma." O campo do nome aparece dentro da cena.
 5. Enma: "{nome}. O Oni que guarda o rio Sanzu se rebelou e devora as almas que
    tentam atravessar." / "Uma alma forte como a sua pode detê-lo. Cumpra esse
@@ -76,8 +76,8 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo e
 - **Cada sala é um prefab** (o tribunal e a sala segura também). As salas dos mundos
   e a sala segura são montadas a partir de um texto com o formato delas (seção 8);
   mudar uma sala mexe só no texto e no prefab dela, e não na cena.
-- **Tribunal:** salão de piso vermelho, com pilares e torii; Enma é a estátua grande
-  ao fundo. As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
+- **Tribunal:** salão de piso vermelho, com pilares e torii; Enma fica sentado à mesa
+  de juiz, ao fundo (seção 7). As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
   de quem fala; o texto entra letra a letra, um clique completa a fala e outro
   avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
@@ -318,8 +318,7 @@ que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
 Engaging Enemy Archetypes", consultado em 2026-10-05).
 
 Os inimigos são yokai do Ninja Adventure, um por papel e com uma variação por mundo
-(aprovado em 2026-11-17). Os humanos (monge, ninja mago e samurai) saíram: pareciam fora
-do lugar no reino de Enma. Descartamos gerar yokai próprios: cada um pediria 4 direções e
+(aprovado em 2026-11-17). Descartamos gerar yokai próprios: cada um pediria 4 direções e
 todas as animações, e o conjunto já os tem no mesmo tamanho e na mesma paleta.
 
 | Papel | Mundo 1 | Mundo 2 | Mundo 3 |
@@ -362,8 +361,7 @@ o inimigo pararia de novo. O Oni não usa a grade: a arena é aberta.
 **Oni** (arte própria, seção 7: um oni azul de chifres com o kanabō, a clava de ferro com
 tachas; desenhado de frente, com a versão da esquerda espelhada; animações de parado,
 andar, varrida, clava erguida, dano e morte). A varrida é o corte, a clava erguida é o
-aviso da pancada e da investida, e a morte entra no final (seção 12). Ele substitui o
-GiantRedSamurai do Ninja Adventure, que não parecia um oni. A área que recebe golpes é
+aviso da pancada e da investida, e a morte entra no final (seção 12). A área que recebe golpes é
 o corpo dele, e não o quadro inteiro da animação. Cada golpe recomeça a animação do
 primeiro quadro, mesmo quando repete o golpe anterior.
 
@@ -484,7 +482,7 @@ oni. A arte deles é própria e segue o estilo do conjunto:
 4. cada personagem é conferido no fundo real da arena, com o filtro de cor do jogo,
    antes de entrar no projeto.
 
-Descartamos montar o chefe com pedaços dos demônios do conjunto, que ficou longe do
+Descartamos montar o chefe com pedaços de sprites prontos, que ficou longe do
 personagem, e a cor chapada, sem sombra nem textura, que ficou plana ao lado do resto
 do conjunto.
 
@@ -507,10 +505,12 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
    (4 quadros), ataque (pose única, completada pelo efeito de corte), pulo (vira a
    pose do dash, com rastro) e morte (quadro único, seguido de fumaça do Ninja Adventure).
 2. **Ninja:** NinjaDark, provisório (seção 12).
-3. **Enma:** a estátua grande do `TilesetHouse` no fundo do tribunal, e o retrato do
-   personagem "Sultan" na caixa de diálogo: rosto vermelho, barba preta e expressão
-   dura, mais perto do juiz do submundo que um velho sábio. Trocar o turbante por uma
-   coroa de juiz no Aseprite é opcional (seção 10).
+3. **Enma:** arte própria, pelo mesmo caminho dos chefes: sentado à mesa de juiz no
+   fundo do tribunal, com o rosto vermelho, a barba
+   preta, a coroa de juiz com o caractere 王 (rei) e o shaku na mão; animações de parado
+   (respira e pisca) e falando (gesto com o shaku). O retrato de 38×38 da caixa de
+   diálogo e do Game Over usa o mesmo rosto (aprovado em 2026-11-17). Descartamos uma estátua de Enma e trocar só o retrato: o juiz ficaria
+   parado no lugar aonde o jogador volta a cada morte.
 4. **Tom do além:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
    e vinheta), que o renderizador 2D suporta (manual do Unity 6, "2D Renderer asset",
    consultado em 2026-10-05), e luz 2D: ambiente fraco, luzes nas chamas e lanternas
@@ -633,8 +633,8 @@ recompensa, sala segura e salvar); o que a conferência de 2026-10-07 pediu (arm
 jeito próprio, stats na tela, inimigos que contornam obstáculos, avisos de fogo e
 fumaça, segunda fase do Oni e cursor); a variedade de inimigos e o poder.
 
-**Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
-ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.
+**Opcionais:** logo desenhado (sem ele, o título é texto na fonte do jogo) e fogo no
+chão depois da investida.
 
 **Fora, por enquanto:** mais de três mundos, e as relíquias (escolher 1 de 3), até os
 equipáveis e os amuletos serem desenhados. O modelo próprio para o ninja segue em aberto
@@ -694,5 +694,3 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
   quanto os inimigos sobem de um mundo para o outro.
-- Enma também destoa: não parece o juiz (o Enzo, em 2026-11-16). Candidato: o caminho da
-  arte da seção 7.
