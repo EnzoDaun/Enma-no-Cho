@@ -662,5 +662,6 @@ O "Run In Background" está desligado no projeto (`runInBackground: 0`), então 
 
 ## Fora deste plano
 
-O que a seção 10 do design põe em "Fora desta semana" e "Fora da demo". Um plano
-novo será escrito para o Mundo 2 só depois que este estiver fechado.
+A versão final (seção 10 do design) ganha um plano próprio quando as decisões abertas
+na seção 12 do design forem tomadas; as tarefas e as conferências abertas deste plano
+vêm antes dela. Também fica fora o que a seção 10 do design põe em "Fora, por enquanto".

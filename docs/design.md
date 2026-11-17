@@ -1,7 +1,8 @@
-# Enma no Chō — design da demo
+# Enma no Chō — design
 
-Data da aprovação: 2026-09-29. Entrega na faculdade: 2026-10-06, prorrogada por
-uma semana.
+Demo aprovada em 2026-09-29 e apresentada em 2026-10-07. Versão final, para a
+avaliação final da disciplina: três mundos, aprovados em 2026-11-16 (seção 10); a
+data da avaliação ainda não saiu (seção 12).
 Este documento é o dono das decisões de design. O plano de execução fica em
 [`plan.md`](plan.md) e aponta para cá.
 
@@ -16,8 +17,9 @@ Um shinobi cai numa emboscada nas montanhas de Iga e acorda no tribunal de **Enm
 Daiō**, o juiz dos mortos. O **Oni** que guarda o rio **Sanzu** se rebelou e devora
 as almas que tentam atravessar. Enma oferece um trato: se o shinobi derrotar o Oni,
 será julgado digno e poderá reencontrar a família do outro lado do rio. Morrer
-devolve a alma ao tribunal, e isso justifica recomeçar a tentativa. Outros guardiões
-rebelados são os chefes dos mundos seguintes (seção 10).
+devolve a alma ao tribunal, e isso justifica recomeçar a tentativa. Os outros chefes
+também são guardiões rebelados: os irmãos Fujin, deus do vento, e Raijin, deus do
+trovão, nos dois mundos antes do Sanzu (seção 3).
 
 Jogo 2D top-down em pixel art, de ação e boss rush, inspirado em Titan Souls,
 Enter the Gungeon e The Binding of Isaac. O foco da demo é um combate rápido,
@@ -59,8 +61,10 @@ Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
 ## 3. Fluxo do jogo
 
 ```
-MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1, "O Portão" -> Sala segura -> Vitória
-Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni
+MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1 -> Sala segura -> Mundo 2 -> Sala segura -> Mundo 3 -> final
+Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Fujin
+Mundo 2:                     salas a desenhar -> Arena do Raijin
+Mundo 3:                     salas a desenhar -> Arena do Sanzu, com o Oni
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
 Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 ```
@@ -79,9 +83,22 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
   abertura; depois de cada morte, as de renascimento.
 - **Mundos**, como os andares do The Binding of Isaac: um mundo é uma sequência de
-  salas de combate, uma sala do baú e a sala do chefe. A demo tem um mundo, "O
-  Portão"; um mundo novo é um asset novo (seção 8), e o segundo fica para depois da
-  entrega (seção 10).
+  salas de combate, uma sala do baú e a sala do chefe. O jogo tem três, cada um com um
+  chefe da mitologia japonesa, e a dificuldade sobe nessa ordem; um mundo novo é um
+  asset novo (seção 8).
+
+| Mundo | Chefe | Golpe próprio, e o que ele ensina |
+|---|---|---|
+| 1, "O Portão" | Fujin, deus do vento | o vento empurra: posicionar-se e usar o dash |
+| 2 | Raijin, deus do trovão | o raio cai do alto, com o aviso no chão, e pune mais |
+| 3 | Oni, o chefe final | os ataques da seção 6, com segunda fase |
+
+Cada chefe luta sozinho. Descartamos Raijin e Fujin juntos numa luta de dupla: dois
+chefes com avisos ao mesmo tempo são muito mais difíceis de deixar justos e legíveis.
+Descartamos também Gozu e Mezu, os carcereiros de Enma, pouco conhecidos, e o
+Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
+2026-11-17). Os ataques do Fujin e do Raijin estão em aberto (seção 12).
+
 - **Entrar num mundo:** a tela fica preta, a primeira sala é montada por trás, o
   nome do mundo aparece em letras grandes com o enfeite do Crimson Fantasy GUI
   (seção 7), e a tela abre num fade. Vale para a saída da abertura (jogada ou
@@ -110,15 +127,20 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 | Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 monges e 1 atirador |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
 | Sala 3, o cemitério | aberta, com lápides espalhadas | 1 tanque e 2 atiradores |
-| Arena do Sanzu | arena larga, com o rio nas bordas e chamas espirituais | só o Oni |
+| Arena do Fujin | a desenhar (seção 12) | só o Fujin |
 
-- **Recompensa do chefe:** quando o Oni morre, surge o Coração do Oni (seção 5), e a
-  saída da arena leva à sala segura.
-- **Sala segura:** sempre idêntica, sem inimigos, para se repetir depois de cada
-  chefe quando houver mais mundos (seção 10). Tem o ferreiro, um NPC com diálogo e o
-  santuário de salvar, que também devolve os onigiris (seções 4 e 5). Sair dela
-  mostra a Vitória ("Você cruzou o Sanzu", fim da demo), com as opções voltar ao
-  menu ou sair.
+A Arena do Sanzu, larga, com o rio nas bordas e chamas espirituais, é a do Mundo 3,
+com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
+
+- **Recompensa do chefe:** quando o chefe morre, surge a recompensa dele, e a saída da
+  arena leva à sala segura. A do Oni é o Coração do Oni (seção 5); a do Fujin e a do
+  Raijin estão em aberto (seção 12).
+- **Sala segura:** sempre idêntica, sem inimigos, repetida depois de cada chefe. Tem o
+  ferreiro, um NPC com diálogo e o santuário de salvar, que também devolve os onigiris
+  (seções 4 e 5); o que mais entra nela (NPCs, bonecos de treino) está em aberto (seção
+  12). Sair dela leva ao mundo seguinte. Depois do Oni, por enquanto, vem a Vitória
+  ("Você cruzou o Sanzu"), com as opções voltar ao menu ou sair; o final de verdade está
+  em aberto (seção 12).
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
   tribunal com vida cheia) e "Menu". Morrer zera as moedas e volta à katana: o que
@@ -311,8 +333,11 @@ da vista: a sala cabe na tela, o ninja nunca está longe, e patrulhar tiraria a 
 da sala. Descartamos também ir só até o último ponto onde o viu: chegando lá sem vê-lo,
 o inimigo pararia de novo. O Oni não usa a grade: a arena é aberta.
 
-**Oni** (GiantRedSamurai do Ninja Adventure: quadros de 96 px, animações de parado, andar,
-ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
+**Oni** (arte própria, seção 7: um oni azul de chifres com o kanabō, a clava de ferro com
+tachas; desenhado de frente, com a versão da esquerda espelhada; animações de parado,
+andar, varrida, clava erguida, dano e morte). A varrida é o corte, a clava erguida é o
+aviso da pancada e da investida, e a morte entra no final (seção 12). Ele substitui o
+GiantRedSamurai do Ninja Adventure, que não parecia um oni. A área que recebe golpes é
 o corpo dele, e não o quadro inteiro da animação. Cada golpe recomeça a animação do
 primeiro quadro, mesmo quando repete o golpe anterior.
 
@@ -376,6 +401,22 @@ Adventure não tem:
 
 A água animada é do próprio Ninja Adventure (ondulação e cachoeira), na mesma paleta
 do resto.
+
+**Chefes: arte própria** (caminho aprovado em 2026-11-17). Os chefes do Ninja Adventure
+ficam parados, só andam de frente e não têm morte, e nenhum é o Fujin, o Raijin ou um
+oni. A arte deles é própria e segue o estilo do conjunto:
+
+1. a densidade e o acabamento do Samurai do Ninja Adventure, que é a referência;
+2. só as 53 cores da paleta do conjunto, com o contorno escuro dele;
+3. a arma de cada chefe é desenhada à parte e colada por cima, igual em todos os
+   quadros, para a forma dela não mudar no meio do golpe (o kanabō do Oni, aprovado em
+   2026-11-17);
+4. cada personagem é conferido no fundo real da arena, com o filtro de cor do jogo,
+   antes de entrar no projeto.
+
+Descartamos montar o chefe com pedaços dos demônios do conjunto, que ficou longe do
+personagem, e a cor chapada, sem sombra nem textura, que ficou plana ao lado do resto
+do conjunto.
 
 **Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
 da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
@@ -465,9 +506,8 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   lado a lado com as portas alinhadas. O `RoomLayout` lê e confere cada sala, e o
   `WorldLayout` confere que as salas vizinhas se encaixam, os dois com testes.
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
-  com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também o
-  Claude Code pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar
-  depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
+  com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
+  pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
   sala é remontada do texto.
 - **Grade de caminho lida do texto**: a sala guarda o texto dela, e o `RoomController`
   lê o `RoomLayout` ao começar; o `RoomLayout` diz, junto da legenda, que tipos de tile
@@ -492,11 +532,25 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
   ninja, texto letra a letra, regras do nome, formato das salas e encaixe delas no
   mundo, onigiris, Ki, moedas, notas das armas, caminho dos inimigos e o ida e volta do
-  que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
+  que é salvo. O Enzo confere o resultado de cada caso e o porquê dele.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
 
 ## 10. Escopo
+
+**Versão final (escopo aprovado em 2026-11-16):** o professor disse ao Enzo que vai
+cobrar o que o Enzo pediu, e por isso o escopo é esse pedido:
+
+- três mundos, com chefes da mitologia japonesa e o Oni como chefe final, com drop e
+  animação de morte (seção 3);
+- a sala segura depois de cada chefe, com NPCs, o ferreiro e bonecos de treino;
+- inimigos variados;
+- mais poderes e mais armas;
+- dois equipáveis ao mesmo tempo (por exemplo, a Bandana dá +1 de força e o Tabi Ninja,
+  +2 de velocidade) e amuletos de atributo (mais Ki, mais vida).
+
+O que já está decidido está nas seções acima; o que falta, na ordem em que vai ser
+decidido, está na seção 12.
 
 **Camada 1 (feita):** a demo jogável do menu à Vitória, com arte, combate, salas,
 tribunal e Oni.
@@ -512,12 +566,9 @@ fumaça, segunda fase do Oni e cursor); a variedade de inimigos e o poder.
 **Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
 ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.
 
-**Fora desta semana:** o Mundo 2, com um segundo chefe do Ninja Adventure; a sala
-segura já é feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
-3) e um modelo próprio para o ninja (seção 12).
-
-**Fora da demo:** mais regiões, mais armas além das três (kusarigama, foice, yari) e
-arte desenhada do zero.
+**Fora, por enquanto:** mais de três mundos, e as relíquias (escolher 1 de 3), até os
+equipáveis e os amuletos serem desenhados. O modelo próprio para o ninja segue em aberto
+(seção 12).
 
 ## 11. Assets e licenças
 
@@ -527,6 +578,7 @@ arte desenhada do zero.
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
+| Arte própria do grupo | os chefes novos (seção 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -565,3 +617,13 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   duas licenças permitem o uso num jogo, sem redistribuir os arquivos.
 - O meio do lago é roxo liso e parado. A ondulação roxa animada (a do menu) é candidata,
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
+- A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
+  de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
+- Decisões da versão final que faltam, nesta ordem: o que a morte desfaz e onde se
+  renasce, agora com três mundos; atributos; espaços de equipáveis e de amuletos; como se
+  ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); inimigos
+  novos; a sala segura (NPCs e bonecos de treino); o final do Oni (drop, morte e
+  créditos); os ataques e as arenas do Fujin e do Raijin; as salas dos Mundos 2 e 3.
+- Enma e os inimigos também destoam: Enma não parece o juiz, e os inimigos são humanos
+  comuns (o Enzo, em 2026-11-16). Candidatos: para Enma, o caminho da arte da seção 7;
+  para os inimigos, os yokai do Ninja Adventure, sem custo.
