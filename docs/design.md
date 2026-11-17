@@ -97,7 +97,7 @@ Cada chefe luta sozinho. Descartamos Raijin e Fujin juntos numa luta de dupla: d
 chefes com avisos ao mesmo tempo são muito mais difíceis de deixar justos e legíveis.
 Descartamos também Gozu e Mezu, os carcereiros de Enma, pouco conhecidos, e o
 Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
-2026-11-17). Os ataques do Fujin e do Raijin estão em aberto (seção 12).
+2026-11-17). Os ataques do Fujin estão na seção 6; os do Raijin estão em aberto (seção 12).
 
 - **Entrar num mundo:** a tela fica preta, a primeira sala é montada por trás, o
   nome do mundo aparece em letras grandes com o enfeite do Crimson Fantasy GUI
@@ -287,7 +287,7 @@ ponto de partida.
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s depois que o próximo golpe já podia sair, e não 0,5 s depois do golpe anterior: contada assim, a janela era igual à recarga da lança, e o 2º golpe dela nunca saía (achado em 2026-10-07). O último golpe sai 1,5 vez maior e empurra 1,5 vez mais, menos na lança, cujo último golpe é o giro (abaixo) |
 | Dano do ninja | o da arma (abaixo), mais o ferreiro |
-| Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
+| Vida: monge / atirador / tanque / Fujin / Oni | 3 / 2 / 6 / 30 / 40 |
 | Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
@@ -382,6 +382,25 @@ que o jogo já tem nas chamas e lanternas (seção 7). Os ataques novos:
 Cada golpe continua tirando 1 de vida: a segunda fase fica mais difícil pela pressão, e
 não por dano maior, que encurtaria a luta e puniria sem ensinar (escolha do Miguel em
 2026-10-07).
+
+**Fujin** (arte própria, seção 7: pele verde, cabelo vermelho, chifres, o saco de vento
+arqueado sobre a cabeça e uma nuvem no lugar dos pés; animações de parado, flutuar,
+rajada, chamar redemoinho, lançar lâmina, dano e morte; ataques e aparência aprovados em
+2026-11-17). É o primeiro chefe, e
+o papel dele é ensinar o que o Oni cobra no fim: sair da área marcada e usar o dash. O
+vento empurra o ninja para dentro do perigo. São três golpes, sem segunda fase, todos
+com avisos que o jogo já tem:
+
+| Ataque | Aviso | Como se esquiva | Janela para atacar |
+|---|---|---|---|
+| Rajada | abre o saco de vento; uma faixa larga no chão por 0,8 s, com as setas da investida do Oni no sentido do vento; depois o vento empurra o ninja pela faixa por cerca de 1,5 s, sem dano, com o mesmo empurrão da explosão da segunda fase do Oni | sair da faixa pelo lado ou atravessá-la com o dash | parado 1,5 s, recuperando o fôlego |
+| Redemoinhos | um círculo no chão onde cada um vai surgir; surgem 2 ou 3, pequenos, que andam devagar pela arena; encostar tira 1 | manter distância; a rajada empurra o ninja na direção deles, e é essa combinação que faz o desafio | enquanto eles andam longe do ninja |
+| Lâminas de vento | o leque de 3 linhas, com o mesmo projétil e o mesmo aviso do leque de fogo do Oni | ficar entre as linhas ou atravessar com o dash | depois do disparo |
+
+Descartamos puxar e empurrar (o saco sugando o ninja e soltando um anel de vento de
+perto): uma sucção mais forte que o andar do ninja vira frustração e pede muito ajuste;
+fica como candidata a segunda fase, se sobrar tempo. Descartamos também voar alto e
+ficar intocável por um tempo: tempo sem poder atacar vira espera, e o jogo é de reação.
 
 ## 7. Arte: Ninja Adventure com tom do além
 
@@ -623,7 +642,8 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   renasce, agora com três mundos; atributos; espaços de equipáveis e de amuletos; como se
   ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); inimigos
   novos; a sala segura (NPCs e bonecos de treino); o final do Oni (drop, morte e
-  créditos); os ataques e as arenas do Fujin e do Raijin; as salas dos Mundos 2 e 3.
+  créditos); os ataques do Raijin; as arenas do Fujin e do Raijin; as salas dos Mundos 2
+  e 3.
 - Enma e os inimigos também destoam: Enma não parece o juiz, e os inimigos são humanos
   comuns (o Enzo, em 2026-11-16). Candidatos: para Enma, o caminho da arte da seção 7;
   para os inimigos, os yokai do Ninja Adventure, sem custo.

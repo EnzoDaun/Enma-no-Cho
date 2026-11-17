@@ -664,4 +664,7 @@ O "Run In Background" está desligado no projeto (`runInBackground: 0`), então 
 
 A versão final (seção 10 do design) ganha um plano próprio quando as decisões abertas
 na seção 12 do design forem tomadas; as tarefas e as conferências abertas deste plano
-vêm antes dela. Também fica fora o que a seção 10 do design põe em "Fora, por enquanto".
+vêm antes dela. O plano novo é organizado em cards agrupados em blocos, com uma branch e
+um pull request por bloco, e cada card com um responsável (Enzo ou Miguel); a arte é do
+Enzo. Também fica fora o que a seção 10 do design põe em "Fora,
+por enquanto".
