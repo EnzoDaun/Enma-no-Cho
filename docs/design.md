@@ -248,13 +248,21 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   nota escrita no asset ficaria errada no primeiro ajuste. Nota se lê de relance na
   fonte de 9 px; descartamos mostrar os números reais (alcance 2,0, recarga 0,5 s), que
   ninguém compara no meio da luta (escolha do Miguel em 2026-10-07).
-  - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, onigiris, moedas e
-    nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
+  - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
+    onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
     quadradinhos).
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
     mudam em relação à arma da mão, verde para mais e vermelho para menos ("Dano +1
     Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
     `NormalFontCharset.txt` em 2026-10-07).
+- **Atributos** (aprovado em 2026-11-17): Vida, Ki, Força e Velocidade, cada um um
+  número inteiro pequeno, que os itens equipados somam aos valores de partida (seção 5).
+  A Força soma ao dano de cada golpe de arma, e não ao shuriken, que é poder de Ki. A
+  Velocidade aumenta a velocidade de andar, e não o dash, porque a esquiva dos chefes foi
+  ajustada em cima dele. Os quatro aparecem na pausa (acima); Vida e Ki continuam no HUD.
+  Descartamos itens mexendo direto nos números, sem nome na tela: o jogador não veria o
+  que ganhou. Descartamos também atributos de RPG, com nível e pontos para distribuir:
+  pediriam experiência e uma tela de distribuição, fora do pedido e do prazo.
 
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
   rolagem; a câmera só se move na troca de sala, deslizando até a vizinha (seção 3). Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
@@ -288,13 +296,15 @@ ponto de partida.
 
 | Regra | Valor inicial |
 |---|---|
-| Vida do ninja | 5 pontos; cada golpe recebido tira 1 |
+| Vida do ninja | 5 pontos de partida (atributo Vida); cada golpe recebido tira 1 |
 | Invulnerabilidade depois de dano | 1,0 s, com o sprite piscando |
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s depois que o próximo golpe já podia sair, e não 0,5 s depois do golpe anterior: contada assim, a janela era igual à recarga da lança, e o 2º golpe dela nunca saía (achado em 2026-10-07). O último golpe sai 1,5 vez maior e empurra 1,5 vez mais, menos na lança, cujo último golpe é o giro (abaixo) |
-| Dano do ninja | o da arma (abaixo), mais o ferreiro |
+| Dano do ninja | o da arma (abaixo), mais o ferreiro, mais a Força |
+| Força | 0 de partida; cada ponto soma 1 ao dano de cada golpe de arma |
+| Velocidade | 0 de partida; cada ponto dá +5% na velocidade de andar, sem mudar o dash |
 | Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; quanto os inimigos sobem nos Mundos 2 e 3 está em aberto (seção 12) |
-| Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
+| Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | dano 1, 10 unidades/s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
 | Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
@@ -546,7 +556,7 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
   `Typewriter` (texto letra a letra, seção 3), `RoomLayout` (o formato de uma sala,
   lido do texto), `WorldLayout` (onde cada sala do mundo fica, para as portas se
-  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1), `WeaponRating` (as notas
+  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `Attributes` (os atributos do ninja e o que os itens somam, seção 4), `PlayerName` (regras do nome, seção 1), `WeaponRating` (as notas
   das armas, seção 4), `GridPath` (o caminho dos inimigos pela grade, seção 6) e
   `SaveData` (o que o santuário guarda) são classes C# comuns, sem `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
@@ -675,8 +685,13 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 
 - As falas do tribunal (seção 1) são rascunho.
 - Os valores da seção 5 serão ajustados jogando.
-- O modelo do ninja (NinjaDark) é provisório: o Enzo não gosta dele. Trocar o
-  sprite depois custa só o Animator, porque o código não depende do desenho.
+- O modelo do ninja (NinjaDark) é provisório: o Enzo não está satisfeito com ele.
+  Trocar o sprite depois custa só as imagens, porque os outros ninjas do conjunto têm os
+  mesmos arquivos e o código não depende do desenho. Os candidatos são o NinjaGray, o
+  próprio NinjaDark e trocas de cor dos dois, por script, dentro da paleta. Medido em
+  2026-11-17: um ninja gerado em 16 px sai alto e magro, fora do estilo chibi do jogo, e
+  o ataque de vários quadros gerado sobre o ninja do conjunto só acrescenta o arco de
+  corte que o efeito do jogo já desenha.
 - A licença da Japan Props 02 não foi conferida: a página dela não abriu na busca
   de 2026-10-06. Conferir na página de onde o arquivo foi baixado.
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
@@ -689,7 +704,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: atributos; espaços de equipáveis e de amuletos; como se
+- Decisões da versão final que faltam, nesta ordem: espaços de equipáveis e de amuletos; como se
   ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
