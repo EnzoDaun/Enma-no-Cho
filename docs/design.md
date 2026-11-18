@@ -216,7 +216,8 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   morrer: na arena do Oni não há outros inimigos, e depender de sorte não dá para
   planejar. Descartamos também curar gastando Ki: o Ki é do shuriken, e os dois
   disputariam o mesmo recurso.
-- **Armas:** a espada inicial e mais duas, achadas em baú. Pegar uma arma deixa a
+- **Armas:** a espada inicial e mais quatro, achadas em baú (aprovadas em 2026-11-18; onde
+  cada uma aparece está em "Como se ganha cada coisa", abaixo). Pegar uma arma deixa a
   atual no chão, para o jogador poder voltar atrás. Os números ficam na seção 5.
   Trocar de arma recria o combo com o tamanho da arma nova, e o golpe maior é sempre o
   último dele. Cada arma muda o jeito de lutar, e não só os números: tem efeito, som,
@@ -238,9 +239,13 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
 | Katana (inicial) | equilibrada | corte em arco (`SlashCurved`) | corte duplo em arco (`SlashDoubleCurved`) | 3 golpes |
 | Lança | alcance e dano, mas lenta: o ninja para na estocada e dá um passo à frente; o giro afasta quem chegou perto | estocada reta (`Cut`); acerta numa faixa estreita, e não num arco | giro em volta toda (`CircularSlash`), que joga os inimigos para a distância da estocada | 3 golpes: estocada, estocada e giro |
 | Sai | rapidez colada no inimigo: empurra pouco, para ele continuar ao alcance | corte curto duplo (`CutDouble`) | corte em X (`CutX`) | 4 golpes |
+| Ōdachi | força parada: arco largo e dano alto, mas lenta; o ninja quase para no golpe e empurra muito | corte largo em arco (`SlashCurved`, maior) | corte duplo em arco (`SlashDoubleCurved`) | 2 golpes |
+| Kusarigama | ataca de longe e fecha de perto | a corrente sai em linha reta até o alcance longo, como um traço desenhado pelo jogo | corte curto da foice em arco (`SlashCurved`) | 2 golpes: corrente e foice |
 
 Os efeitos são da pasta `FX/Attack` do Ninja Adventure, e a arma na mão é o
-`SpriteInHand` de cada uma. Os números ficam na seção 5.
+`SpriteInHand` de cada uma (a ōdachi é a `BigSword` do conjunto; a kusarigama é arte
+própria). Descartamos uma arma só no Mundo 3, que ficaria no limite do pedido, e uma
+terceira arma nova, a kama, com papel parecido com o do sai. Os números ficam na seção 5.
 
 A lança ganhou o giro como 3º golpe (escolha do Miguel em 2026-10-07): com 2 estocadas
 ela parecia não ter combo, e o 2º golpe nem saía (seção 5, linha do combo). As duas
@@ -291,7 +296,7 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
 
   | Fonte | Mundo 1 | Mundo 2 | Mundo 3 |
   |---|---|---|---|
-  | Baús da sala do baú | lança e sai | Bandana e Tabi Ninja | uma arma nova e a Máscara de Oni |
+  | Baús da sala do baú | lança e sai | Bandana, Tabi Ninja e ōdachi | kusarigama e Máscara de Oni |
   | Chefe | amuleto de vida (Fujin) | amuleto de Ki (Raijin) | o drop do final (seção 12) |
   | Mercador na sala segura | — | Contas de Oração | a que faltar entre a Máscara de Oni e as Contas |
 
@@ -349,6 +354,8 @@ ponto de partida.
 | Shuriken | 1 Ki; dano 1, 10 unidades/s |
 | Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
 | Fūton | 1 Ki; empurra os inimigos num raio de 3 e apaga os projéteis nesse raio; sem dano |
+| Ōdachi | dano 3; alcance 1,6; arco de 180°; recarga 0,7 s; empurrão 1,8 vez o normal; anda enquanto ataca a 30% da velocidade; 2 golpes |
+| Kusarigama | 1º golpe, a corrente: dano 1 numa faixa de 0,4 de largura até 3,0 de alcance, parado; 2º golpe, a foice: dano 2 num arco de 140° de alcance 1,0; recarga 0,6 s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
 | Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
 | Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
@@ -749,7 +756,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: armas novas (candidatas: kusarigama, foice e yari); a sala
+- Decisões da versão final que faltam, nesta ordem: a sala
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
   quanto os inimigos sobem de um mundo para o outro.
