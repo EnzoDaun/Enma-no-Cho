@@ -136,9 +136,16 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
   (seção 4); o drop do Oni é parte do final (seção 12).
 - **Sala segura:** sempre idêntica, sem inimigos, repetida depois de cada chefe. Tem o
-  ferreiro, o mercador, o mestre que ensina os poderes e o santuário de salvar, que
-  também devolve os onigiris (seção 4); o que mais entra nela (outros NPCs e bonecos de
-  treino) está em aberto (seção 12). Sair dela leva ao mundo seguinte. Depois do Oni, por enquanto, vem a Vitória
+  ferreiro, o mercador, o mestre que ensina os poderes, o santuário de salvar, que
+  também devolve os onigiris (seção 4), e dois bonecos de palha. Os NPCs vêm da
+  mitologia: o ferreiro é Amenomahitotsu, o deus ferreiro de um olho só; o mercador é um
+  tanuki de chapéu de palha, com o saquê e a caderneta das estátuas na frente das lojas;
+  o mestre é o Gama Sennin, o eremita que, na lenda, ensina a magia do sapo a Jiraiya,
+  com um sapo no chão, ao lado dele. Os três falam pela caixa de diálogo, com o E. Os
+  bonecos servem para testar armas, Força e poderes antes do mundo seguinte: levam
+  golpe, mostram o número do dano por cima, piscam ao serem acertados e nunca morrem. O
+  número de dano só aparece neles, para não poluir a luta. A montagem e o visual da sala
+  estão em aberto (seção 12). Sair dela leva ao mundo seguinte. Depois do Oni, por enquanto, vem a Vitória
   ("Você cruzou o Sanzu"), com as opções voltar ao menu ou sair; o final de verdade está
   em aberto (seção 12).
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
@@ -541,12 +548,20 @@ oni. A arte deles é própria e segue o estilo do conjunto:
 3. a arma de cada chefe é desenhada à parte e colada por cima, igual em todos os
    quadros, para a forma dela não mudar no meio do golpe (o kanabō do Oni, aprovado em
    2026-11-17);
-4. cada personagem é conferido no fundo real da arena, com o filtro de cor do jogo,
-   antes de entrar no projeto.
+4. cada personagem é conferido no fundo de onde vai aparecer, com o visual daquela
+   área, antes de entrar no projeto; enquanto a área não tem visual, num fundo escuro e
+   num claro, sem filtro.
 
 Descartamos montar o chefe com pedaços de sprites prontos, que ficou longe do
 personagem, e a cor chapada, sem sombra nem textura, que ficou plana ao lado do resto
 do conjunto.
+
+**Sala segura: arte própria**, pelo mesmo caminho (aprovado em 2026-11-18): o ferreiro,
+o mercador, o mestre e os bonecos de palha (seção 3). Os NPCs têm 32 px e os bonecos,
+24 px, na mesma densidade do conjunto: um pixel do desenho é um pixel do jogo. Em 24 px,
+o olho único do ferreiro e a caderneta do tanuki quase somem (medido em 2026-11-18). O
+sapo do mestre fica no chão, ao lado dele, com 24 px. Os NPCs têm a animação de parado,
+e o boneco, a de levar golpe.
 
 **Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
 da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
@@ -573,12 +588,14 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
    (respira e pisca) e falando (gesto com o shaku). O retrato de 38×38 da caixa de
    diálogo e do Game Over usa o mesmo rosto (aprovado em 2026-11-17). Descartamos uma estátua de Enma e trocar só o retrato: o juiz ficaria
    parado no lugar aonde o jogador volta a cada morte.
-4. **Tom do além:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
+4. **Tom do além, no Mundo 1:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
    e vinheta), que o renderizador 2D suporta (manual do Unity 6, "2D Renderer asset",
    consultado em 2026-10-05), e luz 2D: ambiente fraco, luzes nas chamas e lanternas
    e uma luz suave que segue o ninja para ele não sumir no escuro. Os arquivos de
    arte não são recoloridos: descartamos isso porque cada ajuste de tom exigiria
    reprocessar todos, e o volume de pós-processamento se ajusta com o jogo rodando.
+   Nem toda área é escura: este é o visual do Mundo 1, e o da sala segura e o dos
+   Mundos 2 e 3 estão em aberto (seção 12).
 5. **Ponto de apoio e colisão nos pés**: um collider pequeno nos pés para bater em
    paredes e outro no corpo para receber dano.
 6. **Ordenação pelo eixo Y**: quem está mais embaixo na tela é desenhado na frente
@@ -710,7 +727,7 @@ equipáveis e os amuletos (seção 4) cobrem esse papel. O modelo próprio para 
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos (seção 7) | do grupo |
+| Arte própria do grupo | os chefes novos, o Enma, os NPCs e os bonecos da sala segura (seção 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -749,14 +766,14 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
-- Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
-  16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
-  duas licenças permitem o uso num jogo, sem redistribuir os arquivos.
+- Candidato ainda não aprovado: o esqueleto do Dark Fantasy Monsters (jfranci_px,
+  16 px, 4 direções) para o cemitério. A licença permite o uso num jogo, sem
+  redistribuir os arquivos.
 - O meio do lago é roxo liso e parado. A ondulação roxa animada (a do menu) é candidata,
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: a sala
-  segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
-  Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
-  quanto os inimigos sobem de um mundo para o outro.
+- Decisões da versão final que faltam, nesta ordem: o final do Oni (drop, morte e
+  créditos); as arenas do Fujin e do Raijin; as salas dos Mundos 2 e 3, com o visual de
+  cada mundo, a mistura de inimigos de cada sala e quanto os inimigos sobem de um mundo
+  para o outro; a montagem e o visual da sala segura.
