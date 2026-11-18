@@ -155,7 +155,7 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   inteira, e o santuário perderia a função. Renascer na porta da arena de quem morre na
   luta do chefe fica como candidata, se a volta até a arena cansar jogando.
 - **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas, a vida
-  máxima e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com o que foi salvo.
+  máxima, os equipáveis, os amuletos e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
   título é texto normal na fonte do jogo, em tamanho grande; o "ō" faz parte da fonte
@@ -263,6 +263,15 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   Descartamos itens mexendo direto nos números, sem nome na tela: o jogador não veria o
   que ganhou. Descartamos também atributos de RPG, com nível e pontos para distribuir:
   pediriam experiência e uma tela de distribuição, fora do pedido e do prazo.
+- **Equipáveis e amuletos** (aprovado em 2026-11-18): o ninja tem 2 espaços de
+  equipável, e qualquer equipável cabe em qualquer um. Achar um terceiro com os dois
+  cheios funciona como a troca de arma: com o E, o novo vai para o espaço e o antigo fica
+  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço,
+  como o Coração do Oni na vida. Os equipáveis são a escolha de montagem; os amuletos, o
+  crescimento ao longo dos mundos. Os ícones são do Ninja Adventure. Descartamos um
+  espaço de amuleto com troca: vida e Ki virariam troca em vez de crescimento, com mais
+  um quadro na tela. Descartamos também um inventário genérico, que pediria uma tela
+  própria.
 
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
   rolagem; a câmera só se move na troca de sala, deslizando até a vizinha (seção 3). Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
@@ -270,10 +279,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   1920×1080 (6×).
 - **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
   moedas abaixo deles, a arma equipada num quadro ao lado dos corações (com o nível do
-  ferreiro, +1 ou +2, no canto do quadro), barra do chefe embaixo e uma barrinha leve
-  sobre cada inimigo, que só aparece depois do primeiro dano para não poluir a tela.
-  Corações, onigiris e moedas são do Ninja Adventure. Os únicos itens equipáveis da demo
-  são a arma e os onigiris; as relíquias ficam fora (seção 10).
+  ferreiro, +1 ou +2, no canto do quadro), os dois equipáveis em quadrinhos ao lado da
+  arma, barra do chefe embaixo e uma barrinha leve sobre cada inimigo, que só aparece
+  depois do primeiro dano para não poluir a tela. Os amuletos aparecem nos próprios
+  corações e cargas de Ki. Corações, onigiris e moedas são do Ninja Adventure.
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
   "Oni do Sanzu". Fica embaixo, centralizada, sobre a fileira de parede de baixo da
   arena, e ocupa no máximo metade da largura da tela: no topo e larga, ela cobria a
@@ -646,8 +655,8 @@ fumaça, segunda fase do Oni e cursor); a variedade de inimigos e o poder.
 **Opcionais:** logo desenhado (sem ele, o título é texto na fonte do jogo) e fogo no
 chão depois da investida.
 
-**Fora, por enquanto:** mais de três mundos, e as relíquias (escolher 1 de 3), até os
-equipáveis e os amuletos serem desenhados. O modelo próprio para o ninja segue em aberto
+**Fora, por enquanto:** mais de três mundos, e as relíquias (escolher 1 de 3): os
+equipáveis e os amuletos (seção 4) cobrem esse papel. O modelo próprio para o ninja segue em aberto
 (seção 12).
 
 ## 11. Assets e licenças
@@ -704,7 +713,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: espaços de equipáveis e de amuletos; como se
+- Decisões da versão final que faltam, nesta ordem: como se
   ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
