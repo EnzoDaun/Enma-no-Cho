@@ -136,9 +136,9 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
   (seção 4); o drop do Oni é parte do final (seção 12).
 - **Sala segura:** sempre idêntica, sem inimigos, repetida depois de cada chefe. Tem o
-  ferreiro, um NPC com diálogo e o santuário de salvar, que também devolve os onigiris
-  (seções 4 e 5); o que mais entra nela (NPCs, bonecos de treino) está em aberto (seção
-  12). Sair dela leva ao mundo seguinte. Depois do Oni, por enquanto, vem a Vitória
+  ferreiro, o mercador, o mestre que ensina os poderes e o santuário de salvar, que
+  também devolve os onigiris (seção 4); o que mais entra nela (outros NPCs e bonecos de
+  treino) está em aberto (seção 12). Sair dela leva ao mundo seguinte. Depois do Oni, por enquanto, vem a Vitória
   ("Você cruzou o Sanzu"), com as opções voltar ao menu ou sair; o final de verdade está
   em aberto (seção 12).
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
@@ -193,8 +193,23 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   ataques avisados tiram. Dano por encostar vem de quando o inimigo nem tinha
   animação de ataque, e tira a graça da esquiva (TV Tropes, "Collision Damage",
   consultado em 2026-10-05).
-- **Poder (shuriken):** gasta 1 carga de Ki e voa em linha reta até bater. O Ki
-  enche com acertos de espada, o que premia lutar de perto em vez de só atirar.
+- **Poderes** (aprovado em 2026-11-18): dois espaços, cada um com um poder por vez,
+  e todos gastam Ki. O Ki enche com acertos de espada, o que premia lutar de perto em
+  vez de só atirar.
+  - **Ataque, no botão direito:** começa com o shuriken, que voa em linha reta até
+    bater. Depois do Raijin, o mestre da sala segura ensina o Raiton: o raio cai no
+    ponto do cursor, com o círculo no chão antes, e acerta quem estiver dentro; é o
+    círculo e o raio do próprio Raijin. A troca entre o shuriken e o Raiton se faz com
+    o mestre, na sala segura, e não no meio da luta.
+  - **Esquiva, no Shift esquerdo:** começa vazio. Depois do Fujin, o mestre ensina o
+    Fūton, a lufada: empurra para longe os inimigos em volta e apaga os projéteis perto,
+    sem dano, para abrir espaço quando o ninja fica cercado; usa o mesmo empurrão dos
+    inimigos acertados.
+  - Cada chefe ensina o poder do próprio elemento, e os ícones são os do Ninja
+    Adventure. Descartamos um poder só, trocado a cada novo: ataque e fuga disputariam o
+    mesmo espaço. Descartamos três poderes com uma tecla de troca: trocar no meio da luta
+    atrapalha. Descartamos também um teleporte curto como Fūton: pediria conferir parede e
+    água no ponto de chegada.
 - **Cura:** o ninja carrega onigiris, que voltam ao renascer e no santuário. Comer
   deixa o ninja parado por um instante, então curar no meio da luta é um risco
   calculado. Os números ficam na seção 5. Descartamos o inimigo deixar comida ao
@@ -331,7 +346,9 @@ ponto de partida.
 | Velocidade | 0 de partida; cada ponto dá +5% na velocidade de andar, sem mudar o dash |
 | Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; quanto os inimigos sobem nos Mundos 2 e 3 está em aberto (seção 12) |
 | Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
-| Shuriken | dano 1, 10 unidades/s |
+| Shuriken | 1 Ki; dano 1, 10 unidades/s |
+| Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
+| Fūton | 1 Ki; empurra os inimigos num raio de 3 e apaga os projéteis nesse raio; sem dano |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
 | Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
 | Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
@@ -600,8 +617,8 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
 - **Salvar**: `SaveData` vira JSON num arquivo em `Application.persistentDataPath`.
   Descartamos o `PlayerPrefs`, que serve para preferências soltas, e não para um
   conjunto de dados que muda junto.
-- **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Dash,
-  Interact, Heal) e um mapa separado para a pausa, que não desliga junto com o ninja.
+- **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Evade,
+  Dash, Interact, Heal; Evade é o poder de esquiva) e um mapa separado para a pausa, que não desliga junto com o ninja.
 - **Cenas roteirizadas**: um executor roda uma lista de passos em ordem (escurecer,
   esperar, fala, mover personagem, animação, tremor, letra grande, pedir nome), com
   os textos num asset editável fora do código. Descartamos o Timeline do Unity: traz
@@ -732,7 +749,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
+- Decisões da versão final que faltam, nesta ordem: armas novas (candidatas: kusarigama, foice e yari); a sala
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
   quanto os inimigos sobem de um mundo para o outro.
