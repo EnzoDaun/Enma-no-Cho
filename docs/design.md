@@ -133,8 +133,8 @@ A Arena do Sanzu, larga, com o rio nas bordas e chamas espirituais, é a do Mund
 com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
 
 - **Recompensa do chefe:** quando o chefe morre, surge a recompensa dele, e a saída da
-  arena leva à sala segura. A do Oni é o Coração do Oni (seção 5); a do Fujin e a do
-  Raijin estão em aberto (seção 12).
+  arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
+  (seção 4); o drop do Oni é parte do final (seção 12).
 - **Sala segura:** sempre idêntica, sem inimigos, repetida depois de cada chefe. Tem o
   ferreiro, um NPC com diálogo e o santuário de salvar, que também devolve os onigiris
   (seções 4 e 5); o que mais entra nela (NPCs, bonecos de treino) está em aberto (seção
@@ -266,12 +266,29 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
 - **Equipáveis e amuletos** (aprovado em 2026-11-18): o ninja tem 2 espaços de
   equipável, e qualquer equipável cabe em qualquer um. Achar um terceiro com os dois
   cheios funciona como a troca de arma: com o E, o novo vai para o espaço e o antigo fica
-  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço,
-  como o Coração do Oni na vida. Os equipáveis são a escolha de montagem; os amuletos, o
+  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço. Os equipáveis são a escolha de montagem; os amuletos, o
   crescimento ao longo dos mundos. Os ícones são do Ninja Adventure. Descartamos um
   espaço de amuleto com troca: vida e Ki virariam troca em vez de crescimento, com mais
   um quadro na tela. Descartamos também um inventário genérico, que pediria uma tela
   própria.
+- **Como se ganha cada coisa** (aprovado em 2026-11-18): tudo é fixo por mundo, sem
+  sorteio, em três fontes. Os números ficam na seção 5.
+
+  | Fonte | Mundo 1 | Mundo 2 | Mundo 3 |
+  |---|---|---|---|
+  | Baús da sala do baú | lança e sai | Bandana e Tabi Ninja | uma arma nova e a Máscara de Oni |
+  | Chefe | amuleto de vida (Fujin) | amuleto de Ki (Raijin) | o drop do final (seção 12) |
+  | Mercador na sala segura | — | Contas de Oração | a que faltar entre a Máscara de Oni e as Contas |
+
+  Os equipáveis são quatro: Bandana, Tabi Ninja, Contas de Oração e Máscara de Oni. A
+  máscara é a escolha arriscada, que soma Força e tira Velocidade; é ela que faz os dois
+  espaços virarem decisão no Mundo 3. O mercador é um NPC da sala segura, e com ele as
+  moedas competem entre o ferreiro e a compra. Os ícones são os do Ninja Adventure
+  (capacete para a Bandana, bota para o Tabi, anel para as Contas e amuleto para os
+  amuletos); a máscara não tem ícone no conjunto. Descartamos o sorteio, como no Isaac:
+  é difícil de equilibrar e de testar no prazo, e uma partida azarada chegaria ao Oni sem
+  nada. Descartamos também pôr tudo na loja: acabaria com a descoberta nos baús e
+  obrigaria a juntar moeda.
 
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
   rolagem; a câmera só se move na troca de sala, deslizando até a vizinha (seção 3). Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
@@ -322,7 +339,9 @@ ponto de partida.
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Alcance do E | 1 unidade do ninja até o objeto |
 | Morrer | zera as moedas e volta à katana (seção 3) |
-| Coração do Oni | +1 de vida máxima e cura total |
+| Amuleto de vida / amuleto de Ki | +1 de Vida / +1 de Ki, para sempre |
+| Bandana / Tabi Ninja / Contas de Oração / Máscara de Oni | Força +1 / Velocidade +2 / Ki +1 / Força +2 e Velocidade -1 |
+| Mercador | Contas de Oração por 15 moedas depois do Fujin; no Mundo 3, a que faltar por 20 moedas |
 | Onigiri | 2 por vida; cada um cura 2; comer leva 0,6 s, parado; levar dano ou dar dash interrompe sem gastar o onigiri |
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |
 | Tremida de tela no acerto | 0,1 s, assentando até parar |
@@ -713,8 +732,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: como se
-  ganha cada coisa; poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
+- Decisões da versão final que faltam, nesta ordem: poderes; armas novas (candidatas: kusarigama, foice e yari); a sala
   segura (NPCs e bonecos de treino); o final do Oni (drop, morte e créditos); as arenas do
   Fujin e do Raijin; as salas dos Mundos 2 e 3, com a mistura de inimigos de cada uma e
   quanto os inimigos sobem de um mundo para o outro.
