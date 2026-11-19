@@ -47,6 +47,24 @@ Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
 1. "De volta, {nome}? A morte não te livra do julgamento."
 2. "O Sanzu ainda espera. Vá."
 
+**Final** (rascunho, aprovado em 2026-11-19), depois do Oni:
+
+1. O Oni cai com a animação de morte, e as almas que ele devorou saem do corpo dele e
+   sobem. No chão ficam as seis moedas da travessia: a alma paga seis mon para cruzar o
+   Sanzu, e por isso os funerais japoneses põem esse valor no caixão (Wikipedia, "Sanzu
+   River", consultada em 2026-11-18). O Oni guardava o pedágio das almas que devorava.
+2. Pegar as moedas escurece a tela e leva ao tribunal. Enma: "O Oni caiu, {nome}. As
+   almas voltam a atravessar." / "Você foi julgado digno."
+3. A tela pisca branco, como na lembrança da abertura, e a cena vai para a margem do
+   Sanzu. O shinobi caminha até a beira; do outro lado, a família espera em silhueta na
+   névoa.
+4. "Fim", e os créditos sobem, com o mesmo conteúdo do botão Créditos do menu (seção
+   11). Depois, o jogo volta ao menu.
+
+Descartamos só a tela de Vitória com os créditos, que deixava sem resposta a promessa
+da abertura, e a travessia de barco com a família desenhada, que pedia tileset e
+animações novos para uma cena só.
+
 ## 2. Como a demo cobre a rubrica
 
 | Critério (pontos) | Onde aparece |
@@ -134,7 +152,8 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
 
 - **Recompensa do chefe:** quando o chefe morre, surge a recompensa dele, e a saída da
   arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
-  (seção 4); o drop do Oni é parte do final (seção 12).
+  (seção 4). O Oni deixa as seis moedas da travessia, que abrem o final (seção 1), e por
+  isso a arena dele não leva à sala segura.
 - **Sala segura:** sempre idêntica, sem inimigos, repetida depois de cada chefe. Tem o
   ferreiro, o mercador, o mestre que ensina os poderes, o santuário de salvar, que
   também devolve os onigiris (seção 4), e dois bonecos de palha. Os NPCs vêm da
@@ -145,9 +164,10 @@ com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
   bonecos servem para testar armas, Força e poderes antes do mundo seguinte: levam
   golpe, mostram o número do dano por cima, piscam ao serem acertados e nunca morrem. O
   número de dano só aparece neles, para não poluir a luta. A montagem e o visual da sala
-  estão em aberto (seção 12). Sair dela leva ao mundo seguinte. Depois do Oni, por enquanto, vem a Vitória
-  ("Você cruzou o Sanzu"), com as opções voltar ao menu ou sair; o final de verdade está
-  em aberto (seção 12).
+  estão em aberto (seção 12). Sair dela leva ao mundo seguinte.
+- **Final:** a cena da seção 1. A margem do Sanzu é uma sala montada por texto, como as
+  outras, com a água roxa das salas (seção 7). O final não mexe no save: "Continuar"
+  volta à última sala segura, e dá para enfrentar o Oni de novo.
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
   tribunal com vida cheia) e "Menu". Morrer zera as moedas e volta à katana: o que
@@ -304,7 +324,7 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   | Fonte | Mundo 1 | Mundo 2 | Mundo 3 |
   |---|---|---|---|
   | Baús da sala do baú | lança e sai | Bandana, Tabi Ninja e ōdachi | kusarigama e Máscara de Oni |
-  | Chefe | amuleto de vida (Fujin) | amuleto de Ki (Raijin) | o drop do final (seção 12) |
+  | Chefe | amuleto de vida (Fujin) | amuleto de Ki (Raijin) | as seis moedas da travessia, que abrem o final (seção 1) |
   | Mercador na sala segura | — | Contas de Oração | a que faltar entre a Máscara de Oni e as Contas |
 
   Os equipáveis são quatro: Bandana, Tabi Ninja, Contas de Oração e Máscara de Oni. A
@@ -430,7 +450,7 @@ o inimigo pararia de novo. O Oni não usa a grade: a arena é aberta.
 **Oni** (arte própria, seção 7: um oni azul de chifres com o kanabō, a clava de ferro com
 tachas; desenhado de frente, com a versão da esquerda espelhada; animações de parado,
 andar, varrida, clava erguida, dano e morte). A varrida é o corte, a clava erguida é o
-aviso da pancada e da investida, e a morte entra no final (seção 12). A área que recebe golpes é
+aviso da pancada e da investida, e a morte abre o final (seção 1). A área que recebe golpes é
 o corpo dele, e não o quadro inteiro da animação. Cada golpe recomeça a animação do
 primeiro quadro, mesmo quando repete o golpe anterior.
 
@@ -562,6 +582,10 @@ o mercador, o mestre e os bonecos de palha (seção 3). Os NPCs têm 32 px e os 
 o olho único do ferreiro e a caderneta do tanuki quase somem (medido em 2026-11-18). O
 sapo do mestre fica no chão, ao lado dele, com 24 px. Os NPCs têm a animação de parado,
 e o boneco, a de levar golpe.
+
+**Final: arte própria**, pelo mesmo caminho (aprovado em 2026-11-19): o ícone das seis
+moedas e a família em silhueta (seção 1). Silhueta porque gente gerada em 16 px sai fora
+do estilo chibi do jogo (seção 12).
 
 **Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
 da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
@@ -752,7 +776,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 
 ## 12. Em aberto
 
-- As falas do tribunal (seção 1) são rascunho.
+- As falas do tribunal e do final (seção 1) são rascunho.
 - Os valores da seção 5 serão ajustados jogando.
 - O modelo do ninja (NinjaDark) é provisório: o Enzo não está satisfeito com ele.
   Trocar o sprite depois custa só as imagens, porque os outros ninjas do conjunto têm os
@@ -773,7 +797,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: o final do Oni (drop, morte e
-  créditos); as arenas do Fujin e do Raijin; as salas dos Mundos 2 e 3, com o visual de
-  cada mundo, a mistura de inimigos de cada sala e quanto os inimigos sobem de um mundo
-  para o outro; a montagem e o visual da sala segura.
+- Decisões da versão final que faltam, nesta ordem: as arenas do Fujin e do Raijin; as
+  salas dos Mundos 2 e 3, com o visual de cada mundo, a mistura de inimigos de cada sala
+  e quanto os inimigos sobem de um mundo para o outro; a montagem e o visual da sala
+  segura.
