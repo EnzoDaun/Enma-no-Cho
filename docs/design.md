@@ -420,18 +420,21 @@ Cada inimigo tem um papel diferente, e as salas misturam os papéis: é a combin
 que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
 Engaging Enemy Archetypes", consultado em 2026-10-05).
 
-Os inimigos são yokai do Ninja Adventure, um por papel e com uma variação por mundo
-(aprovado em 2026-11-17). Descartamos gerar yokai próprios: cada um pediria 4 direções e
-todas as animações, e o conjunto já os tem no mesmo tamanho e na mesma paleta.
+Os inimigos são yokai, um por papel e com uma variação por mundo (aprovado em
+2026-11-17), em arte própria de 32 px, o tamanho do ninja (aprovado em 2026-11-19): em
+16 px eles ficavam simples demais perto dos cenários (seção 7). Gerar as quatro direções
+e a caminhada de um personagem custou 5 gerações (medido em 2026-11-19). O tengu tem a
+cara da máscara tradicional, vermelha e de nariz comprido, com cabelo branco, roupa
+branca de yamabushi e cajado; no Mundo 2, a variação é o mesmo tengu de máscara escura.
 
 | Papel | Mundo 1 | Mundo 2 | Mundo 3 |
 |---|---|---|---|
-| Lutador | tengu | tengu-corvo | esqueleto |
+| Lutador | tengu | tengu de máscara escura | esqueleto |
 | Atirador | lanterna vermelha (chōchin-obake) | lanterna verde | caveira azul |
 | Tanque | kappa verde | kappa vermelho | esqueleto-demônio |
 | Explosivo | fogo-fátuo (onibi) | chama laranja | alma branca (hitodama) |
 
-Lanternas, kappas, chamas e caveiras só têm a animação de andar no conjunto: o aviso do
+Lanternas, kappas, chamas e caveiras têm só a animação de andar: o aviso do
 golpe deles é o piscar e a marca no chão, que já são o aviso que vale no jogo, e a morte
 é a fumaça (seção 7).
 
@@ -556,8 +559,8 @@ mecânica e código novo para a água conduzir.
 
 ## 7. Arte: Ninja Adventure com tom do além
 
-A base dos personagens, da UI e dos efeitos é o **Ninja Adventure** (Pixel-boy e AAA),
-em 16 px; os cenários são arte própria ("Cenários", abaixo). Misturar conjuntos de arte
+A base da UI e dos efeitos é o **Ninja Adventure** (Pixel-boy e AAA), em 16 px; os
+personagens e os cenários são arte própria (abaixo). Misturar conjuntos de arte
 de densidades diferentes deixa o jogo com cara de colagem (pixnote, "Pixel Art
 Resolution Guide", consultado em 2026-10-05), então tudo segue a mesma densidade, um
 pixel do desenho para um pixel do jogo, e de outros conjuntos só entram complementos
@@ -599,8 +602,7 @@ sapo do mestre fica no chão, ao lado dele, com 24 px. Os NPCs têm a animação
 e o boneco, a de levar golpe.
 
 **Final: arte própria**, pelo mesmo caminho (aprovado em 2026-11-19): o ícone das seis
-moedas e a família em silhueta (seção 1). Silhueta porque gente gerada em 16 px sai fora
-do estilo chibi do jogo (seção 12).
+moedas e a família em silhueta (seção 1).
 
 **Cenários: arte própria** (aprovado em 2026-11-19), em todos os mundos, com o Mundo 1
 refeito. Os tiles do conjunto deixavam cada sala com cara de caixa: um chão repetido, a
@@ -640,10 +642,14 @@ canto interno para a água lisa, lago com canto côncavo é recusado ao montar a
 como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
 
 
-1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar
-   (4 quadros), ataque (pose única, completada pelo efeito de corte), pulo (vira a
+1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar,
+   ataque (pose única, completada pelo efeito de corte), pulo (vira a
    pose do dash, com rastro) e morte (quadro único, seguido de fumaça do Ninja Adventure).
-2. **Ninja:** NinjaDark, provisório (seção 12).
+2. **Ninja e inimigos:** arte própria em 32 px (aprovado em 2026-11-19). O ninja tem
+   capuz cinza, máscara, olhos vermelhos e cachecol vermelho. A área do corpo que leva
+   golpe e os alcances crescem com o tamanho, ajustados jogando (seção 5); a colisão nos
+   pés não muda. Os chefes, de 64 a 96 px, são conferidos na arena ao lado do ninja
+   novo.
 3. **Enma:** arte própria, pelo mesmo caminho dos chefes: sentado à mesa de juiz no
    fundo do tribunal, com o rosto vermelho, a barba
    preta, a coroa de juiz com o caractere 王 (rei) e o shaku na mão; animações de parado
@@ -790,11 +796,11 @@ equipáveis e os amuletos (seção 4) cobrem esse papel. O modelo próprio para 
 
 | Conjunto de arte | Uso | Licença |
 |---|---|---|
-| Pixel-boy e AAA — Ninja Adventure | a base da arte, efeitos, UI, fonte, sons e músicas | CC0: crédito opcional; o jogo credita mesmo assim |
+| Pixel-boy e AAA — Ninja Adventure | efeitos, UI, fonte, sons, músicas e a água das salas | CC0: crédito opcional; o jogo credita mesmo assim |
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos, o Enma, os NPCs e os bonecos da sala segura, a arte do final e os cenários (seção 7) | do grupo |
+| Arte própria do grupo | os chefes novos, o Enma, os NPCs e os bonecos da sala segura, a arte do final, os cenários, o ninja e os inimigos (seções 6 e 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -821,13 +827,6 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 
 - As falas do tribunal e do final (seção 1) são rascunho.
 - Os valores da seção 5 serão ajustados jogando.
-- O modelo do ninja (NinjaDark) é provisório: o Enzo não está satisfeito com ele.
-  Trocar o sprite depois custa só as imagens, porque os outros ninjas do conjunto têm os
-  mesmos arquivos e o código não depende do desenho. Os candidatos são o NinjaGray, o
-  próprio NinjaDark e trocas de cor dos dois, por script, dentro da paleta. Medido em
-  2026-11-17: um ninja gerado em 16 px sai alto e magro, fora do estilo chibi do jogo, e
-  o ataque de vários quadros gerado sobre o ninja do conjunto só acrescenta o arco de
-  corte que o efeito do jogo já desenha.
 - A licença da Japan Props 02 não foi conferida: a página dela não abriu na busca
   de 2026-10-06. Conferir na página de onde o arquivo foi baixado.
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
@@ -840,8 +839,6 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: os personagens ao lado do cenário
-  novo (o ninja e os inimigos do conjunto, de 16 px, ficaram simples perto dele na sala
-  de teste do Mundo 2, em 2026-11-19); as salas dos Mundos 2 e 3, com a mistura de
-  inimigos de cada sala e quanto os inimigos sobem de um mundo para o outro; a montagem
-  e o visual da sala segura.
+- Decisões da versão final que faltam, nesta ordem: as salas dos Mundos 2 e 3, com a
+  mistura de inimigos de cada sala e quanto os inimigos sobem de um mundo para o outro;
+  a montagem e o visual da sala segura.
