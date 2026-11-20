@@ -81,8 +81,8 @@ animações novos para uma cena só.
 ```
 MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1 -> Sala segura -> Mundo 2 -> Sala segura -> Mundo 3 -> final
 Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Fujin
-Mundo 2:                     salas a desenhar -> Arena do Raijin
-Mundo 3:                     salas a desenhar -> Arena do Sanzu, com o Oni
+Mundo 2, "A Montanha":       salas a desenhar -> Arena do Raijin
+Mundo 3, "A Margem do Sanzu": salas a desenhar -> Arena do Sanzu, com o Oni
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
 Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo em que morreu
 ```
@@ -108,8 +108,8 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo e
 | Mundo | Chefe | Golpe próprio, e o que ele ensina |
 |---|---|---|
 | 1, "O Portão" | Fujin, deus do vento | o vento empurra: posicionar-se e usar o dash |
-| 2 | Raijin, deus do trovão | o raio cai do alto, com o aviso no chão, e pune mais |
-| 3 | Oni, o chefe final | os ataques da seção 6, com segunda fase |
+| 2, "A Montanha" | Raijin, deus do trovão | o raio cai do alto, com o aviso no chão, e pune mais |
+| 3, "A Margem do Sanzu" | Oni, o chefe final | os ataques da seção 6, com segunda fase |
 
 Cada chefe luta sozinho. Descartamos Raijin e Fujin juntos numa luta de dupla: dois
 chefes com avisos ao mesmo tempo são muito mais difíceis de deixar justos e legíveis.
@@ -158,7 +158,7 @@ posição, que é o que o Fujin ensina; o risco é ficar preso no pilar com um r
 chegando. Os pilares ficam fora do centro para o Fujin flutuar livre no meio. A do
 Raijin, no Mundo 2, é aberta, com lanternas só nos cantos: os ataques dele são marcas no
 chão de onde é preciso sair, e um obstáculo ao lado de um círculo deixaria a esquiva
-injusta. O visual dela vem com o do Mundo 2 (seção 12). As duas têm saída para a sala
+injusta. O visual dela é o do Mundo 2 (seção 7). As duas têm saída para a sala
 segura, que só abre com o chefe morto. Descartamos as duas abertas, que reduziam o
 vento do Fujin a uma faixa para desviar, e arenas montadas em volta de uma mecânica
 (uma borda de onde o vento derruba, água que conduz o raio), que pedem código novo e
@@ -556,11 +556,12 @@ mecânica e código novo para a água conduzir.
 
 ## 7. Arte: Ninja Adventure com tom do além
 
-A base da arte é o **Ninja Adventure** (Pixel-boy e AAA), em 16 px. Misturar
-conjuntos de arte de densidades diferentes (16, 24, 32, 64 px) deixa o jogo com
-cara de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05),
-então só entram complementos na mesma densidade, cada um para o que o Ninja
-Adventure não tem:
+A base dos personagens, da UI e dos efeitos é o **Ninja Adventure** (Pixel-boy e AAA),
+em 16 px; os cenários são arte própria ("Cenários", abaixo). Misturar conjuntos de arte
+de densidades diferentes deixa o jogo com cara de colagem (pixnote, "Pixel Art
+Resolution Guide", consultado em 2026-10-05), então tudo segue a mesma densidade, um
+pixel do desenho para um pixel do jogo, e de outros conjuntos só entram complementos
+para o que o Ninja Adventure não tem:
 
 - **Crimson Fantasy GUI** (Androx): a moldura da barra do chefe e o enfeite do nome
   do mundo (seções 3 e 4).
@@ -601,6 +602,29 @@ e o boneco, a de levar golpe.
 moedas e a família em silhueta (seção 1). Silhueta porque gente gerada em 16 px sai fora
 do estilo chibi do jogo (seção 12).
 
+**Cenários: arte própria** (aprovado em 2026-11-19), em todos os mundos, com o Mundo 1
+refeito. Os tiles do conjunto deixavam cada sala com cara de caixa: um chão repetido, a
+borda de um tile só e nenhum relevo. Cada mundo ganha:
+
+1. **terreno gerado**: um tileset de penhasco, com o chão, o planalto e a parede de rocha,
+   que ocupa duas linhas, como um penhasco visto de cima; a sala ganha planaltos de
+   alturas diferentes e rochas altas no meio, e o chão ganha manchas e poças para não
+   repetir;
+2. **adereços gerados com detalhe**, na mesma densidade: árvores, lanternas, santuários,
+   rochas e capim;
+3. **vida**: partículas (chuva, névoa, folhas, brasas), luz 2D nas fontes de luz e o
+   ajuste de cor do mundo no pós-processamento.
+
+O Mundo 2, "A Montanha", é uma trilha de pedra na tempestade, com pinheiros tortos, torii
+de pedra, lanternas, hokora, a rocha sagrada com shimenawa e o taiko do Raijin. O Mundo
+3, "A Margem do Sanzu", é o Sai no Kawara, o leito de pedras onde as almas de crianças
+empilham pedrinhas e os demônios as derrubam (japan-guide, "Osorezan", consultada em
+2026-11-19), com as pilhas de pedras, o Jizō, névoa e tom violeta. O Mundo 1, "O
+Portão", mantém o tom índigo (item 4, abaixo) com o cenário novo. Cada mundo é conferido
+numa sala de teste antes de entrar no projeto (a do Mundo 2, em 2026-11-19). Descartamos
+montar as salas com os tiles do conjunto, que davam o visual de caixa, e o gerador de
+objetos de mapa, que devolveu peças minúsculas e sem forma (2026-11-19).
+
 **Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
 da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
 meio repetidos, e por isso o lago é retangular, sem degraus; a Sala 2 tem um lago 8×5 com
@@ -632,8 +656,8 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
    e uma luz suave que segue o ninja para ele não sumir no escuro. Os arquivos de
    arte não são recoloridos: descartamos isso porque cada ajuste de tom exigiria
    reprocessar todos, e o volume de pós-processamento se ajusta com o jogo rodando.
-   Nem toda área é escura: este é o visual do Mundo 1, e o da sala segura e o dos
-   Mundos 2 e 3 estão em aberto (seção 12).
+   Nem toda área é escura: este é o visual do Mundo 1; o dos Mundos 2 e 3 está em
+   "Cenários", acima, e o da sala segura está em aberto (seção 12).
 5. **Ponto de apoio e colisão nos pés**: um collider pequeno nos pés para bater em
    paredes e outro no corpo para receber dano.
 6. **Ordenação pelo eixo Y**: quem está mais embaixo na tela é desenhado na frente
@@ -692,6 +716,11 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   editor monta o Tilemap e põe os adereços a partir dele, e coloca as salas do mundo
   lado a lado com as portas alinhadas. O `RoomLayout` lê e confere cada sala, e o
   `WorldLayout` confere que as salas vizinhas se encaixam, os dois com testes.
+  Com o terreno gerado (seção 7), o texto marca também o planalto, e o script escolhe
+  cada tile pelo encaixe dos quatro cantos, com a parede do penhasco nas duas linhas
+  abaixo da borda. Dois penhascos vizinhos de alturas diferentes precisam de pelo menos
+  duas linhas de diferença: com uma só, o tileset não tem a peça do canto, e o
+  `RoomLayout` recusa a sala (medido na sala de teste do Mundo 2 em 2026-11-19).
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
   com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
   pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
@@ -765,7 +794,7 @@ equipáveis e os amuletos (seção 4) cobrem esse papel. O modelo próprio para 
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos, o Enma, os NPCs e os bonecos da sala segura (seção 7) | do grupo |
+| Arte própria do grupo | os chefes novos, o Enma, os NPCs e os bonecos da sala segura, a arte do final e os cenários (seção 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -811,6 +840,8 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: as salas dos Mundos 2 e 3, com o
-  visual de cada mundo, a mistura de inimigos de cada sala e quanto os inimigos sobem de
-  um mundo para o outro; a montagem e o visual da sala segura.
+- Decisões da versão final que faltam, nesta ordem: os personagens ao lado do cenário
+  novo (o ninja e os inimigos do conjunto, de 16 px, ficaram simples perto dele na sala
+  de teste do Mundo 2, em 2026-11-19); as salas dos Mundos 2 e 3, com a mistura de
+  inimigos de cada sala e quanto os inimigos sobem de um mundo para o outro; a montagem
+  e o visual da sala segura.
