@@ -145,10 +145,24 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 | Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 tengus e 1 lanterna |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
 | Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
-| Arena do Fujin | a desenhar (seção 12) | só o Fujin |
+| Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
 
 A Arena do Sanzu, larga, com o rio nas bordas e chamas espirituais, é a do Mundo 3,
 com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
+
+**Arenas do Fujin e do Raijin** (aprovadas em 2026-11-19). Na do Fujin, ficar atrás de
+um pilar segura o empurrão da rajada: o empurrão move o ninja pela física, e todo
+adereço tem colisor sólido (conferido no `PlayerController` em 2026-11-19). É uma
+terceira resposta ao vento, além de sair da faixa ou atravessá-la com o dash, e é de
+posição, que é o que o Fujin ensina; o risco é ficar preso no pilar com um redemoinho
+chegando. Os pilares ficam fora do centro para o Fujin flutuar livre no meio. A do
+Raijin, no Mundo 2, é aberta, com lanternas só nos cantos: os ataques dele são marcas no
+chão de onde é preciso sair, e um obstáculo ao lado de um círculo deixaria a esquiva
+injusta. O visual dela vem com o do Mundo 2 (seção 12). As duas têm saída para a sala
+segura, que só abre com o chefe morto. Descartamos as duas abertas, que reduziam o
+vento do Fujin a uma faixa para desviar, e arenas montadas em volta de uma mecânica
+(uma borda de onde o vento derruba, água que conduz o raio), que pedem código novo e
+misturam empurrão com queda.
 
 - **Recompensa do chefe:** quando o chefe morre, surge a recompensa dele, e a saída da
   arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
@@ -507,7 +521,7 @@ com avisos que o jogo já tem:
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
 | Rajada | abre o saco de vento; uma faixa larga no chão por 0,8 s, com as setas da investida do Oni no sentido do vento; depois o vento empurra o ninja pela faixa por cerca de 1,5 s, sem dano, com o mesmo empurrão da explosão da segunda fase do Oni | sair da faixa pelo lado ou atravessá-la com o dash | parado 1,5 s, recuperando o fôlego |
-| Redemoinhos | um círculo no chão onde cada um vai surgir; surgem 2 ou 3, pequenos, que andam devagar pela arena; encostar tira 1 | manter distância; a rajada empurra o ninja na direção deles, e é essa combinação que faz o desafio | enquanto eles andam longe do ninja |
+| Redemoinhos | um círculo no chão onde cada um vai surgir; surgem 2 ou 3, pequenos, que andam devagar pela arena e ricocheteiam nas paredes e nos pilares; encostar tira 1 | manter distância; a rajada empurra o ninja na direção deles, e é essa combinação que faz o desafio | enquanto eles andam longe do ninja |
 | Lâminas de vento | o leque de 3 linhas, com o mesmo projétil e o mesmo aviso do leque de fogo do Oni | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 
 Descartamos puxar e empurrar (o saco sugando o ninja e soltando um anel de vento de
@@ -797,7 +811,6 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: as arenas do Fujin e do Raijin; as
-  salas dos Mundos 2 e 3, com o visual de cada mundo, a mistura de inimigos de cada sala
-  e quanto os inimigos sobem de um mundo para o outro; a montagem e o visual da sala
-  segura.
+- Decisões da versão final que faltam, nesta ordem: as salas dos Mundos 2 e 3, com o
+  visual de cada mundo, a mistura de inimigos de cada sala e quanto os inimigos sobem de
+  um mundo para o outro; a montagem e o visual da sala segura.
