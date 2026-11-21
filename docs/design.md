@@ -36,7 +36,8 @@ responsivo e legível, e não a quantidade de conteúdo.
 4. Enma: "Diga seu nome, alma." O campo do nome aparece dentro da cena.
 5. Enma: "{nome}. O Oni que guarda o rio Sanzu se rebelou e devora as almas que
    tentam atravessar." / "Uma alma forte como a sua pode detê-lo. Cumpra esse
-   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera."
+   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera." /
+   "Quando um guardião cair, procure o torii que se abrir. Jizō guarda quem caminha."
 6. A tela pisca branco, como uma lembrança. O shinobi: "...Minha família. Eu aceito."
 
 O nome tem até 12 letras, só com caracteres que a fonte desenha; vazio vira
@@ -46,6 +47,13 @@ Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
 
 1. "De volta, {nome}? A morte não te livra do julgamento."
 2. "O Sanzu ainda espera. Vá."
+
+Falas do santuário de Jizō (rascunho), uma de cada, para dar o tom (seção 3):
+
+- Ferreiro: "Esse ferro é fraco. Como você. Me dê dez moedas."
+- Tanuki: "Moedas de alma morta são as que mais brilham, sabia?"
+- Mestre: "O vento que te empurrou agora te obedece. Respire."
+- Altar de Jizō, ao salvar: "Jizō guarda o caminho que você já andou."
 
 **Final** (rascunho, aprovado em 2026-11-19), depois do Oni:
 
@@ -185,17 +193,33 @@ misturam empurrão com queda.
   arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
   (seção 4). O Oni deixa as seis moedas da travessia, que abrem o final (seção 1), e por
   isso a arena dele não leva à sala segura.
-- **Sala segura:** sempre idêntica, sem inimigos, repetida depois de cada chefe. Tem o
-  ferreiro, o mercador, o mestre que ensina os poderes, o santuário de salvar, que
-  também devolve os onigiris (seção 4), e dois bonecos de palha. Os NPCs vêm da
-  mitologia: o ferreiro é Amenomahitotsu, o deus ferreiro de um olho só; o mercador é um
-  tanuki de chapéu de palha, com o saquê e a caderneta das estátuas na frente das lojas;
-  o mestre é o Gama Sennin, o eremita que, na lenda, ensina a magia do sapo a Jiraiya,
-  com um sapo no chão, ao lado dele. Os três falam pela caixa de diálogo, com o E. Os
-  bonecos servem para testar armas, Força e poderes antes do mundo seguinte: levam
-  golpe, mostram o número do dano por cima, piscam ao serem acertados e nunca morrem. O
-  número de dano só aparece neles, para não poluir a luta. A montagem e o visual da sala
-  estão em aberto (seção 12). Sair dela leva ao mundo seguinte.
+- **Sala segura: o santuário de Jizō** (história aprovada em 2026-11-21), sempre
+  idêntico, sem inimigos, depois de cada chefe. Jizō protege as almas que viajam pelo
+  caminho dos mortos, e o santuário dele fica fora dos mundos, como refúgio. Os
+  guardiões rebelados selaram a passagem; quando um cai, o selo se rompe e um torii se
+  abre para o santuário. Por isso a sala é sempre a mesma, alcançada de qualquer mundo,
+  e é segura: os rebeldes não cruzam o torii. Enma avisa na abertura (seção 1), e por
+  isso o ninja sabe procurar o torii.
+  - **O altar de Jizō** é o santuário de salvar, que também devolve os onigiris (seção 4).
+  - **O ferreiro** é Amenomahitotsu, o deus ferreiro de um olho só: fala pouco, tem
+    orgulho do ofício e julga pela lâmina. Foi ele quem forjou o kanabō do Oni, e por
+    isso forja para detê-lo.
+  - **O mercador** é um tanuki de chapéu de palha, com o saquê e a caderneta das
+    estátuas na frente das lojas: brincalhão e ganancioso, pechincha tudo. Junta as
+    moedas que as almas perdem no caminho para um dia pagar a própria travessia (as seis
+    moedas do final, seção 1).
+  - **O mestre** é o Gama Sennin, o eremita que, na lenda, ensina a magia do sapo a
+    Jiraiya: sereno, fala por enigmas e testa antes de ensinar. Ensina a usar o poder dos
+    guardiões vencidos, o vento do Fujin no Fūton e o trovão do Raijin no Raiton (seção
+    4). O sapo dele, no chão, é mal-humorado e faz dupla cômica com o tanuki.
+  - **O boneco de palha**, no centro de um ringue de areia, serve para testar armas,
+    Força e poderes antes do mundo seguinte: leva golpe, mostra o número do dano por
+    cima, pisca ao ser acertado e nunca morre. O número de dano só aparece nele, para não
+    poluir a luta.
+
+  Os três NPCs falam pela caixa de diálogo, com o E. Sair do santuário leva ao mundo
+  seguinte. Descartamos um acampamento de outras almas, que soltava os NPCs da trama, e
+  ajudantes mandados por Enma, que só ajudariam por ordem.
 - **Final:** a cena da seção 1. A margem do Sanzu é uma sala montada por texto, como as
   outras, com a água roxa das salas (seção 7). O final não mexe no save: "Continuar"
   volta à última sala segura, e dá para enfrentar o Oni de novo.
@@ -612,11 +636,20 @@ personagem, e a cor chapada, sem sombra nem textura, que ficou plana ao lado do 
 do conjunto.
 
 **Sala segura: arte própria**, pelo mesmo caminho (aprovado em 2026-11-18): o ferreiro,
-o mercador, o mestre e os bonecos de palha (seção 3). Os NPCs têm 32 px e os bonecos,
+o mercador, o mestre e o boneco de palha (seção 3). Os NPCs têm 32 px e o boneco,
 24 px, na mesma densidade do conjunto: um pixel do desenho é um pixel do jogo. Em 24 px,
 o olho único do ferreiro e a caderneta do tanuki quase somem (medido em 2026-11-18). O
 sapo do mestre fica no chão, ao lado dele, com 24 px. Os NPCs têm a animação de parado,
 e o boneco, a de levar golpe.
+
+**O pátio do santuário** (montagem aprovada em 2026-11-21, numa sala de teste):
+cascalho varrido com um caminho de pedra em T, do torii da chegada ao torii da saída,
+com o ramo que sobe até o altar de Jizō, no centro do fundo, entre duas lanternas de
+pedra. Cada NPC fica numa estação que diz o que ele faz: o ferreiro na frente da oficina
+coberta, com a forja; o tanuki ao lado da barraca; o mestre no degrau de musgo, entre o
+lago das carpas e o bordo vermelho; o boneco no ringue de areia. O meio fica vazio, para
+andar. Luz quente de entardecer, com brilho no altar, na forja e nas lanternas, e
+vaga-lumes: é o contraste com os mundos escuros que diz que ali é seguro.
 
 **Final: arte própria**, pelo mesmo caminho (aprovado em 2026-11-19): o ícone das seis
 moedas e a família em silhueta (seção 1).
@@ -640,7 +673,10 @@ de pedra, lanternas, hokora, a rocha sagrada com shimenawa e o taiko do Raijin. 
 empilham pedrinhas e os demônios as derrubam (japan-guide, "Osorezan", consultada em
 2026-11-19), com as pilhas de pedras, o Jizō, névoa e tom violeta. O Mundo 1, "O
 Portão", mantém o tom índigo (item 4, abaixo) com o cenário novo. Cada mundo é conferido
-numa sala de teste antes de entrar no projeto (a do Mundo 2, em 2026-11-19). Descartamos
+numa sala de teste antes de entrar no projeto (a do Mundo 2, em 2026-11-19). Cada sala é
+composta em volta de um eixo e de um ponto de foco, com espaço vazio onde se joga, e
+cada adereço tem lugar e função na cena: espalhados sem ordem, eles pareceram jogados na
+sala (primeira sala segura de teste, 2026-11-21). Descartamos
 montar as salas com os tiles do conjunto, que davam o visual de caixa, e o gerador de
 objetos de mapa, que devolveu peças minúsculas e sem forma (2026-11-19).
 
@@ -680,7 +716,8 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
    arte não são recoloridos: descartamos isso porque cada ajuste de tom exigiria
    reprocessar todos, e o volume de pós-processamento se ajusta com o jogo rodando.
    Nem toda área é escura: este é o visual do Mundo 1; o dos Mundos 2 e 3 está em
-   "Cenários", acima, e o da sala segura está em aberto (seção 12).
+   "Cenários", acima, e o da sala segura, um entardecer quente, em "O pátio do
+   santuário".
 5. **Ponto de apoio e colisão nos pés**: um collider pequeno nos pés para bater em
    paredes e outro no corpo para receber dano.
 6. **Ordenação pelo eixo Y**: quem está mais embaixo na tela é desenhado na frente
@@ -788,8 +825,8 @@ cobrar o que o Enzo pediu, e por isso o escopo é esse pedido:
 - dois equipáveis ao mesmo tempo (por exemplo, a Bandana dá +1 de força e o Tabi Ninja,
   +2 de velocidade) e amuletos de atributo (mais Ki, mais vida).
 
-O que já está decidido está nas seções acima; o que falta, na ordem em que vai ser
-decidido, está na seção 12.
+As decisões da versão final estão nas seções acima, a última tomada em 2026-11-21; o
+plano de execução dela fica no `plan.md`.
 
 **Camada 1 (feita):** a demo jogável do menu à Vitória, com arte, combate, salas,
 tribunal e Oni.
@@ -806,8 +843,7 @@ fumaça, segunda fase do Oni e cursor); a variedade de inimigos e o poder.
 chão depois da investida.
 
 **Fora, por enquanto:** mais de três mundos, e as relíquias (escolher 1 de 3): os
-equipáveis e os amuletos (seção 4) cobrem esse papel. O modelo próprio para o ninja segue em aberto
-(seção 12).
+equipáveis e os amuletos (seção 4) cobrem esse papel.
 
 ## 11. Assets e licenças
 
@@ -817,7 +853,7 @@ equipáveis e os amuletos (seção 4) cobrem esse papel. O modelo próprio para 
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos, o Enma, os NPCs e os bonecos da sala segura, a arte do final, os cenários, o ninja e os inimigos (seções 6 e 7) | do grupo |
+| Arte própria do grupo | os chefes novos, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários, o ninja e os inimigos (seções 6 e 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -856,4 +892,3 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisão da versão final que falta: a montagem e o visual da sala segura.
