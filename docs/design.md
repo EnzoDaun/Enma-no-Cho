@@ -168,9 +168,12 @@ montagem, com a regra da altura dos penhascos (seção 8).
 
 | Sala | Mundo 2, "A Montanha" | Mundo 3, "A Margem do Sanzu" |
 |---|---|---|
-| Sala 1 | a trilha entre penhascos: 2 tengus de máscara escura e 1 lanterna verde | o leito de pedras com as pilhas: 2 esqueletos e 2 caveiras azuis |
+| Sala 1 | a trilha entre penhascos: 2 tengus de máscara escura e 1 lanterna verde | o leito de pedras com as pilhas: 2 esqueletos (ashigaru e ronin) e 2 caveiras azuis |
 | Sala 2 | o planalto com a mesa de rocha no meio: 1 kappa vermelho e 2 tengus de máscara escura | o rio com duas passagens: 1 esqueleto-demônio, 1 caveira azul e 2 almas brancas |
-| Sala 3 | a encosta aberta: 1 tengu de máscara escura, 1 lanterna verde, 1 kappa vermelho e 2 chamas laranja | os Jizō: 1 esqueleto-demônio, 2 esqueletos, 1 caveira azul e 2 almas brancas |
+| Sala 3 | a encosta aberta: 1 tengu de máscara escura, 1 lanterna verde, 1 kappa vermelho e 2 chamas laranja | os Jizō: 1 esqueleto-demônio, 2 esqueletos (samurai e ronin), 1 caveira azul e 2 almas brancas |
+
+O esqueleto samurai, de kabuto, só aparece na Sala 3, ao lado do esqueleto-demônio, como o
+oficial dos soldados; as três variações estão na seção 6.
 
 Descartamos só pôr mais inimigos, sem subir a vida, porque com o dano triplicado eles
 cairiam num golpe, e inimigos que tiram 2 por golpe, que puniriam sem ensinar (seção 5).
@@ -468,14 +471,19 @@ e a caminhada de um personagem custou 5 gerações (medido em 2026-11-19). O ten
 cara da máscara tradicional, vermelha e de nariz comprido, com cabelo branco, roupa
 branca de yamabushi e cajado; no Mundo 2, a variação é o mesmo tengu de máscara escura.
 
+No Mundo 3, o esqueleto tem três variações de roupa: o samurai de kabuto vermelho, o
+ashigaru de jingasa e o ronin de quimono rasgado, com o mesmo comportamento e os mesmos
+números; a sala diz qual aparece (seção 3). O esqueleto-demônio veste armadura de samurai
+e luta com os punhos: a ōdachi é do ninja e o kanabō, do Oni (aprovado em 2026-11-21).
+
 | Papel | Mundo 1 | Mundo 2 | Mundo 3 |
 |---|---|---|---|
-| Lutador | tengu | tengu de máscara escura | esqueleto |
+| Lutador | tengu | tengu de máscara escura | esqueleto, em três variações |
 | Atirador | lanterna vermelha (chōchin-obake) | lanterna verde | caveira azul |
-| Tanque | kappa verde | kappa vermelho | esqueleto-demônio |
+| Tanque | kappa verde | kappa vermelho | esqueleto-demônio de armadura |
 | Explosivo | — (estreia no Mundo 2) | chama laranja | alma branca (hitodama) |
 
-Lanternas, kappas, chamas e caveiras têm só a animação de andar: o aviso do
+Atiradores, tanques e explosivos têm só a animação de andar: o aviso do
 golpe deles é o piscar e a marca no chão, que já são o aviso que vale no jogo, e a morte
 é a fumaça (seção 7).
 
@@ -885,9 +893,6 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
-- Candidato ainda não aprovado: o esqueleto do Dark Fantasy Monsters (jfranci_px,
-  16 px, 4 direções) para o cemitério. A licença permite o uso num jogo, sem
-  redistribuir os arquivos.
 - O meio do lago é roxo liso e parado. A ondulação roxa animada (a do menu) é candidata,
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
