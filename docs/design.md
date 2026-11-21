@@ -81,8 +81,8 @@ animações novos para uma cena só.
 ```
 MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1 -> Sala segura -> Mundo 2 -> Sala segura -> Mundo 3 -> final
 Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Fujin
-Mundo 2, "A Montanha":       salas a desenhar -> Arena do Raijin
-Mundo 3, "A Margem do Sanzu": salas a desenhar -> Arena do Sanzu, com o Oni
+Mundo 2, "A Montanha":       Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Raijin
+Mundo 3, "A Margem do Sanzu": Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Sanzu, com o Oni
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
 Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo em que morreu
 ```
@@ -148,7 +148,24 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 | Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
 
 A Arena do Sanzu, larga, com o rio nas bordas e chamas espirituais, é a do Mundo 3,
-com o Oni. As salas dos Mundos 2 e 3 estão em aberto (seção 12).
+com o Oni.
+
+**Salas dos Mundos 2 e 3** (aprovadas em 2026-11-19): a mesma estrutura do Mundo 1, com
+a sala do baú no mesmo lugar (o que cada baú tem está na seção 4), e mais inimigos por
+sala: de 3 a 6, contra 2 a 3 no Mundo 1. O explosivo estreia no Mundo 2, e a sala 3 de
+cada mundo junta os quatro papéis. A vida dos inimigos sobe junto com o dano do ninja,
+que vai de 1 no Mundo 1 a 2 ou 3 no Mundo 2 e de 3 a 5 no Mundo 3 (seção 5): assim cada
+inimigo continua caindo com dois ou três golpes. O desenho exato de cada sala sai na
+montagem, com a regra da altura dos penhascos (seção 8).
+
+| Sala | Mundo 2, "A Montanha" | Mundo 3, "A Margem do Sanzu" |
+|---|---|---|
+| Sala 1 | a trilha entre penhascos: 2 tengus de máscara escura e 1 lanterna verde | o leito de pedras com as pilhas: 2 esqueletos e 2 caveiras azuis |
+| Sala 2 | o planalto com a mesa de rocha no meio: 1 kappa vermelho e 2 tengus de máscara escura | o rio com duas passagens: 1 esqueleto-demônio, 1 caveira azul e 2 almas brancas |
+| Sala 3 | a encosta aberta: 1 tengu de máscara escura, 1 lanterna verde, 1 kappa vermelho e 2 chamas laranja | os Jizō: 1 esqueleto-demônio, 2 esqueletos, 1 caveira azul e 2 almas brancas |
+
+Descartamos só pôr mais inimigos, sem subir a vida, porque com o dano triplicado eles
+cairiam num golpe, e inimigos que tiram 2 por golpe, que puniriam sem ensinar (seção 5).
 
 **Arenas do Fujin e do Raijin** (aprovadas em 2026-11-19). Na do Fujin, ficar atrás de
 um pilar segura o empurrão da rajada: o empurrão move o ninja pela física, e todo
@@ -390,7 +407,7 @@ ponto de partida.
 | Dano do ninja | o da arma (abaixo), mais o ferreiro, mais a Força |
 | Força | 0 de partida; cada ponto soma 1 ao dano de cada golpe de arma |
 | Velocidade | 0 de partida; cada ponto dá +5% na velocidade de andar, sem mudar o dash |
-| Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; quanto os inimigos sobem nos Mundos 2 e 3 está em aberto (seção 12) |
+| Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; nos Mundos 2 e 3, a vida dos inimigos comuns dobra e triplica (lutador 3/6/9, atirador 2/4/6, tanque 6/12/18, explosivo 1/2/3) e os avisos deles ficam 10% e 20% mais curtos, a régua da segunda fase dos chefes; cada golpe continua tirando 1 |
 | Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | 1 Ki; dano 1, 10 unidades/s |
 | Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
@@ -432,7 +449,7 @@ branca de yamabushi e cajado; no Mundo 2, a variação é o mesmo tengu de másc
 | Lutador | tengu | tengu de máscara escura | esqueleto |
 | Atirador | lanterna vermelha (chōchin-obake) | lanterna verde | caveira azul |
 | Tanque | kappa verde | kappa vermelho | esqueleto-demônio |
-| Explosivo | fogo-fátuo (onibi) | chama laranja | alma branca (hitodama) |
+| Explosivo | — (estreia no Mundo 2) | chama laranja | alma branca (hitodama) |
 
 Lanternas, kappas, chamas e caveiras têm só a animação de andar: o aviso do
 golpe deles é o piscar e a marca no chão, que já são o aviso que vale no jogo, e a morte
@@ -839,6 +856,4 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
-- Decisões da versão final que faltam, nesta ordem: as salas dos Mundos 2 e 3, com a
-  mistura de inimigos de cada sala e quanto os inimigos sobem de um mundo para o outro;
-  a montagem e o visual da sala segura.
+- Decisão da versão final que falta: a montagem e o visual da sala segura.
