@@ -224,7 +224,7 @@ misturam empurrão com queda.
   seguinte. Descartamos um acampamento de outras almas, que soltava os NPCs da trama, e
   ajudantes mandados por Enma, que só ajudariam por ordem.
 - **Final:** a cena da seção 1. A margem do Sanzu é uma sala montada por texto, como as
-  outras, com a água roxa das salas (seção 7). O final não mexe no save: "Continuar"
+  outras, com o rio e a margem do Mundo 3 (seção 7). O final não mexe no save: "Continuar"
   volta à última sala segura, e dá para enfrentar o Oni de novo.
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
@@ -623,8 +623,8 @@ para o que o Ninja Adventure não tem:
 - **Japan Props 02**: adereços japoneses (torii grande, bandeiras nobori, suporte de
   katana, armadura, komainu, caixa de oferenda, poste com sino e banco).
 
-A água animada é do próprio Ninja Adventure (ondulação e cachoeira), na mesma paleta
-do resto.
+A ondulação roxa animada do Ninja Adventure fica no fundo do menu (seção 3); a água das
+salas é arte própria (abaixo, "Água das salas").
 
 **Chefes: arte própria** (caminho aprovado em 2026-11-17). Os chefes do Ninja Adventure
 ficam parados, só andam de frente e não têm morte, e nenhum é o Fujin, o Raijin ou um
@@ -675,32 +675,41 @@ borda de um tile só e nenhum relevo. Cada mundo ganha:
 3. **vida**: partículas (chuva, névoa, folhas, brasas), luz 2D nas fontes de luz e o
    ajuste de cor do mundo no pós-processamento.
 
-O Mundo 2, "A Montanha", é uma trilha de pedra na tempestade, com pinheiros tortos, torii
-de pedra, lanternas, hokora, a rocha sagrada com shimenawa e o taiko do Raijin. O Mundo
-3, "A Margem do Sanzu", é o Sai no Kawara, o leito de pedras onde as almas de crianças
-empilham pedrinhas e os demônios as derrubam (japan-guide, "Osorezan", consultada em
-2026-11-19), com as pilhas de pedras, o Jizō, névoa e tom violeta. O Mundo 1, "O
-Portão", mantém o tom índigo (item 4, abaixo) com o cenário novo. Cada mundo é conferido
-numa sala de teste antes de entrar no projeto (a do Mundo 2, em 2026-11-19). Cada sala é
-composta em volta de um eixo e de um ponto de foco, com espaço vazio onde se joga, e
-cada adereço tem lugar e função na cena: espalhados sem ordem, eles pareceram jogados na
-sala (primeira sala segura de teste, 2026-11-21). Descartamos
-montar as salas com os tiles do conjunto, que davam o visual de caixa, e o gerador de
-objetos de mapa, que devolveu peças minúsculas e sem forma (2026-11-19).
+O Mundo 2, "A Montanha", é uma trilha de pedra na tempestade, com pinheiros tortos,
+torii de pedra, lanternas, hokora, a rocha sagrada com shimenawa e o taiko do Raijin. O
+Mundo 3, "A Margem do Sanzu", é o Sai no Kawara, o leito de pedras onde as almas de
+crianças empilham pedrinhas e os demônios as derrubam (japan-guide, "Osorezan",
+consultada em 2026-11-19): chão de pedras lisas, planalto e penhasco de rocha vulcânica
+escura e o rio violeta-escuro do Sanzu. Os adereços vêm de Osorezan: o Jizō de gorro e
+babador vermelhos com pilhas de pedrinhas aos pés, os cata-ventos vermelhos espetados
+entre as pedras e a fumarola de enxofre amarelo (MLIT, "Audio Guide: Sai no Kawara";
+Yomiuri Shimbun e SoraNews24 sobre Osorezan; consultados em 2026-11-22). As higanbanas
+ficam ao longo da margem de lá: são a "flor do higan", a outra margem do Sanzu
+(Wikipedia, "Lycoris radiata", consultada em 2026-11-22). Completam o kit a árvore seca,
+a lanterna de pedra de chama azul, a rocha vulcânica, a ponte de tábuas e as pedras de
+travessia. A vida vem da névoa baixa, das chamas espirituais subindo, do vapor da
+fumarola, dos cata-ventos girando e do tom violeta. O chão é cinza médio, para a alma
+branca e o esqueleto-demônio escuro aparecerem nele: num chão claro, a alma sumia. As
+rochas não têm amarelo nas rachaduras: com ele, pareciam lava, um perigo que não existe.
+O Mundo 1, "O Portão", mantém o tom índigo (item 4, abaixo) com o cenário novo. Cada
+mundo é conferido numa sala de teste antes de entrar no projeto (a do Mundo 2 em
+2026-11-19, e a do Mundo 3, na Sala 2, em 2026-11-22). Cada sala é composta em volta de
+um eixo e de um ponto de foco, com espaço vazio onde se joga, e cada adereço tem lugar e
+função na cena: espalhados sem ordem, eles pareceram jogados na sala (primeira sala
+segura de teste, 2026-11-21). Descartamos montar as salas com os tiles do conjunto, que
+davam o visual de caixa, e o gerador de objetos de mapa, que devolveu peças minúsculas e
+sem forma (2026-11-19).
 
-**Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
-da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
-meio repetidos, e por isso o lago é retangular, sem degraus; a Sala 2 tem um lago 8×5 com
-pelo menos 2 tiles de chão em volta, por onde os inimigos circulam. Canal de 1 tile usa as
-cápsulas (c16 e a linha 9) e, nas curvas, os cantos sem arco do molde decorativo (c17 e
-c20 das linhas 6 e 9); é o anel da arena. A peça sai da vizinhança de 8 (o
-`WaterAutotile`): com só 4 vizinhos, canto de lago e curva de canal ficam iguais, e o que
-os separa é a diagonal. Fica de fora o resto do molde decorativo (c17 a c20 e as linhas
-6 a 10), que traz os arcos brancos da ilha do meio. As células c21 a c23 (linhas 6 a 9)
-também não servem de canto interno: são peças desse molde, com arcos e círculos, e c23_r6
-e c23_r7 são vazias (montadas ao lado do lago 3×3 em 2026-10-06). Como a folha não tem
-canto interno para a água lisa, lago com canto côncavo é recusado ao montar a sala, assim
-como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
+**Água das salas** (escolhida na sala de teste do Mundo 3, acima): arte própria, um
+tileset plano por mundo, com a água e uma margem desenhada a partir do chão daquele
+mundo, para as duas casarem. A peça sai dos quatro cantos, como a do terreno, e o
+tileset tem as 16 combinações, inclusive o canto côncavo, então lago e rio podem ter
+qualquer forma. O Mundo 3 tem o rio violeta-escuro do Sanzu, que serve também à Arena do
+Sanzu e à margem do final. O lago da Sala 2 do Mundo 1 ganha o seu quando o Mundo 1 for
+refeito, com o chão dele, e mantém pelo menos 2 tiles de chão em volta, por onde os
+inimigos circulam. Descartamos a água roxa do Ninja Adventure (`TilesetWater`): as
+bordas dela foram desenhadas para encontrar a grama do conjunto, e ao lado do terreno
+gerado voltaria o visual de caixa.
 
 
 1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar,
@@ -789,6 +798,9 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   abaixo da borda. Dois penhascos vizinhos de alturas diferentes precisam de pelo menos
   duas linhas de diferença: com uma só, o tileset não tem a peça do canto, e o
   `RoomLayout` recusa a sala (medido na sala de teste do Mundo 2 em 2026-11-19).
+  A água vem de outro tileset, e nenhuma peça junta água e penhasco: entre os dois fica
+  sempre chão, e o `RoomLayout` recusa a sala que os encosta (medido na sala de teste do
+  Mundo 3, seção 7).
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
   com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
   pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
@@ -857,11 +869,11 @@ equipáveis e os amuletos (seção 4) cobrem esse papel.
 
 | Conjunto de arte | Uso | Licença |
 |---|---|---|
-| Pixel-boy e AAA — Ninja Adventure | efeitos, UI, fonte, sons, músicas e a água das salas | CC0: crédito opcional; o jogo credita mesmo assim |
+| Pixel-boy e AAA — Ninja Adventure | efeitos, UI, fonte, sons, músicas e a ondulação do menu | CC0: crédito opcional; o jogo credita mesmo assim |
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários, o ninja e os inimigos (seções 6 e 7) | do grupo |
+| Arte própria do grupo | os chefes novos, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -893,7 +905,7 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
-- O meio do lago é roxo liso e parado. A ondulação roxa animada (a do menu) é candidata,
-  mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
+- A água das salas é parada: o tileset não tem animação. Se ela precisa se mexer,
+  decide-se vendo no jogo.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
