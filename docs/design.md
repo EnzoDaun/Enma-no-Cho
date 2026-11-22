@@ -155,9 +155,6 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 | Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
 | Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
 
-A Arena do Sanzu, larga, com o rio nas bordas e chamas espirituais, é a do Mundo 3,
-com o Oni.
-
 **Salas dos Mundos 2 e 3** (aprovadas em 2026-11-19): a mesma estrutura do Mundo 1, com
 a sala do baú no mesmo lugar (o que cada baú tem está na seção 4), e mais inimigos por
 sala: de 3 a 6, contra 2 a 3 no Mundo 1. O explosivo estreia no Mundo 2, e a sala 3 de
@@ -192,6 +189,18 @@ vento do Fujin a uma faixa para desviar, e arenas montadas em volta de uma mecâ
 (uma borda de onde o vento derruba, água que conduz o raio), que pedem código novo e
 misturam empurrão com queda.
 
+**Arena do Sanzu** (aprovada em 2026-11-22), a do Mundo 3, com o Oni: o rio corre em
+três bordas, estreito nas laterais e em cima, e embaixo fica a faixa de rocha com a
+porta, debaixo da barra do chefe (seção 4). O meio é aberto, com 16×7 tiles de chão,
+como a arena da demo, porque os golpes do Oni pedem espaço livre. As lanternas de chama
+azul ficam nos cantos de baixo, e as chamas espirituais, sobre o rio. O rio é a parede
+da investida: a água fica na camada `Wall`, e o Oni fica atordoado quando bate nela
+correndo (conferido no código em 2026-11-22). Descartamos a água nos quatro lados com
+uma ponte de entrada: a ponte virava um corredor onde a investida e o anel de fogo
+encurralavam o ninja, e a barra do chefe a cobriria. Descartamos também o rio só em
+cima, que tirava o rio das bordas, e um torii dentro da água, que roubava altura da
+arena: o foco é o Oni.
+
 - **Recompensa do chefe:** quando o chefe morre, surge a recompensa dele, e a saída da
   arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
   (seção 4). O Oni deixa as seis moedas da travessia, que abrem o final (seção 1), e por
@@ -224,8 +233,12 @@ misturam empurrão com queda.
   seguinte. Descartamos um acampamento de outras almas, que soltava os NPCs da trama, e
   ajudantes mandados por Enma, que só ajudariam por ordem.
 - **Final:** a cena da seção 1. A margem do Sanzu é uma sala montada por texto, como as
-  outras, com o rio e a margem do Mundo 3 (seção 7). O final não mexe no save: "Continuar"
-  volta à última sala segura, e dá para enfrentar o Oni de novo.
+  outras, com o rio e a margem do Mundo 3 (seção 7), aprovada em 2026-11-22: a margem de
+  cá embaixo, por onde o shinobi entra e caminha até a beira, entre duas lanternas; o
+  rio largo no meio; e a margem de lá no alto, na névoa mais densa, com a família num
+  vão entre as higanbanas, que a emolduram. A cena tem um foco só, a família. O final
+  não mexe no save: "Continuar" volta à última sala segura, e dá para enfrentar o Oni de
+  novo.
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
   tribunal com vida cheia) e "Menu". Morrer zera as moedas e volta à katana: o que
@@ -521,13 +534,14 @@ o corpo dele, e não o quadro inteiro da animação. Cada golpe recomeça a anim
 primeiro quadro, mesmo quando repete o golpe anterior.
 
 Todo aviso mostra no chão exatamente a área que machuca, na mesma cor laranja em todos
-os avisos, que se destaca do tom índigo e não recebe a luz 2D (o valor exato fica no
-`GroundMark`). Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez
-de reagir (nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05). A área
-é um contorno fino e opaco, sem mancha parada por dentro: a mancha translúcida ficava
-bege no chão escuro e parecia um rastro (conferência do Lote 11, 2026-10-07). Por dentro
-do contorno vai o que mostra o tempo: no arco, um preenchimento que cresce do corpo até
-a borda e enche quando o golpe sai; na investida, setas que correm no sentido da corrida.
+os avisos, que se destaca do tom índigo do Mundo 1 e do violeta do Mundo 3 (prancha da
+Arena do Sanzu, 2026-11-22) e não recebe a luz 2D (o valor exato fica no `GroundMark`).
+Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez de reagir
+(nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05). A área é um
+contorno fino e opaco, sem mancha parada por dentro: a mancha translúcida ficava bege no
+chão escuro e parecia um rastro (conferência do Lote 11, 2026-10-07). Por dentro do
+contorno vai o que mostra o tempo: no arco, um preenchimento que cresce do corpo até a
+borda e enche quando o golpe sai; na investida, setas que correm no sentido da corrida.
 Descartamos só trocar a cor da mancha para vermelho: ela continuaria parada no chão.
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
@@ -660,7 +674,9 @@ andar. Luz quente de entardecer, com brilho no altar, na forja e nas lanternas, 
 vaga-lumes: é o contraste com os mundos escuros que diz que ali é seguro.
 
 **Final: arte própria**, pelo mesmo caminho (aprovado em 2026-11-19): o ícone das seis
-moedas e a família em silhueta (seção 1).
+moedas e a família em silhueta (seção 1). A família são dois adultos e uma criança entre
+eles, de mão dada com a mãe, na altura dos personagens (31 px) e numa cor escura só; a
+névoa da outra margem a apaga (aprovada em 2026-11-22).
 
 **Cenários: arte própria** (aprovado em 2026-11-19), em todos os mundos, com o Mundo 1
 refeito. Os tiles do conjunto deixavam cada sala com cara de caixa: um chão repetido, a
