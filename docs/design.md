@@ -150,7 +150,7 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 | Sala | Forma | Inimigos |
 |---|---|---|
 | Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 tengus |
-| Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 tengus e 1 lanterna |
+| Sala 2, o pátio | anel em volta de um lago central | 2 tengus e 1 lanterna |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
 | Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
 | Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
@@ -707,25 +707,36 @@ travessia. A vida vem da névoa baixa, das chamas espirituais subindo, do vapor 
 fumarola, dos cata-ventos girando e do tom violeta. O chão é cinza médio, para a alma
 branca e o esqueleto-demônio escuro aparecerem nele: num chão claro, a alma sumia. As
 rochas não têm amarelo nas rachaduras: com ele, pareciam lava, um perigo que não existe.
-O Mundo 1, "O Portão", mantém o tom índigo (item 4, abaixo) com o cenário novo. Cada
-mundo é conferido numa sala de teste antes de entrar no projeto (a do Mundo 2 em
-2026-11-19, e a do Mundo 3, na Sala 2, em 2026-11-22). Cada sala é composta em volta de
-um eixo e de um ponto de foco, com espaço vazio onde se joga, e cada adereço tem lugar e
-função na cena: espalhados sem ordem, eles pareceram jogados na sala (primeira sala
-segura de teste, 2026-11-21). Descartamos montar as salas com os tiles do conjunto, que
-davam o visual de caixa, e o gerador de objetos de mapa, que devolveu peças minúsculas e
-sem forma (2026-11-19).
+O Mundo 1, "O Portão", é o templo à noite: o portão de templo marca a fronteira entre o
+espaço sagrado e o mundo comum, e não tem portas (MLIT, placa do Sanmon do templo
+Kenchōji, consultada em 2026-11-22). Por isso ele é a entrada do além, o primeiro mundo
+depois do tribunal. O chão é um calçamento de pedra com musgo nas juntas, o penhasco é
+um muro de blocos de pedra e, por cima, fica terra escura com capim. O portão de madeira
+vermelha emoldura a saída da Sala 1, e os pilares vermelhos são a cobertura da Sala 1 e
+da Arena do Fujin. O salgueiro fica na beira do lago da Sala 2: é a árvore das pinturas
+de fantasma (R. G. Smith, *Ancient Tales and Folk-lore of Japan*, 1918, consultado em
+2026-11-22). O cemitério da Sala 3 tem túmulos de pedra com as tabuletas de madeira
+(sotoba) atrás (Wikipedia, "Japanese funeral", consultada em 2026-11-22). As lanternas
+de pedra têm chama clara, e não laranja, porque o laranja é a cor dos avisos (seção 6).
+O mundo mantém o tom índigo (item 4, abaixo). Cada mundo é conferido numa sala de teste
+antes de entrar no projeto (a do Mundo 2 em 2026-11-19, e as dos Mundos 3 e 1, na Sala 2
+de cada um, em 2026-11-22). Cada sala é composta em volta de um eixo e de um ponto de
+foco, com espaço vazio onde se joga, e cada adereço tem lugar e função na cena:
+espalhados sem ordem, eles pareceram jogados na sala (primeira sala segura de teste,
+2026-11-21). Descartamos montar as salas com os tiles do conjunto, que davam o visual de
+caixa, e o gerador de objetos de mapa, que devolveu peças minúsculas e sem forma
+(2026-11-19).
 
 **Água das salas** (escolhida na sala de teste do Mundo 3, acima): arte própria, um
 tileset plano por mundo, com a água e uma margem desenhada a partir do chão daquele
 mundo, para as duas casarem. A peça sai dos quatro cantos, como a do terreno, e o
 tileset tem as 16 combinações, inclusive o canto côncavo, então lago e rio podem ter
 qualquer forma. O Mundo 3 tem o rio violeta-escuro do Sanzu, que serve também à Arena do
-Sanzu e à margem do final. O lago da Sala 2 do Mundo 1 ganha o seu quando o Mundo 1 for
-refeito, com o chão dele, e mantém pelo menos 2 tiles de chão em volta, por onde os
-inimigos circulam. Descartamos a água roxa do Ninja Adventure (`TilesetWater`): as
-bordas dela foram desenhadas para encontrar a grama do conjunto, e ao lado do terreno
-gerado voltaria o visual de caixa.
+Sanzu e à margem do final. O Mundo 1 tem o lago escuro da Sala 2, com a margem do
+calçamento dele e pelo menos 2 tiles de chão em volta, por onde os inimigos circulam.
+Descartamos a água roxa do Ninja Adventure (`TilesetWater`): as bordas dela foram
+desenhadas para encontrar a grama do conjunto, e ao lado do terreno gerado voltaria o
+visual de caixa.
 
 
 1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar,
