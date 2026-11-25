@@ -206,6 +206,22 @@ gancho lembrava uma suástica. Descartamos o pátio de pedra do Mundo 1 com os p
 que deixava a arena igual a uma sala comum, e o torii de lado numa passarela lateral,
 que não se lia como passagem.
 
+**Arena do Raijin** (visual aprovado em 2026-11-25): o cume da montanha, no fim da
+trilha, cercado de rochedos, na chuva. No alto, num recorte da rocha, fica o santuário
+do topo, com um cone de areia de cada lado, como no Kamigamo, o santuário do deus do
+trovão em Kyoto, onde os dois cones (tatesuna) representam o monte em que o deus desceu
+à terra (MLIT, placa "Shrine Grounds (2)" do Kamo Wakeikazuchi Jinja, consultada em
+2026-11-25). O meio é livre, com 16×7 tiles de chão; só o pé do santuário entra na
+primeira linha. As lanternas ficam nos quatro cantos, fora da área da luta. A saída sobe
+por outro recorte, à direita, e passa por um torii de pedra de frente, com o selo da
+sala segura (abaixo), como na Arena do Fujin. O relâmpago fica atrás do cume e só
+clareia o alto dos rochedos: no chão, clarão é golpe do Raijin. No chão há marcas
+queimadas de raios antigos e não há poças, que fariam pensar que a água conduz o raio (o
+chão elétrico foi descartado na seção 6). Descartamos o pátio dos tambores, com os
+tambores nos cantos e o emblema dele pintado no chão, porque o desenho ficaria debaixo
+dos círculos e os cantos perderiam a luz, e uma sala do Mundo 2 maior, que ficaria
+genérica.
+
 **Arena do Sanzu** (aprovada em 2026-11-22), a do Mundo 3, com o Oni: o rio corre em
 três bordas, estreito nas laterais e em cima, e embaixo fica a faixa de rocha com a
 porta, debaixo da barra do chefe (seção 4). O meio é aberto, com 16×7 tiles de chão,
@@ -553,13 +569,15 @@ primeiro quadro, mesmo quando repete o golpe anterior.
 Todo aviso mostra no chão exatamente a área que machuca, na mesma cor laranja em todos
 os avisos, que se destaca do tom índigo do Mundo 1 e do violeta do Mundo 3 (prancha da
 Arena do Sanzu, 2026-11-22) e não recebe a luz 2D (o valor exato fica no `GroundMark`).
-Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez de reagir
-(nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05). A área é um
-contorno fino e opaco, sem mancha parada por dentro: a mancha translúcida ficava bege no
-chão escuro e parecia um rastro (conferência do Lote 11, 2026-10-07). Por dentro do
-contorno vai o que mostra o tempo: no arco, um preenchimento que cresce do corpo até a
-borda e enche quando o golpe sai; na investida, setas que correm no sentido da corrida.
-Descartamos só trocar a cor da mancha para vermelho: ela continuaria parada no chão.
+No chão do Mundo 2, mais claro, ele se destaca pela cor, mas não pelo brilho (prancha da
+Arena do Raijin, 2026-11-25; seção 12). Aviso maior ou mais apagado que o golpe obriga a
+decorar o padrão em vez de reagir (nex-3, "Hades II Has a Legibility Problem",
+consultado em 2026-10-05). A área é um contorno fino e opaco, sem mancha parada por
+dentro: a mancha translúcida ficava bege no chão escuro e parecia um rastro (conferência
+do Lote 11, 2026-10-07). Por dentro do contorno vai o que mostra o tempo: no arco, um
+preenchimento que cresce do corpo até a borda e enche quando o golpe sai; na investida,
+setas que correm no sentido da corrida. Descartamos só trocar a cor da mancha para
+vermelho: ela continuaria parada no chão.
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
@@ -709,40 +727,40 @@ borda de um tile só e nenhum relevo. Cada mundo ganha:
    ajuste de cor do mundo no pós-processamento.
 
 O Mundo 2, "A Montanha", é uma trilha de pedra na tempestade, com pinheiros tortos,
-torii de pedra, lanternas, hokora, a rocha sagrada com shimenawa e o taiko do Raijin. O
-Mundo 3, "A Margem do Sanzu", é o Sai no Kawara, o leito de pedras onde as almas de
-crianças empilham pedrinhas e os demônios as derrubam (japan-guide, "Osorezan",
-consultada em 2026-11-19): chão de pedras lisas, planalto e penhasco de rocha vulcânica
-escura e o rio violeta-escuro do Sanzu. Os adereços vêm de Osorezan: o Jizō de gorro e
-babador vermelhos com pilhas de pedrinhas aos pés, os cata-ventos vermelhos espetados
-entre as pedras e a fumarola de enxofre amarelo (MLIT, "Audio Guide: Sai no Kawara";
-Yomiuri Shimbun e SoraNews24 sobre Osorezan; consultados em 2026-11-22). As higanbanas
-ficam ao longo da margem de lá: são a "flor do higan", a outra margem do Sanzu
-(Wikipedia, "Lycoris radiata", consultada em 2026-11-22). Completam o kit a árvore seca,
-a lanterna de pedra de chama azul, a rocha vulcânica, a ponte de tábuas e as pedras de
-travessia. A vida vem da névoa baixa, das chamas espirituais subindo, do vapor da
-fumarola, dos cata-ventos girando e do tom violeta. O chão é cinza médio, para a alma
-branca e o esqueleto-demônio escuro aparecerem nele: num chão claro, a alma sumia. As
-rochas não têm amarelo nas rachaduras: com ele, pareciam lava, um perigo que não existe.
-O Mundo 1, "O Portão", é o templo à noite: o portão de templo marca a fronteira entre o
-espaço sagrado e o mundo comum, e não tem portas (MLIT, placa do Sanmon do templo
-Kenchōji, consultada em 2026-11-22). Por isso ele é a entrada do além, o primeiro mundo
-depois do tribunal. O chão é um calçamento de pedra com musgo nas juntas, o penhasco é
-um muro de blocos de pedra e, por cima, fica terra escura com capim. O portão de madeira
-vermelha emoldura a saída da Sala 1, e os pilares vermelhos são a cobertura da Sala 1 e
-da Arena do Fujin. O salgueiro fica na beira do lago da Sala 2: é a árvore das pinturas
-de fantasma (R. G. Smith, *Ancient Tales and Folk-lore of Japan*, 1918, consultado em
-2026-11-22). O cemitério da Sala 3 tem túmulos de pedra com as tabuletas de madeira
-(sotoba) atrás (Wikipedia, "Japanese funeral", consultada em 2026-11-22). As lanternas
-de pedra têm chama clara, e não laranja, porque o laranja é a cor dos avisos (seção 6).
-O mundo mantém o tom índigo (item 4, abaixo). Cada mundo é conferido numa sala de teste
-antes de entrar no projeto (a do Mundo 2 em 2026-11-19, e as dos Mundos 3 e 1, na Sala 2
-de cada um, em 2026-11-22). Cada sala é composta em volta de um eixo e de um ponto de
-foco, com espaço vazio onde se joga, e cada adereço tem lugar e função na cena:
-espalhados sem ordem, eles pareceram jogados na sala (primeira sala segura de teste,
-2026-11-21). Descartamos montar as salas com os tiles do conjunto, que davam o visual de
-caixa, e o gerador de objetos de mapa, que devolveu peças minúsculas e sem forma
-(2026-11-19).
+torii de pedra, lanternas de chama clara, como as do Mundo 1, hokora, a rocha sagrada
+com shimenawa e o taiko do Raijin. O Mundo 3, "A Margem do Sanzu", é o Sai no Kawara, o
+leito de pedras onde as almas de crianças empilham pedrinhas e os demônios as derrubam
+(japan-guide, "Osorezan", consultada em 2026-11-19): chão de pedras lisas, planalto e
+penhasco de rocha vulcânica escura e o rio violeta-escuro do Sanzu. Os adereços vêm de
+Osorezan: o Jizō de gorro e babador vermelhos com pilhas de pedrinhas aos pés, os
+cata-ventos vermelhos espetados entre as pedras e a fumarola de enxofre amarelo (MLIT,
+"Audio Guide: Sai no Kawara"; Yomiuri Shimbun e SoraNews24 sobre Osorezan; consultados
+em 2026-11-22). As higanbanas ficam ao longo da margem de lá: são a "flor do higan", a
+outra margem do Sanzu (Wikipedia, "Lycoris radiata", consultada em 2026-11-22).
+Completam o kit a árvore seca, a lanterna de pedra de chama azul, a rocha vulcânica, a
+ponte de tábuas e as pedras de travessia. A vida vem da névoa baixa, das chamas
+espirituais subindo, do vapor da fumarola, dos cata-ventos girando e do tom violeta. O
+chão é cinza médio, para a alma branca e o esqueleto-demônio escuro aparecerem nele: num
+chão claro, a alma sumia. As rochas não têm amarelo nas rachaduras: com ele, pareciam
+lava, um perigo que não existe. O Mundo 1, "O Portão", é o templo à noite: o portão de
+templo marca a fronteira entre o espaço sagrado e o mundo comum, e não tem portas (MLIT,
+placa do Sanmon do templo Kenchōji, consultada em 2026-11-22). Por isso ele é a entrada
+do além, o primeiro mundo depois do tribunal. O chão é um calçamento de pedra com musgo
+nas juntas, o penhasco é um muro de blocos de pedra e, por cima, fica terra escura com
+capim. O portão de madeira vermelha emoldura a saída da Sala 1, e os pilares vermelhos
+são a cobertura da Sala 1 e da Arena do Fujin. O salgueiro fica na beira do lago da Sala
+2: é a árvore das pinturas de fantasma (R. G. Smith, *Ancient Tales and Folk-lore of
+Japan*, 1918, consultado em 2026-11-22). O cemitério da Sala 3 tem túmulos de pedra com
+as tabuletas de madeira (sotoba) atrás (Wikipedia, "Japanese funeral", consultada em
+2026-11-22). As lanternas de pedra têm chama clara, e não laranja, porque o laranja é a
+cor dos avisos (seção 6). O mundo mantém o tom índigo (item 4, abaixo). Cada mundo é
+conferido numa sala de teste antes de entrar no projeto (a do Mundo 2 em 2026-11-19, e
+as dos Mundos 3 e 1, na Sala 2 de cada um, em 2026-11-22). Cada sala é composta em volta
+de um eixo e de um ponto de foco, com espaço vazio onde se joga, e cada adereço tem
+lugar e função na cena: espalhados sem ordem, eles pareceram jogados na sala (primeira
+sala segura de teste, 2026-11-21). Descartamos montar as salas com os tiles do conjunto,
+que davam o visual de caixa, e o gerador de objetos de mapa, que devolveu peças
+minúsculas e sem forma (2026-11-19).
 
 **Água das salas** (escolhida na sala de teste do Mundo 3, acima): arte própria, um
 tileset plano por mundo, com a água e uma margem desenhada a partir do chão daquele
@@ -952,5 +970,10 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   confirmada, e a paleta dele é outra.
 - A água das salas é parada: o tileset não tem animação. Se ela precisa se mexer,
   decide-se vendo no jogo.
+- O aviso laranja tem quase o mesmo brilho do chão do Mundo 2 (seção 6): na prancha de
+  2026-11-25, o contorno ficou com brilho 99 e o chão com 103, numa escala de 0 a 255. A
+  conta usou o tom da sala de teste, porque o volume de cor do Mundo 2 ainda não existe.
+  Quando ele existir, medir de novo; se o aviso se perder, uma borda escura fina no
+  contorno resolve em todos os mundos.
 - A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
   de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
