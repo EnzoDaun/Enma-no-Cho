@@ -625,6 +625,13 @@ com avisos que o jogo já tem:
 | Redemoinhos | um círculo no chão onde cada um vai surgir; surgem 2 ou 3, pequenos, que andam devagar pela arena e ricocheteiam nas paredes e nos pilares; encostar tira 1 | manter distância; a rajada empurra o ninja na direção deles, e é essa combinação que faz o desafio | enquanto eles andam longe do ninja |
 | Lâminas de vento | o leque de 3 linhas, com o mesmo projétil e o mesmo aviso do leque de fogo do Oni | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 
+A lâmina de vento é o corte `FX/Attack/SlashCurved` do Ninja Adventure em branco e
+azul-claro, e o redemoinho é arte própria: um funil branco que gira em laço de 6
+quadros. Os dois ficam fora do laranja, que é a cor dos avisos (prancha dos objetos,
+2026-11-25). A rajada volta para o parado pelos quadros 02, 01 e 00 dela, de trás para a
+frente, e o saco sobe de novo sobre a cabeça: indo direto para o parado, ele pulava de
+uma vez.
+
 Descartamos puxar e empurrar (o saco sugando o ninja e soltando um anel de vento de
 perto): uma sucção mais forte que o andar do ninja vira frustração e pede muito ajuste;
 fica como candidata a segunda fase, se sobrar tempo. Descartamos também voar alto e
@@ -643,6 +650,12 @@ com avisos que o jogo já tem:
 | Raios marcados | toca os tambores; 3 círculos no chão, um em cima do ninja e dois em volta, que se enchem em 0,8 s; quando enchem, cai o raio | sair do círculo | logo depois do raio |
 | Anel de trovão | uma batida forte; 3 anéis elétricos saem dele, 0,8 s um depois do outro, como o anel da pancada do Oni | atravessar cada anel com o dash; os 0,8 s são mais que a recarga do dash, como na pancada dupla | enquanto os anéis se afastam |
 | Linha de raios | aponta a baqueta; uma fila de 6 círculos corre pelo chão até onde o ninja estava, um a cada 0,15 s | sair da linha pelo lado | parado 1,5 s depois da linha |
+
+O raio é arte própria: alto, branco no meio e azul-claro na borda, com o clarão no ponto
+do impacto, que é o centro do círculo. O anel de trovão usa as chamas do anel do Oni
+(`FX/Elemental/Flam`) em azul e branco, na mesma divisão de quadros. Descartamos o raio
+do Ninja Adventure (`FX/Elemental/Thunder`): tem 28 px de altura e é amarelo-laranja,
+perto da cor dos avisos, e se misturaria ao círculo.
 
 **Segunda fase do Raijin** (vida ≤ 50%, uma vez): ele para e ruge por 1,2 s, sem levar
 golpe, como na transição do Oni, e depois os avisos ficam 20% mais curtos e os raios
@@ -781,8 +794,8 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
 2. **Ninja e inimigos:** arte própria em 32 px (aprovado em 2026-11-19). O ninja tem
    capuz cinza, máscara, olhos vermelhos e cachecol vermelho. A área do corpo que leva
    golpe e os alcances crescem com o tamanho, ajustados jogando (seção 5); a colisão nos
-   pés não muda. Os chefes, de 64 a 96 px, são conferidos na arena ao lado do ninja
-   novo.
+   pés não muda. Os chefes, de 64 a 96 px, foram conferidos na arena ao lado do ninja
+   novo, nas pranchas das três arenas (2026-11-22 e 2026-11-25).
 3. **Enma:** arte própria, pelo mesmo caminho dos chefes: sentado à mesa de juiz no
    fundo do tribunal, com o rosto vermelho, a barba
    preta, a coroa de juiz com o caractere 王 (rei) e o shaku na mão; animações de parado
@@ -936,7 +949,7 @@ equipáveis e os amuletos (seção 4) cobrem esse papel.
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
+| Arte própria do grupo | os chefes novos e os objetos dos golpes deles (o raio e o redemoinho), o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
