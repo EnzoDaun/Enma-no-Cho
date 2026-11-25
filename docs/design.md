@@ -189,6 +189,23 @@ vento do Fujin a uma faixa para desviar, e arenas montadas em volta de uma mecâ
 (uma borda de onde o vento derruba, água que conduz o raio), que pedem código novo e
 misturam empurrão com queda.
 
+**Arena do Fujin** (visual aprovado em 2026-11-25): o palco de madeira do templo sobre
+um mar de nuvens, à noite, como o palco de Kiyomizu-dera, que se projeta à frente do
+salão principal sobre pilares de mais de 13 metros (página oficial de Kiyomizu-dera,
+consultada em 2026-11-25). As nuvens ficam em volta do palco e bloqueiam como a água
+(seção 7): não há queda. No alto, no centro, fica o altar com o pedestal vazio onde
+ficava a estátua do Fujin, entre duas bandeiras. Nos templos, Fujin e Raijin guardam o
+portão, como no Kaminarimon do Sensō-ji, cujo nome oficial é Fūraijin-mon (Wikipedia,
+"Kaminarimon", consultada em 2026-11-25); o guardião rebelado deixou o posto. As fitas
+nos pilares tremulam com o vento, e rajadas cruzam a arena. A entrada é uma passarela à
+esquerda. A saída sobe por uma passarela no alto, à direita, e passa por um torii de
+frente, selado por uma shimenawa com shide, a corda que marca o espaço sagrado
+(Wikipedia, "Shimenawa", consultada em 2026-11-25): é o selo da sala segura (abaixo), e
+a corda queima quando o Fujin cai. As bandeiras são lisas: um redemoinho com braços em
+gancho lembrava uma suástica. Descartamos o pátio de pedra do Mundo 1 com os pilares,
+que deixava a arena igual a uma sala comum, e o torii de lado numa passarela lateral,
+que não se lia como passagem.
+
 **Arena do Sanzu** (aprovada em 2026-11-22), a do Mundo 3, com o Oni: o rio corre em
 três bordas, estreito nas laterais e em cima, e embaixo fica a faixa de rocha com a
 porta, debaixo da barra do chefe (seção 4). O meio é aberto, com 16×7 tiles de chão,
@@ -733,10 +750,11 @@ mundo, para as duas casarem. A peça sai dos quatro cantos, como a do terreno, e
 tileset tem as 16 combinações, inclusive o canto côncavo, então lago e rio podem ter
 qualquer forma. O Mundo 3 tem o rio violeta-escuro do Sanzu, que serve também à Arena do
 Sanzu e à margem do final. O Mundo 1 tem o lago escuro da Sala 2, com a margem do
-calçamento dele e pelo menos 2 tiles de chão em volta, por onde os inimigos circulam.
-Descartamos a água roxa do Ninja Adventure (`TilesetWater`): as bordas dela foram
-desenhadas para encontrar a grama do conjunto, e ao lado do terreno gerado voltaria o
-visual de caixa.
+calçamento dele e pelo menos 2 tiles de chão em volta, por onde os inimigos circulam. As
+nuvens da Arena do Fujin (seção 3) seguem a mesma regra: um tileset de 16 peças, com o
+palco de tábuas como margem, e bloqueiam como a água. Descartamos a água roxa do Ninja
+Adventure (`TilesetWater`): as bordas dela foram desenhadas para encontrar a grama do
+conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
 
 
 1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar,
