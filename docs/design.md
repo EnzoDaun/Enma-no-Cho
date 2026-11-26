@@ -804,11 +804,12 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
    pés não muda. Os chefes, de 64 a 96 px, foram conferidos na arena ao lado do ninja
    novo, nas pranchas das três arenas (2026-11-22 e 2026-11-25).
 3. **Enma:** arte própria, pelo mesmo caminho dos chefes: sentado à mesa de juiz no
-   fundo do tribunal, com o rosto vermelho, a barba
-   preta, a coroa de juiz com o caractere 王 (rei) e o shaku na mão; animações de parado
-   (respira e pisca) e falando (gesto com o shaku). O retrato de 38×38 da caixa de
-   diálogo e do Game Over usa o mesmo rosto (aprovado em 2026-11-17). Descartamos uma estátua de Enma e trocar só o retrato: o juiz ficaria
-   parado no lugar aonde o jogador volta a cada morte.
+   fundo do tribunal, com o rosto vermelho, a barba preta, a coroa de juiz com o
+   caractere 王 (rei) e o shaku na mão; animações de parado (respira e pisca) e falando
+   (gesto com o shaku). O retrato de 38×38 da caixa de diálogo e do Game Over usa o
+   mesmo rosto, com o fundo escuro dos retratos do conjunto (aprovado em 2026-11-17).
+   Descartamos uma estátua de Enma e trocar só o retrato: o juiz ficaria parado no lugar
+   aonde o jogador volta a cada morte.
 4. **Tom do além, no Mundo 1:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
    e vinheta), que o renderizador 2D suporta (manual do Unity 6, "2D Renderer asset",
    consultado em 2026-10-05), e luz 2D: ambiente fraco, luzes nas chamas e lanternas
