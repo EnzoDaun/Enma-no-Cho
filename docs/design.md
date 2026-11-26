@@ -799,10 +799,12 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
    ataque (pose única, completada pelo efeito de corte), pulo (vira a
    pose do dash, com rastro) e morte (quadro único, seguido de fumaça do Ninja Adventure).
 2. **Ninja e inimigos:** arte própria em 32 px (aprovado em 2026-11-19). O ninja tem
-   capuz cinza, máscara, olhos vermelhos e cachecol vermelho. A área do corpo que leva
-   golpe e os alcances crescem com o tamanho, ajustados jogando (seção 5); a colisão nos
-   pés não muda. Os chefes, de 64 a 96 px, foram conferidos na arena ao lado do ninja
-   novo, nas pranchas das três arenas (2026-11-22 e 2026-11-25).
+   capuz cinza, máscara, olhos vermelhos e cachecol vermelho. O retrato de 38×38 da
+   caixa de diálogo é o do mesmo ninja, feito pelo mesmo caminho e com o mesmo fundo do
+   retrato do Enma (item 3). A área do corpo que leva golpe e os alcances crescem com o
+   tamanho, ajustados jogando (seção 5); a colisão nos pés não muda. Os chefes, de 64 a
+   96 px, foram conferidos na arena ao lado do ninja novo, nas pranchas das três arenas
+   (2026-11-22 e 2026-11-25).
 3. **Enma:** arte própria, pelo mesmo caminho dos chefes: sentado à mesa de juiz no
    fundo do tribunal, com o rosto vermelho, a barba preta, a coroa de juiz com o
    caractere 王 (rei) e o shaku na mão; animações de parado (respira e pisca) e falando
