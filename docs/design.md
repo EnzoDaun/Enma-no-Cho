@@ -375,8 +375,9 @@ arena: o foco é o Oni.
 
 Os efeitos são da pasta `FX/Attack` do Ninja Adventure, e a arma na mão é o
 `SpriteInHand` de cada uma (a ōdachi é a `BigSword` do conjunto; a kusarigama é arte
-própria). Descartamos uma arma só no Mundo 3, que ficaria no limite do pedido, e uma
-terceira arma nova, a kama, com papel parecido com o do sai. Os números ficam na seção 5.
+própria, com a lâmina para baixo na folha, como as do conjunto). Descartamos uma arma só
+no Mundo 3, que ficaria no limite do pedido, e uma terceira arma nova, a kama, com papel
+parecido com o do sai. Os números ficam na seção 5.
 
 A lança ganhou o giro como 3º golpe (escolha do Miguel em 2026-10-07): com 2 estocadas
 ela parecia não ter combo, e o 2º golpe nem saía (seção 5, linha do combo). As duas
@@ -436,8 +437,11 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   espaços virarem decisão no Mundo 3. O mercador é um NPC da sala segura, e com ele as
   moedas competem entre o ferreiro e a compra. Os ícones são os do Ninja Adventure
   (capacete para a Bandana, bota para o Tabi, anel para as Contas e amuleto para os
-  amuletos); a máscara não tem ícone no conjunto. Descartamos o sorteio, como no Isaac:
-  é difícil de equilibrar e de testar no prazo, e uma partida azarada chegaria ao Oni sem
+  amuletos); a máscara, que o conjunto não tem, tem um ícone de arte própria no molde
+  dos dele, com fundo roxo e 32×32: reduzida a 24×24, ela perdia os olhos e as
+  sobrancelhas. Os espaços de equipamento têm 32, e os ícones de 24 do conjunto ficam no
+  tamanho deles, centralizados, sem esticar. Descartamos o sorteio, como no Isaac: é
+  difícil de equilibrar e de testar no prazo, e uma partida azarada chegaria ao Oni sem
   nada. Descartamos também pôr tudo na loja: acabaria com a descoberta nos baús e
   obrigaria a juntar moeda.
 
@@ -724,7 +728,10 @@ vaga-lumes: é o contraste com os mundos escuros que diz que ali é seguro.
 **Final: arte própria**, pelo mesmo caminho (aprovado em 2026-11-19): o ícone das seis
 moedas e a família em silhueta (seção 1). A família são dois adultos e uma criança entre
 eles, de mão dada com a mãe, na altura dos personagens (31 px) e numa cor escura só; a
-névoa da outra margem a apaga (aprovada em 2026-11-22).
+névoa da outra margem a apaga (aprovada em 2026-11-22). As seis moedas ficam em duas
+fileiras de três, como no rokumonsen, o brasão das seis moedas da travessia (MLIT, texto
+sobre o mausoléu de Sanada Nobuyuki, consultado em 2026-11-25), douradas e com contorno
+escuro, para aparecer no chão do Mundo 3 com o tom violeta.
 
 **Cenários: arte própria** (aprovado em 2026-11-19), em todos os mundos, com o Mundo 1
 refeito. Os tiles do conjunto deixavam cada sala com cara de caixa: um chão repetido, a
@@ -949,7 +956,7 @@ equipáveis e os amuletos (seção 4) cobrem esse papel.
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
-| Arte própria do grupo | os chefes novos e os objetos dos golpes deles (o raio e o redemoinho), o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
+| Arte própria do grupo | os chefes novos e os objetos dos golpes deles (o raio e o redemoinho), a Máscara de Oni e a kusarigama, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
