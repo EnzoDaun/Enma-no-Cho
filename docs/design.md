@@ -1,7 +1,8 @@
-# Enma no Chō — design da demo
+# Enma no Chō — design
 
-Data da aprovação: 2026-09-29. Entrega na faculdade: 2026-10-06, prorrogada por
-uma semana.
+Demo aprovada em 2026-09-29 e apresentada em 2026-10-07. Versão final, para a
+avaliação final da disciplina: três mundos, aprovados em 2026-11-16 (seção 10); a
+avaliação final é em 2026-12-08 (seção 2).
 Este documento é o dono das decisões de design. O plano de execução fica em
 [`plan.md`](plan.md) e aponta para cá.
 
@@ -16,8 +17,9 @@ Um shinobi cai numa emboscada nas montanhas de Iga e acorda no tribunal de **Enm
 Daiō**, o juiz dos mortos. O **Oni** que guarda o rio **Sanzu** se rebelou e devora
 as almas que tentam atravessar. Enma oferece um trato: se o shinobi derrotar o Oni,
 será julgado digno e poderá reencontrar a família do outro lado do rio. Morrer
-devolve a alma ao tribunal, e isso justifica recomeçar a tentativa. Outros guardiões
-rebelados são os chefes dos mundos seguintes (seção 10).
+devolve a alma ao tribunal, e isso justifica recomeçar a tentativa. Os outros chefes
+também são guardiões rebelados: os irmãos Fujin, deus do vento, e Raijin, deus do
+trovão, nos dois mundos antes do Sanzu (seção 3).
 
 Jogo 2D top-down em pixel art, de ação e boss rush, inspirado em Titan Souls,
 Enter the Gungeon e The Binding of Isaac. O foco da demo é um combate rápido,
@@ -29,12 +31,13 @@ responsivo e legível, e não a quantidade de conteúdo.
    tela: "Nas montanhas de Iga, uma emboscada." O shinobi está cercado por ninjas
    inimigos, cai, a tela pisca vermelha e escurece.
 2. No escuro e em silêncio, "ACORDE!" em letras grandes, com tremor de tela e voz.
-3. No tribunal, o shinobi se levanta: "Onde... onde estou?" Os olhos da estátua
-   acendem. Enma: "No meu tribunal. Eu sou Enma Daiō, juiz dos mortos."
+3. No tribunal, o shinobi se levanta: "Onde... onde estou?" Enma, sentado à mesa de
+   juiz ao fundo, abre os olhos. Enma: "No meu tribunal. Eu sou Enma Daiō, juiz dos mortos."
 4. Enma: "Diga seu nome, alma." O campo do nome aparece dentro da cena.
 5. Enma: "{nome}. O Oni que guarda o rio Sanzu se rebelou e devora as almas que
    tentam atravessar." / "Uma alma forte como a sua pode detê-lo. Cumpra esse
-   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera."
+   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera." /
+   "Quando um guardião cair, procure o torii que se abrir. Jizō guarda quem caminha."
 6. A tela pisca branco, como uma lembrança. O shinobi: "...Minha família. Eu aceito."
 
 O nome tem até 12 letras, só com caracteres que a fonte desenha; vazio vira
@@ -45,24 +48,57 @@ Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
 1. "De volta, {nome}? A morte não te livra do julgamento."
 2. "O Sanzu ainda espera. Vá."
 
-## 2. Como a demo cobre a rubrica
+Falas do santuário de Jizō (rascunho), uma de cada, para dar o tom (seção 3):
 
-| Critério (pontos) | Onde aparece |
+- Ferreiro: "Esse ferro é fraco. Como você. Me dê dez moedas."
+- Tanuki: "Moedas de alma morta são as que mais brilham, sabia?"
+- Mestre: "O vento que te empurrou agora te obedece. Respire."
+- Altar de Jizō, ao salvar: "Jizō guarda o caminho que você já andou."
+
+**Final** (rascunho, aprovado em 2026-11-19), depois do Oni:
+
+1. O Oni cai com a animação de morte, e as almas que ele devorou saem do corpo dele e
+   sobem. No chão ficam as seis moedas da travessia: a alma paga seis mon para cruzar o
+   Sanzu, e por isso os funerais japoneses põem esse valor no caixão (Wikipedia, "Sanzu
+   River", consultada em 2026-11-18). O Oni guardava o pedágio das almas que devorava.
+2. Pegar as moedas escurece a tela e leva ao tribunal. Enma: "O Oni caiu, {nome}. As
+   almas voltam a atravessar." / "Você foi julgado digno."
+3. A tela pisca branco, como na lembrança da abertura, e a cena vai para a margem do
+   Sanzu. O shinobi caminha até a beira; do outro lado, a família espera em silhueta na
+   névoa.
+4. "Fim", e os créditos sobem, com o mesmo conteúdo do botão Créditos do menu (seção
+   11). Depois, o jogo volta ao menu.
+
+Descartamos só a tela de Vitória com os créditos, que deixava sem resposta a promessa
+da abertura, e a travessia de barco com a família desenhada, que pedia tileset e
+animações novos para uma cena só.
+
+## 2. Avaliação final
+
+A avaliação final é em 2026-12-08, pelos critérios que o professor enviou em 2026-11-26:
+três entregas (a documentação em PDF, o repositório no GitHub e o jogo publicado num
+link público) e a apresentação.
+
+| Critério (pontos) | O que se cobra |
 |---|---|
-| Regras (1) | vida em pontos, invulnerabilidade curta depois de levar dano, recarga do dash, Ki gasto pelo poder, portas que trancam até a sala ser limpa |
-| Objetivos (1) | vencer o Oni para atravessar o Sanzu |
-| Desafios e conflitos (1) | três tipos de inimigo com papéis diferentes (seção 6) e os ataques telegrafados do Oni, com segunda fase |
-| UI — tela inicial com Start (0,5) | cena `MainMenu`, com Nova jornada, Continuar, Créditos e Sair |
-| Passagem de cena (0,5) | `MainMenu` → `Game`, com fade |
-| Mecânica básica (1) | mover, mirar, atacar em combo, dash e o poder (shuriken) |
+| Documentação (2,0) | PDF com capa e identificação (nome do jogo, integrantes e data), GDD resumido (gênero, público-alvo, sinopse e objetivo), mecânicas e controles, arquitetura e tecnologias (motor, linguagens e bibliotecas) e conclusão (desafios técnicos e soluções) |
+| Repositório (2,5) | qualidade do código, com comentário nas lógicas complexas; README com como clonar, compilar e rodar e com capturas de tela; versionamento contínuo; organização |
+| Hospedagem e funcionalidade (3,5) | o jogo acessível pelo link público, com descrição e instruções, sem bugs críticos e com as mecânicas descritas no PDF |
+| Apresentação e defesa (2,0) | a apresentação do jogo e as respostas sobre ele |
+
+O jogo vai para o itch.io. A capa da página e do PDF é `docs/capa.png`, em 630×500, o
+tamanho que o itch.io recomenda (consultado em 2026-11-27). Este documento é a fonte do
+PDF, e por isso as mecânicas que o PDF descreve são as que o jogo tem.
 
 ## 3. Fluxo do jogo
 
 ```
-MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1, "O Portão" -> Sala segura -> Vitória
-Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Oni
+MainMenu --Nova jornada-->   Prólogo -> Tribunal -> Mundo 1 -> Sala segura -> Mundo 2 -> Sala segura -> Mundo 3 -> final
+Mundo 1, "O Portão":         Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Fujin
+Mundo 2, "A Montanha":       Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Raijin
+Mundo 3, "A Margem do Sanzu": Sala 1 -> Sala 2 -> Sala do baú -> Sala 3 -> Arena do Sanzu, com o Oni
 MainMenu --Continuar/fade--> Sala segura, com o que o santuário guardou
-Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
+Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo em que morreu
 ```
 
 - **Uma única cena de jogo** (`Game`), com as salas como objetos ativados conforme
@@ -72,16 +108,29 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 - **Cada sala é um prefab** (o tribunal e a sala segura também). As salas dos mundos
   e a sala segura são montadas a partir de um texto com o formato delas (seção 8);
   mudar uma sala mexe só no texto e no prefab dela, e não na cena.
-- **Tribunal:** salão de piso vermelho, com pilares e torii; Enma é a estátua grande
-  ao fundo. As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
+- **Tribunal:** salão de piso vermelho, com pilares e torii; Enma fica sentado à mesa
+  de juiz, ao fundo (seção 7). As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
   de quem fala; o texto entra letra a letra, um clique completa a fala e outro
   avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de
   abertura; depois de cada morte, as de renascimento.
 - **Mundos**, como os andares do The Binding of Isaac: um mundo é uma sequência de
-  salas de combate, uma sala do baú e a sala do chefe. A demo tem um mundo, "O
-  Portão"; um mundo novo é um asset novo (seção 8), e o segundo fica para depois da
-  entrega (seção 10).
+  salas de combate, uma sala do baú e a sala do chefe. O jogo tem três, cada um com um
+  chefe da mitologia japonesa, e a dificuldade sobe nessa ordem; um mundo novo é um
+  asset novo (seção 8).
+
+| Mundo | Chefe | Golpe próprio, e o que ele ensina |
+|---|---|---|
+| 1, "O Portão" | Fujin, deus do vento | o vento empurra: posicionar-se e usar o dash |
+| 2, "A Montanha" | Raijin, deus do trovão | o raio cai do alto, com o aviso no chão, e pune mais |
+| 3, "A Margem do Sanzu" | Oni, o chefe final | os ataques da seção 6, com segunda fase |
+
+Cada chefe luta sozinho. Descartamos Raijin e Fujin juntos numa luta de dupla: dois
+chefes com avisos ao mesmo tempo são muito mais difíceis de deixar justos e legíveis.
+Descartamos também Gozu e Mezu, os carcereiros de Enma, pouco conhecidos, e o
+Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
+2026-11-17). Os ataques do Fujin e do Raijin estão na seção 6.
+
 - **Entrar num mundo:** a tela fica preta, a primeira sala é montada por trás, o
   nome do mundo aparece em letras grandes com o enfeite do Crimson Fantasy GUI
   (seção 7), e a tela abre num fade. Vale para a saída da abertura (jogada ou
@@ -106,19 +155,129 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 
 | Sala | Forma | Inimigos |
 |---|---|---|
-| Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 monges |
-| Sala 2, o pátio | anel em volta de uma estátua ou lago central | 2 monges e 1 atirador |
+| Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 tengus |
+| Sala 2, o pátio | anel em volta de um lago central | 2 tengus e 1 lanterna |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
-| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 tanque e 2 atiradores |
-| Arena do Sanzu | arena larga, com o rio nas bordas e chamas espirituais | só o Oni |
+| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
+| Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
 
-- **Recompensa do chefe:** quando o Oni morre, surge o Coração do Oni (seção 5), e a
-  saída da arena leva à sala segura.
-- **Sala segura:** sempre idêntica, sem inimigos, para se repetir depois de cada
-  chefe quando houver mais mundos (seção 10). Tem o ferreiro, um NPC com diálogo e o
-  santuário de salvar, que também devolve os onigiris (seções 4 e 5). Sair dela
-  mostra a Vitória ("Você cruzou o Sanzu", fim da demo), com as opções voltar ao
-  menu ou sair.
+**Salas dos Mundos 2 e 3** (aprovadas em 2026-11-19): a mesma estrutura do Mundo 1, com
+a sala do baú no mesmo lugar (o que cada baú tem está na seção 4), e mais inimigos por
+sala: de 3 a 6, contra 2 a 3 no Mundo 1. O explosivo estreia no Mundo 2, e a sala 3 de
+cada mundo junta os quatro papéis. A vida dos inimigos sobe junto com o dano do ninja,
+que vai de 1 no Mundo 1 a 2 ou 3 no Mundo 2 e de 3 a 5 no Mundo 3 (seção 5): assim cada
+inimigo continua caindo com dois ou três golpes. O desenho exato de cada sala sai na
+montagem, com a regra da altura dos penhascos (seção 8).
+
+| Sala | Mundo 2, "A Montanha" | Mundo 3, "A Margem do Sanzu" |
+|---|---|---|
+| Sala 1 | a trilha entre penhascos: 2 tengus de máscara escura e 1 lanterna verde | o leito de pedras com as pilhas: 2 esqueletos (ashigaru e ronin) e 2 caveiras azuis |
+| Sala 2 | o planalto com a mesa de rocha no meio: 1 kappa vermelho e 2 tengus de máscara escura | o rio com duas passagens: 1 esqueleto-demônio, 1 caveira azul e 2 almas brancas |
+| Sala 3 | a encosta aberta: 1 tengu de máscara escura, 1 lanterna verde, 1 kappa vermelho e 2 chamas laranja | os Jizō: 1 esqueleto-demônio, 2 esqueletos (samurai e ronin), 1 caveira azul e 2 almas brancas |
+
+O esqueleto samurai, de kabuto, só aparece na Sala 3, ao lado do esqueleto-demônio, como o
+oficial dos soldados; as três variações estão na seção 6.
+
+Descartamos só pôr mais inimigos, sem subir a vida, porque com o dano triplicado eles
+cairiam num golpe, e inimigos que tiram 2 por golpe, que puniriam sem ensinar (seção 5).
+
+**Arenas do Fujin e do Raijin** (aprovadas em 2026-11-19). Na do Fujin, ficar atrás de
+um pilar segura o empurrão da rajada: o empurrão move o ninja pela física, e todo
+adereço tem colisor sólido (conferido no `PlayerController` em 2026-11-19). É uma
+terceira resposta ao vento, além de sair da faixa ou atravessá-la com o dash, e é de
+posição, que é o que o Fujin ensina; o risco é ficar preso no pilar com um redemoinho
+chegando. Os pilares ficam fora do centro para o Fujin flutuar livre no meio. A do
+Raijin, no Mundo 2, é aberta, com lanternas só nos cantos: os ataques dele são marcas no
+chão de onde é preciso sair, e um obstáculo ao lado de um círculo deixaria a esquiva
+injusta. O visual dela é o do Mundo 2 (seção 7). As duas têm saída para a sala
+segura, que só abre com o chefe morto. Descartamos as duas abertas, que reduziam o
+vento do Fujin a uma faixa para desviar, e arenas montadas em volta de uma mecânica
+(uma borda de onde o vento derruba, água que conduz o raio), que pedem código novo e
+misturam empurrão com queda.
+
+**Arena do Fujin** (visual aprovado em 2026-11-25): o palco de madeira do templo sobre
+um mar de nuvens, à noite, como o palco de Kiyomizu-dera, que se projeta à frente do
+salão principal sobre pilares de mais de 13 metros (página oficial de Kiyomizu-dera,
+consultada em 2026-11-25). As nuvens ficam em volta do palco e bloqueiam como a água
+(seção 7): não há queda. No alto, no centro, fica o altar com o pedestal vazio onde
+ficava a estátua do Fujin, entre duas bandeiras. Nos templos, Fujin e Raijin guardam o
+portão, como no Kaminarimon do Sensō-ji, cujo nome oficial é Fūraijin-mon (Wikipedia,
+"Kaminarimon", consultada em 2026-11-25); o guardião rebelado deixou o posto. As fitas
+nos pilares tremulam com o vento, e rajadas cruzam a arena. A entrada é uma passarela à
+esquerda. A saída sobe por uma passarela no alto, à direita, e passa por um torii de
+frente, selado por uma shimenawa com shide, a corda que marca o espaço sagrado
+(Wikipedia, "Shimenawa", consultada em 2026-11-25): é o selo da sala segura (abaixo), e
+a corda queima quando o Fujin cai. As bandeiras são lisas: um redemoinho com braços em
+gancho lembrava uma suástica. Descartamos o pátio de pedra do Mundo 1 com os pilares,
+que deixava a arena igual a uma sala comum, e o torii de lado numa passarela lateral,
+que não se lia como passagem.
+
+**Arena do Raijin** (visual aprovado em 2026-11-25): o cume da montanha, no fim da
+trilha, cercado de rochedos, na chuva. No alto, num recorte da rocha, fica o santuário
+do topo, com um cone de areia de cada lado, como no Kamigamo, o santuário do deus do
+trovão em Kyoto, onde os dois cones (tatesuna) representam o monte em que o deus desceu
+à terra (MLIT, placa "Shrine Grounds (2)" do Kamo Wakeikazuchi Jinja, consultada em
+2026-11-25). O meio é livre, com 16×7 tiles de chão; só o pé do santuário entra na
+primeira linha. As lanternas ficam nos quatro cantos, fora da área da luta. A saída sobe
+por outro recorte, à direita, e passa por um torii de pedra de frente, com o selo da
+sala segura (abaixo), como na Arena do Fujin. O relâmpago fica atrás do cume e só
+clareia o alto dos rochedos: no chão, clarão é golpe do Raijin. No chão há marcas
+queimadas de raios antigos e não há poças, que fariam pensar que a água conduz o raio (o
+chão elétrico foi descartado na seção 6). Descartamos o pátio dos tambores, com os
+tambores nos cantos e o emblema dele pintado no chão, porque o desenho ficaria debaixo
+dos círculos e os cantos perderiam a luz, e uma sala do Mundo 2 maior, que ficaria
+genérica.
+
+**Arena do Sanzu** (aprovada em 2026-11-22), a do Mundo 3, com o Oni: o rio corre em
+três bordas, estreito nas laterais e em cima, e embaixo fica a faixa de rocha com a
+porta, debaixo da barra do chefe (seção 4). O meio é aberto, com 16×7 tiles de chão,
+como a arena da demo, porque os golpes do Oni pedem espaço livre. As lanternas de chama
+azul ficam nos cantos de baixo, e as chamas espirituais, sobre o rio. O rio é a parede
+da investida: a água fica na camada `Wall`, e o Oni fica atordoado quando bate nela
+correndo (conferido no código em 2026-11-22). Descartamos a água nos quatro lados com
+uma ponte de entrada: a ponte virava um corredor onde a investida e o anel de fogo
+encurralavam o ninja, e a barra do chefe a cobriria. Descartamos também o rio só em
+cima, que tirava o rio das bordas, e um torii dentro da água, que roubava altura da
+arena: o foco é o Oni.
+
+- **Recompensa do chefe:** quando o chefe morre, surge a recompensa dele, e a saída da
+  arena leva à sala segura. O Fujin deixa o amuleto de vida e o Raijin, o amuleto de Ki
+  (seção 4). O Oni deixa as seis moedas da travessia, que abrem o final (seção 1), e por
+  isso a arena dele não leva à sala segura.
+- **Sala segura: o santuário de Jizō** (história aprovada em 2026-11-21), sempre
+  idêntico, sem inimigos, depois de cada chefe. Jizō protege as almas que viajam pelo
+  caminho dos mortos, e o santuário dele fica fora dos mundos, como refúgio. Os
+  guardiões rebelados selaram a passagem; quando um cai, o selo se rompe e um torii se
+  abre para o santuário. Por isso a sala é sempre a mesma, alcançada de qualquer mundo,
+  e é segura: os rebeldes não cruzam o torii. Enma avisa na abertura (seção 1), e por
+  isso o ninja sabe procurar o torii.
+  - **O altar de Jizō** é o santuário de salvar, que também devolve os onigiris (seção 4).
+  - **O ferreiro** é Amenomahitotsu, o deus ferreiro de um olho só: fala pouco, tem
+    orgulho do ofício e julga pela lâmina. Foi ele quem forjou o kanabō do Oni, e por
+    isso forja para detê-lo.
+  - **O mercador** é um tanuki de chapéu de palha, com o saquê e a caderneta das
+    estátuas na frente das lojas: brincalhão e ganancioso, pechincha tudo. Junta as
+    moedas que as almas perdem no caminho para um dia pagar a própria travessia (as seis
+    moedas do final, seção 1).
+  - **O mestre** é o Gama Sennin, o eremita que, na lenda, ensina a magia do sapo a
+    Jiraiya: sereno, fala por enigmas e testa antes de ensinar. Ensina a usar o poder dos
+    guardiões vencidos, o vento do Fujin no Fūton e o trovão do Raijin no Raiton (seção
+    4). O sapo dele, no chão, é mal-humorado e faz dupla cômica com o tanuki.
+  - **O boneco de palha**, no centro de um ringue de areia, serve para testar armas,
+    Força e poderes antes do mundo seguinte: leva golpe, mostra o número do dano por
+    cima, pisca ao ser acertado e nunca morre. O número de dano só aparece nele, para não
+    poluir a luta.
+
+  Os três NPCs falam pela caixa de diálogo, com o E. Sair do santuário leva ao mundo
+  seguinte. Descartamos um acampamento de outras almas, que soltava os NPCs da trama, e
+  ajudantes mandados por Enma, que só ajudariam por ordem.
+- **Final:** a cena da seção 1. A margem do Sanzu é uma sala montada por texto, como as
+  outras, com o rio e a margem do Mundo 3 (seção 7), aprovada em 2026-11-22: a margem de
+  cá embaixo, por onde o shinobi entra e caminha até a beira, entre duas lanternas; o
+  rio largo no meio; e a margem de lá no alto, na névoa mais densa, com a família num
+  vão entre as higanbanas, que a emolduram. A cena tem um foco só, a família. O final
+  não mexe no save: "Continuar" volta à última sala segura, e dá para enfrentar o Oni de
+  novo.
 - **Game Over:** tela no estilo do Ninja Adventure, com o fundo escurecido, o retrato de
   Enma, a frase "Sua alma voltou ao tribunal" e os botões "Renascer" (volta ao
   tribunal com vida cheia) e "Menu". Morrer zera as moedas e volta à katana: o que
@@ -126,8 +285,16 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   fora do save deixaria morrer de graça e criaria um segundo jeito de salvar, que
   brigaria com o santuário. A sala do baú volta com os dois baús fechados, então a
   arma perdida pode ser achada de novo.
-- **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas e a
-  vida máxima. "Continuar", no menu, começa na sala segura com o que foi salvo.
+- **Onde se renasce** (aprovado em 2026-11-17): depois do tribunal, o ninja volta ao
+  começo do mundo em que morreu, com vida cheia e com o que o santuário salvou. Chefe
+  vencido continua vencido, e as salas desse mundo voltam do zero, com inimigos e baús.
+  Descartamos voltar ao Mundo 1 zerando tudo: uma morte no Oni jogaria fora a partida
+  inteira, e o santuário perderia a função. Renascer na porta da arena de quem morre na
+  luta do chefe fica como candidata, se a volta até a arena cansar jogando.
+- **Salvar:** o santuário guarda o nome, a arma, o nível dela no ferreiro, as moedas, a
+  vida máxima, os equipáveis, os amuletos, os poderes aprendidos, o poder de ataque
+  escolhido e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com
+  o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
   título é texto normal na fonte do jogo, em tamanho grande; o "ō" faz parte da fonte
@@ -165,15 +332,31 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
   ataques avisados tiram. Dano por encostar vem de quando o inimigo nem tinha
   animação de ataque, e tira a graça da esquiva (TV Tropes, "Collision Damage",
   consultado em 2026-10-05).
-- **Poder (shuriken):** gasta 1 carga de Ki e voa em linha reta até bater. O Ki
-  enche com acertos de espada, o que premia lutar de perto em vez de só atirar.
+- **Poderes** (aprovado em 2026-11-18): dois espaços, cada um com um poder por vez,
+  e todos gastam Ki. O Ki enche com acertos de espada, o que premia lutar de perto em
+  vez de só atirar.
+  - **Ataque, no botão direito:** começa com o shuriken, que voa em linha reta até
+    bater. Depois do Raijin, o mestre da sala segura ensina o Raiton: o raio cai no
+    ponto do cursor, com o círculo no chão antes, e acerta quem estiver dentro; é o
+    círculo e o raio do próprio Raijin. A troca entre o shuriken e o Raiton se faz com
+    o mestre, na sala segura, e não no meio da luta.
+  - **Esquiva, no Shift esquerdo:** começa vazio. Depois do Fujin, o mestre ensina o
+    Fūton, a lufada: empurra para longe os inimigos em volta e apaga os projéteis perto,
+    sem dano, para abrir espaço quando o ninja fica cercado; usa o mesmo empurrão dos
+    inimigos acertados.
+  - Cada chefe ensina o poder do próprio elemento, e os ícones são os do Ninja
+    Adventure. Descartamos um poder só, trocado a cada novo: ataque e fuga disputariam o
+    mesmo espaço. Descartamos três poderes com uma tecla de troca: trocar no meio da luta
+    atrapalha. Descartamos também um teleporte curto como Fūton: pediria conferir parede e
+    água no ponto de chegada.
 - **Cura:** o ninja carrega onigiris, que voltam ao renascer e no santuário. Comer
   deixa o ninja parado por um instante, então curar no meio da luta é um risco
   calculado. Os números ficam na seção 5. Descartamos o inimigo deixar comida ao
   morrer: na arena do Oni não há outros inimigos, e depender de sorte não dá para
   planejar. Descartamos também curar gastando Ki: o Ki é do shuriken, e os dois
   disputariam o mesmo recurso.
-- **Armas:** a espada inicial e mais duas, achadas em baú. Pegar uma arma deixa a
+- **Armas:** a espada inicial e mais quatro, achadas em baú (aprovadas em 2026-11-18; onde
+  cada uma aparece está em "Como se ganha cada coisa", abaixo). Pegar uma arma deixa a
   atual no chão, para o jogador poder voltar atrás. Os números ficam na seção 5.
   Trocar de arma recria o combo com o tamanho da arma nova, e o golpe maior é sempre o
   último dele. Cada arma muda o jeito de lutar, e não só os números: tem efeito, som,
@@ -195,15 +378,20 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal, com vida cheia
 | Katana (inicial) | equilibrada | corte em arco (`SlashCurved`) | corte duplo em arco (`SlashDoubleCurved`) | 3 golpes |
 | Lança | alcance e dano, mas lenta: o ninja para na estocada e dá um passo à frente; o giro afasta quem chegou perto | estocada reta (`Cut`); acerta numa faixa estreita, e não num arco | giro em volta toda (`CircularSlash`), que joga os inimigos para a distância da estocada | 3 golpes: estocada, estocada e giro |
 | Sai | rapidez colada no inimigo: empurra pouco, para ele continuar ao alcance | corte curto duplo (`CutDouble`) | corte em X (`CutX`) | 4 golpes |
+| Ōdachi | força parada: arco largo e dano alto, mas lenta; o ninja quase para no golpe e empurra muito | corte largo em arco (`SlashCurved`, maior) | corte duplo em arco (`SlashDoubleCurved`) | 2 golpes |
+| Kusarigama | ataca de longe e fecha de perto | a corrente sai em linha reta até o alcance longo, como um traço desenhado pelo jogo | corte curto da foice em arco (`SlashCurved`) | 2 golpes: corrente e foice |
 
 Os efeitos são da pasta `FX/Attack` do Ninja Adventure, e a arma na mão é o
-`SpriteInHand` de cada uma. Os números ficam na seção 5.
+`SpriteInHand` de cada uma (a ōdachi é a `BigSword` do conjunto; a kusarigama é arte
+própria, com a lâmina para baixo na folha, como as do conjunto). Descartamos uma arma só
+no Mundo 3, que ficaria no limite do pedido, e uma terceira arma nova, a kama, com papel
+parecido com o do sai. Os números ficam na seção 5.
 
 A lança ganhou o giro como 3º golpe (escolha do Miguel em 2026-10-07): com 2 estocadas
 ela parecia não ter combo, e o 2º golpe nem saía (seção 5, linha do combo). As duas
-estocadas primeiro mantêm o papel de arma de longe: o monge cai com duas. O giro
+estocadas primeiro mantêm o papel de arma de longe: o lutador cai com duas. O giro
 resolve o ponto fraco dela, o inimigo que chega perto ou pelo lado. Descartamos
-estocada, balanço e giro: o balanço no meio dá menos dano, o monge passaria a pedir 3
+estocada, balanço e giro: o balanço no meio dá menos dano, o lutador passaria a pedir 3
 golpes, e o combo de todas as armas teria de ser escrito golpe a golpe. Descartamos
 também abrir com balanço: com alcance 2,0 num arco largo, a lança vira uma katana mais
 longa.
@@ -220,13 +408,50 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   nota escrita no asset ficaria errada no primeiro ajuste. Nota se lê de relance na
   fonte de 9 px; descartamos mostrar os números reais (alcance 2,0, recarga 0,5 s), que
   ninguém compara no meio da luta (escolha do Miguel em 2026-10-07).
-  - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, onigiris, moedas e
-    nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
+  - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
+    onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
     quadradinhos).
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
     mudam em relação à arma da mão, verde para mais e vermelho para menos ("Dano +1
     Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
     `NormalFontCharset.txt` em 2026-10-07).
+- **Atributos** (aprovado em 2026-11-17): Vida, Ki, Força e Velocidade, cada um um
+  número inteiro pequeno, que os itens equipados somam aos valores de partida (seção 5).
+  A Força soma ao dano de cada golpe de arma, e não ao shuriken, que é poder de Ki. A
+  Velocidade aumenta a velocidade de andar, e não o dash, porque a esquiva dos chefes foi
+  ajustada em cima dele. Os quatro aparecem na pausa (acima); Vida e Ki continuam no HUD.
+  Descartamos itens mexendo direto nos números, sem nome na tela: o jogador não veria o
+  que ganhou. Descartamos também atributos de RPG, com nível e pontos para distribuir:
+  pediriam experiência e uma tela de distribuição, fora do pedido e do prazo.
+- **Equipáveis e amuletos** (aprovado em 2026-11-18): o ninja tem 2 espaços de
+  equipável, e qualquer equipável cabe em qualquer um. Achar um terceiro com os dois
+  cheios funciona como a troca de arma: com o E, o novo vai para o espaço e o antigo fica
+  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço. Os equipáveis são a escolha de montagem; os amuletos, o
+  crescimento ao longo dos mundos. Os ícones são do Ninja Adventure. Descartamos um
+  espaço de amuleto com troca: vida e Ki virariam troca em vez de crescimento, com mais
+  um quadro na tela. Descartamos também um inventário genérico, que pediria uma tela
+  própria.
+- **Como se ganha cada coisa** (aprovado em 2026-11-18): tudo é fixo por mundo, sem
+  sorteio, em três fontes. Os números ficam na seção 5.
+
+  | Fonte | Mundo 1 | Mundo 2 | Mundo 3 |
+  |---|---|---|---|
+  | Baús da sala do baú | lança e sai | Bandana, Tabi Ninja e ōdachi | kusarigama e Máscara de Oni |
+  | Chefe | amuleto de vida (Fujin) | amuleto de Ki (Raijin) | as seis moedas da travessia, que abrem o final (seção 1) |
+  | Mercador na sala segura | — | Contas de Oração | a que faltar entre a Máscara de Oni e as Contas |
+
+  Os equipáveis são quatro: Bandana, Tabi Ninja, Contas de Oração e Máscara de Oni. A
+  máscara é a escolha arriscada, que soma Força e tira Velocidade; é ela que faz os dois
+  espaços virarem decisão no Mundo 3. O mercador é um NPC da sala segura, e com ele as
+  moedas competem entre o ferreiro e a compra. Os ícones são os do Ninja Adventure
+  (capacete para a Bandana, bota para o Tabi, anel para as Contas e amuleto para os
+  amuletos); a máscara, que o conjunto não tem, tem um ícone de arte própria no molde
+  dos dele, com fundo roxo e 32×32: reduzida a 24×24, ela perdia os olhos e as
+  sobrancelhas. Os espaços de equipamento têm 32, e os ícones de 24 do conjunto ficam no
+  tamanho deles, centralizados, sem esticar. Descartamos o sorteio, como no Isaac: é
+  difícil de equilibrar e de testar no prazo, e uma partida azarada chegaria ao Oni sem
+  nada. Descartamos também pôr tudo na loja: acabaria com a descoberta nos baús e
+  obrigaria a juntar moeda.
 
 - **Câmera fixa por sala**: cada sala cabe inteira na tela, como no Isaac, sem
   rolagem; a câmera só se move na troca de sala, deslizando até a vizinha (seção 3). Resolução base de 320×180 com o componente Pixel Perfect Camera, o que
@@ -234,10 +459,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   1920×1080 (6×).
 - **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
   moedas abaixo deles, a arma equipada num quadro ao lado dos corações (com o nível do
-  ferreiro, +1 ou +2, no canto do quadro), barra do chefe embaixo e uma barrinha leve
-  sobre cada inimigo, que só aparece depois do primeiro dano para não poluir a tela.
-  Corações, onigiris e moedas são do Ninja Adventure. Os únicos itens equipáveis da demo
-  são a arma e os onigiris; as relíquias ficam fora (seção 10).
+  ferreiro, +1 ou +2, no canto do quadro), os dois equipáveis em quadrinhos ao lado da
+  arma, barra do chefe embaixo e uma barrinha leve sobre cada inimigo, que só aparece
+  depois do primeiro dano para não poluir a tela. Os amuletos aparecem nos próprios
+  corações e cargas de Ki. Corações, onigiris e moedas são do Ninja Adventure.
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
   "Oni do Sanzu". Fica embaixo, centralizada, sobre a fileira de parede de baixo da
   arena, e ocupa no máximo metade da largura da tela: no topo e larga, ela cobria a
@@ -260,22 +485,30 @@ ponto de partida.
 
 | Regra | Valor inicial |
 |---|---|
-| Vida do ninja | 5 pontos; cada golpe recebido tira 1 |
+| Vida do ninja | 5 pontos de partida (atributo Vida); cada golpe recebido tira 1 |
 | Invulnerabilidade depois de dano | 1,0 s, com o sprite piscando |
 | Dash | 0,15 s de duração, invulnerável durante, recarga de 0,6 s |
 | Combo | o tamanho é da arma (seção 4); volta ao início se passar 0,5 s depois que o próximo golpe já podia sair, e não 0,5 s depois do golpe anterior: contada assim, a janela era igual à recarga da lança, e o 2º golpe dela nunca saía (achado em 2026-10-07). O último golpe sai 1,5 vez maior e empurra 1,5 vez mais, menos na lança, cujo último golpe é o giro (abaixo) |
-| Dano do ninja | o da arma (abaixo), mais o ferreiro |
-| Vida: monge / atirador / tanque / Oni | 3 / 2 / 6 / 40 |
-| Ki | 3 cargas; o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
-| Shuriken | dano 1, 10 unidades/s |
+| Dano do ninja | o da arma (abaixo), mais o ferreiro, mais a Força |
+| Força | 0 de partida; cada ponto soma 1 ao dano de cada golpe de arma |
+| Velocidade | 0 de partida; cada ponto dá +5% na velocidade de andar, sem mudar o dash |
+| Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; nos Mundos 2 e 3, a vida dos inimigos comuns dobra e triplica (lutador 3/6/9, atirador 2/4/6, tanque 6/12/18, explosivo 1/2/3) e os avisos deles ficam 10% e 20% mais curtos, a régua da segunda fase dos chefes; cada golpe continua tirando 1 |
+| Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
+| Shuriken | 1 Ki; dano 1, 10 unidades/s |
+| Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
+| Fūton | 1 Ki; empurra os inimigos num raio de 3 e apaga os projéteis nesse raio; sem dano |
+| Ōdachi | dano 3; alcance 1,6; arco de 180°; recarga 0,7 s; empurrão 1,8 vez o normal; anda enquanto ataca a 30% da velocidade; 2 golpes |
+| Kusarigama | 1º golpe, a corrente: dano 1 numa faixa de 0,4 de largura até 3,0 de alcance, parado; 2º golpe, a foice: dano 2 num arco de 140° de alcance 1,0; recarga 0,6 s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
 | Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
 | Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
-| Moedas por inimigo: monge / atirador / tanque | 1 / 2 / 3 |
+| Moedas por inimigo: lutador / atirador / tanque / explosivo | 1 / 2 / 3 / 1 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Alcance do E | 1 unidade do ninja até o objeto |
 | Morrer | zera as moedas e volta à katana (seção 3) |
-| Coração do Oni | +1 de vida máxima e cura total |
+| Amuleto de vida / amuleto de Ki | +1 de Vida / +1 de Ki, para sempre |
+| Bandana / Tabi Ninja / Contas de Oração / Máscara de Oni | Força +1 / Velocidade +2 / Ki +1 / Força +2 e Velocidade -1 |
+| Mercador | Contas de Oração por 15 moedas depois do Fujin; no Mundo 3, a que faltar por 20 moedas |
 | Onigiri | 2 por vida; cada um cura 2; comer leva 0,6 s, parado; levar dano ou dar dash interrompe sem gastar o onigiri |
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |
 | Tremida de tela no acerto | 0,1 s, assentando até parar |
@@ -289,42 +522,74 @@ Cada inimigo tem um papel diferente, e as salas misturam os papéis: é a combin
 que cria o desafio, e não inimigos iguais em maior número (Wayline, "Designing
 Engaging Enemy Archetypes", consultado em 2026-10-05).
 
-**Monge** (Monk e Monk2 do Ninja Adventure, corpo a corpo, o que pressiona):
+Os inimigos são yokai, um por papel e com uma variação por mundo (aprovado em
+2026-11-17), em arte própria de 32 px, o tamanho do ninja (aprovado em 2026-11-19): em
+16 px eles ficavam simples demais perto dos cenários (seção 7). Gerar as quatro direções
+e a caminhada de um personagem custou 5 gerações (medido em 2026-11-19). O tengu tem a
+cara da máscara tradicional, vermelha e de nariz comprido, com cabelo branco, roupa
+branca de yamabushi e cajado; no Mundo 2, a variação é o mesmo tengu de máscara escura.
+
+No Mundo 3, o esqueleto tem três variações de roupa: o samurai de kabuto vermelho, o
+ashigaru de jingasa e o ronin de quimono rasgado, com o mesmo comportamento e os mesmos
+números; a sala diz qual aparece (seção 3). O esqueleto-demônio veste armadura de samurai
+e luta com os punhos: a ōdachi é do ninja e o kanabō, do Oni (aprovado em 2026-11-21).
+
+| Papel | Mundo 1 | Mundo 2 | Mundo 3 |
+|---|---|---|---|
+| Lutador | tengu | tengu de máscara escura | esqueleto, em três variações |
+| Atirador | lanterna vermelha (chōchin-obake) | lanterna verde | caveira azul |
+| Tanque | kappa verde | kappa vermelho | esqueleto-demônio de armadura |
+| Explosivo | — (estreia no Mundo 2) | chama laranja | alma branca (hitodama) |
+
+Atiradores, tanques e explosivos têm só a animação de andar: o aviso do
+golpe deles é o piscar e a marca no chão, que já são o aviso que vale no jogo, e a morte
+é a fumaça (seção 7).
+
+**Lutador** (corpo a corpo, o que pressiona):
 `Idle → Chase → Windup (0,4 s, pisca) → Attack → Recover (0,6 s) → Chase`. O aviso
 é o arco do golpe no chão, como o do corte do Oni (abaixo): o contorno, e por dentro um
 preenchimento que enche até o golpe sair. O golpe levanta fumaça no arco.
 
-**Atirador** (um ninja mago do Ninja Adventure, à distância, o que obriga a se mexer): mantém
+**Atirador** (à distância, o que obriga a se mexer): mantém
 distância média, brilha por 0,5 s e lança uma bola de fogo em linha reta; se o
 ninja chega perto, recua antes de atirar de novo.
 
-**Tanque** (o Samurai do Ninja Adventure, o que bloqueia o caminho): lento, 6 de vida, não é
-empurrado pelos golpes; ergue a arma por 0,8 s e acerta um arco largo na frente. A
-janela para atacar é depois do golpe.
+**Tanque** (o que bloqueia o caminho; no folclore, o kappa é o lutador forte): lento, 6 de
+vida, não é empurrado pelos golpes; pisca por 0,8 s com o contorno de um arco largo no
+chão à frente e acerta o arco. A janela para atacar é depois do golpe.
 
-**Navegação** (o monge agora; o atirador e o tanque usam a mesma): com o ninja à vista,
+**Explosivo** (o que pede o dash): vem flutuando até o ninja, para, pisca por 0,6 s com um
+círculo no chão e explode; tem 1 de vida. O círculo é o mesmo dos raios do Raijin, e a
+explosão é a do Ninja Adventure (`FX/Elemental/Explosion`).
+
+**Navegação** (todos os inimigos comuns usam a mesma): com o ninja à vista,
 o inimigo vai reto até ele; com parede, água ou adereço no meio, segue o caminho mais
 curto pela grade da sala, lida do mesmo texto que montou a sala (seção 8), e contorna o
-obstáculo. Indo sempre reto, os monges travavam nos pilares da Sala 1 e no lago da Sala
+obstáculo. Indo sempre reto, os inimigos travavam nos pilares da Sala 1 e no lago da Sala
 2 (conferência da Tarefa 25 em 2026-10-07). Descartamos uma patrulha quando o ninja some
 da vista: a sala cabe na tela, o ninja nunca está longe, e patrulhar tiraria a pressão
 da sala. Descartamos também ir só até o último ponto onde o viu: chegando lá sem vê-lo,
 o inimigo pararia de novo. O Oni não usa a grade: a arena é aberta.
 
-**Oni** (GiantRedSamurai do Ninja Adventure: quadros de 96 px, animações de parado, andar,
-ataque, carga e dano, só para a esquerda e a direita). A área que recebe golpes é
+**Oni** (arte própria, seção 7: um oni azul de chifres com o kanabō, a clava de ferro com
+tachas; desenhado de frente, com a versão da esquerda espelhada; animações de parado,
+andar, varrida, clava erguida, dano e morte). A varrida é o corte, a clava erguida é o
+aviso da pancada e da investida, e a morte abre o final (seção 1). A área que recebe golpes é
 o corpo dele, e não o quadro inteiro da animação. Cada golpe recomeça a animação do
 primeiro quadro, mesmo quando repete o golpe anterior.
 
 Todo aviso mostra no chão exatamente a área que machuca, na mesma cor laranja em todos
-os avisos, que se destaca do tom índigo e não recebe a luz 2D (o valor exato fica no
-`GroundMark`). Aviso maior ou mais apagado que o golpe obriga a decorar o padrão em vez
-de reagir (nex-3, "Hades II Has a Legibility Problem", consultado em 2026-10-05). A área
-é um contorno fino e opaco, sem mancha parada por dentro: a mancha translúcida ficava
-bege no chão escuro e parecia um rastro (conferência do Lote 11, 2026-10-07). Por dentro
-do contorno vai o que mostra o tempo: no arco, um preenchimento que cresce do corpo até
-a borda e enche quando o golpe sai; na investida, setas que correm no sentido da corrida.
-Descartamos só trocar a cor da mancha para vermelho: ela continuaria parada no chão.
+os avisos, que se destaca do tom índigo do Mundo 1 e do violeta do Mundo 3 (prancha da
+Arena do Sanzu, 2026-11-22) e não recebe a luz 2D (o valor exato fica no `GroundMark`).
+No chão do Mundo 2, mais claro, ele se destaca pela cor, mas não pelo brilho (prancha da
+Arena do Raijin, 2026-11-25; seção 12). Aviso maior ou mais apagado que o golpe obriga a
+decorar o padrão em vez de reagir (nex-3, "Hades II Has a Legibility Problem",
+consultado em 2026-10-05). A área é um contorno fino e opaco, sem mancha parada por
+dentro: a mancha translúcida ficava bege no chão escuro e parecia um rastro (conferência
+do Lote 11, 2026-10-07). Por dentro do contorno vai o que mostra o tempo: no arco, um
+preenchimento que cresce do corpo até a borda e enche quando o golpe sai; na investida,
+setas que correm no sentido da corrida. Descartamos só trocar a cor da mancha para
+vermelho: ela continuaria parada no chão.
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
@@ -358,13 +623,71 @@ Cada golpe continua tirando 1 de vida: a segunda fase fica mais difícil pela pr
 não por dano maior, que encurtaria a luta e puniria sem ensinar (escolha do Miguel em
 2026-10-07).
 
+**Fujin** (arte própria, seção 7: pele verde, cabelo vermelho, chifres, o saco de vento
+arqueado sobre a cabeça e uma nuvem no lugar dos pés; animações de parado, flutuar,
+rajada, chamar redemoinho, lançar lâmina, dano e morte; ataques e aparência aprovados em
+2026-11-17). É o primeiro chefe, e
+o papel dele é ensinar o que o Oni cobra no fim: sair da área marcada e usar o dash. O
+vento empurra o ninja para dentro do perigo. São três golpes, sem segunda fase, todos
+com avisos que o jogo já tem:
+
+| Ataque | Aviso | Como se esquiva | Janela para atacar |
+|---|---|---|---|
+| Rajada | abre o saco de vento; uma faixa larga no chão por 0,8 s, com as setas da investida do Oni no sentido do vento; depois o vento empurra o ninja pela faixa por cerca de 1,5 s, sem dano, com o mesmo empurrão da explosão da segunda fase do Oni | sair da faixa pelo lado ou atravessá-la com o dash | parado 1,5 s, recuperando o fôlego |
+| Redemoinhos | um círculo no chão onde cada um vai surgir; surgem 2 ou 3, pequenos, que andam devagar pela arena e ricocheteiam nas paredes e nos pilares; encostar tira 1 | manter distância; a rajada empurra o ninja na direção deles, e é essa combinação que faz o desafio | enquanto eles andam longe do ninja |
+| Lâminas de vento | o leque de 3 linhas, com o mesmo projétil e o mesmo aviso do leque de fogo do Oni | ficar entre as linhas ou atravessar com o dash | depois do disparo |
+
+A lâmina de vento é o corte `FX/Attack/SlashCurved` do Ninja Adventure em branco e
+azul-claro, e o redemoinho é arte própria: um funil branco que gira em laço de 6
+quadros. Os dois ficam fora do laranja, que é a cor dos avisos (prancha dos objetos,
+2026-11-25). A rajada volta para o parado pelos quadros 02, 01 e 00 dela, de trás para a
+frente, e o saco sobe de novo sobre a cabeça: indo direto para o parado, ele pulava de
+uma vez.
+
+Descartamos puxar e empurrar (o saco sugando o ninja e soltando um anel de vento de
+perto): uma sucção mais forte que o andar do ninja vira frustração e pede muito ajuste;
+fica como candidata a segunda fase, se sobrar tempo. Descartamos também voar alto e
+ficar intocável por um tempo: tempo sem poder atacar vira espera, e o jogo é de reação.
+
+**Raijin** (arte própria, seção 7: pele vermelha, cabelo branco, chifres dourados, uma
+baqueta em cada mão, o anel de tambores com tomoe atrás e uma nuvem de tempestade embaixo;
+o tomoe é desenhado à parte, como a arma dos chefes; animações de parado, flutuar, tocar
+tambores, batida forte, apontar a baqueta, rugido da troca de fase, dano e morte; ataques
+e aparência aprovados em 2026-11-17). É o chefe do Mundo 2 e pune mais que o Fujin pela pressão, com menos tempo
+para reagir, e não por dano maior: cada golpe continua tirando 1. São três golpes, todos
+com avisos que o jogo já tem:
+
+| Ataque | Aviso | Como se esquiva | Janela para atacar |
+|---|---|---|---|
+| Raios marcados | toca os tambores; 3 círculos no chão, um em cima do ninja e dois em volta, que se enchem em 0,8 s; quando enchem, cai o raio | sair do círculo | logo depois do raio |
+| Anel de trovão | uma batida forte; 3 anéis elétricos saem dele, 0,8 s um depois do outro, como o anel da pancada do Oni | atravessar cada anel com o dash; os 0,8 s são mais que a recarga do dash, como na pancada dupla | enquanto os anéis se afastam |
+| Linha de raios | aponta a baqueta; uma fila de 6 círculos corre pelo chão até onde o ninja estava, um a cada 0,15 s | sair da linha pelo lado | parado 1,5 s depois da linha |
+
+O raio é arte própria: alto, branco no meio e azul-claro na borda, com o clarão no ponto
+do impacto, que é o centro do círculo. O anel de trovão usa as chamas do anel do Oni
+(`FX/Elemental/Flam`) em azul e branco, na mesma divisão de quadros. Descartamos o raio
+do Ninja Adventure (`FX/Elemental/Thunder`): tem 28 px de altura e é amarelo-laranja,
+perto da cor dos avisos, e se misturaria ao círculo.
+
+**Segunda fase do Raijin** (vida ≤ 50%, uma vez): ele para e ruge por 1,2 s, sem levar
+golpe, como na transição do Oni, e depois os avisos ficam 20% mais curtos e os raios
+marcados ganham um círculo. Não ganha golpe novo: a segunda fase com golpes novos é a do
+Oni, e a dificuldade sobe nessa ordem (Fujin sem segunda fase, Raijin com uma só de
+números, Oni com golpes novos).
+
+Descartamos o teleporte (virar raio e reaparecer em outro ponto): pediria um aviso novo
+para ser justo, e um chefe que some atrapalha a leitura que o Fujin ensina. Descartamos
+também o chão elétrico (poças que conduzem o raio): pede uma arena desenhada em volta da
+mecânica e código novo para a água conduzir.
+
 ## 7. Arte: Ninja Adventure com tom do além
 
-A base da arte é o **Ninja Adventure** (Pixel-boy e AAA), em 16 px. Misturar
-conjuntos de arte de densidades diferentes (16, 24, 32, 64 px) deixa o jogo com
-cara de colagem (pixnote, "Pixel Art Resolution Guide", consultado em 2026-10-05),
-então só entram complementos na mesma densidade, cada um para o que o Ninja
-Adventure não tem:
+A base da UI e dos efeitos é o **Ninja Adventure** (Pixel-boy e AAA), em 16 px; os
+personagens e os cenários são arte própria (abaixo). Misturar conjuntos de arte
+de densidades diferentes deixa o jogo com cara de colagem (pixnote, "Pixel Art
+Resolution Guide", consultado em 2026-10-05), então tudo segue a mesma densidade, um
+pixel do desenho para um pixel do jogo, e de outros conjuntos só entram complementos
+para o que o Ninja Adventure não tem:
 
 - **Crimson Fantasy GUI** (Androx): a moldura da barra do chefe e o enfeite do nome
   do mundo (seções 3 e 4).
@@ -374,38 +697,138 @@ Adventure não tem:
 - **Japan Props 02**: adereços japoneses (torii grande, bandeiras nobori, suporte de
   katana, armadura, komainu, caixa de oferenda, poste com sino e banco).
 
-A água animada é do próprio Ninja Adventure (ondulação e cachoeira), na mesma paleta
-do resto.
+A ondulação roxa animada do Ninja Adventure fica no fundo do menu (seção 3); a água das
+salas é arte própria (abaixo, "Água das salas").
 
-**Água das salas** (escolhida na prancha da Tarefa 45, em 2026-10-06): o roxo do Sanzu,
-da `TilesetWater`. Lago usa as peças do lago 3×3 (c13 a c15, linhas 6 a 8), com lados e
-meio repetidos, e por isso o lago é retangular, sem degraus; a Sala 2 tem um lago 8×5 com
-pelo menos 2 tiles de chão em volta, por onde os inimigos circulam. Canal de 1 tile usa as
-cápsulas (c16 e a linha 9) e, nas curvas, os cantos sem arco do molde decorativo (c17 e
-c20 das linhas 6 e 9); é o anel da arena. A peça sai da vizinhança de 8 (o
-`WaterAutotile`): com só 4 vizinhos, canto de lago e curva de canal ficam iguais, e o que
-os separa é a diagonal. Fica de fora o resto do molde decorativo (c17 a c20 e as linhas
-6 a 10), que traz os arcos brancos da ilha do meio. As células c21 a c23 (linhas 6 a 9)
-também não servem de canto interno: são peças desse molde, com arcos e círculos, e c23_r6
-e c23_r7 são vazias (montadas ao lado do lago 3×3 em 2026-10-06). Como a folha não tem
-canto interno para a água lisa, lago com canto côncavo é recusado ao montar a sala, assim
-como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
+**Chefes: arte própria** (caminho aprovado em 2026-11-17). Os chefes do Ninja Adventure
+ficam parados, só andam de frente e não têm morte, e nenhum é o Fujin, o Raijin ou um
+oni. A arte deles é própria e segue o estilo do conjunto:
+
+1. a densidade e o acabamento do Samurai do Ninja Adventure, que é a referência;
+2. só as 53 cores da paleta do conjunto, com o contorno escuro dele;
+3. a arma de cada chefe é desenhada à parte e colada por cima, igual em todos os
+   quadros, para a forma dela não mudar no meio do golpe (o kanabō do Oni, aprovado em
+   2026-11-17);
+4. cada personagem é conferido no fundo de onde vai aparecer, com o visual daquela
+   área, antes de entrar no projeto; enquanto a área não tem visual, num fundo escuro e
+   num claro, sem filtro.
+
+Descartamos montar o chefe com pedaços de sprites prontos, que ficou longe do
+personagem, e a cor chapada, sem sombra nem textura, que ficou plana ao lado do resto
+do conjunto.
+
+**Sala segura: arte própria**, pelo mesmo caminho (aprovado em 2026-11-18): o ferreiro,
+o mercador, o mestre e o boneco de palha (seção 3). Os NPCs têm 32 px e o boneco,
+24 px, na mesma densidade do conjunto: um pixel do desenho é um pixel do jogo. Em 24 px,
+o olho único do ferreiro e a caderneta do tanuki quase somem (medido em 2026-11-18). O
+sapo do mestre fica no chão, ao lado dele, com 24 px. Os NPCs têm a animação de parado,
+e o boneco, a de levar golpe.
+
+**O pátio do santuário** (montagem aprovada em 2026-11-21, numa sala de teste):
+cascalho varrido com um caminho de pedra em T, do torii da chegada ao torii da saída,
+com o ramo que sobe até o altar de Jizō, no centro do fundo, entre duas lanternas de
+pedra. Cada NPC fica numa estação que diz o que ele faz: o ferreiro na frente da oficina
+coberta, com a forja; o tanuki ao lado da barraca; o mestre no degrau de musgo, entre o
+lago das carpas e o bordo vermelho; o boneco no ringue de areia. O meio fica vazio, para
+andar. Luz quente de entardecer, com brilho no altar, na forja e nas lanternas, e
+vaga-lumes: é o contraste com os mundos escuros que diz que ali é seguro.
+
+**Final: arte própria**, pelo mesmo caminho (aprovado em 2026-11-19): o ícone das seis
+moedas e a família em silhueta (seção 1). A família são dois adultos e uma criança entre
+eles, de mão dada com a mãe, na altura dos personagens (31 px) e numa cor escura só; a
+névoa da outra margem a apaga (aprovada em 2026-11-22). As seis moedas ficam em duas
+fileiras de três, como no rokumonsen, o brasão das seis moedas da travessia (MLIT, texto
+sobre o mausoléu de Sanada Nobuyuki, consultado em 2026-11-25), douradas e com contorno
+escuro, para aparecer no chão do Mundo 3 com o tom violeta.
+
+**Cenários: arte própria** (aprovado em 2026-11-19), em todos os mundos, com o Mundo 1
+refeito. Os tiles do conjunto deixavam cada sala com cara de caixa: um chão repetido, a
+borda de um tile só e nenhum relevo. Cada mundo ganha:
+
+1. **terreno gerado**: um tileset de penhasco, com o chão, o planalto e a parede de rocha,
+   que ocupa duas linhas, como um penhasco visto de cima; a sala ganha planaltos de
+   alturas diferentes e rochas altas no meio, e o chão ganha manchas e poças para não
+   repetir;
+2. **adereços gerados com detalhe**, na mesma densidade: árvores, lanternas, santuários,
+   rochas e capim;
+3. **vida**: partículas (chuva, névoa, folhas, brasas), luz 2D nas fontes de luz e o
+   ajuste de cor do mundo no pós-processamento.
+
+O Mundo 2, "A Montanha", é uma trilha de pedra na tempestade, com pinheiros tortos,
+torii de pedra, lanternas de chama clara, como as do Mundo 1, hokora, a rocha sagrada
+com shimenawa e o taiko do Raijin. O Mundo 3, "A Margem do Sanzu", é o Sai no Kawara, o
+leito de pedras onde as almas de crianças empilham pedrinhas e os demônios as derrubam
+(japan-guide, "Osorezan", consultada em 2026-11-19): chão de pedras lisas, planalto e
+penhasco de rocha vulcânica escura e o rio violeta-escuro do Sanzu. Os adereços vêm de
+Osorezan: o Jizō de gorro e babador vermelhos com pilhas de pedrinhas aos pés, os
+cata-ventos vermelhos espetados entre as pedras e a fumarola de enxofre amarelo (MLIT,
+"Audio Guide: Sai no Kawara"; Yomiuri Shimbun e SoraNews24 sobre Osorezan; consultados
+em 2026-11-22). As higanbanas ficam ao longo da margem de lá: são a "flor do higan", a
+outra margem do Sanzu (Wikipedia, "Lycoris radiata", consultada em 2026-11-22).
+Completam o kit a árvore seca, a lanterna de pedra de chama azul, a rocha vulcânica, a
+ponte de tábuas e as pedras de travessia. A vida vem da névoa baixa, das chamas
+espirituais subindo, do vapor da fumarola, dos cata-ventos girando e do tom violeta. O
+chão é cinza médio, para a alma branca e o esqueleto-demônio escuro aparecerem nele: num
+chão claro, a alma sumia. As rochas não têm amarelo nas rachaduras: com ele, pareciam
+lava, um perigo que não existe. O Mundo 1, "O Portão", é o templo à noite: o portão de
+templo marca a fronteira entre o espaço sagrado e o mundo comum, e não tem portas (MLIT,
+placa do Sanmon do templo Kenchōji, consultada em 2026-11-22). Por isso ele é a entrada
+do além, o primeiro mundo depois do tribunal. O chão é um calçamento de pedra com musgo
+nas juntas, o penhasco é um muro de blocos de pedra e, por cima, fica terra escura com
+capim. O portão de madeira vermelha emoldura a saída da Sala 1, e os pilares vermelhos
+são a cobertura da Sala 1 e da Arena do Fujin. O salgueiro fica na beira do lago da Sala
+2: é a árvore das pinturas de fantasma (R. G. Smith, *Ancient Tales and Folk-lore of
+Japan*, 1918, consultado em 2026-11-22). O cemitério da Sala 3 tem túmulos de pedra com
+as tabuletas de madeira (sotoba) atrás (Wikipedia, "Japanese funeral", consultada em
+2026-11-22). As lanternas de pedra têm chama clara, e não laranja, porque o laranja é a
+cor dos avisos (seção 6). O mundo mantém o tom índigo (item 4, abaixo). Cada mundo é
+conferido numa sala de teste antes de entrar no projeto (a do Mundo 2 em 2026-11-19, e
+as dos Mundos 3 e 1, na Sala 2 de cada um, em 2026-11-22). Cada sala é composta em volta
+de um eixo e de um ponto de foco, com espaço vazio onde se joga, e cada adereço tem
+lugar e função na cena: espalhados sem ordem, eles pareceram jogados na sala (primeira
+sala segura de teste, 2026-11-21). Descartamos montar as salas com os tiles do conjunto,
+que davam o visual de caixa, e o gerador de objetos de mapa, que devolveu peças
+minúsculas e sem forma (2026-11-19).
+
+**Água das salas** (escolhida na sala de teste do Mundo 3, acima): arte própria, um
+tileset plano por mundo, com a água e uma margem desenhada a partir do chão daquele
+mundo, para as duas casarem. A peça sai dos quatro cantos, como a do terreno, e o
+tileset tem as 16 combinações, inclusive o canto côncavo, então lago e rio podem ter
+qualquer forma. O Mundo 3 tem o rio violeta-escuro do Sanzu, que serve também à Arena do
+Sanzu e à margem do final. O Mundo 1 tem o lago escuro da Sala 2, com a margem do
+calçamento dele e pelo menos 2 tiles de chão em volta, por onde os inimigos circulam. As
+nuvens da Arena do Fujin (seção 3) seguem a mesma regra: um tileset de 16 peças, com o
+palco de tábuas como margem, e bloqueiam como a água. Descartamos a água roxa do Ninja
+Adventure (`TilesetWater`): as bordas dela foram desenhadas para encontrar a grama do
+conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
 
 
-1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar
-   (4 quadros), ataque (pose única, completada pelo efeito de corte), pulo (vira a
+1. **Personagens em 4 direções** (baixo, cima, esquerda, direita): parado, andar,
+   ataque (pose única, completada pelo efeito de corte), pulo (vira a
    pose do dash, com rastro) e morte (quadro único, seguido de fumaça do Ninja Adventure).
-2. **Ninja:** NinjaDark, provisório (seção 12).
-3. **Enma:** a estátua grande do `TilesetHouse` no fundo do tribunal, e o retrato do
-   personagem "Sultan" na caixa de diálogo: rosto vermelho, barba preta e expressão
-   dura, mais perto do juiz do submundo que um velho sábio. Trocar o turbante por uma
-   coroa de juiz no Aseprite é opcional (seção 10).
-4. **Tom do além:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
+2. **Ninja e inimigos:** arte própria em 32 px (aprovado em 2026-11-19). O ninja tem
+   capuz cinza, máscara, olhos vermelhos e cachecol vermelho. O retrato de 38×38 da
+   caixa de diálogo é o do mesmo ninja, feito pelo mesmo caminho e com o mesmo fundo do
+   retrato do Enma (item 3). A área do corpo que leva golpe e os alcances crescem com o
+   tamanho, ajustados jogando (seção 5); a colisão nos pés não muda. Os chefes, de 64 a
+   96 px, foram conferidos na arena ao lado do ninja novo, nas pranchas das três arenas
+   (2026-11-22 e 2026-11-25).
+3. **Enma:** arte própria, pelo mesmo caminho dos chefes: sentado à mesa de juiz no
+   fundo do tribunal, com o rosto vermelho, a barba preta, a coroa de juiz com o
+   caractere 王 (rei) e o shaku na mão; animações de parado (respira e pisca) e falando
+   (gesto com o shaku). O retrato de 38×38 da caixa de diálogo e do Game Over usa o
+   mesmo rosto, com o fundo escuro dos retratos do conjunto (aprovado em 2026-11-17).
+   Descartamos uma estátua de Enma e trocar só o retrato: o juiz ficaria parado no lugar
+   aonde o jogador volta a cada morte.
+4. **Tom do além, no Mundo 1:** pós-processamento do URP 2D (ajuste de cor puxando para o índigo,
    e vinheta), que o renderizador 2D suporta (manual do Unity 6, "2D Renderer asset",
    consultado em 2026-10-05), e luz 2D: ambiente fraco, luzes nas chamas e lanternas
    e uma luz suave que segue o ninja para ele não sumir no escuro. Os arquivos de
    arte não são recoloridos: descartamos isso porque cada ajuste de tom exigiria
    reprocessar todos, e o volume de pós-processamento se ajusta com o jogo rodando.
+   Nem toda área é escura: este é o visual do Mundo 1; o dos Mundos 2 e 3 está em
+   "Cenários", acima, e o da sala segura, um entardecer quente, em "O pátio do
+   santuário".
 5. **Ponto de apoio e colisão nos pés**: um collider pequeno nos pés para bater em
    paredes e outro no corpo para receber dano.
 6. **Ordenação pelo eixo Y**: quem está mais embaixo na tela é desenhado na frente
@@ -435,7 +858,7 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   `RoomState`, `BossPhaseTracker`, `Facing` (para onde o ninja olha, seção 4),
   `Typewriter` (texto letra a letra, seção 3), `RoomLayout` (o formato de uma sala,
   lido do texto), `WorldLayout` (onde cada sala do mundo fica, para as portas se
-  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `PlayerName` (regras do nome, seção 1), `WeaponRating` (as notas
+  encostarem), `Provisions` (os onigiris, seção 4), `KiMeter` (cargas de Ki), `Wallet` (moedas), `Attributes` (os atributos do ninja e o que os itens somam, seção 4), `PlayerName` (regras do nome, seção 1), `WeaponRating` (as notas
   das armas, seção 4), `GridPath` (o caminho dos inimigos pela grade, seção 6) e
   `SaveData` (o que o santuário guarda) são classes C# comuns, sem `MonoBehaviour`.
   É isso que permite testá-las com testes automáticos. Os componentes do Unity só
@@ -451,8 +874,8 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
 - **Salvar**: `SaveData` vira JSON num arquivo em `Application.persistentDataPath`.
   Descartamos o `PlayerPrefs`, que serve para preferências soltas, e não para um
   conjunto de dados que muda junto.
-- **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Dash,
-  Interact, Heal) e um mapa separado para a pausa, que não desliga junto com o ninja.
+- **Entrada**: Input System, com um asset de ações (Move, Aim, Attack, Power, Evade,
+  Dash, Interact, Heal; Evade é o poder de esquiva) e um mapa separado para a pausa, que não desliga junto com o ninja.
 - **Cenas roteirizadas**: um executor roda uma lista de passos em ordem (escurecer,
   esperar, fala, mover personagem, animação, tremor, letra grande, pedir nome), com
   os textos num asset editável fora do código. Descartamos o Timeline do Unity: traz
@@ -464,10 +887,17 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   editor monta o Tilemap e põe os adereços a partir dele, e coloca as salas do mundo
   lado a lado com as portas alinhadas. O `RoomLayout` lê e confere cada sala, e o
   `WorldLayout` confere que as salas vizinhas se encaixam, os dois com testes.
+  Com o terreno gerado (seção 7), o texto marca também o planalto, e o script escolhe
+  cada tile pelo encaixe dos quatro cantos, com a parede do penhasco nas duas linhas
+  abaixo da borda. Dois penhascos vizinhos de alturas diferentes precisam de pelo menos
+  duas linhas de diferença: com uma só, o tileset não tem a peça do canto, e o
+  `RoomLayout` recusa a sala (medido na sala de teste do Mundo 2 em 2026-11-19).
+  A água vem de outro tileset, e nenhuma peça junta água e penhasco: entre os dois fica
+  sempre chão, e o `RoomLayout` recusa a sala que os encosta (medido na sala de teste do
+  Mundo 3, seção 7).
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
-  com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também o
-  Claude Code pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar
-  depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
+  com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
+  pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
   sala é remontada do texto.
 - **Grade de caminho lida do texto**: a sala guarda o texto dela, e o `RoomController`
   lê o `RoomLayout` ao começar; o `RoomLayout` diz, junto da legenda, que tipos de tile
@@ -492,11 +922,25 @@ como água isolada: c16_r9, que parece um ponto de água, é um buraco de terra.
   vida, recarga, combo, sala concluída, troca de fase do chefe, orientação do
   ninja, texto letra a letra, regras do nome, formato das salas e encaixe delas no
   mundo, onigiris, Ki, moedas, notas das armas, caminho dos inimigos e o ida e volta do
-  que é salvo. O Claude Code escreve e roda; o Enzo recebe o resultado com o porquê de cada caso.
+  que é salvo. O Enzo confere o resultado de cada caso e o porquê dele.
 - **Teste jogando** para a sensação de jogo (movimento, golpe, dash, ataques do
   Oni), com uma lista de conferência por tarefa no plano.
 
 ## 10. Escopo
+
+**Versão final (escopo aprovado em 2026-11-16):** o professor disse ao Enzo que vai
+cobrar o que o Enzo pediu, e por isso o escopo é esse pedido:
+
+- três mundos, com chefes da mitologia japonesa e o Oni como chefe final, com drop e
+  animação de morte (seção 3);
+- a sala segura depois de cada chefe, com NPCs, o ferreiro e bonecos de treino;
+- inimigos variados;
+- mais poderes e mais armas;
+- dois equipáveis ao mesmo tempo (por exemplo, a Bandana dá +1 de força e o Tabi Ninja,
+  +2 de velocidade) e amuletos de atributo (mais Ki, mais vida).
+
+As decisões da versão final estão nas seções acima, a última tomada em 2026-11-21; o
+plano de execução dela fica no `plan.md`.
 
 **Camada 1 (feita):** a demo jogável do menu à Vitória, com arte, combate, salas,
 tribunal e Oni.
@@ -509,24 +953,21 @@ recompensa, sala segura e salvar); o que a conferência de 2026-10-07 pediu (arm
 jeito próprio, stats na tela, inimigos que contornam obstáculos, avisos de fogo e
 fumaça, segunda fase do Oni e cursor); a variedade de inimigos e o poder.
 
-**Opcionais:** coroa de juiz no retrato de Enma (Aseprite), logo desenhado (sem
-ele, o título é texto na fonte do jogo) e fogo no chão depois da investida.
+**Opcionais:** logo desenhado (sem ele, o título é texto na fonte do jogo) e fogo no
+chão depois da investida.
 
-**Fora desta semana:** o Mundo 2, com um segundo chefe do Ninja Adventure; a sala
-segura já é feita para se repetir depois dele. Também ficam de fora as relíquias (escolher 1 de
-3) e um modelo próprio para o ninja (seção 12).
-
-**Fora da demo:** mais regiões, mais armas além das três (kusarigama, foice, yari) e
-arte desenhada do zero.
+**Fora, por enquanto:** mais de três mundos, e as relíquias (escolher 1 de 3): os
+equipáveis e os amuletos (seção 4) cobrem esse papel.
 
 ## 11. Assets e licenças
 
 | Conjunto de arte | Uso | Licença |
 |---|---|---|
-| Pixel-boy e AAA — Ninja Adventure | a base da arte, efeitos, UI, fonte, sons e músicas | CC0: crédito opcional; o jogo credita mesmo assim |
+| Pixel-boy e AAA — Ninja Adventure | efeitos, UI, fonte, sons, músicas e a ondulação do menu | CC0: crédito opcional; o jogo credita mesmo assim |
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
 | Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
+| Arte própria do grupo | os chefes novos e os objetos dos golpes deles (o raio e o redemoinho), a Máscara de Oni e a kusarigama, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
 
 **O repositório Git precisa continuar privado:** o histórico guarda sprites do
 chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
@@ -551,17 +992,19 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
 
 ## 12. Em aberto
 
-- As falas do tribunal (seção 1) são rascunho.
+- As falas do tribunal e do final (seção 1) são rascunho.
 - Os valores da seção 5 serão ajustados jogando.
-- O modelo do ninja (NinjaDark) é provisório: o Enzo não gosta dele. Trocar o
-  sprite depois custa só o Animator, porque o código não depende do desenho.
 - A licença da Japan Props 02 não foi conferida: a página dela não abriu na busca
   de 2026-10-06. Conferir na página de onde o arquivo foi baixado.
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
-- Candidatos ainda não aprovados: o esqueleto do Dark Fantasy Monsters (jfranci_px,
-  16 px, 4 direções) para o cemitério, e o Training Dummy para a sala segura. As
-  duas licenças permitem o uso num jogo, sem redistribuir os arquivos.
-- O meio do lago é roxo liso e parado. A ondulação roxa animada (a do menu) é candidata,
-  mas só se decide vendo-a animada no jogo: num quadro parado ela parece mancha.
+- A água das salas é parada: o tileset não tem animação. Se ela precisa se mexer,
+  decide-se vendo no jogo.
+- O aviso laranja tem quase o mesmo brilho do chão do Mundo 2 (seção 6): na prancha de
+  2026-11-25, o contorno ficou com brilho 99 e o chão com 103, numa escala de 0 a 255. A
+  conta usou o tom da sala de teste, porque o volume de cor do Mundo 2 ainda não existe.
+  Quando ele existir, medir de novo; se o aviso se perder, uma borda escura fina no
+  contorno resolve em todos os mundos.
+- Se o jogo roda no navegador (WebGL) ou vai como download para Windows sai do teste de
+  publicação (plano, card EN-00).
