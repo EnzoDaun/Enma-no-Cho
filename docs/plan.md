@@ -17,9 +17,9 @@ Unity 10.0.0.
 fica no histórico: `git show 0f99498:docs/plan.md`. O que ficou aberto nela entrou nos
 cards abaixo: as conferências no NI-01; o atirador, o tanque e a Sala 3 (Tarefa 23) no
 IN-02, no IN-03 e no MU-02; o leque de fogo (Tarefa 24) no CH-04; a recompensa e a sala
-segura (Tarefa 26) no CH-05 e nos cards do Bloco 5; o save (Tarefa 27) no SF-01 e no
-SF-02; o build (Tarefa 13) no SF-04. A kunoichi (Tarefa 10) foi descartada: o atirador
-faz o papel dela.
+segura (Tarefa 26) no CH-05 e nos cards do santuário (SA); o save (Tarefa 27) no SF-01 e
+no SF-02; o build (Tarefa 13) no SF-04. A kunoichi (Tarefa 10) foi descartada: o
+atirador faz o papel dela.
 
 ---
 
@@ -28,17 +28,24 @@ faz o papel dela.
 - **Cards e estados:** cada card tem um responsável, o Enzo ou o Miguel, e um estado:
   PENDENTE, EM ANDAMENTO, CONCLUÍDO ou DESCARTADO. O estado fica só no card, e não no
   quadro, para não ter dois donos e para duas branches não brigarem pela mesma linha.
-- **Blocos:** agrupam os cards por assunto. O desenho de um bloco está aprovado com este
-  plano; um card novo dentro dele precisa de aprovação do Enzo antes de começar.
-- **Branch e pull request por card:** cada card sai da `camada-2` numa branch
-  `card/XX-NN` e volta por um pull request quando os critérios de aceite passam. Os dois
-  trabalham ao mesmo tempo, e um card de um bloco depende de cards de outros (o Fujin
-  precisa da arena do Mundo 1): com uma branch por bloco, o trabalho pronto ficaria
-  preso até o bloco inteiro fechar. No fim, um pull request leva a `camada-2` para a
-  `master`, como na demo.
+- **Blocos com um dono só:** cada bloco é de uma pessoa e é uma branch
+  `bloco-N-assunto`, que sai da `camada-2` atualizada e volta por um pull request. Os
+  blocos se alternam entre os dois na ordem em que um destrava o outro: os do Enzo são
+  curtos, para a arte e as salas chegarem logo ao Miguel. O desenho dos blocos está
+  aprovado com este plano; um card novo dentro de um bloco precisa de aprovação do Enzo
+  antes de começar.
+- **Começar antes da dependência:** um bloco pode começar antes de entrarem os blocos de
+  que ele precisa, pelos cards que já dá para fazer. Quando o bloco esperado entra na
+  `camada-2`, a branch recebe a `camada-2` por merge, antes do card que dependia dele.
+  Nunca rebase numa branch já enviada.
+- **Pull requests:** o do Miguel, o Enzo revisa e faz o merge; o do Enzo entra direto,
+  sem revisão. Revisar um pull request do Miguel passa na frente do card em curso,
+  porque quase todo bloco dele destrava um do Enzo. No fim, um pull request leva a
+  `camada-2` para a `master`, como na demo.
 - **Plano do card:** quem começa um card escreve o plano dele no próprio card, no campo
   Plano (arquivos, prova e commits), e muda o estado para EM ANDAMENTO, no primeiro
-  commit da branch (`card XX-NN: plano`). O último commit muda o estado para CONCLUÍDO.
+  commit do card (`card XX-NN: plano`). O último commit do card muda o estado para
+  CONCLUÍDO.
 - **TDD onde há lógica:** o teste primeiro, conferindo que ele falha pelo motivo certo;
   depois o mínimo para passar e a suíte inteira. No começo do card, o relatório diz, em
   português simples, o que cada caso de teste verifica e por quê.
@@ -48,9 +55,9 @@ faz o papel dela.
   linha só, `card XX-NN: descrição curta`, sem corpo e sem trailer. Na máquina do Enzo,
   o commit local é do Claude Code, pelo pedido de permissão do `.claude/settings.json`;
   push, merge, reset e branch -d são de quem é a máquina.
-- **Cena e prefab compartilhados:** dois cards ao mesmo tempo não mexem na mesma cena
-  nem no mesmo prefab. Quem vai mexer em `Scenes/Game.unity` avisa o outro, faz o pull
-  request logo, e o outro atualiza a branch antes de mexer.
+- **Cena e prefab compartilhados:** dois blocos abertos ao mesmo tempo não mexem na
+  mesma cena nem no mesmo prefab. Quem vai mexer em `Scenes/Game.unity` avisa o outro e
+  abre o pull request logo, e o outro recebe a `camada-2` antes de mexer.
 - **Play Mode:** script que grava cena, prefab ou asset recusa rodar em Play Mode.
   Depois de cada Play, `git diff`, para conferir que nada foi gravado sem querer.
 - **Assets de origem:** três pastas ao lado do repositório, em cada máquina: `extraidos`
@@ -61,25 +68,41 @@ faz o papel dela.
   compressão; o pivô nos pés, porque a tela muda de um arquivo para outro (32 px no
   parado, 40 a 48 px nas animações); o ataque é a pose única de cada direção. Antes de
   importar, a barreira do NI-02 tem de existir.
-- **Achado fora do escopo** vira card novo, PENDENTE, no bloco do assunto, e quem achou
-  avisa o outro. Produção quebrada (a `master`) é exceção: vai numa branch própria antes
-  de qualquer card.
+- **Achado fora do escopo** vira card novo, PENDENTE, num bloco do dono do assunto, e
+  quem achou avisa o outro. Produção quebrada (a `master`) é exceção: vai numa branch
+  própria antes de qualquer bloco.
 
-## Datas
+## Datas e blocos
 
 | Quando | O quê |
 |---|---|
-| 2026-11-27 a 2026-12-05 | Blocos 1 a 6, desenvolvimento; no dia 5, o build final (SF-04) |
-| 2026-12-06 e 2026-12-07 | Bloco 7, a entrega: página, README, PDF e apresentação |
+| 2026-11-27 a 2026-12-05 | Blocos 1 a 14, desenvolvimento; no dia 5, o build final (SF-04) |
+| 2026-12-06 e 2026-12-07 | Blocos 15 e 16, a entrega: README, página, PDF e apresentação |
 | 2026-12-08 | avaliação final |
 
-**Ordem sugerida**, respeitando as dependências:
+| Bloco | Dono | Assunto | Espera pelos blocos | Pull request até |
+|---|---|---|---|---|
+| 1 | Miguel | Barreira de metadados | — | 2026-11-28 |
+| 2 | Enzo | Conferência e publicação | — | 2026-11-28 |
+| 3 | Miguel | Terreno e atributos | — | 2026-11-29 |
+| 4 | Enzo | Arte dos personagens | 1 | 2026-11-29 |
+| 5 | Miguel | Inimigos | 4 | 2026-12-01 |
+| 6 | Enzo | Mundos 1 e 2 | 3 | 2026-12-01 |
+| 7 | Miguel | Pausa, armas, equipáveis e save | 3 | 2026-12-02 |
+| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 | 2026-12-02 |
+| 9 | Miguel | Fujin e Raijin | 4 e 6 | 2026-12-03 |
+| 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 | 2026-12-03 |
+| 11 | Miguel | NPCs | 8 | 2026-12-03 |
+| 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 | 2026-12-04 |
+| 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 | 2026-12-04 |
+| 14 | Enzo | Final e build | todos os anteriores | 2026-12-05 |
+| 15 | Miguel | README | 14 | 2026-12-06 |
+| 16 | Enzo | Entrega | 2, 14 e 15 | 2026-12-07 |
 
-- **Enzo:** NI-01, EN-00 e NI-04; IN-01; CH-01; MU-02, MU-03 e MU-04; SA-01; CH-04;
-  SA-06; SA-08; SF-04. Depois, se houver tempo, os cards abaixo da linha de corte.
-- **Miguel:** NI-02 primeiro, porque a importação da arte espera por ele; NI-03, MU-01 e
-  SA-07; NI-06; IN-02, IN-03, IN-04 e IN-05; CH-02, CH-03 e MU-07; SA-02, SA-03 e
-  SA-04; CH-05; SF-01 e SF-02.
+Se o bloco seguinte de alguém estiver esperando um pull request do outro, adiante um
+bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
+do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel nos dias 3
+e 4.
 
 **Linha de corte:** cinco cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
@@ -92,81 +115,63 @@ ordem, do que menos muda o jogo para o que mais muda:
 | 4 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
 | 5 | SF-03, final | a morte do Oni abre a Vitória da demo |
 
+O pull request de um bloco não espera um card abaixo da linha de corte: se o prazo
+apertar, o card vira DESCARTADO e o bloco segue sem ele.
+
 ## Quadro
 
-| Card | Título | Responsável | Depende de |
-|---|---|---|---|
-| **Bloco 1** | **O ninja e a base** | | |
-| NI-01 | Conferência da demo | Enzo | — |
-| NI-02 | Barreira de metadados nas imagens | Miguel | — |
-| NI-03 | Atributos | Miguel | — |
-| NI-04 | Arte do ninja e retrato | Enzo | NI-02 |
-| NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
-| NI-06 | Pausa com os atributos e HUD com os equipáveis | Miguel | NI-03 |
-| EN-00 | Teste de publicação no itch.io | Enzo | — |
-| **Bloco 2** | **Inimigos** | | |
-| IN-01 | Arte dos inimigos | Enzo | NI-02 |
-| IN-02 | Atirador | Miguel | IN-01 |
-| IN-03 | Tanque | Miguel | IN-01 |
-| IN-04 | Explosivo | Miguel | IN-01 |
-| IN-05 | Inimigos por mundo | Miguel | IN-02, IN-03, IN-04 |
-| **Bloco 3** | **Mundos** | | |
-| MU-01 | Terreno gerado | Miguel | — |
-| MU-02 | Mundo 1 e Arena do Fujin | Enzo | MU-01 |
-| MU-03 | Mundo 2 e Arena do Raijin | Enzo | MU-01 |
-| MU-04 | Mundo 3 e Arena do Sanzu | Enzo | MU-01 |
-| MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
-| MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
-| MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
-| **Bloco 4** | **Chefes** | | |
-| CH-01 | Arte dos chefes e dos objetos dos golpes | Enzo | NI-02 |
-| CH-02 | Fujin | Miguel | CH-01, MU-02 |
-| CH-03 | Raijin | Miguel | CH-01, MU-03 |
-| CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
-| CH-05 | Recompensa, saída e barra com o nome | Miguel | CH-02, CH-03, CH-04 |
-| **Bloco 5** | **O santuário de Jizō** | | |
-| SA-01 | O pátio do santuário | Enzo | MU-01 |
-| SA-02 | Os NPCs que falam | Miguel | SA-01 |
-| SA-03 | Ferreiro | Miguel | SA-02 |
-| SA-04 | Equipáveis e amuletos | Miguel | NI-03, NI-06 |
-| SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
-| SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
-| SA-07 | Ōdachi e kusarigama | Miguel | — |
-| SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
-| **Bloco 6** | **Save e final** | | |
-| SF-01 | O que o santuário salva | Miguel | NI-03, SA-04 |
-| SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01 |
-| SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
-| SF-04 | Build final e conferência da rubrica | Enzo | os outros dos Blocos 1 a 6, menos os cortados |
-| **Bloco 7** | **Entrega** | | |
-| EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
-| EN-02 | README | Miguel | SF-04 |
-| EN-03 | Documentação em PDF | Enzo | SF-04 |
-| EN-04 | Apresentação e defesa | Enzo | EN-01, EN-02, EN-03 |
+| Bloco | Card | Título | Responsável | Depende de |
+|---|---|---|---|---|
+| 1 | NI-02 | Barreira de metadados nas imagens | Miguel | — |
+| 2 | NI-01 | Conferência da demo | Enzo | — |
+| 2 | EN-00 | Teste de publicação no itch.io | Enzo | — |
+| 3 | MU-01 | Terreno gerado | Miguel | — |
+| 3 | NI-03 | Atributos | Miguel | — |
+| 4 | NI-04 | Arte do ninja e retrato | Enzo | NI-02 |
+| 4 | IN-01 | Arte dos inimigos | Enzo | NI-02 |
+| 4 | CH-01 | Arte dos chefes e dos objetos dos golpes | Enzo | NI-02 |
+| 5 | IN-02 | Atirador | Miguel | IN-01 |
+| 5 | IN-03 | Tanque | Miguel | IN-01 |
+| 5 | IN-04 | Explosivo | Miguel | IN-01 |
+| 5 | IN-05 | Inimigos por mundo | Miguel | IN-02, IN-03, IN-04 |
+| 6 | MU-02 | Mundo 1 e Arena do Fujin | Enzo | MU-01 |
+| 6 | MU-03 | Mundo 2 e Arena do Raijin | Enzo | MU-01 |
+| 7 | NI-06 | Pausa com os atributos e HUD com os equipáveis | Miguel | NI-03 |
+| 7 | SA-07 | Ōdachi e kusarigama | Miguel | — |
+| 7 | SA-04 | Equipáveis e amuletos | Miguel | NI-03, NI-06 |
+| 7 | SF-01 | O que o santuário salva | Miguel | NI-03, SA-04 |
+| 8 | MU-04 | Mundo 3 e Arena do Sanzu | Enzo | MU-01 |
+| 8 | SA-01 | O pátio do santuário | Enzo | MU-01 |
+| 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
+| 9 | CH-02 | Fujin | Miguel | CH-01, MU-02 |
+| 9 | CH-03 | Raijin | Miguel | CH-01, MU-03 |
+| 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
+| 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
+| 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
+| 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
+| 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
+| 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
+| 12 | SA-03 | Ferreiro | Enzo | SA-02 |
+| 12 | SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
+| 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
+| 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
+| 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
+| 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
+| 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
+| 15 | EN-02 | README | Miguel | SF-04 |
+| 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
+| 16 | EN-03 | Documentação em PDF | Enzo | SF-04 |
+| 16 | EN-04 | Apresentação e defesa | Enzo | EN-01, EN-02, EN-03 |
 
 ---
 
-## Bloco 1 — O ninja e a base
-
-### NI-01 · Conferência da demo
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
-- **Referências:** o plano da demo (`git show 0f99498:docs/plan.md`).
-- **Branch:** `card/NI-01`
-- **Entrega:** as conferências que ficaram abertas na demo, jogadas e fechadas.
-- **Critérios de aceite:**
-  - jogar a demo do menu à Vitória, conferindo uma a uma as conferências abertas
-    das Tarefas 11, 12, 16 a 22, 28 a 30, 49 e 50;
-  - o que passar é anotado no relatório do card; o que falhar vira card novo, no bloco
-    do assunto.
-- **Fora do escopo:** corrigir o que falhar dentro deste card.
-- **Plano:** a escrever quando o card entrar em andamento.
+## Bloco 1 — Barreira de metadados (Miguel)
 
 ### NI-02 · Barreira de metadados nas imagens
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seção 11 (assets e licenças).
-- **Branch:** `card/NI-02`
+- **Branch:** `bloco-1-barreira`
 - **Entrega:** um teste da suíte que falha se alguma imagem em `Assets/_Project/Art`
   tiver metadados de procedência embutidos (o bloco `caBX` do C2PA, um bloco JUMBF) ou
   blocos de texto com o nome do programa que a gravou.
@@ -179,72 +184,27 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** limpar imagens; quem limpa é quem importa.
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### NI-03 · Atributos
+## Bloco 2 — Conferência e publicação (Enzo)
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
-- **Referências:** design, seções 4 ("Atributos") e 5; seção 8 (`Attributes`).
-- **Branch:** `card/NI-03`
-- **Entrega:** a classe `Attributes` (Vida, Ki, Força e Velocidade: os valores de
-  partida mais o que os equipáveis e os amuletos somam), ligada ao ninja.
+### NI-01 · Conferência da demo
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
+- **Referências:** o plano da demo (`git show 0f99498:docs/plan.md`).
+- **Branch:** `bloco-2-conferencia`
+- **Entrega:** as conferências que ficaram abertas na demo, jogadas e fechadas.
 - **Critérios de aceite:**
-  - TDD: os valores de partida; um equipável soma e, tirado, deixa de somar; um amuleto
-    soma para sempre; a Máscara de Oni soma Força e tira Velocidade;
-  - a Força soma ao dano de cada golpe de arma, e não ao shuriken; a Velocidade muda o
-    andar, e não o dash; a Vida e o Ki mudam os máximos do HUD.
-- **Fora do escopo:** os itens no jogo (SA-04) e a tela da pausa (NI-06).
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### NI-04 · Arte do ninja e retrato
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
-- **Referências:** design, seção 7 (itens 1, 2 e 7); `arte-propria/Ninja`.
-- **Branch:** `card/NI-04`
-- **Entrega:** o ninja de 32 px no jogo, com parado, andar, ataque, pulo (a pose do
-  dash) e morte nas quatro direções, e o retrato novo na caixa de diálogo.
-- **Critérios de aceite:**
-  - a importação segue as regras deste plano, e a barreira do NI-02 passa;
-  - o ninja olha para onde deve em cada direção, e a arma na mão sai do lugar certo;
-  - a área que leva golpe e os alcances crescem com o tamanho, ajustados jogando; a
-    colisão nos pés não muda;
-  - o retrato novo aparece em toda fala do ninja.
-- **Fora do escopo:** mudar golpes ou números.
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### NI-05 · Enma vivo no tribunal (abaixo da linha de corte)
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
-- **Referências:** design, seções 1 ("Abertura"), 3 ("Tribunal", "Game Over") e 7 (item
-  3); `arte-propria/Bosses/Enma`.
-- **Branch:** `card/NI-05`
-- **Entrega:** o Enma sentado à mesa, com o parado e o falando; o retrato novo na caixa
-  de diálogo e no Game Over; na abertura, ele abre os olhos antes da primeira fala.
-- **Critérios de aceite:**
-  - o falando toca enquanto o texto do Enma entra, e o parado nas outras horas;
-  - o retrato novo aparece em toda fala do Enma e no Game Over.
-- **Fora do escopo:** mudar as falas.
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### NI-06 · Pausa com os atributos e HUD com os equipáveis
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03
-- **Referências:** design, seção 4 ("Stats das armas", "Atributos", "Equipáveis e
-  amuletos", "HUD").
-- **Branch:** `card/NI-06`
-- **Entrega:** a pausa com os quatro atributos; o HUD com os dois espaços de equipável,
-  de 32 px, ao lado do quadro da arma.
-- **Critérios de aceite:**
-  - os atributos da pausa acompanham o que o `Attributes` diz;
-  - um ícone de 24 px fica centralizado no espaço de 32, sem esticar; o de 32 ocupa o
-    espaço todo;
-  - capturas em 1280×720 e 1920×1080 no relatório.
-- **Fora do escopo:** pegar e trocar equipáveis (SA-04).
+  - jogar a demo do menu à Vitória, conferindo uma a uma as conferências abertas
+    das Tarefas 11, 12, 16 a 22, 28 a 30, 49 e 50;
+  - o que passar é anotado no relatório do card; o que falhar vira card novo, num bloco
+    do dono do assunto.
+- **Fora do escopo:** corrigir o que falhar dentro deste card.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ### EN-00 · Teste de publicação no itch.io
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** design, seções 2 e 12.
-- **Branch:** `card/EN-00`
+- **Branch:** `bloco-2-conferencia`
 - **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
 - **Critérios de aceite:**
   - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
@@ -256,13 +216,63 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** a página pública (EN-01).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-## Bloco 2 — Inimigos
+## Bloco 3 — Terreno e atributos (Miguel)
+
+### MU-01 · Terreno gerado
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Referências:** design, seções 7 ("Cenários", "Água das salas") e 8 ("Salas em
+  texto"); o `meta.json` dos tilesets em `arte-propria`.
+- **Branch:** `bloco-3-terreno`
+- **Entrega:** o `RoomLayout` lendo o planalto do texto, e o `RoomBuilder` escolhendo
+  cada tile pelos quatro cantos, com o tileset de cada mundo.
+- **Critérios de aceite:**
+  - TDD: a peça certa para cada combinação de cantos; a parede do penhasco nas duas
+    linhas abaixo da borda; a recusa de penhascos vizinhos com menos de duas linhas de
+    diferença e da água encostada no penhasco;
+  - a água sai do tileset de 16 peças, com qualquer forma de lago ou rio;
+  - remontar uma sala não duplica nada.
+- **Fora do escopo:** desenhar as salas de cada mundo (MU-02 a MU-04).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### NI-03 · Atributos
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Referências:** design, seções 4 ("Atributos") e 5; seção 8 (`Attributes`).
+- **Branch:** `bloco-3-terreno`
+- **Entrega:** a classe `Attributes` (Vida, Ki, Força e Velocidade: os valores de
+  partida mais o que os equipáveis e os amuletos somam), ligada ao ninja.
+- **Critérios de aceite:**
+  - TDD: os valores de partida; um equipável soma e, tirado, deixa de somar; um amuleto
+    soma para sempre; a Máscara de Oni soma Força e tira Velocidade;
+  - a Força soma ao dano de cada golpe de arma, e não ao shuriken; a Velocidade muda o
+    andar, e não o dash; a Vida e o Ki mudam os máximos do HUD.
+- **Fora do escopo:** os itens no jogo (SA-04) e a tela da pausa (NI-06).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+## Bloco 4 — Arte dos personagens (Enzo)
+
+### NI-04 · Arte do ninja e retrato
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Referências:** design, seção 7 (itens 1, 2 e 7); `arte-propria/Ninja`.
+- **Branch:** `bloco-4-arte`
+- **Entrega:** o ninja de 32 px no jogo, com parado, andar, ataque, pulo (a pose do
+  dash) e morte nas quatro direções, e o retrato novo na caixa de diálogo.
+- **Critérios de aceite:**
+  - a importação segue as regras deste plano, e a barreira do NI-02 passa;
+  - o ninja olha para onde deve em cada direção, e a arma na mão sai do lugar certo;
+  - a área que leva golpe e os alcances crescem com o tamanho, ajustados jogando; a
+    colisão nos pés não muda;
+  - o retrato novo aparece em toda fala do ninja.
+- **Fora do escopo:** mudar golpes ou números.
+- **Plano:** a escrever quando o card entrar em andamento.
 
 ### IN-01 · Arte dos inimigos
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 (itens 1, 2 e 7); `arte-propria/Enemies`.
-- **Branch:** `card/IN-01`
+- **Branch:** `bloco-4-arte`
 - **Entrega:** os 13 inimigos importados, com as animações de cada um; o tengu no lugar
   do monge, o lutador da demo.
 - **Critérios de aceite:**
@@ -273,12 +283,30 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** o comportamento dos papéis novos (IN-02 a IN-04).
 - **Plano:** a escrever quando o card entrar em andamento.
 
+### CH-01 · Arte dos chefes e dos objetos dos golpes
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Referências:** design, seções 6 e 7 ("Chefes: arte própria", item 7);
+  `arte-propria/Bosses`.
+- **Branch:** `bloco-4-arte`
+- **Entrega:** o Oni, o Fujin e o Raijin importados, com as animações de cada um, e os
+  objetos dos golpes (a lâmina de vento, o redemoinho, o raio e as chamas do anel de
+  trovão).
+- **Critérios de aceite:**
+  - a importação segue as regras deste plano, e a barreira do NI-02 passa;
+  - os quadros de aviso e os tempos do `LEIA.txt` de `Bosses` estão nos clipes;
+  - cada chefe conferido na arena dele, ao lado do ninja.
+- **Fora do escopo:** o comportamento (CH-02 a CH-04).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+## Bloco 5 — Inimigos (Miguel)
+
 ### IN-02 · Atirador
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Atirador", "Navegação"); seção 8 ("Projétil
   único").
-- **Branch:** `card/IN-02`
+- **Branch:** `bloco-5-inimigos`
 - **Entrega:** o `ShooterBrain`, com a lanterna (Mundos 1 e 2) e a caveira azul (Mundo
   3).
 - **Critérios de aceite:**
@@ -292,7 +320,7 @@ ordem, do que menos muda o jogo para o que mais muda:
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Tanque", "Navegação").
-- **Branch:** `card/IN-03`
+- **Branch:** `bloco-5-inimigos`
 - **Entrega:** o `TankBrain`, com o kappa (Mundos 1 e 2) e o esqueleto-demônio (Mundo
   3).
 - **Critérios de aceite:**
@@ -305,7 +333,7 @@ ordem, do que menos muda o jogo para o que mais muda:
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Explosivo").
-- **Branch:** `card/IN-04`
+- **Branch:** `bloco-5-inimigos`
 - **Entrega:** o explosivo, com a chama laranja (Mundo 2) e a alma branca (Mundo 3).
 - **Critérios de aceite:**
   - vem flutuando até o ninja, para, pisca com o círculo no chão e explode;
@@ -318,7 +346,7 @@ ordem, do que menos muda o jogo para o que mais muda:
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3") e 5.
-- **Branch:** `card/IN-05`
+- **Branch:** `bloco-5-inimigos`
 - **Entrega:** os números de cada inimigo por mundo, nos assets de stats, e um prefab
   por inimigo e mundo.
 - **Critérios de aceite:**
@@ -329,31 +357,14 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** pôr os inimigos nas salas (MU-07).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-## Bloco 3 — Mundos
-
-### MU-01 · Terreno gerado
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
-- **Referências:** design, seções 7 ("Cenários", "Água das salas") e 8 ("Salas em
-  texto"); o `meta.json` dos tilesets em `arte-propria`.
-- **Branch:** `card/MU-01`
-- **Entrega:** o `RoomLayout` lendo o planalto do texto, e o `RoomBuilder` escolhendo
-  cada tile pelos quatro cantos, com o tileset de cada mundo.
-- **Critérios de aceite:**
-  - TDD: a peça certa para cada combinação de cantos; a parede do penhasco nas duas
-    linhas abaixo da borda; a recusa de penhascos vizinhos com menos de duas linhas de
-    diferença e da água encostada no penhasco;
-  - a água sai do tileset de 16 peças, com qualquer forma de lago ou rio;
-  - remontar uma sala não duplica nada.
-- **Fora do escopo:** desenhar as salas de cada mundo (MU-02 a MU-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+## Bloco 6 — Mundos 1 e 2 (Enzo)
 
 ### MU-02 · Mundo 1 e Arena do Fujin
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 (salas do Mundo 1, "Arena do Fujin") e 7
   ("Cenários"); `arte-propria/World1`.
-- **Branch:** `card/MU-02`
+- **Branch:** `bloco-6-mundos-1-e-2`
 - **Entrega:** as Salas 1 e 2, a sala do baú, a Sala 3 (o cemitério) e a Arena do Fujin,
   montadas do texto com o terreno, a água, os adereços e as nuvens da arena.
 - **Critérios de aceite:**
@@ -368,7 +379,7 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Raijin") e 7
   ("Cenários"); `arte-propria/World2`.
-- **Branch:** `card/MU-03`
+- **Branch:** `bloco-6-mundos-1-e-2`
 - **Entrega:** as três salas, a sala do baú e a Arena do Raijin do Mundo 2.
 - **Critérios de aceite:**
   - cada sala bate com a cena aprovada em `World2/Reference`;
@@ -377,12 +388,73 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** o tom e a luz (MU-05); a chuva (MU-06).
 - **Plano:** a escrever quando o card entrar em andamento.
 
+## Bloco 7 — Pausa, armas, equipáveis e save (Miguel)
+
+### NI-06 · Pausa com os atributos e HUD com os equipáveis
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03
+- **Referências:** design, seção 4 ("Stats das armas", "Atributos", "Equipáveis e
+  amuletos", "HUD").
+- **Branch:** `bloco-7-equipamento`
+- **Entrega:** a pausa com os quatro atributos; o HUD com os dois espaços de equipável,
+  de 32 px, ao lado do quadro da arma.
+- **Critérios de aceite:**
+  - os atributos da pausa acompanham o que o `Attributes` diz;
+  - um ícone de 24 px fica centralizado no espaço de 32, sem esticar; o de 32 ocupa o
+    espaço todo;
+  - capturas em 1280×720 e 1920×1080 no relatório.
+- **Fora do escopo:** pegar e trocar equipáveis (SA-04).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### SA-07 · Ōdachi e kusarigama
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Referências:** design, seções 4 ("Armas", tabela) e 5; `arte-propria/Items`.
+- **Branch:** `bloco-7-equipamento`
+- **Entrega:** as duas armas novas, com os combos, os efeitos e as notas.
+- **Critérios de aceite:**
+  - a ōdachi tem o arco largo e o empurrão forte, e o ninja quase para no golpe;
+  - a corrente da kusarigama sai em linha reta até o alcance longo, e a foice fecha de
+    perto;
+  - a arma na mão gira para a direção do golpe, como as do conjunto.
+- **Fora do escopo:** os baús onde elas aparecem (SA-08).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### SA-04 · Equipáveis e amuletos
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, NI-06
+- **Referências:** design, seções 4 ("Equipáveis e amuletos", "Como se ganha cada
+  coisa") e 5; `arte-propria/Items`.
+- **Branch:** `bloco-7-equipamento`
+- **Entrega:** os quatro equipáveis e os dois amuletos, no chão e no HUD.
+- **Critérios de aceite:**
+  - com os dois espaços cheios, pegar um terceiro com o E deixa o antigo no chão;
+  - um amuleto soma 1 para sempre e aparece nos corações ou nas cargas de Ki;
+  - a Máscara de Oni usa o próprio ícone, e as outras, os do Ninja Adventure.
+- **Fora do escopo:** onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### SF-01 · O que o santuário salva
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, SA-04
+- **Referências:** design, seções 3 ("Salvar") e 8 ("Salvar").
+- **Branch:** `bloco-7-equipamento`
+- **Entrega:** a classe `SaveData` e a gravação em JSON no `persistentDataPath`.
+- **Critérios de aceite:**
+  - TDD: o que é salvo volta igual (cada campo da seção 3, "Salvar"); arquivo corrompido
+    vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar;
+  - o nome carregado passa pelo mesmo filtro do campo do nome.
+- **Fora do escopo:** o altar e o menu (SF-02).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+## Bloco 8 — Mundo 3, santuário e Oni (Enzo)
+
 ### MU-04 · Mundo 3 e Arena do Sanzu
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Sanzu") e 7
   ("Cenários"); `arte-propria/World3`.
-- **Branch:** `card/MU-04`
+- **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** as três salas, a sala do baú e a Arena do Sanzu do Mundo 3.
 - **Critérios de aceite:**
   - cada sala bate com a cena aprovada em `World3/Reference`;
@@ -391,73 +463,41 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** o tom e a luz (MU-05); a margem do final (SF-03).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
+### SA-01 · O pátio do santuário
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
-- **Referências:** design, seções 6 (avisos), 7 (item 4, "Cenários") e 12.
-- **Branch:** `card/MU-05`
-- **Entrega:** o volume de cor e a luz 2D de cada um dos dois mundos.
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Referências:** design, seções 3 ("Sala segura") e 7 ("Sala segura: arte própria", "O
+  pátio do santuário"); `arte-propria/SafeRoom`.
+- **Branch:** `bloco-8-mundo-3-e-santuario`
+- **Entrega:** o pátio montado do texto, com os adereços, os NPCs parados nas estações,
+  a luz quente e a música da sala segura (`Audio/Music/9 - Quiet.ogg`).
 - **Critérios de aceite:**
-  - as salas batem com as versões com tom em `Reference`;
-  - o brilho do aviso laranja medido de novo no chão do Mundo 2; se ele se perder, a
-    borda escura fina no contorno, em todos os mundos, e a linha da seção 12 sai.
-- **Fora do escopo:** as partículas (MU-06).
+  - o pátio bate com a montagem aprovada em `SafeRoom/Reference`;
+  - o meio fica vazio para andar, e a sala encosta na arena pela porta do torii.
+- **Fora do escopo:** falar com os NPCs (SA-02) e o altar salvar (SF-02).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### MU-06 · Vida das salas (abaixo da linha de corte)
+### CH-04 · Oni: arte nova e leque de fogo
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
-- **Referências:** design, seção 7 ("Cenários", item 3); `arte-propria/*/Animated` e
-  `arte-propria/Shared`.
-- **Branch:** `card/MU-06`
-- **Entrega:** as partículas (chuva, névoa, folhas, brasas, chamas espirituais, vapor),
-  os adereços animados e as manchas do chão.
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01
+- **Referências:** design, seções 5 e 6 ("Oni", "Segunda fase").
+- **Branch:** `bloco-8-mundo-3-e-santuario`
+- **Entrega:** o Oni com a arte nova e o leque de fogo da segunda fase.
 - **Critérios de aceite:**
-  - nenhuma partícula se confunde com um aviso nem com um projétil;
-  - o jogo não perde quadros na sala mais cheia (medido no relatório).
-- **Fora do escopo:** mudar o desenho das salas.
+  - a área que recebe golpes é o corpo dele; o lado esquerdo é o espelho;
+  - cada golpe recomeça a animação do primeiro quadro;
+  - o leque marca as 5 linhas antes e usa o `Projectile`; dá para ficar entre as
+    linhas ou atravessar com o dash.
+- **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### MU-07 · Os três mundos no fluxo
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
-  IN-05
-- **Referências:** design, seções 3 ("Mundos", "Entrar num mundo", "Onde se renasce",
-  salas e inimigos de cada mundo) e 8 ("Mundos em asset").
-- **Branch:** `card/MU-07`
-- **Entrega:** um asset por mundo, com as salas em ordem e a mistura de inimigos de cada
-  sala, e o `GameFlow` levando do Mundo 1 ao Mundo 3, passando pelo santuário.
-- **Critérios de aceite:**
-  - cada mundo abre com o nome dele na tela;
-  - morrer volta ao começo do mundo, com as salas do zero e o chefe vencido continuando
-    vencido;
-  - jogar do menu ao Oni, passando pelos três mundos.
-- **Fora do escopo:** o save (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
-
-## Bloco 4 — Chefes
-
-### CH-01 · Arte dos chefes e dos objetos dos golpes
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
-- **Referências:** design, seções 6 e 7 ("Chefes: arte própria", item 7);
-  `arte-propria/Bosses`.
-- **Branch:** `card/CH-01`
-- **Entrega:** o Oni, o Fujin e o Raijin importados, com as animações de cada um, e os
-  objetos dos golpes (a lâmina de vento, o redemoinho, o raio e as chamas do anel de
-  trovão).
-- **Critérios de aceite:**
-  - a importação segue as regras deste plano, e a barreira do NI-02 passa;
-  - os quadros de aviso e os tempos do `LEIA.txt` de `Bosses` estão nos clipes;
-  - cada chefe conferido na arena dele, ao lado do ninja.
-- **Fora do escopo:** o comportamento (CH-02 a CH-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+## Bloco 9 — Fujin e Raijin (Miguel)
 
 ### CH-02 · Fujin
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-01, MU-02
 - **Referências:** design, seções 3 ("Arena do Fujin") e 6 ("Fujin").
-- **Branch:** `card/CH-02`
+- **Branch:** `bloco-9-fujin-e-raijin`
 - **Entrega:** o `FujinBrain`, com a rajada, os redemoinhos e as lâminas de vento.
 - **Critérios de aceite:**
   - cada golpe tem o aviso, a esquiva e a janela da tabela da seção 6;
@@ -471,7 +511,7 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-01, MU-03
 - **Referências:** design, seções 3 ("Arena do Raijin") e 6 ("Raijin", "Segunda fase do
   Raijin").
-- **Branch:** `card/CH-03`
+- **Branch:** `bloco-9-fujin-e-raijin`
 - **Entrega:** o `RaijinBrain`, com os raios marcados, o anel de trovão, a linha de
   raios e a segunda fase.
 - **Critérios de aceite:**
@@ -482,26 +522,87 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** a recompensa e a saída (CH-05).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### CH-04 · Oni: arte nova e leque de fogo
+## Bloco 10 — Acabamento, abaixo da linha de corte (Enzo)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01
-- **Referências:** design, seções 5 e 6 ("Oni", "Segunda fase").
-- **Branch:** `card/CH-04`
-- **Entrega:** o Oni com a arte nova e o leque de fogo da segunda fase.
+### NI-05 · Enma vivo no tribunal (abaixo da linha de corte)
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Referências:** design, seções 1 ("Abertura"), 3 ("Tribunal", "Game Over") e 7 (item
+  3); `arte-propria/Bosses/Enma`.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** o Enma sentado à mesa, com o parado e o falando; o retrato novo na caixa
+  de diálogo e no Game Over; na abertura, ele abre os olhos antes da primeira fala.
 - **Critérios de aceite:**
-  - a área que recebe golpes é o corpo dele; o lado esquerdo é o espelho;
-  - cada golpe recomeça a animação do primeiro quadro;
-  - o leque marca as 5 linhas antes e usa o `Projectile`; dá para ficar entre as
-    linhas ou atravessar com o dash.
-- **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
+  - o falando toca enquanto o texto do Enma entra, e o parado nas outras horas;
+  - o retrato novo aparece em toda fala do Enma e no Game Over.
+- **Fora do escopo:** mudar as falas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
+- **Referências:** design, seções 6 (avisos), 7 (item 4, "Cenários") e 12.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** o volume de cor e a luz 2D de cada um dos dois mundos.
+- **Critérios de aceite:**
+  - as salas batem com as versões com tom em `Reference`;
+  - o brilho do aviso laranja medido de novo no chão do Mundo 2; se ele se perder, a
+    borda escura fina no contorno, em todos os mundos, e a linha da seção 12 sai.
+- **Fora do escopo:** as partículas (MU-06).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### MU-06 · Vida das salas (abaixo da linha de corte)
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
+- **Referências:** design, seção 7 ("Cenários", item 3); `arte-propria/*/Animated` e
+  `arte-propria/Shared`.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** as partículas (chuva, névoa, folhas, brasas, chamas espirituais, vapor),
+  os adereços animados e as manchas do chão.
+- **Critérios de aceite:**
+  - nenhuma partícula se confunde com um aviso nem com um projétil;
+  - o jogo não perde quadros na sala mais cheia (medido no relatório).
+- **Fora do escopo:** mudar o desenho das salas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+## Bloco 11 — NPCs (Miguel)
+
+### SA-02 · Os NPCs que falam
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-01
+- **Referências:** design, seções 1 e 3 ("Sala segura").
+- **Branch:** `bloco-11-npcs`
+- **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
+  sapo no chão, ao lado do mestre.
+- **Critérios de aceite:**
+  - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
+  - as falas ficam num asset editável, fora do código.
+- **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
+
+### SA-08 · Baús dos Mundos 2 e 3 e boneco de palha
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
+- **Referências:** design, seções 3 ("O boneco de palha") e 4 ("Como se ganha cada
+  coisa").
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** a sala do baú dos Mundos 2 e 3 com o conteúdo da tabela; o boneco de
+  palha no ringue do santuário.
+- **Critérios de aceite:**
+  - cada baú dá o item da tabela, no chão, ao lado dele;
+  - o boneco leva golpe, pisca, mostra o número do dano por cima e nunca morre; o número
+    de dano só aparece nele.
+- **Fora do escopo:** —
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ### CH-05 · Recompensa, saída e barra com o nome
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-02, CH-03, CH-04
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
 - **Referências:** design, seções 3 ("Recompensa do chefe", arenas) e 4 ("Barra do
   chefe").
-- **Branch:** `card/CH-05`
+- **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o amuleto de vida do Fujin, o amuleto de Ki do Raijin e as seis moedas do
   Oni; o selo do torii queimando e a saída abrindo para o santuário; o nome de cada
   chefe na barra.
@@ -512,40 +613,11 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** o efeito do amuleto no ninja (SA-04).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-## Bloco 5 — O santuário de Jizō
-
-### SA-01 · O pátio do santuário
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
-- **Referências:** design, seções 3 ("Sala segura") e 7 ("Sala segura: arte própria", "O
-  pátio do santuário"); `arte-propria/SafeRoom`.
-- **Branch:** `card/SA-01`
-- **Entrega:** o pátio montado do texto, com os adereços, os NPCs parados nas estações,
-  a luz quente e a música da sala segura (`Audio/Music/9 - Quiet.ogg`).
-- **Critérios de aceite:**
-  - o pátio bate com a montagem aprovada em `SafeRoom/Reference`;
-  - o meio fica vazio para andar, e a sala encosta na arena pela porta do torii.
-- **Fora do escopo:** falar com os NPCs (SA-02) e o altar salvar (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### SA-02 · Os NPCs que falam
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-01
-- **Referências:** design, seções 1 e 3 ("Sala segura").
-- **Branch:** `card/SA-02`
-- **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
-  sapo no chão, ao lado do mestre.
-- **Critérios de aceite:**
-  - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
-  - as falas ficam num asset editável, fora do código.
-- **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
-- **Plano:** a escrever quando o card entrar em andamento.
-
 ### SA-03 · Ferreiro
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-02
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-02
 - **Referências:** design, seções 4 ("Stats das armas", "HUD") e 5.
-- **Branch:** `card/SA-03`
+- **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o ferreiro subindo o nível da arma equipada por moedas.
 - **Critérios de aceite:**
   - o nível aparece no quadro da arma do HUD e na pausa, e a nota de Dano conta o
@@ -554,38 +626,11 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** salvar o nível (SF-01).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### SA-04 · Equipáveis e amuletos
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, NI-06
-- **Referências:** design, seções 4 ("Equipáveis e amuletos", "Como se ganha cada
-  coisa") e 5; `arte-propria/Items`.
-- **Branch:** `card/SA-04`
-- **Entrega:** os quatro equipáveis e os dois amuletos, no chão e no HUD.
-- **Critérios de aceite:**
-  - com os dois espaços cheios, pegar um terceiro com o E deixa o antigo no chão;
-  - um amuleto soma 1 para sempre e aparece nos corações ou nas cargas de Ki;
-  - a Máscara de Oni usa o próprio ícone, e as outras, os do Ninja Adventure.
-- **Fora do escopo:** onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### SA-05 · Mercador (abaixo da linha de corte)
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
-- **Referências:** design, seções 3 ("O mercador"), 4 ("Como se ganha cada coisa") e 5.
-- **Branch:** `card/SA-05`
-- **Entrega:** o tanuki vendendo as Contas de Oração no Mundo 2 e, no Mundo 3, a que
-  faltar entre a Máscara de Oni e as Contas.
-- **Critérios de aceite:**
-  - comprar gasta as moedas e põe o item no chão, como o baú;
-  - sem moedas suficientes, nada muda.
-- **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
-
 ### SA-06 · Fūton e Raiton
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
 - **Referências:** design, seção 4 ("Poderes") e 5.
-- **Branch:** `card/SA-06`
+- **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o mestre ensinando o Fūton depois do Fujin e o Raiton depois do Raijin, e
   trocando o poder de ataque entre o shuriken e o Raiton.
 - **Critérios de aceite:**
@@ -596,56 +641,32 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** salvar o poder escolhido (SF-01).
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### SA-07 · Ōdachi e kusarigama
+## Bloco 13 — Fluxo e save (Miguel)
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
-- **Referências:** design, seções 4 ("Armas", tabela) e 5; `arte-propria/Items`.
-- **Branch:** `card/SA-07`
-- **Entrega:** as duas armas novas, com os combos, os efeitos e as notas.
+### MU-07 · Os três mundos no fluxo
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
+  IN-05
+- **Referências:** design, seções 3 ("Mundos", "Entrar num mundo", "Onde se renasce",
+  salas e inimigos de cada mundo) e 8 ("Mundos em asset").
+- **Branch:** `bloco-13-fluxo-e-save`
+- **Entrega:** um asset por mundo, com as salas em ordem e a mistura de inimigos de cada
+  sala, e o `GameFlow` levando do Mundo 1 ao Mundo 3, passando pelo santuário.
 - **Critérios de aceite:**
-  - a ōdachi tem o arco largo e o empurrão forte, e o ninja quase para no golpe;
-  - a corrente da kusarigama sai em linha reta até o alcance longo, e a foice fecha de
-    perto;
-  - a arma na mão gira para a direção do golpe, como as do conjunto.
-- **Fora do escopo:** os baús onde elas aparecem (SA-08).
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### SA-08 · Baús dos Mundos 2 e 3 e boneco de palha
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
-- **Referências:** design, seções 3 ("O boneco de palha") e 4 ("Como se ganha cada
-  coisa").
-- **Branch:** `card/SA-08`
-- **Entrega:** a sala do baú dos Mundos 2 e 3 com o conteúdo da tabela; o boneco de
-  palha no ringue do santuário.
-- **Critérios de aceite:**
-  - cada baú dá o item da tabela, no chão, ao lado dele;
-  - o boneco leva golpe, pisca, mostra o número do dano por cima e nunca morre; o número
-    de dano só aparece nele.
-- **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
-
-## Bloco 6 — Save e final
-
-### SF-01 · O que o santuário salva
-
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, SA-04
-- **Referências:** design, seções 3 ("Salvar") e 8 ("Salvar").
-- **Branch:** `card/SF-01`
-- **Entrega:** a classe `SaveData` e a gravação em JSON no `persistentDataPath`.
-- **Critérios de aceite:**
-  - TDD: o que é salvo volta igual (cada campo da seção 3, "Salvar"); arquivo corrompido
-    vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar;
-  - o nome carregado passa pelo mesmo filtro do campo do nome.
-- **Fora do escopo:** o altar e o menu (SF-02).
+  - cada mundo abre com o nome dele na tela;
+  - morrer volta ao começo do mundo, com as salas do zero e o chefe vencido continuando
+    vencido;
+  - jogar do menu ao Oni, passando pelos três mundos.
+- **Fora do escopo:** o save (SF-02).
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ### SF-02 · Salvar no altar e Continuar
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SF-01, SA-01
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
+  SA-06
 - **Referências:** design, seções 3 ("Sala segura", "Game Over", "Onde se renasce",
   "Salvar") e 4 ("Cura").
-- **Branch:** `card/SF-02`
+- **Branch:** `bloco-13-fluxo-e-save`
 - **Entrega:** o altar de Jizō salvando e devolvendo os onigiris; "Continuar" no menu.
 - **Critérios de aceite:**
   - "Continuar" começa no santuário com o que foi salvo, e fica desligado sem save;
@@ -654,11 +675,26 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** —
 - **Plano:** a escrever quando o card entrar em andamento.
 
+### SA-05 · Mercador (abaixo da linha de corte)
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
+- **Referências:** design, seções 3 ("O mercador"), 4 ("Como se ganha cada coisa") e 5.
+- **Branch:** `bloco-13-fluxo-e-save`
+- **Entrega:** o tanuki vendendo as Contas de Oração no Mundo 2 e, no Mundo 3, a que
+  faltar entre a Máscara de Oni e as Contas.
+- **Critérios de aceite:**
+  - comprar gasta as moedas e põe o item no chão, como o baú;
+  - sem moedas suficientes, nada muda.
+- **Fora do escopo:** —
+- **Plano:** a escrever quando o card entrar em andamento.
+
+## Bloco 14 — Final e build (Enzo)
+
 ### SF-03 · Final (abaixo da linha de corte)
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-05, MU-04
 - **Referências:** design, seções 1 ("Final") e 3 ("Final"); `arte-propria/World3`.
-- **Branch:** `card/SF-03`
+- **Branch:** `bloco-14-build-final`
 - **Entrega:** a cena do final, da morte do Oni aos créditos, com a margem do Sanzu
   montada do texto e a família em silhueta na névoa.
 - **Critérios de aceite:**
@@ -670,9 +706,9 @@ ordem, do que menos muda o jogo para o que mais muda:
 ### SF-04 · Build final e conferência da rubrica
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** os outros cards dos
-  Blocos 1 a 6, menos os cortados
+  Blocos 1 a 14, menos os cortados
 - **Referências:** design, seções 1 (nome do produto) e 2.
-- **Branch:** `card/SF-04`
+- **Branch:** `bloco-14-build-final`
 - **Entrega:** o build final, no formato que o EN-00 escolheu, gerado sem erro.
 - **Critérios de aceite:**
   - o build abre e chega ao menu sem erro; o arquivo fica sem acento
@@ -683,26 +719,13 @@ ordem, do que menos muda o jogo para o que mais muda:
   de correção na hora.
 - **Plano:** a escrever quando o card entrar em andamento.
 
-## Bloco 7 — Entrega
-
-### EN-01 · Página pública no itch.io
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-04, EN-00
-- **Referências:** design, seção 2; `docs/capa.png`.
-- **Branch:** `card/EN-01`
-- **Entrega:** a página pública, com a capa, a descrição, os controles e as capturas de
-  tela, e o build do SF-04.
-- **Critérios de aceite:**
-  - o link abre numa janela anônima e o jogo roda (ou baixa e roda) de ponta a ponta;
-  - os créditos dos conjuntos de arte da seção 11 do design estão na página.
-- **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+## Bloco 15 — README (Miguel)
 
 ### EN-02 · README
 
 - **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SF-04
 - **Referências:** design, seções 2, 8 e 11.
-- **Branch:** `card/EN-02`
+- **Branch:** `bloco-15-readme`
 - **Entrega:** o `README.md` na raiz: o que é o jogo, como clonar, abrir no Unity
   6000.5.9f1, compilar e rodar, as capturas de tela, o link da página, a estrutura de
   pastas e os créditos.
@@ -714,11 +737,29 @@ ordem, do que menos muda o jogo para o que mais muda:
 - **Fora do escopo:** —
 - **Plano:** a escrever quando o card entrar em andamento.
 
+## Bloco 16 — Entrega (Enzo)
+
+A página, o PDF e a apresentação ficam fora do repositório: a branch deste bloco leva só
+o estado dos cards.
+
+### EN-01 · Página pública no itch.io
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-04, EN-00
+- **Referências:** design, seção 2; `docs/capa.png`.
+- **Branch:** `bloco-16-entrega`
+- **Entrega:** a página pública, com a capa, a descrição, os controles e as capturas de
+  tela, e o build do SF-04.
+- **Critérios de aceite:**
+  - o link abre numa janela anônima e o jogo roda (ou baixa e roda) de ponta a ponta;
+  - os créditos dos conjuntos de arte da seção 11 do design estão na página.
+- **Fora do escopo:** —
+- **Plano:** a escrever quando o card entrar em andamento.
+
 ### EN-03 · Documentação em PDF
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-04
 - **Referências:** design, seções 1 a 10; `docs/capa.png`.
-- **Branch:** `card/EN-03`
+- **Branch:** `bloco-16-entrega`
 - **Entrega:** o PDF com a capa e a identificação (nome do jogo, Enzo Shimada Daun e
   Miguel Ribas Berlese, data), o GDD resumido (gênero, público-alvo, sinopse e
   objetivo), as mecânicas e os controles, a arquitetura e as tecnologias e a conclusão
@@ -734,7 +775,7 @@ ordem, do que menos muda o jogo para o que mais muda:
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** EN-01, EN-02, EN-03
 - **Referências:** design, seções 1 a 10.
-- **Branch:** `card/EN-04`
+- **Branch:** `bloco-16-entrega`
 - **Entrega:** o roteiro da apresentação, com a demonstração jogada pelo link público e
   as perguntas prováveis com as respostas.
 - **Critérios de aceite:**
