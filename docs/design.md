@@ -2,7 +2,7 @@
 
 Demo aprovada em 2026-09-29 e apresentada em 2026-10-07. Versão final, para a
 avaliação final da disciplina: três mundos, aprovados em 2026-11-16 (seção 10); a
-data da avaliação ainda não saiu (seção 12).
+avaliação final é em 2026-12-08 (seção 2).
 Este documento é o dono das decisões de design. O plano de execução fica em
 [`plan.md`](plan.md) e aponta para cá.
 
@@ -73,16 +73,22 @@ Descartamos só a tela de Vitória com os créditos, que deixava sem resposta a 
 da abertura, e a travessia de barco com a família desenhada, que pedia tileset e
 animações novos para uma cena só.
 
-## 2. Como a demo cobre a rubrica
+## 2. Avaliação final
 
-| Critério (pontos) | Onde aparece |
+A avaliação final é em 2026-12-08, pelos critérios que o professor enviou em 2026-11-26:
+três entregas (a documentação em PDF, o repositório no GitHub e o jogo publicado num
+link público) e a apresentação.
+
+| Critério (pontos) | O que se cobra |
 |---|---|
-| Regras (1) | vida em pontos, invulnerabilidade curta depois de levar dano, recarga do dash, Ki gasto pelo poder, portas que trancam até a sala ser limpa |
-| Objetivos (1) | vencer o Oni para atravessar o Sanzu |
-| Desafios e conflitos (1) | três tipos de inimigo com papéis diferentes (seção 6) e os ataques telegrafados do Oni, com segunda fase |
-| UI — tela inicial com Start (0,5) | cena `MainMenu`, com Nova jornada, Continuar, Créditos e Sair |
-| Passagem de cena (0,5) | `MainMenu` → `Game`, com fade |
-| Mecânica básica (1) | mover, mirar, atacar em combo, dash e o poder (shuriken) |
+| Documentação (2,0) | PDF com capa e identificação (nome do jogo, integrantes e data), GDD resumido (gênero, público-alvo, sinopse e objetivo), mecânicas e controles, arquitetura e tecnologias (motor, linguagens e bibliotecas) e conclusão (desafios técnicos e soluções) |
+| Repositório (2,5) | qualidade do código, com comentário nas lógicas complexas; README com como clonar, compilar e rodar e com capturas de tela; versionamento contínuo; organização |
+| Hospedagem e funcionalidade (3,5) | o jogo acessível pelo link público, com descrição e instruções, sem bugs críticos e com as mecânicas descritas no PDF |
+| Apresentação e defesa (2,0) | a apresentação do jogo e as respostas sobre ele |
+
+O jogo vai para o itch.io. A capa da página e do PDF é `docs/capa.png`, em 630×500, o
+tamanho que o itch.io recomenda (consultado em 2026-11-27). Este documento é a fonte do
+PDF, e por isso as mecânicas que o PDF descreve são as que o jogo tem.
 
 ## 3. Fluxo do jogo
 
@@ -285,8 +291,10 @@ arena: o foco é o Oni.
   Descartamos voltar ao Mundo 1 zerando tudo: uma morte no Oni jogaria fora a partida
   inteira, e o santuário perderia a função. Renascer na porta da arena de quem morre na
   luta do chefe fica como candidata, se a volta até a arena cansar jogando.
-- **Salvar:** o santuário guarda a arma, o nível dela no ferreiro, as moedas, a vida
-  máxima, os equipáveis, os amuletos e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com o que foi salvo.
+- **Salvar:** o santuário guarda o nome, a arma, o nível dela no ferreiro, as moedas, a
+  vida máxima, os equipáveis, os amuletos, os poderes aprendidos, o poder de ataque
+  escolhido e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com
+  o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
   título é texto normal na fonte do jogo, em tamanho grande; o "ō" faz parte da fonte
@@ -998,5 +1006,5 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   conta usou o tom da sala de teste, porque o volume de cor do Mundo 2 ainda não existe.
   Quando ele existir, medir de novo; se o aviso se perder, uma borda escura fina no
   contorno resolve em todos os mundos.
-- A rubrica e a data da avaliação final ainda não saíram. O Enzo estima um mês a partir
-  de 2026-11-16, e o professor disse que vai cobrar o que está na seção 10.
+- Se o jogo roda no navegador (WebGL) ou vai como download para Windows sai do teste de
+  publicação (plano, card EN-00).
