@@ -188,7 +188,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-01 · Conferência da demo
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** o plano da demo (`git show 0f99498:docs/plan.md`).
 - **Branch:** `bloco-2-conferencia`
 - **Entrega:** as conferências que ficaram abertas na demo, jogadas e fechadas.
@@ -198,7 +198,35 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o que passar é anotado no relatório do card; o que falhar vira card novo, num bloco
     do dono do assunto.
 - **Fora do escopo:** corrigir o que falhar dentro deste card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o Enzo joga no editor, do menu à Vitória, e confere esta lista:
+  - T11: cada ataque do Oni avisa antes, dá para esquivar e sobra uma janela para bater.
+  - T12: o fluxo vai do tribunal à Sala 1, à Sala 2, à sala do baú e à Arena, com a
+    câmera centralizada em cada sala; a sala do baú, sem inimigos, já entra aberta; o
+    Game Over tem Renascer e Menu, e o Renascer volta ao tribunal com vida cheia; a
+    Vitória tem Menu e Sair.
+  - T16: as falas entram letra a letra; o primeiro clique completa e o seguinte avança;
+    o menu tem fundo e botões do jogo.
+  - T17: cada sala tem forma e tema próprios; a porta tranca ao entrar e abre ao limpar.
+  - T18: o texto se lê sem esforço; depois de morrer, o Enma muda de fala.
+  - T19: a vida do ninja, dos inimigos e do chefe se lê sem poluir a tela.
+  - T20: o Game Over e a Vitória combinam com o jogo; a música combina com o menu, o
+    tribunal, as salas e o Oni.
+  - T21: cada ataque do Oni se lê pelo aviso, e a esquiva tem graça.
+  - T22: o shuriken é útil sem substituir a espada; os projéteis não se acumulam no
+    Hierarchy (contados pelo MCP durante o Play).
+  - T28: o "i" se lê como "i"; o título combina com o resto; o Esc pausa em qualquer
+    momento.
+  - T29: o menu, no rio Sanzu, tem cara própria e não repete o tribunal.
+  - T30: a abertura conta a história sem travar, dá para pular, e o nome aparece nas
+    falas, inclusive nas de renascimento.
+  - T49: nenhum aviso deixa rastro no chão, e cada um diz o que vai acontecer e onde.
+  - T50: a segunda fase se reconhece pela luz vermelha, sem fogo solto embaixo do Oni.
+
+  Ficam fora dois itens abertos que não são conferência: o fogo depois da investida
+  (Tarefa 11) era opcional, e o Oni da seção 6 do design não tem esse fogo; a música da
+  sala segura (Tarefa 20) é do SA-01. Arquivo: só este plano. Commits: `card NI-01:
+  plano`; `card NI-01: conferência`, com o resultado, os cards novos do que falhar e o
+  estado CONCLUÍDO.
 
 ### EN-00 · Teste de publicação no itch.io
 
