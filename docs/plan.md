@@ -169,7 +169,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-02 · Barreira de metadados nas imagens
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seção 11 (assets e licenças).
 - **Branch:** `bloco-1-barreira`
 - **Entrega:** um teste da suíte que falha se alguma imagem em `Assets/_Project/Art`
