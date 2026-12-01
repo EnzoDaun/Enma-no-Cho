@@ -169,7 +169,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-02 · Barreira de metadados nas imagens
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seção 11 (assets e licenças).
 - **Branch:** `bloco-1-barreira`
 - **Entrega:** um teste da suíte que falha se alguma imagem em `Assets/_Project/Art`
@@ -182,7 +182,21 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     proibida colocada nela (prova no relatório, com a imagem retirada depois);
   - roda junto com a suíte, então trava qualquer commit que traga uma imagem assim.
 - **Fora do escopo:** limpar imagens; quem limpa é quem importa.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Scripts/Core/PngMetadata.cs`, uma classe pura que recebe os bytes de
+    um PNG, percorre os blocos até o `IEND` e devolve a lista do que é proibido: `caBX`,
+    `jumb` e os blocos `tEXt`, `zTXt` e `iTXt` com as palavras-chave `Software`,
+    `Source`, `Comment` e `XML:com.adobe.xmp`. Um arquivo que não é PNG ou que acaba
+    antes do `IEND` entra na lista como inválido ou cortado, sem exceção: a barreira não
+    aprova o que não conseguiu ler. `Tests/EditMode/PngMetadataTests.cs`, com os PNGs
+    montados em bytes no teste; `Tests/EditMode/ArtMetadataTests.cs`, que percorre os
+    `.png` de `Assets/_Project/Art`.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; a
+    suíte inteira verde com a arte de hoje; uma imagem proibida posta na pasta faz o
+    teste falhar com o nome do arquivo e o bloco, e a suíte volta ao verde quando ela e
+    o `.meta` dela saem. A imagem não entra em commit.
+  - *Commits:* `card NI-02: plano`; `card NI-02: leitura dos blocos do PNG`;
+    `card NI-02: teste da pasta de arte`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 2 — Conferência e publicação (Enzo)
 
