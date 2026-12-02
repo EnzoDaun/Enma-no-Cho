@@ -156,7 +156,7 @@ MonoBehaviour:
   - type: 8
     target: ninja
     speaker: 0
-    text: death
+    text: death_down
     duration: 0
     amount: 0
     position: {x: 0, y: 0}
@@ -256,7 +256,7 @@ MonoBehaviour:
   - type: 8
     target: ninja
     speaker: 0
-    text: death
+    text: death_down
     duration: 0
     amount: 0
     position: {x: 0, y: 0}
