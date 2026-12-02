@@ -346,7 +346,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-01 · Arte dos inimigos
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 (itens 1, 2 e 7); `arte-propria/Enemies`.
 - **Branch:** `bloco-4-arte`
 - **Entrega:** os 13 inimigos importados, com as animações de cada um; o tengu no lugar
@@ -381,6 +381,16 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* `card IN-01: plano`; `card IN-01: arte dos inimigos`;
     `card IN-01: tengu no lugar do monge`; `card IN-01: conclusão`, com o resultado e
     o estado CONCLUÍDO.
+- **Resultado:** provado em 2026-12-02, no editor. Os 13 inimigos ficam com os pés na
+  mesma linha no parado e no andar, nas quatro direções; os três Animator Override
+  Controllers trocam todos os clipes do original (16 de 16 no TenguDark, 8 de 8 no
+  LanternGreen e no KappaRed). Na sala do baú, ao lado do ninja, cada inimigo andou
+  nas quatro direções, com objetos criados só durante o Play. Na Sala 2, os tengus
+  lutaram, um deles morreu em `death_down`, olhando para baixo, e o ninja morreu em
+  `death_left`, olhando para a esquerda, sem erro no console. Ao salvar o `Monk.prefab`,
+  o Unity gravou os campos atuais do `GroundMark` com os valores padrão do script, os
+  mesmos que o jogo já usava. A conferência de cada inimigo no mundo dele fica para o
+  IN-05: as salas dos Mundos 2 e 3 ainda não existem (MU-03 e MU-04).
 
 ### CH-01 · Arte dos chefes e dos objetos dos golpes
 
