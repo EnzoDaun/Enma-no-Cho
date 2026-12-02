@@ -124,7 +124,6 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 |---|---|---|---|---|
 | 1 | NI-02 | Barreira de metadados nas imagens | Miguel | — |
 | 2 | NI-01 | Conferência da demo | Enzo | — |
-| 2 | EN-00 | Teste de publicação no itch.io | Enzo | — |
 | 3 | MU-01 | Terreno gerado | Miguel | — |
 | 3 | NI-03 | Atributos | Miguel | — |
 | 4 | NI-04 | Arte do ninja e retrato | Enzo | NI-02 |
@@ -157,6 +156,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
+| 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-02 | README | Miguel | SF-04 |
 | 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
@@ -202,7 +202,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-01 · Conferência da demo
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** o plano da demo (`git show 0f99498:docs/plan.md`).
 - **Branch:** `bloco-2-conferencia`
 - **Entrega:** as conferências que ficaram abertas na demo, jogadas e fechadas.
@@ -212,23 +212,38 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o que passar é anotado no relatório do card; o que falhar vira card novo, num bloco
     do dono do assunto.
 - **Fora do escopo:** corrigir o que falhar dentro deste card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o Enzo joga no editor, do menu à Vitória, e confere esta lista:
+  - T11: cada ataque do Oni avisa antes, dá para esquivar e sobra uma janela para bater.
+  - T12: o fluxo vai do tribunal à Sala 1, à Sala 2, à sala do baú e à Arena, com a
+    câmera centralizada em cada sala; a sala do baú, sem inimigos, já entra aberta; o
+    Game Over tem Renascer e Menu, e o Renascer volta ao tribunal com vida cheia; a
+    Vitória tem Menu e Sair.
+  - T16: as falas entram letra a letra; o primeiro clique completa e o seguinte avança;
+    o menu tem fundo e botões do jogo.
+  - T17: cada sala tem forma e tema próprios; a porta tranca ao entrar e abre ao limpar.
+  - T18: o texto se lê sem esforço; depois de morrer, o Enma muda de fala.
+  - T19: a vida do ninja, dos inimigos e do chefe se lê sem poluir a tela.
+  - T20: o Game Over e a Vitória combinam com o jogo; a música combina com o menu, o
+    tribunal, as salas e o Oni.
+  - T21: cada ataque do Oni se lê pelo aviso, e a esquiva tem graça.
+  - T22: o shuriken é útil sem substituir a espada; os projéteis não se acumulam no
+    Hierarchy (contados pelo MCP durante o Play).
+  - T28: o "i" se lê como "i"; o título combina com o resto; o Esc pausa em qualquer
+    momento.
+  - T29: o menu, no rio Sanzu, tem cara própria e não repete o tribunal.
+  - T30: a abertura conta a história sem travar, dá para pular, e o nome aparece nas
+    falas, inclusive nas de renascimento.
+  - T49: nenhum aviso deixa rastro no chão, e cada um diz o que vai acontecer e onde.
+  - T50: a segunda fase se reconhece pela luz vermelha, sem fogo solto embaixo do Oni.
 
-### EN-00 · Teste de publicação no itch.io
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
-- **Referências:** design, seções 2 e 12.
-- **Branch:** `bloco-2-conferencia`
-- **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
-- **Critérios de aceite:**
-  - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
-  - jogar no navegador do menu à primeira sala: imagem nítida, som, teclado e mouse,
-    pausa ao perder o foco e o save gravando entre uma visita e outra;
-  - se tudo passar, o jogo vai para o navegador; se não, vai como download para
-    Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
-    sai.
-- **Fora do escopo:** a página pública (EN-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+  Ficam fora dois itens abertos que não são conferência: o fogo depois da investida
+  (Tarefa 11) era opcional, e o Oni da seção 6 do design não tem esse fogo; a música da
+  sala segura (Tarefa 20) é do SA-01. Arquivo: só este plano. Commits: `card NI-01:
+  plano`; `card NI-01: conferência`, com o resultado, os cards novos do que falhar e o
+  estado CONCLUÍDO.
+- **Resultado:** os 14 itens passaram, jogados pelo Enzo em 2026-12-02, com a demo
+  apresentada em 2026-10-07; nenhum card novo. No T22, o shuriken sai de um
+  `ObjectPool<Projectile>` (`Projectile.cs`), que reaproveita os mesmos objetos.
 
 ## Bloco 3 — Terreno e atributos (Miguel)
 
@@ -458,6 +473,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - TDD: o que é salvo volta igual (cada campo da seção 3, "Salvar"); arquivo corrompido
     vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar;
   - o nome carregado passa pelo mesmo filtro do campo do nome.
+- **Aviso:** no WebGL, gravar em `persistentDataPath` pode exigir sincronizar com o
+  IndexedDB do navegador; no teste de 2026-12-02 (EN-00), um JSON gravado ali não
+  sobreviveu ao F5.
 - **Fora do escopo:** o altar e o menu (SF-02).
 - **Plano:** a escrever quando o card entrar em andamento.
 
@@ -716,6 +734,28 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o final não mexe no save, e "Continuar" volta à última sala segura.
 - **Fora do escopo:** mudar as falas.
 - **Plano:** a escrever quando o card entrar em andamento.
+
+### EN-00 · Teste de publicação no itch.io
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-02
+- **Referências:** design, seções 2 e 12.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
+- **Critérios de aceite:**
+  - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
+  - jogar no navegador do menu à primeira sala: imagem nítida, som, teclado e mouse,
+    pausa ao perder o foco e o save gravando entre uma visita e outra;
+  - se tudo passar, o jogo vai para o navegador; se não, vai como download para
+    Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
+    sai.
+- **Fora do escopo:** a página pública (EN-01).
+- **Plano:** a escrever quando o card entrar em andamento. O build pode usar o save real
+  (SF-02) no lugar de uma sonda.
+- **Resultado parcial (2026-12-02):** um build WebGL com gzip, numa página do itch.io,
+  passou na imagem, no som, no teclado, no mouse e na pausa ao perder o foco. O save não
+  foi medido: uma sonda gravou um JSON em `persistentDataPath`, o número não subiu com
+  F5, e o `/idbfs` não apareceu no DevTools, talvez por ele mostrar o domínio da página
+  e não o do iframe do jogo. A compressão gzip ficou no projeto.
 
 ### SF-04 · Build final e conferência da rubrica
 
