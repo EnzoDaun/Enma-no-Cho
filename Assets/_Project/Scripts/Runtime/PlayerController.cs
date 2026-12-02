@@ -5,30 +5,6 @@ using UnityEngine.InputSystem;
 
 namespace Game.Runtime
 {
-    internal enum CharacterAction { Idle, Walk, Attack, Jump }
-
-    // Nomes dos estados dos Animators do ninja e do monge: "ação_direção", e "death" sem direção.
-    // A tabela pronta evita montar uma string nova a cada quadro.
-    internal static class CharacterAnimation
-    {
-        public const string Death = "death";
-
-        static readonly string[,] names = Build();
-
-        public static string State(CharacterAction action, Direction direction) => names[(int)action, (int)direction];
-
-        static string[,] Build()
-        {
-            var actions = new[] { "idle", "walk", "attack", "jump" };
-            var directions = new[] { "down", "up", "left", "right" };
-            var table = new string[actions.Length, directions.Length];
-            for (int a = 0; a < actions.Length; a++)
-                for (int d = 0; d < directions.Length; d++)
-                    table[a, d] = actions[a] + "_" + directions[d];
-            return table;
-        }
-    }
-
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour, IDamageable
     {
@@ -335,7 +311,8 @@ namespace Game.Runtime
                 body.enabled = true;
                 if (dashTrail != null)
                     dashTrail.emitting = false;
-                Play(CharacterAnimation.Death);
+                // Cai para o lado para onde olhava: a arte própria tem a morte nas quatro direções.
+                Play(CharacterAnimation.State(CharacterAction.Death, facing.Current));
                 PlaySound(Sfx.Death);
                 if (feedback != null)
                     hideAt = Time.time + feedback.SpawnSmoke(transform.position);

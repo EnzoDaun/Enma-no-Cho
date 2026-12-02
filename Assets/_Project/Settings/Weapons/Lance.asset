@@ -16,7 +16,7 @@ MonoBehaviour:
   damage: 2
   comboSteps: 3
   attackCooldown: 0.5
-  slashRadius: 2
+  slashRadius: 2.2
   slashAngle: 50
   strip: 1
   stripWidth: 0.5
@@ -24,7 +24,7 @@ MonoBehaviour:
   stepForward: 0.35
   moveWhileAttacking: 0
   finisherSpin: 1
-  spinRadius: 1.5
+  spinRadius: 1.7
   spinDamage: 1
   spinKnockback: 2
   spinEffectScale: 1.5

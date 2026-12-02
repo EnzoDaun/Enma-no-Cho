@@ -16,7 +16,7 @@ MonoBehaviour:
   damage: 1
   comboSteps: 4
   attackCooldown: 0.18
-  slashRadius: 0.9
+  slashRadius: 1.1
   slashAngle: 160
   strip: 0
   stripWidth: 0.5

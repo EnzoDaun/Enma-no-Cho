@@ -393,7 +393,7 @@ estocadas primeiro mantêm o papel de arma de longe: o lutador cai com duas. O g
 resolve o ponto fraco dela, o inimigo que chega perto ou pelo lado. Descartamos
 estocada, balanço e giro: o balanço no meio dá menos dano, o lutador passaria a pedir 3
 golpes, e o combo de todas as armas teria de ser escrito golpe a golpe. Descartamos
-também abrir com balanço: com alcance 2,0 num arco largo, a lança vira uma katana mais
+também abrir com balanço: com alcance 2,2 num arco largo, a lança vira uma katana mais
 longa.
 
 Cada arma tem um papel, e é ele que as mantém equilibradas, e não golpes novos em
@@ -406,7 +406,7 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
 - **Stats das armas:** quatro notas de 1 a 5 (Dano, Alcance, Velocidade e Área),
   calculadas dos números da arma pelas faixas da seção 5, e não gravadas à parte: uma
   nota escrita no asset ficaria errada no primeiro ajuste. Nota se lê de relance na
-  fonte de 9 px; descartamos mostrar os números reais (alcance 2,0, recarga 0,5 s), que
+  fonte de 9 px; descartamos mostrar os números reais (alcance 2,2, recarga 0,5 s), que
   ninguém compara no meio da luta (escolha do Miguel em 2026-10-07).
   - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
     onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
@@ -497,11 +497,11 @@ ponto de partida.
 | Shuriken | 1 Ki; dano 1, 10 unidades/s |
 | Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
 | Fūton | 1 Ki; empurra os inimigos num raio de 3 e apaga os projéteis nesse raio; sem dano |
-| Ōdachi | dano 3; alcance 1,6; arco de 180°; recarga 0,7 s; empurrão 1,8 vez o normal; anda enquanto ataca a 30% da velocidade; 2 golpes |
-| Kusarigama | 1º golpe, a corrente: dano 1 numa faixa de 0,4 de largura até 3,0 de alcance, parado; 2º golpe, a foice: dano 2 num arco de 140° de alcance 1,0; recarga 0,6 s |
-| Katana / lança / sai | dano 1 / 2 / 1; alcance 1,2 / 2,0 / 0,9; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
-| Giro da lança (3º golpe) | em volta toda, alcance 1,5, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
-| Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 0,8 vale 1 e 2,0 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
+| Ōdachi | dano 3; alcance 1,8; arco de 180°; recarga 0,7 s; empurrão 1,8 vez o normal; anda enquanto ataca a 30% da velocidade; 2 golpes |
+| Kusarigama | 1º golpe, a corrente: dano 1 numa faixa de 0,4 de largura até 3,2 de alcance, parado; 2º golpe, a foice: dano 2 num arco de 140° de alcance 1,2; recarga 0,6 s |
+| Katana / lança / sai | dano 1 / 2 / 1; alcance 1,4 / 2,2 / 1,1; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |
+| Giro da lança (3º golpe) | em volta toda, alcance 1,7, dano 1 em cada inimigo, empurrão 2 vezes o normal, sem passo à frente, parado; contra um alvo só, o combo inteiro dá 5 de dano a cada 1,5 s, e a katana dá 6 |
+| Notas dos stats (1 a 5) | Dano: o dano da arma, com o ferreiro; Alcance: 1,0 vale 1 e 2,2 vale 5; Velocidade: 2 golpes/s vale 1 e 6 golpes/s vale 5 (golpes/s = 1 ÷ recarga); Área: a faixa vale 1, e o arco vai de 30° (1) a 180° (5). Entre as pontas, linear e arredondado para o inteiro mais perto, com o ,5 subindo; fora delas, 1 ou 5. Com os números acima: katana 1/2/3/3, lança 2/5/1/1, sai 1/1/5/4. As notas são do golpe normal; o giro da lança não entra nelas |
 | Moedas por inimigo: lutador / atirador / tanque / explosivo | 1 / 2 / 3 / 1 |
 | Ferreiro | +1 de dano na arma atual por 10 moedas, até 2 níveis |
 | Alcance do E | 1 unidade do ninja até o objeto |
