@@ -282,7 +282,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-04 · Arte do ninja e retrato
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seção 7 (itens 1, 2 e 7); `arte-propria/Ninja`.
 - **Branch:** `bloco-4-arte`
 - **Entrega:** o ninja de 32 px no jogo, com parado, andar, ataque, pulo (a pose do
@@ -329,8 +329,20 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* `card NI-04: plano`; `card NI-04: nomes e pés dos quadros`;
     `card NI-04: importador da arte própria`; `card NI-04: arte do ninja`;
     `card NI-04: ninja e retrato na cena`; `card NI-04: morte nas quatro direções`;
-    `card NI-04: alcances`; `card NI-04: conclusão`, com o resultado e o estado
-    CONCLUÍDO.
+    `card NI-04: morte do ninja na abertura`; `card NI-04: alcances`;
+    `card NI-04: conclusão`, com o resultado e o estado CONCLUÍDO.
+- **Resultado:** provado em 2026-12-02, no editor. O parado e o andar sobrepostos pelo
+  pivô ficam com os pés na mesma linha nas quatro direções; o ninja aparece nas quatro
+  direções parado, andando, atacando, no dash e na morte; a fala do ninja mostra o
+  retrato novo, e toda fala dele passa pelo mesmo `DialogBox.StartLine`. O importador,
+  rodado duas vezes, não grava nada na segunda, e recusa o Play Mode. A abertura
+  (`Settings/Opening.asset`) tocava a morte sem direção no ninja e passou a tocar
+  `death_down`. Os alcances subiram 0,2 com o tamanho, e a régua da nota de alcance
+  (`WeaponRating`) subiu junto, para as notas da seção 5 do design não mudarem; os
+  números são os da seção 5, da cena e dos assets em `Settings`. Fica com o Enzo: a
+  conferência jogando da área que leva golpe, dos alcances e da arma na mão, que são
+  valores de partida; a pose `attack_left` tem uma katana desenhada, e a arma do jogo
+  aparece por cima dela; os ninjas vermelhos da abertura continuam com 16 px.
 
 ### IN-01 · Arte dos inimigos
 
