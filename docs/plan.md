@@ -233,7 +233,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### EN-00 · Teste de publicação no itch.io
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** design, seções 2 e 12.
 - **Branch:** `bloco-2-conferencia`
 - **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
@@ -245,7 +245,24 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
     sai.
 - **Fora do escopo:** a página pública (EN-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - uma sonda temporária em `Assets/SaveProbe/`, fora de cena e de prefab: um script com
+    `[RuntimeInitializeOnLoadMethod]` lê um contador de um JSON em
+    `Application.persistentDataPath`, soma 1, grava e mostra "visitas: N" num canto da
+    tela, porque o jogo ainda não salva nada (SF-01). Ela sai, com o `.meta`, logo
+    depois do build, antes de qualquer commit;
+  - build WebGL da `camada-2` em `Builds/`, que o `.gitignore` exclui, com compressão
+    gzip; um zip com o `index.html` na raiz. Hoje a compressão é Brotli
+    (`webGLCompressionFormat: 0`), então a troca aparece em `ProjectSettings.asset`, e
+    o `git status` depois do build mostra o que mudou antes de qualquer commit. No fim,
+    o projeto volta para Windows;
+  - o Enzo sobe o zip numa página do itch.io ainda não pública e confere o critério; o
+    save passa se o número da sonda subir ao recarregar a página. Se a página não
+    carregar com gzip, um segundo build com o Decompression Fallback. Se o número não
+    subir, a escolha não entra no design: pode ser falta de sincronização com o
+    navegador, e não limite dele;
+  - commits: `card EN-00: plano`; `card EN-00: escolha da plataforma no design` (seção
+    2, com a data da medição, e a linha da seção 12 sai); `card EN-00: concluído`.
 
 ## Bloco 3 — Terreno e atributos (Miguel)
 
