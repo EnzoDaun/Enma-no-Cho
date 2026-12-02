@@ -91,7 +91,7 @@ namespace Game.Runtime
             {
                 // Com fumaça, some quando ela acaba; sem HitFeedback, quando o quadro de morte termina.
                 var death = animator.GetCurrentAnimatorStateInfo(0);
-                bool deathOver = death.IsName(CharacterAnimation.Death) && death.normalizedTime >= 1f;
+                bool deathOver = death.IsName(CharacterAnimation.State(CharacterAction.Death, facing)) && death.normalizedTime >= 1f;
                 if (now >= vanishAt || (feedback == null && deathOver))
                     gameObject.SetActive(false);
                 return;
@@ -174,7 +174,8 @@ namespace Game.Runtime
                     hitbox.enabled = false;
                 rb.linearVelocity = Vector2.zero;
                 knockbackEndsAt = float.NegativeInfinity;
-                Play(CharacterAnimation.Death);
+                // Cai para o lado para onde olhava; o facing não muda mais depois daqui, e o fim da morte é conferido nele.
+                Play(CharacterAnimation.State(CharacterAction.Death, facing));
                 DropCoins();
                 if (feedback != null)
                 {

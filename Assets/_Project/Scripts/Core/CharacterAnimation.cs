@@ -6,9 +6,6 @@ namespace Game.Core
     // A tabela pronta evita montar uma string nova a cada quadro.
     public static class CharacterAnimation
     {
-        // A morte sem direção dos controladores da demo; sai quando o último deles (o do monge) for trocado.
-        public const string Death = "death";
-
         static readonly string[,] names = Build();
 
         public static string State(CharacterAction action, Direction direction) => names[(int)action, (int)direction];
