@@ -188,7 +188,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-01 · Conferência da demo
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** o plano da demo (`git show 0f99498:docs/plan.md`).
 - **Branch:** `bloco-2-conferencia`
 - **Entrega:** as conferências que ficaram abertas na demo, jogadas e fechadas.
@@ -227,6 +227,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   sala segura (Tarefa 20) é do SA-01. Arquivo: só este plano. Commits: `card NI-01:
   plano`; `card NI-01: conferência`, com o resultado, os cards novos do que falhar e o
   estado CONCLUÍDO.
+- **Resultado:** os 14 itens passaram, jogados pelo Enzo em 2026-12-02, com a demo
+  apresentada em 2026-10-07; nenhum card novo. No T22, o shuriken sai de um
+  `ObjectPool<Projectile>` (`Projectile.cs`), que reaproveita os mesmos objetos.
 
 ### EN-00 · Teste de publicação no itch.io
 
