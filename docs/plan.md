@@ -146,6 +146,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
+| 10 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
+| 10 | IN-06 | Ninjas da abertura em 32 px | Enzo | NI-04 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
@@ -339,10 +341,10 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   (`Settings/Opening.asset`) tocava a morte sem direção no ninja e passou a tocar
   `death_down`. Os alcances subiram 0,2 com o tamanho, e a régua da nota de alcance
   (`WeaponRating`) subiu junto, para as notas da seção 5 do design não mudarem; os
-  números são os da seção 5, da cena e dos assets em `Settings`. Fica com o Enzo: a
-  conferência jogando da área que leva golpe, dos alcances e da arma na mão, que são
-  valores de partida; a pose `attack_left` tem uma katana desenhada, e a arma do jogo
-  aparece por cima dela; os ninjas vermelhos da abertura continuam com 16 px.
+  números são os da seção 5, da cena e dos assets em `Settings`. A área que leva golpe,
+  os alcances e a arma na mão foram conferidos jogando pelo Enzo em 2026-12-02. A
+  katana desenhada na pose `attack_left` virou o NI-07, e os ninjas de 16 px da
+  abertura, o IN-06.
 
 ### IN-01 · Arte dos inimigos
 
@@ -712,6 +714,37 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
 - **Fora do escopo:** mudar o desenho das salas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### NI-07 · Uma arma só no ataque para a esquerda
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
+  `attack_left` tem uma katana desenhada, e a arma do jogo aparece por cima dela, até
+  com a lança e o sai.
+- **Critérios de aceite:**
+  - nas quatro direções e com as três armas, uma arma só aparece no golpe;
+  - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
+    passa.
+- **Fora do escopo:** mudar os golpes ou os números das armas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### IN-06 · Ninjas da abertura em 32 px
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado
+  do NI-04.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** os três ninjas da emboscada da abertura na densidade do ninja de 32 px;
+  hoje são o NinjaRed do Ninja Adventure, de 16 px. A `arte-propria` não tem esses
+  ninjas: de onde vem a arte é a primeira decisão do card.
+- **Critérios de aceite:**
+  - a abertura toca o ataque de cada um, como hoje (`attack_right`, `attack_left` e
+    `attack_up`), e o console fica sem erro;
+  - nenhum personagem de 16 px aparece ao lado do ninja na abertura.
+- **Fora do escopo:** mudar a história ou os passos da abertura.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 11 — NPCs (Miguel)
