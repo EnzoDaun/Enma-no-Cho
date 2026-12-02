@@ -282,7 +282,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-04 · Arte do ninja e retrato
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seção 7 (itens 1, 2 e 7); `arte-propria/Ninja`.
 - **Branch:** `bloco-4-arte`
 - **Entrega:** o ninja de 32 px no jogo, com parado, andar, ataque, pulo (a pose do
@@ -294,7 +294,43 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     colisão nos pés não muda;
   - o retrato novo aparece em toda fala do ninja.
 - **Fora do escopo:** mudar golpes ou números.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Importação, para os três cards do bloco:* a cópia sai de `arte-propria` só com o
+    que o card usa, conferida pelo sha256 do `MANIFESTO.csv`. O menu
+    `Enma/Arte própria/Importar` (`Scripts/Editor/OwnArtImporter.cs`) percorre
+    `Art/Ninja`, `Art/Enemies` e `Art/Bosses`: acerta a importação de cada PNG (PPU 16,
+    Point, sem compressão), põe o pivô nos pés, monta os clipes e os controladores e
+    só grava o que mudou. Ele recusa o Play Mode, e rodado duas vezes não deixa
+    diferença no `git diff`. O pivô sai do desenho: no x, o centro da tela, porque a
+    tela de 40 px é a de 32 px com 4 px de folga em volta; no y, a linha mais baixa do
+    desenho entre os quadros da mesma animação, e não a de cada quadro, que tiraria o
+    balanço de 1 px do andar. Os nomes dos quadros e a linha dos pés são lógica pura
+    em `Scripts/Core/ArtFrames.cs`, com `Tests/EditMode/ArtFramesTests.cs`.
+  - *Morte nas quatro direções:* a tabela de estados (`CharacterAnimation`) vai do
+    `PlayerController.cs` para `Scripts/Core/CharacterAnimation.cs`, com
+    `Tests/EditMode/CharacterAnimationTests.cs`, e ganha `death_down`, `death_up`,
+    `death_left` e `death_right`; o ninja morre olhando para onde olhava. O
+    `MonkBrain` passa para a morte com direção no IN-01, junto com o tengu.
+  - *Arte:* `Art/Ninja`, com os clipes e o `Ninja.controller`; o retrato é o
+    `Art/Ninja/portrait.png`.
+  - *Cena:* em `Scenes/Game.unity`, num commit só dela, o ninja usa o `Ninja.controller`,
+    a área que leva golpe, a origem do golpe e a luz sobem com o tamanho, o clipe da
+    morte do `GameFlow` passa a ser o novo e o retrato do ninja passa a ser o novo; a
+    colisão nos pés não muda. Entre esse commit e o da morte, o ninja morre sem o
+    estado certo: a cena e o código não vão no mesmo commit.
+  - *Alcances:* os da katana, da lança e do sai (`Settings/Weapons`) e o `handDistance`
+    (`Settings/PlayerStats.asset`), ajustados jogando. A nota de alcance da pausa sai
+    do `slashRadius`: se alguma nota mudar, o card para antes do commit.
+  - *Prova:* o RED e o GREEN dos dois testes novos; a captura do parado e do andar
+    sobrepostos pelo pivô, sem o pé pular; capturas do ninja nas quatro direções
+    parado, andando, atacando, no dash e na morte, e de uma fala com o retrato novo;
+    a suíte inteira verde e o console sem erro antes de cada commit. O Enzo confere
+    jogando.
+  - *Commits:* `card NI-04: plano`; `card NI-04: nomes e pés dos quadros`;
+    `card NI-04: importador da arte própria`; `card NI-04: arte do ninja`;
+    `card NI-04: ninja e retrato na cena`; `card NI-04: morte nas quatro direções`;
+    `card NI-04: alcances`; `card NI-04: conclusão`, com o resultado e o estado
+    CONCLUÍDO.
 
 ### IN-01 · Arte dos inimigos
 
