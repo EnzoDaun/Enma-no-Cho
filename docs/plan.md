@@ -234,7 +234,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-01 · Terreno gerado
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seções 7 ("Cenários", "Água das salas") e 8 ("Salas em
   texto"); o `meta.json` dos tilesets em `arte-propria`.
 - **Branch:** `bloco-3-terreno`

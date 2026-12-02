@@ -887,14 +887,27 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   editor monta o Tilemap e põe os adereços a partir dele, e coloca as salas do mundo
   lado a lado com as portas alinhadas. O `RoomLayout` lê e confere cada sala, e o
   `WorldLayout` confere que as salas vizinhas se encaixam, os dois com testes.
-  Com o terreno gerado (seção 7), o texto marca também o planalto, e o script escolhe
-  cada tile pelo encaixe dos quatro cantos, com a parede do penhasco nas duas linhas
-  abaixo da borda. Dois penhascos vizinhos de alturas diferentes precisam de pelo menos
-  duas linhas de diferença: com uma só, o tileset não tem a peça do canto, e o
-  `RoomLayout` recusa a sala (medido na sala de teste do Mundo 2 em 2026-11-19).
-  A água vem de outro tileset, e nenhuma peça junta água e penhasco: entre os dois fica
-  sempre chão, e o `RoomLayout` recusa a sala que os encosta (medido na sala de teste do
-  Mundo 3, seção 7).
+  Com o terreno gerado (seção 7), o arquivo ganha, depois de uma linha em branco, a
+  grade dos cantos: 12 linhas de 21 caracteres, um por canto de tile, com `.` chão, `^`
+  planalto e `~` água. Com ela, `#` e `~` não valem na grade dos tiles, porque parede e
+  água vêm dos cantos; a sala sem ela monta como as da demo. O canto de chão logo abaixo
+  de um de planalto vira parede, e por isso a parede do penhasco ocupa as duas linhas de
+  tiles abaixo da borda. Cada tile recebe a peça do `meta.json` do tileset do mundo cujo
+  padrão casa com os 4x4 cantos em volta dele, com a borda da sala repetida para fora
+  dela; se mais de uma casa, fica a que casa mais valores, e sem nenhuma a sala é
+  recusada com a linha e a coluna do tile. É assim que dois penhascos vizinhos com uma
+  linha só de diferença entre as bordas são recusados: o tileset não tem a peça do canto
+  (medido na sala de teste do Mundo 2 em 2026-11-19). A água vem de outro tileset,
+  escolhida do mesmo jeito (no `meta.json` dela, o `lower` é a água), e nenhuma peça
+  junta água e penhasco: o tile que toca a água precisa dos quatro cantos de chão, e o
+  `RoomLayout` recusa a sala que os encosta (medido na sala de teste do Mundo 3, seção
+  7). Um tile bloqueia, no colisor e no caminho dos inimigos, se algum canto dele não é
+  chão. A escolha pelos quatro cantos não sabe que é água: serve também à trilha do Mundo
+  2, ao caminho do santuário e às nuvens da Arena do Fujin. Conferido em 2026-12-02 com a
+  Sala 2 do Mundo 1 montada pela grade dos cantos: bordas, parede e lago iguais aos da
+  sala aprovada, canto a canto. Descartamos marcar o planalto só na grade dos tiles, com
+  um caractere: a borda de um tileset de cantos cai no meio do tile, e toda borda ficava
+  meio tile deslocada em relação às salas aprovadas.
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
   com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
   pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
