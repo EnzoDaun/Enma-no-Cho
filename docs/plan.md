@@ -124,7 +124,6 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 |---|---|---|---|---|
 | 1 | NI-02 | Barreira de metadados nas imagens | Miguel | — |
 | 2 | NI-01 | Conferência da demo | Enzo | — |
-| 2 | EN-00 | Teste de publicação no itch.io | Enzo | — |
 | 3 | MU-01 | Terreno gerado | Miguel | — |
 | 3 | NI-03 | Atributos | Miguel | — |
 | 4 | NI-04 | Arte do ninja e retrato | Enzo | NI-02 |
@@ -157,6 +156,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
+| 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-02 | README | Miguel | SF-04 |
 | 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
@@ -230,39 +230,6 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Resultado:** os 14 itens passaram, jogados pelo Enzo em 2026-12-02, com a demo
   apresentada em 2026-10-07; nenhum card novo. No T22, o shuriken sai de um
   `ObjectPool<Projectile>` (`Projectile.cs`), que reaproveita os mesmos objetos.
-
-### EN-00 · Teste de publicação no itch.io
-
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** —
-- **Referências:** design, seções 2 e 12.
-- **Branch:** `bloco-2-conferencia`
-- **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
-- **Critérios de aceite:**
-  - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
-  - jogar no navegador do menu à primeira sala: imagem nítida, som, teclado e mouse,
-    pausa ao perder o foco e o save gravando entre uma visita e outra;
-  - se tudo passar, o jogo vai para o navegador; se não, vai como download para
-    Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
-    sai.
-- **Fora do escopo:** a página pública (EN-01).
-- **Plano:**
-  - uma sonda temporária em `Assets/SaveProbe/`, fora de cena e de prefab: um script com
-    `[RuntimeInitializeOnLoadMethod]` lê um contador de um JSON em
-    `Application.persistentDataPath`, soma 1, grava e mostra "visitas: N" num canto da
-    tela, porque o jogo ainda não salva nada (SF-01). Ela sai, com o `.meta`, logo
-    depois do build, antes de qualquer commit;
-  - build WebGL da `camada-2` em `Builds/`, que o `.gitignore` exclui, com compressão
-    gzip; um zip com o `index.html` na raiz. Hoje a compressão é Brotli
-    (`webGLCompressionFormat: 0`), então a troca aparece em `ProjectSettings.asset`, e
-    o `git status` depois do build mostra o que mudou antes de qualquer commit. No fim,
-    o projeto volta para Windows;
-  - o Enzo sobe o zip numa página do itch.io ainda não pública e confere o critério; o
-    save passa se o número da sonda subir ao recarregar a página. Se a página não
-    carregar com gzip, um segundo build com o Decompression Fallback. Se o número não
-    subir, a escolha não entra no design: pode ser falta de sincronização com o
-    navegador, e não limite dele;
-  - commits: `card EN-00: plano`; `card EN-00: escolha da plataforma no design` (seção
-    2, com a data da medição, e a linha da seção 12 sai); `card EN-00: concluído`.
 
 ## Bloco 3 — Terreno e atributos (Miguel)
 
@@ -492,6 +459,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - TDD: o que é salvo volta igual (cada campo da seção 3, "Salvar"); arquivo corrompido
     vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar;
   - o nome carregado passa pelo mesmo filtro do campo do nome.
+- **Aviso:** no WebGL, gravar em `persistentDataPath` pode exigir sincronizar com o
+  IndexedDB do navegador; no teste de 2026-12-02 (EN-00), um JSON gravado ali não
+  sobreviveu ao F5.
 - **Fora do escopo:** o altar e o menu (SF-02).
 - **Plano:** a escrever quando o card entrar em andamento.
 
@@ -750,6 +720,28 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o final não mexe no save, e "Continuar" volta à última sala segura.
 - **Fora do escopo:** mudar as falas.
 - **Plano:** a escrever quando o card entrar em andamento.
+
+### EN-00 · Teste de publicação no itch.io
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-02
+- **Referências:** design, seções 2 e 12.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
+- **Critérios de aceite:**
+  - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
+  - jogar no navegador do menu à primeira sala: imagem nítida, som, teclado e mouse,
+    pausa ao perder o foco e o save gravando entre uma visita e outra;
+  - se tudo passar, o jogo vai para o navegador; se não, vai como download para
+    Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
+    sai.
+- **Fora do escopo:** a página pública (EN-01).
+- **Plano:** a escrever quando o card entrar em andamento. O build pode usar o save real
+  (SF-02) no lugar de uma sonda.
+- **Resultado parcial (2026-12-02):** um build WebGL com gzip, numa página do itch.io,
+  passou na imagem, no som, no teclado, no mouse e na pausa ao perder o foco. O save não
+  foi medido: uma sonda gravou um JSON em `persistentDataPath`, o número não subiu com
+  F5, e o `/idbfs` não apareceu no DevTools, talvez por ele mostrar o domínio da página
+  e não o do iframe do jogo. A compressão gzip ficou no projeto.
 
 ### SF-04 · Build final e conferência da rubrica
 
