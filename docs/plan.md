@@ -394,7 +394,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-01 · Arte dos chefes e dos objetos dos golpes
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 ("Chefes: arte própria", item 7);
   `arte-propria/Bosses`.
 - **Branch:** `bloco-4-arte`
@@ -406,7 +406,31 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - os quadros de aviso e os tempos do `LEIA.txt` de `Bosses` estão nos clipes;
   - cada chefe conferido na arena dele, ao lado do ninja.
 - **Fora do escopo:** o comportamento (CH-02 a CH-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Importação:* `Oni`, `Fujin`, `Raijin` e `Objects` de `arte-propria/Bosses` para
+    `Art/Bosses`, sem o Enma (NI-05), conferidos pelo `MANIFESTO.csv`. O
+    `OwnArtImporter` passa a ler `Art/Bosses`: os chefes têm o pivô nos pés, pela mesma
+    regra dos personagens, e uma tabela dos clipes de cada um, com o tempo por quadro e
+    o laço; uma animação sem linha na tabela é recusada, em vez de ganhar um tempo
+    chutado. Os objetos: `wind_blade`, com o pivô no centro; `wind_blade_slash_sheet`,
+    cortado em 4 quadros de 32×32, e `thunder_ring_sheet`, em 8 de 25×30, como o Flam,
+    os dois com o pivô no centro; o `lightning`, com o pivô no ponto do impacto, (16, 88)
+    contado do alto; o `whirlwind`, com o pivô na base. Os objetos não ganham clipe: o
+    código toca os quadros pelo `FxSprite` e pelo `Projectile`, que já desenham com o
+    Sprite-Unlit-Default, sem luz 2D.
+  - *Avisos:* o Oni toca `sweep` a partir do `sweep_00`, que o código segura, e o outro
+    lado é o espelho. O Fujin e o Raijin têm o golpe dividido em dois clipes: a
+    preparação, que para no quadro do aviso (`gust_03`, `slam_03`), e a soltura; a do
+    Fujin termina com `gust_02`, `gust_01` e `gust_00`. A volta ao parado depois disso
+    é do código do chefe (CH-02).
+  - *Prova:* cada chefe na Arena da demo, ao lado do ninja, com objetos criados só
+    durante o Play, no parado, no quadro do aviso e na morte; os objetos dos golpes
+    sem luz; a suíte inteira verde e o console sem erro antes de cada commit. O Oni do
+    jogo continua com a arte da demo (CH-04); as arenas do Fujin e do Raijin ainda não
+    existem (MU-02 e MU-03).
+  - *Commits:* `card CH-01: plano`; `card CH-01: chefes e objetos no importador`;
+    `card CH-01: arte dos chefes e dos objetos`; `card CH-01: conclusão`, com o
+    resultado e o estado CONCLUÍDO.
 
 ## Bloco 5 — Inimigos (Miguel)
 
