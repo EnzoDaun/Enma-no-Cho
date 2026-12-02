@@ -538,7 +538,7 @@ Transform:
   m_GameObject: {fileID: 154770196}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3963,7 +3963,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.425}
+  m_Offset: {x: 0, y: 0.75}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -3973,7 +3973,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.6, y: 0.85}
+  m_Size: {x: 0.8, y: 1.5}
   m_EdgeRadius: 0
 --- !u!61 &894971235
 BoxCollider2D:
@@ -4058,7 +4058,7 @@ Animator:
   m_GameObject: {fileID: 894971232}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: db8e7c2dcfbdc6945bb07d7b18799687, type: 2}
+  m_Controller: {fileID: 9100000, guid: 91a6deaa1ff0b3847826347388c0241f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -4119,7 +4119,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5709419573184504800, guid: 9342c5dac718b5b45a30e4a800d50455, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0b74ceefc758c7b4fbe5a3adcfb9b571, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6624,7 +6624,7 @@ Transform:
   m_GameObject: {fileID: 1300101309}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.45, z: 0}
+  m_LocalPosition: {x: 0, y: 0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6833,7 +6833,7 @@ MonoBehaviour:
   music: {fileID: 1645766709}
   gameOverPanel: {fileID: 713942045}
   victoryPanel: {fileID: 884713006}
-  playerDeathClip: {fileID: 7400000, guid: 9f9219ba8472c52468c95fdbe70306ac, type: 2}
+  playerDeathClip: {fileID: 7400000, guid: cdbd300cc9720dd4a92eedde641e70f9, type: 2}
   fader: {fileID: 2110339702}
   roomTitle: {fileID: 2044729235}
   titleDuration: 1.2
@@ -7987,7 +7987,7 @@ MonoBehaviour:
   moreArrow: {fileID: 501036393}
   enmaName: Enma
   enmaPortrait: {fileID: 21300000, guid: 7eb8fd546e8237b4b8fe0a04c8019757, type: 3}
-  shinobiPortrait: {fileID: 21300000, guid: 38704d94888d6064f98ce61103eb2fa4, type: 3}
+  shinobiPortrait: {fileID: 21300000, guid: 0f35818264b50d44789d328befa9b0ad, type: 3}
   charactersPerSecond: 30
   arrowBlinkInterval: 0.4
 --- !u!114 &1593559809
