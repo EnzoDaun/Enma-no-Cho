@@ -1,0 +1,552 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Game.Core;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+namespace Game.EditorTools
+{
+    // Importa a arte própria copiada de arte-propria (design, seção 7, item 7): são centenas de PNGs, e acertar
+    // cada um à mão erraria algum pivô. Só grava o que mudou, para rodar de novo não sujar o git diff, e não
+    // apaga nada: o que sair da pasta de origem sai à mão, num commit visível.
+    static class OwnArtImporter
+    {
+        const string MenuPath = "Enma/Arte própria/Importar";
+        const string ArtRoot = "Assets/_Project/Art";
+        const int PixelsPerUnit = 16;
+
+        // O andar fecha o ciclo em 0,5 s, como na demo (8 quadros a 16/s), para o passo casar com a velocidade
+        // de andar; a pose única dura 1 s, também como na demo.
+        const float WalkFrameRate = 16f;
+        const float SingleFrameRate = 1f;
+
+        // As variações do Mundo 2 (LEIA.txt de Enemies) usam a máquina do original e trocam só os clipes.
+        static readonly Dictionary<string, string> VariantOf = new Dictionary<string, string>
+        {
+            { "TenguDark", "Tengu" },
+            { "LanternGreen", "Lantern" },
+            { "KappaRed", "Kappa" },
+        };
+
+        // Arquivos que não são quadro de animação: o retrato vai para a UI, que ignora o pivô.
+        static readonly HashSet<string> Stills = new HashSet<string> { "portrait" };
+
+        static readonly string[] LoopActions = { "idle", "walk" };
+
+        // Os clipes dos chefes (LEIA.txt de Bosses): o Oni a 100 ms por quadro; o Fujin e o Raijin entre 100 e
+        // 130 ms, mais lentos no que respira (parado, morte, rugido) e mais rápidos no que bate. O golpe com o
+        // aviso no meio é dividido em preparação, que para no quadro do aviso, e soltura: assim o aviso é o fim
+        // de um clipe, e o código do chefe não precisa saber em que fração do clipe ele cai.
+        static readonly BossClip[] BossClips =
+        {
+            new BossClip("Oni", "idle", 0.10f, true),
+            new BossClip("Oni", "walk", 0.10f, true),
+            // sweep_00 é o aviso: o código segura o primeiro quadro, como no Oni da demo.
+            new BossClip("Oni", "sweep", 0.10f, false),
+            new BossClip("Oni", "club_raise", 0.10f, false),
+            new BossClip("Oni", "hurt", 0.10f, false),
+            new BossClip("Oni", "death", 0.10f, false),
+
+            new BossClip("Fujin", "idle", 0.13f, true),
+            new BossClip("Fujin", "float", 0.12f, true),
+            new BossClip("Fujin", "gust_windup", 0.12f, false, "gust", 0, 1, 2, 3),
+            // Depois do gust_08, a volta pelos quadros 02, 01 e 00: indo direto para o parado, o saco pulava.
+            new BossClip("Fujin", "gust_release", 0.10f, false, "gust", 4, 5, 6, 7, 8, 2, 1, 0),
+            new BossClip("Fujin", "whirlwind_cast", 0.11f, false),
+            new BossClip("Fujin", "blade_cast", 0.10f, false),
+            new BossClip("Fujin", "hurt", 0.10f, false),
+            new BossClip("Fujin", "death", 0.13f, false),
+
+            new BossClip("Raijin", "idle", 0.13f, true),
+            new BossClip("Raijin", "float", 0.12f, true),
+            new BossClip("Raijin", "drums", 0.10f, false),
+            new BossClip("Raijin", "slam_windup", 0.12f, false, "slam", 0, 1, 2, 3),
+            new BossClip("Raijin", "slam_release", 0.10f, false, "slam", 4, 5, 6, 7, 8),
+            new BossClip("Raijin", "point", 0.11f, false),
+            // 9 quadros a 130 ms dão 1,17 s, perto da parada de 1,2 s da troca de fase (design, seção 6).
+            new BossClip("Raijin", "roar", 0.13f, false),
+            new BossClip("Raijin", "hurt", 0.10f, false),
+            new BossClip("Raijin", "death", 0.13f, false),
+        };
+
+        // As folhas dos objetos (LEIA.txt de Bosses): o mesmo corte do Flam do Ninja Adventure.
+        static readonly Dictionary<string, Vector2Int> SheetCells = new Dictionary<string, Vector2Int>
+        {
+            { "wind_blade_slash_sheet", new Vector2Int(32, 32) },
+            { "thunder_ring_sheet", new Vector2Int(25, 30) },
+        };
+
+        // O raio encontra o centro do círculo em (16, 88), contado do alto da tela de 32x96.
+        static readonly Vector2 LightningPivot = new Vector2(16f / 32f, 1f - 88f / 96f);
+
+        class BossClip
+        {
+            public readonly string Character, Clip, Source;
+            public readonly float FrameTime;
+            public readonly bool Loop;
+            public readonly int[] Frames;
+
+            public BossClip(string character, string clip, float frameTime, bool loop, string source = null, params int[] frames)
+            {
+                Character = character;
+                Clip = clip;
+                FrameTime = frameTime;
+                Loop = loop;
+                Source = source ?? clip;
+                Frames = frames.Length > 0 ? frames : null;
+            }
+        }
+
+        [MenuItem(MenuPath)]
+        static void Import()
+        {
+            // Gravar assets no Play Mode mistura o que o jogo mudou em memória com o que vai para o repositório.
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Importar a arte própria recusa o Play Mode: saia do Play e rode de novo.");
+                return;
+            }
+
+            var report = new Report();
+            foreach (var folder in CharacterFolders())
+                ImportCharacter(folder, report);
+            foreach (var pair in VariantOf)
+                BuildOverride(pair.Key, pair.Value, report);
+            foreach (var folder in BossFolders())
+                ImportBoss(folder, report);
+            if (AssetDatabase.IsValidFolder(ArtRoot + "/Bosses/Objects"))
+                ImportObjects(ArtRoot + "/Bosses/Objects", report);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes e {report.Controllers} controladores gravados.");
+        }
+
+        [MenuItem(MenuPath, true)]
+        static bool CanImport() => !EditorApplication.isPlayingOrWillChangePlaymode;
+
+        class Report
+        {
+            public int Textures, Clips, Controllers;
+        }
+
+        static IEnumerable<string> CharacterFolders()
+        {
+            if (AssetDatabase.IsValidFolder(ArtRoot + "/Ninja"))
+                yield return ArtRoot + "/Ninja";
+            if (AssetDatabase.IsValidFolder(ArtRoot + "/Enemies"))
+                foreach (var sub in AssetDatabase.GetSubFolders(ArtRoot + "/Enemies").OrderBy(s => s))
+                    yield return sub;
+        }
+
+        static IEnumerable<string> BossFolders()
+        {
+            if (!AssetDatabase.IsValidFolder(ArtRoot + "/Bosses"))
+                yield break;
+            foreach (var sub in AssetDatabase.GetSubFolders(ArtRoot + "/Bosses").OrderBy(s => s))
+                if (Path.GetFileName(sub) != "Objects")
+                    yield return sub;
+        }
+
+        static List<string> Pngs(string folder) =>
+            Directory.GetFiles(folder, "*.png").Select(p => p.Replace('\\', '/')).OrderBy(p => p).ToList();
+
+        static void ImportCharacter(string folder, Report report)
+        {
+            string character = Path.GetFileName(folder);
+            var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p))).ToList();
+
+            foreach (var group in groups)
+            {
+                if (Stills.Contains(group.Key))
+                {
+                    foreach (var path in group)
+                        ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                    continue;
+                }
+
+                // Os pés de uma animação ficam numa linha só: medidos quadro a quadro, o balanço do andar sumiria.
+                // A linha mais baixa da animação serve aqui porque a tela maior é a do parado com a mesma folga
+                // dos dois lados, e nenhuma animação desce abaixo dos pés.
+                var frames = group.ToList();
+                int? bottom = LowestRow(frames, out int height);
+                if (bottom == null)
+                    return;
+
+                // No x, o centro da tela: as telas maiores são a do parado com a mesma folga dos dois lados.
+                var pivot = new Vector2(0.5f, (float)bottom.Value / height);
+                foreach (var path in frames)
+                    ApplyImport(path, pivot, report);
+
+                var sprites = frames.Select(p => AssetDatabase.LoadAssetAtPath<Sprite>(p)).ToArray();
+                bool loop = LoopActions.Contains(group.Key.Split('_')[0]);
+                WriteClip(folder, character, group.Key, sprites, sprites.Length > 1 ? WalkFrameRate : SingleFrameRate, loop, report);
+            }
+
+            if (!VariantOf.ContainsKey(character))
+                BuildController(folder, character, groups.Select(g => g.Key).Where(k => !Stills.Contains(k)), "idle_down", report);
+        }
+
+        // As telas dos chefes são alinhadas por baixo (a rajada de 96x80 tem os pés na mesma linha do parado de
+        // 72x72), e algumas animações descem abaixo dos pés de propósito, como a nuvem do Raijin no flutuar. Por
+        // isso os pés de todas as animações são os do parado; com a linha mais baixa de cada animação, a nuvem
+        // pularia 4 px na troca do parado para o flutuar.
+        static void ImportBoss(string folder, Report report)
+        {
+            string character = Path.GetFileName(folder);
+            var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
+                .ToDictionary(g => g.Key, g => g.ToList());
+
+            if (!groups.TryGetValue("idle", out var idle))
+            {
+                Debug.LogError($"{folder}: chefe sem o parado; os pés de todas as animações saem dele.");
+                return;
+            }
+            int? feet = LowestRow(idle, out _);
+            if (feet == null)
+                return;
+
+            foreach (var group in groups)
+            {
+                int height = TextureHeight(group.Value[0]);
+                var pivot = new Vector2(0.5f, (float)feet.Value / height);
+                foreach (var path in group.Value)
+                    ApplyImport(path, pivot, report);
+            }
+
+            var clips = BossClips.Where(c => c.Character == character).ToList();
+            foreach (var missing in groups.Keys.Where(k => clips.All(c => c.Source != k)))
+                Debug.LogError($"{folder}: a animação {missing} não tem linha na tabela de clipes; sem ela o tempo por quadro seria chutado.");
+
+            foreach (var spec in clips)
+            {
+                if (!groups.TryGetValue(spec.Source, out var frames))
+                {
+                    Debug.LogError($"{folder}: a tabela pede {spec.Source}, que não está na pasta.");
+                    continue;
+                }
+                var order = spec.Frames ?? Enumerable.Range(0, frames.Count).ToArray();
+                var sprites = order.Select(i => AssetDatabase.LoadAssetAtPath<Sprite>(frames[i])).ToArray();
+                WriteClip(folder, character, spec.Clip, sprites, 1f / spec.FrameTime, spec.Loop, report);
+            }
+
+            BuildController(folder, character, clips.Select(c => c.Clip), "idle", report);
+        }
+
+        // Os objetos dos golpes não ganham clipe: o código toca os quadros pelo FxSprite e pelo Projectile, que já
+        // desenham sem luz 2D (Sprite-Unlit-Default).
+        static void ImportObjects(string folder, Report report)
+        {
+            foreach (var group in Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p))))
+            {
+                if (SheetCells.TryGetValue(group.Key, out var cell))
+                {
+                    foreach (var path in group)
+                        ApplySheet(path, cell, report);
+                }
+                else if (group.Key == "lightning")
+                {
+                    foreach (var path in group)
+                        ApplyImport(path, LightningPivot, report);
+                }
+                else if (group.Key == "whirlwind")
+                {
+                    // Anda pelo chão e é ordenado pelo eixo Y como os personagens: o pivô vai na base.
+                    var frames = group.ToList();
+                    int? bottom = LowestRow(frames, out int height);
+                    if (bottom == null)
+                        continue;
+                    foreach (var path in frames)
+                        ApplyImport(path, new Vector2(0.5f, (float)bottom.Value / height), report);
+                }
+                else
+                {
+                    // O projétil gira e voa pelo meio: o pivô vai no centro.
+                    foreach (var path in group)
+                        ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                }
+            }
+        }
+
+        // A linha mais baixa do desenho entre os quadros; nulo, com o erro no console, se um quadro estiver vazio
+        // ou com a tela de outra altura.
+        static int? LowestRow(List<string> frames, out int height)
+        {
+            int bottom = int.MaxValue;
+            height = 0;
+            foreach (var path in frames)
+            {
+                var (alphaBottom, h) = Measure(path);
+                if (alphaBottom < 0)
+                {
+                    Debug.LogError($"{path}: imagem sem desenho; o pivô nos pés não tem de onde sair.");
+                    return null;
+                }
+                if (height != 0 && h != height)
+                {
+                    Debug.LogError($"{path}: tela de altura diferente dos outros quadros da mesma animação.");
+                    return null;
+                }
+                height = h;
+                bottom = Mathf.Min(bottom, alphaBottom);
+            }
+            return bottom;
+        }
+
+        // Lê do arquivo, e não da textura importada, para não depender do "Read/Write" nem da compressão.
+        static (int bottom, int height) Measure(string path)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            var alpha = texture.GetPixels32().Select(c => c.a).ToArray();
+            int result = ArtFrames.BottomRow(alpha, texture.width);
+            int height = texture.height;
+            Object.DestroyImmediate(texture);
+            return (result, height);
+        }
+
+        static int TextureHeight(string path)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            int height = texture.height;
+            Object.DestroyImmediate(texture);
+            return height;
+        }
+
+        static bool SameBaseSettings(TextureImporter importer, SpriteImportMode mode) =>
+            importer.textureType == TextureImporterType.Sprite
+            && importer.spriteImportMode == mode
+            && Mathf.Approximately(importer.spritePixelsPerUnit, PixelsPerUnit)
+            && importer.filterMode == FilterMode.Point
+            && importer.textureCompression == TextureImporterCompression.Uncompressed
+            && !importer.mipmapEnabled
+            && importer.alphaIsTransparency
+            && importer.wrapMode == TextureWrapMode.Clamp;
+
+        static void SetBaseSettings(TextureImporter importer, SpriteImportMode mode)
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = mode;
+            importer.spritePixelsPerUnit = PixelsPerUnit;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+        }
+
+        static void ApplyImport(string path, Vector2 pivot, Report report)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+
+            bool same = SameBaseSettings(importer, SpriteImportMode.Single)
+                && settings.spriteAlignment == (int)SpriteAlignment.Custom
+                && settings.spriteMeshType == SpriteMeshType.FullRect
+                && settings.spritePivot == pivot;
+            if (same)
+                return;
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.ReadTextureSettings(settings);
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            settings.spritePivot = pivot;
+            // Retângulo inteiro: o recorte justo muda a malha de um quadro para outro e não ganha nada em 40 px.
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
+            SetBaseSettings(importer, SpriteImportMode.Single);
+            importer.SaveAndReimport();
+            report.Textures++;
+        }
+
+        // Folha cortada em quadros iguais, da esquerda para a direita, com o pivô no centro de cada um. Os quadros
+        // só são recriados se o corte mudar: recriar sorteia ids novos e sujaria o git diff a cada rodada.
+        static void ApplySheet(string path, Vector2Int cell, Report report)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            bool settingsSame = SameBaseSettings(importer, SpriteImportMode.Multiple) && settings.spriteMeshType == SpriteMeshType.FullRect;
+            if (!settingsSame)
+            {
+                SetBaseSettings(importer, SpriteImportMode.Multiple);
+                importer.ReadTextureSettings(settings);
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                importer.SetTextureSettings(settings);
+                SetBaseSettings(importer, SpriteImportMode.Multiple);
+                importer.SaveAndReimport();
+            }
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            var provider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            provider.InitSpriteEditorDataProvider();
+
+            int width = TextureWidth(path), height = TextureHeight(path);
+            string name = Path.GetFileNameWithoutExtension(path);
+            var wanted = new List<SpriteRect>();
+            for (int i = 0; i < width / cell.x; i++)
+                wanted.Add(new SpriteRect
+                {
+                    name = $"{name}_{i}",
+                    rect = new Rect(i * cell.x, height - cell.y, cell.x, cell.y),
+                    alignment = SpriteAlignment.Center,
+                    pivot = new Vector2(0.5f, 0.5f),
+                });
+
+            var current = provider.GetSpriteRects();
+            bool sliceSame = current.Length == wanted.Count
+                && current.Zip(wanted, (a, b) => a.name == b.name && a.rect == b.rect && a.alignment == b.alignment).All(x => x);
+            if (sliceSame && settingsSame)
+                return;
+            if (!sliceSame)
+            {
+                foreach (var rect in wanted)
+                    rect.spriteID = GUID.Generate();
+                provider.SetSpriteRects(wanted.ToArray());
+                var names = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+                names?.SetNameFileIdPairs(wanted.Select(r => new SpriteNameFileIdPair(r.name, r.spriteID)).ToList());
+                provider.Apply();
+                importer.SaveAndReimport();
+            }
+            report.Textures++;
+        }
+
+        static int TextureWidth(string path)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            int width = texture.width;
+            Object.DestroyImmediate(texture);
+            return width;
+        }
+
+        static void WriteClip(string folder, string character, string animation, Sprite[] sprites, float rate, bool loop, Report report)
+        {
+            string dir = folder + "/Animations";
+            if (!AssetDatabase.IsValidFolder(dir))
+                AssetDatabase.CreateFolder(folder, "Animations");
+            string path = $"{dir}/{character}_{animation}.anim";
+
+            var keys = sprites.Select((s, i) => new ObjectReferenceKeyframe { time = i / rate, value = s }).ToArray();
+            var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
+
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+            bool created = clip == null;
+            if (!created && SameClip(clip, binding, keys, rate, loop))
+                return;
+            if (created)
+                clip = new AnimationClip();
+
+            clip.frameRate = rate;
+            AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
+            var clipSettings = AnimationUtility.GetAnimationClipSettings(clip);
+            clipSettings.loopTime = loop;
+            AnimationUtility.SetAnimationClipSettings(clip, clipSettings);
+
+            if (created)
+                AssetDatabase.CreateAsset(clip, path);
+            else
+                EditorUtility.SetDirty(clip);
+            report.Clips++;
+        }
+
+        static bool SameClip(AnimationClip clip, EditorCurveBinding binding, ObjectReferenceKeyframe[] keys, float rate, bool loop)
+        {
+            if (!Mathf.Approximately(clip.frameRate, rate) || AnimationUtility.GetAnimationClipSettings(clip).loopTime != loop)
+                return false;
+            var current = AnimationUtility.GetObjectReferenceCurve(clip, binding);
+            return current != null && current.Length == keys.Length
+                && current.Zip(keys, (a, b) => a.value == b.value && Mathf.Approximately(a.time, b.time)).All(x => x);
+        }
+
+        // Um estado por animação, com o nome que o código toca ("walk_down", "death_left", "gust_windup"). Criado
+        // uma vez: refazer o controlador sortearia ids novos para os estados e sujaria o git diff a cada rodada.
+        static void BuildController(string folder, string character, IEnumerable<string> animations, string start, Report report)
+        {
+            string path = $"{folder}/{character}.controller";
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+            bool changed = false;
+            if (controller == null)
+            {
+                controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+                changed = true;
+            }
+
+            var machine = controller.layers[0].stateMachine;
+            var names = animations.OrderBy(a => a).ToList();
+            for (int i = 0; i < names.Count; i++)
+            {
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{folder}/Animations/{character}_{names[i]}.anim");
+                var state = machine.states.Select(s => s.state).FirstOrDefault(s => s.name == names[i]);
+                if (state == null)
+                {
+                    state = machine.AddState(names[i], new Vector3(300f + 250f * (i % 4), 60f * (i / 4), 0f));
+                    changed = true;
+                }
+                if (state.motion != clip)
+                {
+                    state.motion = clip;
+                    changed = true;
+                }
+            }
+
+            // Quem nasce começa parado; nos personagens, olhando para a câmera, como o Facing.
+            var startState = machine.states.Select(s => s.state).FirstOrDefault(s => s.name == start);
+            if (startState != null && machine.defaultState != startState)
+            {
+                machine.defaultState = startState;
+                changed = true;
+            }
+
+            if (changed)
+            {
+                EditorUtility.SetDirty(controller);
+                report.Controllers++;
+            }
+        }
+
+        static void BuildOverride(string variant, string original, Report report)
+        {
+            string variantFolder = $"{ArtRoot}/Enemies/{variant}";
+            string originalFolder = $"{ArtRoot}/Enemies/{original}";
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>($"{originalFolder}/{original}.controller");
+            if (!AssetDatabase.IsValidFolder(variantFolder) || controller == null)
+                return;
+
+            string path = $"{variantFolder}/{variant}.overrideController";
+            var overrideController = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(path);
+            bool created = overrideController == null;
+            if (created)
+                overrideController = new AnimatorOverrideController(controller);
+
+            var pairs = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            overrideController.GetOverrides(pairs);
+            bool changed = created || overrideController.runtimeAnimatorController != controller;
+            var next = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            foreach (var pair in pairs)
+            {
+                string animation = pair.Key.name.Substring(original.Length + 1);
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{variantFolder}/Animations/{variant}_{animation}.anim");
+                if (clip == null)
+                    Debug.LogError($"{variant}: falta o clipe {animation}, que o {original} tem.");
+                next.Add(new KeyValuePair<AnimationClip, AnimationClip>(pair.Key, clip));
+                changed |= pair.Value != clip;
+            }
+            if (!changed)
+                return;
+
+            overrideController.runtimeAnimatorController = controller;
+            overrideController.ApplyOverrides(next);
+            if (created)
+                AssetDatabase.CreateAsset(overrideController, path);
+            else
+                EditorUtility.SetDirty(overrideController);
+            report.Controllers++;
+        }
+    }
+}

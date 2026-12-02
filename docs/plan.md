@@ -1,6 +1,6 @@
 # Enma no Chō — Plano da versão final
 
-Atualizado em 2026-11-27. O [`design.md`](design.md) é o dono das decisões e dos
+Atualizado em 2026-12-02. O [`design.md`](design.md) é o dono das decisões e dos
 números; este plano é o dono das tarefas, que aqui se chamam cards. A avaliação final é
 em 2026-12-08, com a rubrica da seção 2 do design.
 
@@ -80,29 +80,28 @@ atirador faz o papel dela.
 | 2026-12-06 e 2026-12-07 | Blocos 15 e 16, a entrega: README, página, PDF e apresentação |
 | 2026-12-08 | avaliação final |
 
-| Bloco | Dono | Assunto | Espera pelos blocos | Pull request até |
-|---|---|---|---|---|
-| 1 | Miguel | Barreira de metadados | — | 2026-11-28 |
-| 2 | Enzo | Conferência e publicação | — | 2026-11-28 |
-| 3 | Miguel | Terreno e atributos | — | 2026-11-29 |
-| 4 | Enzo | Arte dos personagens | 1 | 2026-11-29 |
-| 5 | Miguel | Inimigos | 4 | 2026-12-01 |
-| 6 | Enzo | Mundos 1 e 2 | 3 | 2026-12-01 |
-| 7 | Miguel | Pausa, armas, equipáveis e save | 3 | 2026-12-02 |
-| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 | 2026-12-02 |
-| 9 | Miguel | Fujin e Raijin | 4 e 6 | 2026-12-03 |
-| 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 | 2026-12-03 |
-| 11 | Miguel | NPCs | 8 | 2026-12-03 |
-| 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 | 2026-12-04 |
-| 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 | 2026-12-04 |
-| 14 | Enzo | Final e build | todos os anteriores | 2026-12-05 |
-| 15 | Miguel | README | 14 | 2026-12-06 |
-| 16 | Enzo | Entrega | 2, 14 e 15 | 2026-12-07 |
+| Bloco | Dono | Assunto | Espera pelos blocos |
+|---|---|---|---|
+| 1 | Miguel | Barreira de metadados | — |
+| 2 | Enzo | Conferência da demo | — |
+| 3 | Miguel | Terreno e atributos | — |
+| 4 | Enzo | Arte dos personagens | 1 |
+| 5 | Miguel | Inimigos | 4 |
+| 6 | Enzo | Mundos 1 e 2 | 3 |
+| 7 | Miguel | Pausa, armas, equipáveis e save | 3 |
+| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 |
+| 9 | Miguel | Fujin e Raijin | 4 e 6 |
+| 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
+| 11 | Miguel | NPCs | 8 |
+| 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
+| 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 |
+| 14 | Enzo | Final e build | todos os anteriores |
+| 15 | Miguel | README | 14 |
+| 16 | Enzo | Entrega | 2, 14 e 15 |
 
 Se o bloco seguinte de alguém estiver esperando um pull request do outro, adiante um
 bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
-do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel nos dias 3
-e 4.
+do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel.
 
 **Linha de corte:** cinco cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
@@ -124,7 +123,6 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 |---|---|---|---|---|
 | 1 | NI-02 | Barreira de metadados nas imagens | Miguel | — |
 | 2 | NI-01 | Conferência da demo | Enzo | — |
-| 2 | EN-00 | Teste de publicação no itch.io | Enzo | — |
 | 3 | MU-01 | Terreno gerado | Miguel | — |
 | 3 | NI-03 | Atributos | Miguel | — |
 | 4 | NI-04 | Arte do ninja e retrato | Enzo | NI-02 |
@@ -148,6 +146,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
+| 10 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
+| 10 | IN-06 | Ninjas da abertura em 32 px | Enzo | NI-04 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
@@ -157,6 +157,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
+| 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-02 | README | Miguel | SF-04 |
 | 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
@@ -169,7 +170,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-02 · Barreira de metadados nas imagens
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seção 11 (assets e licenças).
 - **Branch:** `bloco-1-barreira`
 - **Entrega:** um teste da suíte que falha se alguma imagem em `Assets/_Project/Art`
@@ -182,13 +183,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     proibida colocada nela (prova no relatório, com a imagem retirada depois);
   - roda junto com a suíte, então trava qualquer commit que traga uma imagem assim.
 - **Fora do escopo:** limpar imagens; quem limpa é quem importa.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Scripts/Core/PngMetadata.cs`, uma classe pura que recebe os bytes de
+    um PNG, percorre os blocos até o `IEND` e devolve a lista do que é proibido: `caBX`,
+    `jumb` e os blocos `tEXt`, `zTXt` e `iTXt` com as palavras-chave `Software`,
+    `Source`, `Comment` e `XML:com.adobe.xmp`. Um arquivo que não é PNG ou que acaba
+    antes do `IEND` entra na lista como inválido ou cortado, sem exceção: a barreira não
+    aprova o que não conseguiu ler. `Tests/EditMode/PngMetadataTests.cs`, com os PNGs
+    montados em bytes no teste; `Tests/EditMode/ArtMetadataTests.cs`, que percorre os
+    `.png` de `Assets/_Project/Art`.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; a
+    suíte inteira verde com a arte de hoje; uma imagem proibida posta na pasta faz o
+    teste falhar com o nome do arquivo e o bloco, e a suíte volta ao verde quando ela e
+    o `.meta` dela saem. A imagem não entra em commit.
+  - *Commits:* `card NI-02: plano`; `card NI-02: leitura dos blocos do PNG`;
+    `card NI-02: teste da pasta de arte`, que muda o estado para CONCLUÍDO.
 
-## Bloco 2 — Conferência e publicação (Enzo)
+## Bloco 2 — Conferência da demo (Enzo)
 
 ### NI-01 · Conferência da demo
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** o plano da demo (`git show 0f99498:docs/plan.md`).
 - **Branch:** `bloco-2-conferencia`
 - **Entrega:** as conferências que ficaram abertas na demo, jogadas e fechadas.
@@ -198,23 +213,38 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o que passar é anotado no relatório do card; o que falhar vira card novo, num bloco
     do dono do assunto.
 - **Fora do escopo:** corrigir o que falhar dentro deste card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o Enzo joga no editor, do menu à Vitória, e confere esta lista:
+  - T11: cada ataque do Oni avisa antes, dá para esquivar e sobra uma janela para bater.
+  - T12: o fluxo vai do tribunal à Sala 1, à Sala 2, à sala do baú e à Arena, com a
+    câmera centralizada em cada sala; a sala do baú, sem inimigos, já entra aberta; o
+    Game Over tem Renascer e Menu, e o Renascer volta ao tribunal com vida cheia; a
+    Vitória tem Menu e Sair.
+  - T16: as falas entram letra a letra; o primeiro clique completa e o seguinte avança;
+    o menu tem fundo e botões do jogo.
+  - T17: cada sala tem forma e tema próprios; a porta tranca ao entrar e abre ao limpar.
+  - T18: o texto se lê sem esforço; depois de morrer, o Enma muda de fala.
+  - T19: a vida do ninja, dos inimigos e do chefe se lê sem poluir a tela.
+  - T20: o Game Over e a Vitória combinam com o jogo; a música combina com o menu, o
+    tribunal, as salas e o Oni.
+  - T21: cada ataque do Oni se lê pelo aviso, e a esquiva tem graça.
+  - T22: o shuriken é útil sem substituir a espada; os projéteis não se acumulam
+    (conferido pelo código; ver o Resultado).
+  - T28: o "i" se lê como "i"; o título combina com o resto; o Esc pausa em qualquer
+    momento.
+  - T29: o menu, no rio Sanzu, tem cara própria e não repete o tribunal.
+  - T30: a abertura conta a história sem travar, dá para pular, e o nome aparece nas
+    falas, inclusive nas de renascimento.
+  - T49: nenhum aviso deixa rastro no chão, e cada um diz o que vai acontecer e onde.
+  - T50: a segunda fase se reconhece pela luz vermelha, sem fogo solto embaixo do Oni.
 
-### EN-00 · Teste de publicação no itch.io
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
-- **Referências:** design, seções 2 e 12.
-- **Branch:** `bloco-2-conferencia`
-- **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
-- **Critérios de aceite:**
-  - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
-  - jogar no navegador do menu à primeira sala: imagem nítida, som, teclado e mouse,
-    pausa ao perder o foco e o save gravando entre uma visita e outra;
-  - se tudo passar, o jogo vai para o navegador; se não, vai como download para
-    Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
-    sai.
-- **Fora do escopo:** a página pública (EN-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+  Ficam fora dois itens abertos que não são conferência: o fogo depois da investida
+  (Tarefa 11) era opcional, e o Oni da seção 6 do design não tem esse fogo; a música da
+  sala segura (Tarefa 20) é do SA-01. Arquivo: só este plano. Commits: `card NI-01:
+  plano`; `card NI-01: conferência`, com o resultado, os cards novos do que falhar e o
+  estado CONCLUÍDO.
+- **Resultado:** os 14 itens passaram, jogados pelo Enzo em 2026-12-02, com a demo
+  apresentada em 2026-10-07; nenhum card novo. No T22, o shuriken sai de um
+  `ObjectPool<Projectile>` (`Projectile.cs`), que reaproveita os mesmos objetos.
 
 ## Bloco 3 — Terreno e atributos (Miguel)
 
@@ -254,7 +284,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-04 · Arte do ninja e retrato
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seção 7 (itens 1, 2 e 7); `arte-propria/Ninja`.
 - **Branch:** `bloco-4-arte`
 - **Entrega:** o ninja de 32 px no jogo, com parado, andar, ataque, pulo (a pose do
@@ -266,11 +296,59 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     colisão nos pés não muda;
   - o retrato novo aparece em toda fala do ninja.
 - **Fora do escopo:** mudar golpes ou números.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Importação, para os três cards do bloco:* a cópia sai de `arte-propria` só com o
+    que o card usa, conferida pelo sha256 do `MANIFESTO.csv`. O menu
+    `Enma/Arte própria/Importar` (`Scripts/Editor/OwnArtImporter.cs`) percorre
+    `Art/Ninja`, `Art/Enemies` e `Art/Bosses`: acerta a importação de cada PNG (PPU 16,
+    Point, sem compressão), põe o pivô nos pés, monta os clipes e os controladores e
+    só grava o que mudou. Ele recusa o Play Mode, e rodado duas vezes não deixa
+    diferença no `git diff`. O pivô sai do desenho: no x, o centro da tela, porque a
+    tela de 40 px é a de 32 px com 4 px de folga em volta; no y, a linha mais baixa do
+    desenho entre os quadros da mesma animação, e não a de cada quadro, que tiraria o
+    balanço de 1 px do andar. Os nomes dos quadros e a linha dos pés são lógica pura
+    em `Scripts/Core/ArtFrames.cs`, com `Tests/EditMode/ArtFramesTests.cs`.
+  - *Morte nas quatro direções:* a tabela de estados (`CharacterAnimation`) vai do
+    `PlayerController.cs` para `Scripts/Core/CharacterAnimation.cs`, com
+    `Tests/EditMode/CharacterAnimationTests.cs`, e ganha `death_down`, `death_up`,
+    `death_left` e `death_right`; o ninja morre olhando para onde olhava. O
+    `MonkBrain` passa para a morte com direção no IN-01, junto com o tengu.
+  - *Arte:* `Art/Ninja`, com os clipes e o `Ninja.controller`; o retrato é o
+    `Art/Ninja/portrait.png`.
+  - *Cena:* em `Scenes/Game.unity`, num commit só dela, o ninja usa o `Ninja.controller`,
+    a área que leva golpe, a origem do golpe e a luz sobem com o tamanho, o clipe da
+    morte do `GameFlow` passa a ser o novo e o retrato do ninja passa a ser o novo; a
+    colisão nos pés não muda. Entre esse commit e o da morte, o ninja morre sem o
+    estado certo: a cena e o código não vão no mesmo commit.
+  - *Alcances:* os da katana, da lança e do sai (`Settings/Weapons`) e o `handDistance`
+    (`Settings/PlayerStats.asset`), ajustados jogando. A nota de alcance da pausa sai
+    do `slashRadius`: se alguma nota mudar, o card para antes do commit.
+  - *Prova:* o RED e o GREEN dos dois testes novos; a captura do parado e do andar
+    sobrepostos pelo pivô, sem o pé pular; capturas do ninja nas quatro direções
+    parado, andando, atacando, no dash e na morte, e de uma fala com o retrato novo;
+    a suíte inteira verde e o console sem erro antes de cada commit. O Enzo confere
+    jogando.
+  - *Commits:* `card NI-04: plano`; `card NI-04: nomes e pés dos quadros`;
+    `card NI-04: importador da arte própria`; `card NI-04: arte do ninja`;
+    `card NI-04: ninja e retrato na cena`; `card NI-04: morte nas quatro direções`;
+    `card NI-04: morte do ninja na abertura`; `card NI-04: alcances`;
+    `card NI-04: conclusão`, com o resultado e o estado CONCLUÍDO.
+- **Resultado:** provado em 2026-12-02, no editor. O parado e o andar sobrepostos pelo
+  pivô ficam com os pés na mesma linha nas quatro direções; o ninja aparece nas quatro
+  direções parado, andando, atacando, no dash e na morte; a fala do ninja mostra o
+  retrato novo, e toda fala dele passa pelo mesmo `DialogBox.StartLine`. O importador,
+  rodado duas vezes, não grava nada na segunda, e recusa o Play Mode. A abertura
+  (`Settings/Opening.asset`) tocava a morte sem direção no ninja e passou a tocar
+  `death_down`. Os alcances subiram 0,2 com o tamanho, e a régua da nota de alcance
+  (`WeaponRating`) subiu junto, para as notas da seção 5 do design não mudarem; os
+  números são os da seção 5, da cena e dos assets em `Settings`. A área que leva golpe,
+  os alcances e a arma na mão foram conferidos jogando pelo Enzo em 2026-12-02. A
+  katana desenhada na pose `attack_left` virou o NI-07, e os ninjas de 16 px da
+  abertura, o IN-06.
 
 ### IN-01 · Arte dos inimigos
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 (itens 1, 2 e 7); `arte-propria/Enemies`.
 - **Branch:** `bloco-4-arte`
 - **Entrega:** os 13 inimigos importados, com as animações de cada um; o tengu no lugar
@@ -281,11 +359,44 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     (um Animator Override Controller por variação; conferir na 6000.5 antes de seguir);
   - cada inimigo conferido andando nas quatro direções numa sala do mundo dele.
 - **Fora do escopo:** o comportamento dos papéis novos (IN-02 a IN-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Importação:* a mesma do NI-04, pelo `Enma/Arte própria/Importar`, com os 13
+    inimigos em `Art/Enemies`, conferidos pelo `MANIFESTO.csv`. Cada inimigo ganha os
+    clipes e o controlador dele; o TenguDark, o LanternGreen e o KappaRed ganham um
+    Animator Override Controller sobre o controlador do original, como o
+    `Monk2.overrideController`, que funciona na 6000.5 (base Monk, 17 de 17 clipes
+    trocados, usado pelo `Monk2.prefab`).
+  - *O tengu no lugar do monge:* no `Monk.prefab`, o `Tengu.controller` e o quadro
+    parado; no `Monk2.prefab`, que é uma variante do Monk, o
+    `TenguDark.overrideController` e o quadro dele. O `MonkBrain` e o `MonkStats` não
+    mudam de número; a área que leva golpe, a origem do golpe e a barra de vida
+    acompanham o tamanho, como no ninja. O monge passa a morrer olhando para onde
+    olhava, e a morte sem direção sai do `CharacterAnimation`, no mesmo commit dos
+    prefabs, para nenhum commit deixar o monge sem o estado da morte. Os nomes `Monk`
+    ficam.
+  - *Prova:* a sobreposição do parado e do andar pelo pivô em todos os inimigos; cada
+    inimigo andando nas quatro direções numa sala da demo, ao lado do ninja, com
+    objetos criados só durante o Play; o tengu e o tengu escuro lutando na sala; a
+    suíte inteira verde e o console sem erro antes de cada commit. A conferência de
+    cada inimigo no mundo dele fica para o IN-05, porque as salas dos Mundos 2 e 3
+    ainda não existem (MU-03 e MU-04).
+  - *Commits:* `card IN-01: plano`; `card IN-01: arte dos inimigos`;
+    `card IN-01: tengu no lugar do monge`; `card IN-01: conclusão`, com o resultado e
+    o estado CONCLUÍDO.
+- **Resultado:** provado em 2026-12-02, no editor. Os 13 inimigos ficam com os pés na
+  mesma linha no parado e no andar, nas quatro direções; os três Animator Override
+  Controllers trocam todos os clipes do original (16 de 16 no TenguDark, 8 de 8 no
+  LanternGreen e no KappaRed). Na sala do baú, ao lado do ninja, cada inimigo andou
+  nas quatro direções, com objetos criados só durante o Play. Na Sala 2, os tengus
+  lutaram, um deles morreu em `death_down`, olhando para baixo, e o ninja morreu em
+  `death_left`, olhando para a esquerda, sem erro no console. Ao salvar o `Monk.prefab`,
+  o Unity gravou os campos atuais do `GroundMark` com os valores padrão do script, os
+  mesmos que o jogo já usava. A conferência de cada inimigo no mundo dele fica para o
+  IN-05: as salas dos Mundos 2 e 3 ainda não existem (MU-03 e MU-04).
 
 ### CH-01 · Arte dos chefes e dos objetos dos golpes
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 ("Chefes: arte própria", item 7);
   `arte-propria/Bosses`.
 - **Branch:** `bloco-4-arte`
@@ -297,7 +408,44 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - os quadros de aviso e os tempos do `LEIA.txt` de `Bosses` estão nos clipes;
   - cada chefe conferido na arena dele, ao lado do ninja.
 - **Fora do escopo:** o comportamento (CH-02 a CH-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Importação:* `Oni`, `Fujin`, `Raijin` e `Objects` de `arte-propria/Bosses` para
+    `Art/Bosses`, sem o Enma (NI-05), conferidos pelo `MANIFESTO.csv`. O
+    `OwnArtImporter` passa a ler `Art/Bosses`: os chefes têm o pivô nos pés, pela mesma
+    regra dos personagens, e uma tabela dos clipes de cada um, com o tempo por quadro e
+    o laço; uma animação sem linha na tabela é recusada, em vez de ganhar um tempo
+    chutado. Os objetos: `wind_blade`, com o pivô no centro; `wind_blade_slash_sheet`,
+    cortado em 4 quadros de 32×32, e `thunder_ring_sheet`, em 8 de 25×30, como o Flam,
+    os dois com o pivô no centro; o `lightning`, com o pivô no ponto do impacto, (16, 88)
+    contado do alto; o `whirlwind`, com o pivô na base. Os objetos não ganham clipe: o
+    código toca os quadros pelo `FxSprite` e pelo `Projectile`, que já desenham com o
+    Sprite-Unlit-Default, sem luz 2D.
+  - *Avisos:* o Oni toca `sweep` a partir do `sweep_00`, que o código segura, e o outro
+    lado é o espelho. O Fujin e o Raijin têm o golpe dividido em dois clipes: a
+    preparação, que para no quadro do aviso (`gust_03`, `slam_03`), e a soltura; a do
+    Fujin termina com `gust_02`, `gust_01` e `gust_00`. A volta ao parado depois disso
+    é do código do chefe (CH-02).
+  - *Prova:* cada chefe na Arena da demo, ao lado do ninja, com objetos criados só
+    durante o Play, no parado, no quadro do aviso e na morte; os objetos dos golpes
+    sem luz; a suíte inteira verde e o console sem erro antes de cada commit. O Oni do
+    jogo continua com a arte da demo (CH-04); as arenas do Fujin e do Raijin ainda não
+    existem (MU-02 e MU-03).
+  - *Commits:* `card CH-01: plano`; `card CH-01: chefes e objetos no importador`;
+    `card CH-01: arte dos chefes e dos objetos`; `card CH-01: conclusão`, com o
+    resultado e o estado CONCLUÍDO.
+- **Resultado:** provado em 2026-12-02, no editor. As telas dos chefes são alinhadas por
+  baixo, e não centradas como as do ninja (medido nas três pastas), e o `float` do
+  Raijin tem faíscas abaixo da nuvem: por isso o pivô de todas as animações de um chefe
+  sai dos pés do parado dele. Na Arena da demo, ao lado do ninja, com objetos criados
+  só durante o Play: o Oni no parado, no `sweep_00` segurado, no espelho e no fim da
+  morte; o Fujin no parado, no `gust_03` ao fim da preparação, no `gust_00` ao fim da
+  soltura, igual ao parado, e no fim da morte; o Raijin no parado, no flutuar, no
+  `slam_03` ao fim da preparação e no fim da morte, todos com os pés na mesma linha.
+  Os objetos tocados pelo `FxSprite` saem com o Sprite-Unlit-Default, e o raio cai com
+  o clarão no pivô. Os tempos por quadro estão na tabela do `OwnArtImporter` e nos
+  clipes. Ficam para o CH-02: a volta da rajada ao parado depois do `gust_00` e o
+  tempo do laço do redemoinho (100 ms, LEIA.txt), que o código do golpe toca; o Oni do
+  jogo continua com a arte da demo até o CH-04.
 
 ## Bloco 5 — Inimigos (Miguel)
 
@@ -444,6 +592,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - TDD: o que é salvo volta igual (cada campo da seção 3, "Salvar"); arquivo corrompido
     vira "sem save", sem exceção; valores fora da faixa são corrigidos ao carregar;
   - o nome carregado passa pelo mesmo filtro do campo do nome.
+- **Aviso:** no WebGL, gravar em `persistentDataPath` pode exigir sincronizar com o
+  IndexedDB do navegador; no teste de 2026-12-02 (EN-00), um JSON gravado ali não
+  sobreviveu ao F5.
 - **Fora do escopo:** o altar e o menu (SF-02).
 - **Plano:** a escrever quando o card entrar em andamento.
 
@@ -563,6 +714,37 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
 - **Fora do escopo:** mudar o desenho das salas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### NI-07 · Uma arma só no ataque para a esquerda
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
+  `attack_left` tem uma katana desenhada, e a arma do jogo aparece por cima dela, até
+  com a lança e o sai.
+- **Critérios de aceite:**
+  - nas quatro direções e com as três armas, uma arma só aparece no golpe;
+  - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
+    passa.
+- **Fora do escopo:** mudar os golpes ou os números das armas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### IN-06 · Ninjas da abertura em 32 px
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado
+  do NI-04.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** os três ninjas da emboscada da abertura na densidade do ninja de 32 px;
+  hoje são o NinjaRed do Ninja Adventure, de 16 px. A `arte-propria` não tem esses
+  ninjas: de onde vem a arte é a primeira decisão do card.
+- **Critérios de aceite:**
+  - a abertura toca o ataque de cada um, como hoje (`attack_right`, `attack_left` e
+    `attack_up`), e o console fica sem erro;
+  - nenhum personagem de 16 px aparece ao lado do ninja na abertura.
+- **Fora do escopo:** mudar a história ou os passos da abertura.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 11 — NPCs (Miguel)
@@ -702,6 +884,28 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o final não mexe no save, e "Continuar" volta à última sala segura.
 - **Fora do escopo:** mudar as falas.
 - **Plano:** a escrever quando o card entrar em andamento.
+
+### EN-00 · Teste de publicação no itch.io
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-02
+- **Referências:** design, seções 2 e 12.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
+- **Critérios de aceite:**
+  - um build WebGL da `camada-2` numa página do itch.io ainda não pública;
+  - jogar no navegador do menu à primeira sala: imagem nítida, som, teclado e mouse,
+    pausa ao perder o foco e o save gravando entre uma visita e outra;
+  - se tudo passar, o jogo vai para o navegador; se não, vai como download para
+    Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
+    sai.
+- **Fora do escopo:** a página pública (EN-01).
+- **Plano:** a escrever quando o card entrar em andamento. O build pode usar o save real
+  (SF-02) no lugar de uma sonda.
+- **Resultado parcial (2026-12-02):** um build WebGL com gzip, numa página do itch.io,
+  passou na imagem, no som, no teclado, no mouse e na pausa ao perder o foco. O save não
+  foi medido: uma sonda gravou um JSON em `persistentDataPath`, o número não subiu com
+  F5, e o `/idbfs` não apareceu no DevTools, talvez por ele mostrar o domínio da página
+  e não o do iframe do jogo. A compressão gzip ficou no projeto.
 
 ### SF-04 · Build final e conferência da rubrica
 

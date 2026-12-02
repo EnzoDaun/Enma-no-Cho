@@ -25,7 +25,9 @@ namespace Game.Core
     // errada no primeiro ajuste (design, seção 4). As faixas são as da seção 5: a régua, e não a arma.
     public static class WeaponRating
     {
-        const double MinReach = 0.8, MaxReach = 2.0;
+        // Os alcances contam do meio do corpo do ninja de 32 px, e a régua acompanha esse tamanho: com a régua do
+        // ninja de 16 px, a katana e o sai subiriam de nota sem nenhuma arma mudar em relação às outras.
+        const double MinReach = 1.0, MaxReach = 2.2;
         // Golpes por segundo = 1 ÷ recarga.
         const double MinHitsPerSecond = 2.0, MaxHitsPerSecond = 6.0;
         const double MinArc = 30.0, MaxArc = 180.0;

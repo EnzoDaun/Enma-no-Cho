@@ -1,0 +1,69 @@
+using Game.Core;
+using NUnit.Framework;
+
+namespace Game.Tests.EditMode
+{
+    public class ArtFramesTests
+    {
+        [Test]
+        public void Animation_DropsFrameNumber()
+        {
+            Assert.AreEqual("walk_down", ArtFrames.Animation("walk_down_03"),
+                "o número do quadro não faz parte da animação: walk_down_03 é um quadro do walk_down");
+        }
+
+        [Test]
+        public void Animation_WithoutDirection_DropsFrameNumber()
+        {
+            Assert.AreEqual("gust", ArtFrames.Animation("gust_08"),
+                "os chefes não têm direção no nome: gust_08 é um quadro do gust");
+        }
+
+        [Test]
+        public void Animation_SingleFrame_KeepsName()
+        {
+            Assert.AreEqual("idle_down", ArtFrames.Animation("idle_down"),
+                "o quadro único não tem número e já é o nome da animação");
+        }
+
+        [Test]
+        public void Animation_NameEndingInWord_KeepsName()
+        {
+            Assert.AreEqual("wind_blade_slash_sheet", ArtFrames.Animation("wind_blade_slash_sheet"),
+                "só um sufixo de dois dígitos é número de quadro; o resto é nome");
+        }
+
+        [Test]
+        public void BottomRow_FindsLowestOpaqueRow()
+        {
+            // 3x4, de baixo para cima como no Unity: a linha 0 vazia, o pé na linha 1.
+            var alpha = new byte[]
+            {
+                0, 0, 0,
+                0, 255, 0,
+                255, 255, 255,
+                0, 255, 0,
+            };
+
+            Assert.AreEqual(1, ArtFrames.BottomRow(alpha, 3),
+                "os pés são a linha opaca mais baixa; a linha 0 está vazia");
+        }
+
+        [Test]
+        public void BottomRow_CountsFaintPixels()
+        {
+            // 2x2: o único pixel, quase transparente, está na linha 0.
+            var alpha = new byte[] { 0, 1, 0, 0 };
+
+            Assert.AreEqual(0, ArtFrames.BottomRow(alpha, 2),
+                "qualquer alfa acima de zero é desenho: um pixel quase transparente ainda aparece na tela");
+        }
+
+        [Test]
+        public void BottomRow_EmptyImage_IsMinusOne()
+        {
+            Assert.AreEqual(-1, ArtFrames.BottomRow(new byte[] { 0, 0, 0, 0 }, 2),
+                "sem desenho não há pés; o importador recusa em vez de pôr o pivô no chão da tela");
+        }
+    }
+}
