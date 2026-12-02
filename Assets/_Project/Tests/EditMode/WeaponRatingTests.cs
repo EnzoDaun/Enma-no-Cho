@@ -6,14 +6,14 @@ namespace Game.Tests.EditMode
     public class WeaponRatingTests
     {
         // Uma arma em arco com valores do meio de cada faixa; cada teste muda só o número que confere.
-        static WeaponScores Arc(int damage = 3, float reach = 1.4f, float cooldown = 0.25f, float arc = 105f) =>
+        static WeaponScores Arc(int damage = 3, float reach = 1.6f, float cooldown = 0.25f, float arc = 105f) =>
             WeaponRating.Rate(damage, reach, cooldown, false, arc);
 
         [Test]
         public void EndsOfEachRange_GiveOneAndFive()
         {
-            Assert.AreEqual(1, Arc(reach: 0.8f).Reach, "alcance 0,8 é a ponta de baixo");
-            Assert.AreEqual(5, Arc(reach: 2.0f).Reach, "alcance 2,0 é a ponta de cima");
+            Assert.AreEqual(1, Arc(reach: 1.0f).Reach, "alcance 1,0 é a ponta de baixo");
+            Assert.AreEqual(5, Arc(reach: 2.2f).Reach, "alcance 2,2 é a ponta de cima");
             Assert.AreEqual(1, Arc(cooldown: 0.5f).Speed, "2 golpes/s é a ponta de baixo da velocidade");
             Assert.AreEqual(5, Arc(cooldown: 1f / 6f).Speed, "6 golpes/s é a ponta de cima da velocidade");
             Assert.AreEqual(1, Arc(arc: 30f).Area, "arco de 30° é a ponta de baixo da área");
@@ -51,16 +51,16 @@ namespace Game.Tests.EditMode
         [Test]
         public void TheThreeWeapons_GiveTheScoresOfTheDesign()
         {
-            AssertScores(WeaponRating.Rate(1, 1.2f, 0.25f, false, 120f), 1, 2, 3, 3, "katana");
-            AssertScores(WeaponRating.Rate(2, 2.0f, 0.5f, true, 50f), 2, 5, 1, 1, "lança");
-            AssertScores(WeaponRating.Rate(1, 0.9f, 0.18f, false, 160f), 1, 1, 5, 4, "sai");
+            AssertScores(WeaponRating.Rate(1, 1.4f, 0.25f, false, 120f), 1, 2, 3, 3, "katana");
+            AssertScores(WeaponRating.Rate(2, 2.2f, 0.5f, true, 50f), 2, 5, 1, 1, "lança");
+            AssertScores(WeaponRating.Rate(1, 1.1f, 0.18f, false, 160f), 1, 1, 5, 4, "sai");
         }
 
         [Test]
         public void Difference_ListsOnlyWhatChanges_WithTheSign()
         {
-            var katana = WeaponRating.Rate(1, 1.2f, 0.25f, false, 120f);
-            var sai = WeaponRating.Rate(1, 0.9f, 0.18f, false, 160f);
+            var katana = WeaponRating.Rate(1, 1.4f, 0.25f, false, 120f);
+            var sai = WeaponRating.Rate(1, 1.1f, 0.18f, false, 160f);
 
             var changes = WeaponRating.Difference(katana, sai);
 
