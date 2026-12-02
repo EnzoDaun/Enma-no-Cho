@@ -346,7 +346,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-01 · Arte dos inimigos
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 (itens 1, 2 e 7); `arte-propria/Enemies`.
 - **Branch:** `bloco-4-arte`
 - **Entrega:** os 13 inimigos importados, com as animações de cada um; o tengu no lugar
@@ -357,7 +357,30 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     (um Animator Override Controller por variação; conferir na 6000.5 antes de seguir);
   - cada inimigo conferido andando nas quatro direções numa sala do mundo dele.
 - **Fora do escopo:** o comportamento dos papéis novos (IN-02 a IN-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Importação:* a mesma do NI-04, pelo `Enma/Arte própria/Importar`, com os 13
+    inimigos em `Art/Enemies`, conferidos pelo `MANIFESTO.csv`. Cada inimigo ganha os
+    clipes e o controlador dele; o TenguDark, o LanternGreen e o KappaRed ganham um
+    Animator Override Controller sobre o controlador do original, como o
+    `Monk2.overrideController`, que funciona na 6000.5 (base Monk, 17 de 17 clipes
+    trocados, usado pelo `Monk2.prefab`).
+  - *O tengu no lugar do monge:* no `Monk.prefab`, o `Tengu.controller` e o quadro
+    parado; no `Monk2.prefab`, que é uma variante do Monk, o
+    `TenguDark.overrideController` e o quadro dele. O `MonkBrain` e o `MonkStats` não
+    mudam de número; a área que leva golpe, a origem do golpe e a barra de vida
+    acompanham o tamanho, como no ninja. O monge passa a morrer olhando para onde
+    olhava, e a morte sem direção sai do `CharacterAnimation`, no mesmo commit dos
+    prefabs, para nenhum commit deixar o monge sem o estado da morte. Os nomes `Monk`
+    ficam.
+  - *Prova:* a sobreposição do parado e do andar pelo pivô em todos os inimigos; cada
+    inimigo andando nas quatro direções numa sala da demo, ao lado do ninja, com
+    objetos criados só durante o Play; o tengu e o tengu escuro lutando na sala; a
+    suíte inteira verde e o console sem erro antes de cada commit. A conferência de
+    cada inimigo no mundo dele fica para o IN-05, porque as salas dos Mundos 2 e 3
+    ainda não existem (MU-03 e MU-04).
+  - *Commits:* `card IN-01: plano`; `card IN-01: arte dos inimigos`;
+    `card IN-01: tengu no lugar do monge`; `card IN-01: conclusão`, com o resultado e
+    o estado CONCLUÍDO.
 
 ### CH-01 · Arte dos chefes e dos objetos dos golpes
 
