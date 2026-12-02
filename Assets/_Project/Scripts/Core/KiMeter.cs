@@ -4,7 +4,7 @@ namespace Game.Core
     // em vez de só atirar.
     public class KiMeter
     {
-        public int Max { get; }
+        public int Max { get; private set; }
         public int HitsPerCharge { get; }
         public int Charges { get; private set; }
 
@@ -15,6 +15,21 @@ namespace Game.Core
             Max = max;
             HitsPerCharge = hitsPerCharge;
             Charges = max;
+        }
+
+        // O equipável muda só o máximo: pôr não enche, e tirar corta o que passar. Assim trocar a Contas de Oração
+        // no chão não vira um jeito de encher o Ki (combinado com o Enzo).
+        public void SetMax(int max)
+        {
+            Max = max;
+            Charges = System.Math.Min(Charges, Max);
+        }
+
+        // O amuleto soma ao máximo e chega cheio.
+        public void AddToMax(int amount)
+        {
+            Max += amount;
+            Charges += amount;
         }
 
         // Recusado sem carga, para quem chama avisar o jogador; a conta não muda.
