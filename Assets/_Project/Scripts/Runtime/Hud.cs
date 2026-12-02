@@ -91,7 +91,7 @@ namespace Game.Runtime
 
         void LateUpdate()
         {
-            // A vida máxima muda com o Coração do Oni (Tarefa 26): os corações acompanham.
+            // A vida máxima muda com o atributo Vida (os equipáveis e os amuletos): os corações acompanham.
             int max = player.MaxHealth;
             while (hearts.Count < max)
                 hearts.Add(CreateHeart(hearts.Count));
@@ -133,8 +133,12 @@ namespace Game.Runtime
             while (kiIcons.Count < player.MaxKi)
                 kiIcons.Add(CreateIcon(kiRow, kiIcon, "Ki", kiIcons.Count));
             bool refused = Time.unscaledTime < kiRefusedUntil;
+            // O máximo cai quando sai a Contas de Oração: as cargas acima dele somem, como os corações.
             for (int i = 0; i < kiIcons.Count; i++)
+            {
+                kiIcons[i].gameObject.SetActive(i < player.MaxKi);
                 kiIcons[i].color = refused ? kiRefused : i < player.Ki ? Color.white : spentOnigiri;
+            }
         }
 
         void UpdateWeapon(int maxHearts)
