@@ -394,7 +394,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-01 · Arte dos chefes e dos objetos dos golpes
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 6 e 7 ("Chefes: arte própria", item 7);
   `arte-propria/Bosses`.
 - **Branch:** `bloco-4-arte`
@@ -431,6 +431,19 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* `card CH-01: plano`; `card CH-01: chefes e objetos no importador`;
     `card CH-01: arte dos chefes e dos objetos`; `card CH-01: conclusão`, com o
     resultado e o estado CONCLUÍDO.
+- **Resultado:** provado em 2026-12-02, no editor. As telas dos chefes são alinhadas por
+  baixo, e não centradas como as do ninja (medido nas três pastas), e o `float` do
+  Raijin tem faíscas abaixo da nuvem: por isso o pivô de todas as animações de um chefe
+  sai dos pés do parado dele. Na Arena da demo, ao lado do ninja, com objetos criados
+  só durante o Play: o Oni no parado, no `sweep_00` segurado, no espelho e no fim da
+  morte; o Fujin no parado, no `gust_03` ao fim da preparação, no `gust_00` ao fim da
+  soltura, igual ao parado, e no fim da morte; o Raijin no parado, no flutuar, no
+  `slam_03` ao fim da preparação e no fim da morte, todos com os pés na mesma linha.
+  Os objetos tocados pelo `FxSprite` saem com o Sprite-Unlit-Default, e o raio cai com
+  o clarão no pivô. Os tempos por quadro estão na tabela do `OwnArtImporter` e nos
+  clipes. Ficam para o CH-02: a volta da rajada ao parado depois do `gust_00` e o
+  tempo do laço do redemoinho (100 ms, LEIA.txt), que o código do golpe toca; o Oni do
+  jogo continua com a arte da demo até o CH-04.
 
 ## Bloco 5 — Inimigos (Miguel)
 
