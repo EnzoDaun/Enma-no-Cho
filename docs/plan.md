@@ -1,6 +1,6 @@
 # Enma no Chō — Plano da versão final
 
-Atualizado em 2026-11-27. O [`design.md`](design.md) é o dono das decisões e dos
+Atualizado em 2026-12-02. O [`design.md`](design.md) é o dono das decisões e dos
 números; este plano é o dono das tarefas, que aqui se chamam cards. A avaliação final é
 em 2026-12-08, com a rubrica da seção 2 do design.
 
@@ -80,29 +80,28 @@ atirador faz o papel dela.
 | 2026-12-06 e 2026-12-07 | Blocos 15 e 16, a entrega: README, página, PDF e apresentação |
 | 2026-12-08 | avaliação final |
 
-| Bloco | Dono | Assunto | Espera pelos blocos | Pull request até |
-|---|---|---|---|---|
-| 1 | Miguel | Barreira de metadados | — | 2026-11-28 |
-| 2 | Enzo | Conferência e publicação | — | 2026-11-28 |
-| 3 | Miguel | Terreno e atributos | — | 2026-11-29 |
-| 4 | Enzo | Arte dos personagens | 1 | 2026-11-29 |
-| 5 | Miguel | Inimigos | 4 | 2026-12-01 |
-| 6 | Enzo | Mundos 1 e 2 | 3 | 2026-12-01 |
-| 7 | Miguel | Pausa, armas, equipáveis e save | 3 | 2026-12-02 |
-| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 | 2026-12-02 |
-| 9 | Miguel | Fujin e Raijin | 4 e 6 | 2026-12-03 |
-| 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 | 2026-12-03 |
-| 11 | Miguel | NPCs | 8 | 2026-12-03 |
-| 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 | 2026-12-04 |
-| 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 | 2026-12-04 |
-| 14 | Enzo | Final e build | todos os anteriores | 2026-12-05 |
-| 15 | Miguel | README | 14 | 2026-12-06 |
-| 16 | Enzo | Entrega | 2, 14 e 15 | 2026-12-07 |
+| Bloco | Dono | Assunto | Espera pelos blocos |
+|---|---|---|---|
+| 1 | Miguel | Barreira de metadados | — |
+| 2 | Enzo | Conferência da demo | — |
+| 3 | Miguel | Terreno e atributos | — |
+| 4 | Enzo | Arte dos personagens | 1 |
+| 5 | Miguel | Inimigos | 4 |
+| 6 | Enzo | Mundos 1 e 2 | 3 |
+| 7 | Miguel | Pausa, armas, equipáveis e save | 3 |
+| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 |
+| 9 | Miguel | Fujin e Raijin | 4 e 6 |
+| 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
+| 11 | Miguel | NPCs | 8 |
+| 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
+| 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 |
+| 14 | Enzo | Final e build | todos os anteriores |
+| 15 | Miguel | README | 14 |
+| 16 | Enzo | Entrega | 2, 14 e 15 |
 
 Se o bloco seguinte de alguém estiver esperando um pull request do outro, adiante um
 bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
-do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel nos dias 3
-e 4.
+do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel.
 
 **Linha de corte:** cinco cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
@@ -198,7 +197,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* `card NI-02: plano`; `card NI-02: leitura dos blocos do PNG`;
     `card NI-02: teste da pasta de arte`, que muda o estado para CONCLUÍDO.
 
-## Bloco 2 — Conferência e publicação (Enzo)
+## Bloco 2 — Conferência da demo (Enzo)
 
 ### NI-01 · Conferência da demo
 
@@ -226,8 +225,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - T20: o Game Over e a Vitória combinam com o jogo; a música combina com o menu, o
     tribunal, as salas e o Oni.
   - T21: cada ataque do Oni se lê pelo aviso, e a esquiva tem graça.
-  - T22: o shuriken é útil sem substituir a espada; os projéteis não se acumulam no
-    Hierarchy (contados pelo MCP durante o Play).
+  - T22: o shuriken é útil sem substituir a espada; os projéteis não se acumulam
+    (conferido pelo código; ver o Resultado).
   - T28: o "i" se lê como "i"; o título combina com o resto; o Esc pausa em qualquer
     momento.
   - T29: o menu, no rio Sanzu, tem cara própria e não repete o tribunal.
