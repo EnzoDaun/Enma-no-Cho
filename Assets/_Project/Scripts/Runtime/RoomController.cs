@@ -62,7 +62,8 @@ namespace Game.Runtime
             var points = new List<Vector2>();
             if (layout == null)
                 return points;
-            var cells = GridPath.Find((c, r) => RoomLayout.Blocks(layout[c, r]), RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
+            // Por tile: com a grade dos cantos, o penhasco e a água também bloqueiam (design, seção 8).
+            var cells = GridPath.Find(layout.Blocks, RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
             foreach (var cell in cells)
                 points.Add(transform.TransformPoint(new Vector3(cell.Column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - cell.Row, 0f)));
             return points;
