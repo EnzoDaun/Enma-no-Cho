@@ -747,7 +747,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-04 · Mundo 3 e Arena do Sanzu
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Sanzu") e 7
   ("Cenários"); `arte-propria/World3`.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -757,7 +757,62 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - na arena, o rio fica na camada `Wall`, e o Oni fica atordoado quando bate nele
     correndo.
 - **Fora do escopo:** o tom e a luz (MU-05); a margem do final (SF-03).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o formato e o montador do MU-02 (design, seção 8), com uma palavra nova na
+  lista para as passagens sobre a água.
+  - *a) Passagem sobre a água:* a palavra opcional `passagem` na lista (por exemplo
+    `World3/Props/bridge 240 142 passagem`). O adereço com ela não tem colisor e é
+    desenhado acima da água e da parede (ordem −4, entre a água, −6, e quem anda, 0), por
+    baixo de todo adereço de pé e dos personagens. Cada tile de água que a tela da arte
+    cobre (a mesma conta do `RoomLayout.TilesUnder`, que já não conta a divisa) sai do
+    tilemap `Water`, que tem colisor na layer `Wall`, e vai para um tilemap novo,
+    `Crossing`, com a mesma peça e a mesma ordem, sem colisor: o desenho não muda, e o
+    ninja e os inimigos andam por cima. O caminho dos inimigos libera esses tiles lendo o
+    `Crossing` da sala montada, como o `RoomController.PropTiles` já lê os colisores dos
+    adereços: o texto continua sem cópia da largura da arte. Medido nas telas: a ponte,
+    de 32×64, cobre as colunas 14 e 15 das linhas 5 a 8; as pedras, de 32×48, as colunas
+    4 e 5 das linhas 5 a 7; ao lado delas, a água continua sólida. Descartei marcar a
+    passagem com um caractere na grade dos cantos: a água em volta teria de virar chão,
+    e a margem desenhada apareceria debaixo da ponte.
+  - *Importação:* `Props` e `Animated` copiados de `arte-propria/World3` para
+    `Art/World3`, com o "Enma/Arte própria/Importar", que já percorre essas pastas.
+    `Terrain` e `Water` já estão no projeto desde o MU-01 e conferem com a origem (os PNGs
+    pelo `MANIFESTO.csv`, os `meta.json` iguais fora o fim de linha). Tempos por quadro, a
+    decidir, porque a LEIA.txt não os dá: a lanterna de chama azul a 100 ms, como a
+    lanterna do Mundo 1, porque é a mesma chama; os cata-ventos a 100 ms, 0,8 s por volta,
+    girando no vento, mais rápido que o pano; a fumarola a 125 ms, o vapor devagar, como
+    o vento no salgueiro e na bandeira. A luz da lanterna azul fica para o MU-05.
+  - *Mundo em asset:* `Settings/World3.asset`, "A Margem do Sanzu", com `World3Room1`,
+    `World3Room2`, `World3ChestRoom`, `World3Room3` e `SanzuArena`, nessa ordem. O
+    Mundo 3 não entra na cena (MU-07).
+  - *Salas aprovadas:* a Sala 2 e a Arena do Sanzu pela grade e pelos adereços do pedido,
+    renderizadas a 1:1, sem tom, ao lado de `room2_raw.png` e `sanzu_arena_raw.png`, com a
+    porcentagem de pixels iguais. A Sala 2 entra por baixo e sai por cima, as duas portas
+    com 2 tiles (colunas 9 e 10); a arena entra por baixo, também com 2 tiles, e não tem
+    saída. O Oni não entra no prefab da arena: o começo dele, em (160, 84), fica no
+    Resultado, para o MU-07.
+  - *Salas compostas* (seções 3 e 7), cada uma com a captura aprovada antes do commit:
+    Sala 1, o leito de pedras com as pilhas, entrando pela esquerda e saindo por cima; a
+    sala do baú, pequena e fechada, de baixo para a direita; Sala 3, os Jizō, da esquerda
+    para cima, encaixando na entrada da arena.
+  - *Oni no Sanzu* (critério do card e do CH-04): com objetos temporários, que saem antes
+    do commit, a investida bate no rio e o Oni fica atordoado.
+  - *Arquivos:* `Core/RoomLayout.cs` (a palavra `passagem`), com teste em
+    `RoomLayoutTests.cs`; `Editor/RoomBuilder.cs` (a ordem, o colisor e o tilemap
+    `Crossing`); `Runtime/RoomController.cs` (o caminho pelo `Crossing`); as cinco salas
+    (`.txt` e prefab); `Settings/World3.asset`.
+  - *Prova:* o RED discriminante e o GREEN da palavra nova (só o teste dela falha no
+    RED); a suíte inteira e o console sem erro antes de cada commit; o ninja atravessando
+    a ponte e as pedras, e o caminho de um inimigo passando por elas, com objetos
+    criados só durante o Play; "Enma/Montar salas" duas vezes, com o md5 igual na
+    segunda; o `WorldLayout` encaixando o Mundo 3 inteiro; a barreira do NI-02 passando.
+  - *Commits:* `card MU-04: plano`; `card MU-04: passagem sobre a água`;
+    `card MU-04: importação dos adereços do Mundo 3`; `card MU-04: Arena do Sanzu` (com o
+    `World3.asset` só com a arena); `card MU-04: Sala 2`; `card MU-04: Sala 1`;
+    `card MU-04: sala do baú`; `card MU-04: Sala 3`; `card MU-04: salas no mundo`;
+    `card MU-04: conclusão`, que escreve a palavra `passagem` na seção 8 do design e muda
+    o estado para CONCLUÍDO.
+  - *Fica de fora:* os inimigos e os baús (MU-07 e SA-08); o tom, a luz e a névoa (MU-05
+    e MU-06); as chamas espirituais sobre o rio da arena (MU-06).
 
 ### SA-01 · O pátio do santuário
 
