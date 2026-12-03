@@ -29,6 +29,15 @@ namespace Game.Core
             windupStartedAt = now;
         }
 
+        // Quando o golpe começa (o tanque, o explosivo): com o ninja ao alcance e o inimigo livre.
+        public bool TryBegin(float now, float distance, float reach)
+        {
+            if (distance > reach || Busy(now))
+                return false;
+            Begin(now);
+            return true;
+        }
+
         // Verdadeiro uma vez, quando o aviso acaba; a recuperação conta de quando o golpe saiu.
         public bool TryStrike(float now)
         {

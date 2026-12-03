@@ -45,6 +45,29 @@ namespace Game.Tests.EditMode
             Assert.IsTrue(cycle.InWindup(1.5f), "acabada a recuperação, o aviso começa de novo");
         }
 
+        // O tanque: 0,8 s de aviso, 1 s de janela depois do golpe, e golpeia quem estiver a até 1,4.
+        static WindupCycle Tank() => new WindupCycle(0.8f, 1f);
+        const float TankReach = 1.4f;
+
+        [Test]
+        public void OutOfReach_TheWindupDoesNotStart()
+        {
+            var cycle = Tank();
+            Assert.IsFalse(cycle.TryBegin(0f, 3f, TankReach), "longe, o tanque não golpeia: continua andando");
+            Assert.IsFalse(cycle.InWindup(0f), "e não fica parado em aviso");
+        }
+
+        [Test]
+        public void InReachAndFree_TheWindupStarts_ButNotWhileBusy()
+        {
+            var cycle = Tank();
+            Assert.IsTrue(cycle.TryBegin(0f, 1f, TankReach), "perto e livre, o aviso começa");
+            Assert.IsFalse(cycle.TryBegin(0.4f, 1f, TankReach), "no meio do aviso, não recomeça");
+            cycle.TryStrike(0.8f);
+            Assert.IsFalse(cycle.TryBegin(1.5f, 1f, TankReach), "na janela do ninja depois do golpe, também não");
+            Assert.IsTrue(cycle.TryBegin(1.9f, 1f, TankReach), "acabada a janela, golpeia de novo");
+        }
+
         // O piscar é o aviso (design, seção 6): alterna no ritmo, aceso primeiro, e só enquanto o aviso dura.
         [Test]
         public void TheBlinkAlternates_OnlyDuringTheWindup()
