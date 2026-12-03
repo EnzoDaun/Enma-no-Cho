@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bca915a29c93a841a05d4492fc2988e, type: 3}
   m_Name: FlameOrangeStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.EnemyStats
-  maxHealth: 1
+  maxHealth: 2
   moveSpeed: 2.2
   detectRange: 7
   attackRange: 0.9
   repathInterval: 0.25
   damage: 1
-  windupDuration: 0.6
+  windupDuration: 0.54
   recoverDuration: 0
   slashRadius: 1.25
   slashAngle: 120
