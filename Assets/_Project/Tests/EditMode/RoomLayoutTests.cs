@@ -293,6 +293,89 @@ namespace Game.Tests.EditMode
             Assert.DoesNotThrow(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(PlateauCorners, 8, 4, '~'))), "com um canto de chão entre os dois, a sala passa");
         }
 
+        // A lista dos adereços vem depois da grade dos cantos e de uma linha em branco (design, seção 8).
+        static string WithList(string[] cornerRows, params string[] list) => WithCorners(FloorRoom(), cornerRows) + "\n\n" + string.Join("\n", list);
+
+        static readonly string[] FlatCorners = Enumerable.Repeat(new string('.', RoomLayout.CornerWidth), RoomLayout.CornerHeight).ToArray();
+
+        [Test]
+        public void ReadsThePropListInPixels()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners,
+                "World1/Animated/willow 92 78",
+                "World2/Props/stones 50 112 espelhado",
+                "World2/RaijinArena/scorch_0 132 84 chão",
+                "World1/FujinArena/ribbon 59 62 espelhado acima"));
+            Assert.AreEqual(4, room.Props.Count, "uma linha por adereço");
+            var willow = room.Props[0];
+            Assert.AreEqual("World1/Animated/willow", willow.Art);
+            Assert.AreEqual(92, willow.X);
+            Assert.AreEqual(78, willow.Y);
+            Assert.IsFalse(willow.Mirrored);
+            Assert.AreEqual(PropLayer.Standing, willow.Layer, "sem palavra, o adereço fica de pé, com colisor");
+            Assert.IsTrue(room.Props[1].Mirrored, "'espelhado' vira a imagem");
+            Assert.AreEqual(PropLayer.Ground, room.Props[2].Layer, "'chão' é marca no chão");
+            Assert.IsTrue(room.Props[3].Mirrored);
+            Assert.AreEqual(PropLayer.Over, room.Props[3].Layer, "'acima' é desenhado por cima de outro adereço");
+        }
+
+        [Test]
+        public void PropOutsideTheRoom_IsRefused()
+        {
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithList(FlatCorners, "World2/Props/grass 330 40")), "x além dos 320 px");
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithList(FlatCorners, "World2/Props/grass 40 180")), "y além dos 176 px");
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithList(FlatCorners, "World2/Props/grass 40")), "sem o y");
+        }
+
+        [Test]
+        public void UnknownWordInAPropLine_IsRefused()
+        {
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(WithList(FlatCorners, "World2/Props/grass 40 40", "World2/Props/stones 60 60 espelhad")), "palavra errada");
+            StringAssert.Contains("espelhad", error.Message, "a recusa mostra a palavra");
+            StringAssert.Contains("linha 2", error.Message, "e a linha da lista");
+        }
+
+        [Test]
+        public void RoomWithoutList_HasNoProps()
+        {
+            var room = RoomLayout.Parse(WithCorners(FloorRoom(), FlatCorners));
+            Assert.AreEqual(0, room.Props.Count, "as salas de hoje montam como antes");
+            Assert.IsNull(room.Tileset, "e com o terreno e a água do mundo");
+        }
+
+        // O Grid fica meio tile abaixo da sala: o pixel (0, 0), canto de cima à esquerda, é (-10; 5,5).
+        [Test]
+        public void PixelBecomesRoomPosition()
+        {
+            var willow = RoomLayout.PixelToRoom(92, 78);
+            Assert.AreEqual(-4.25f, willow.x, 1e-5f, "x = px/16 - 10");
+            Assert.AreEqual(0.625f, willow.y, 1e-5f, "y = 5,5 - py/16");
+            var corner = RoomLayout.PixelToRoom(0, 0);
+            Assert.AreEqual(-10f, corner.x, 1e-5f);
+            Assert.AreEqual(5.5f, corner.y, 1e-5f);
+        }
+
+        // A caixa do colisor de um adereço, na sala, marca os tiles que ela toca para o caminho dos inimigos.
+        [Test]
+        public void TilesUnderABox()
+        {
+            var pillar = RoomLayout.TilesUnder(-4.75f, 0.625f, -3.75f, 1.125f).ToList();
+            CollectionAssert.AreEquivalent(new[] { (5, 4), (6, 4) }, pillar, "a caixa cruza a divisa das colunas 5 e 6, dentro da linha 4");
+            var exact = RoomLayout.TilesUnder(-10f, 4.5f, -9f, 5.5f).ToList();
+            CollectionAssert.AreEquivalent(new[] { (0, 0) }, exact, "só encostar na divisa não marca o vizinho");
+        }
+
+        // A Arena do Fujin tem um tileset só, o das nuvens: '~' é a nuvem e '.' é o palco, sem penhasco.
+        [Test]
+        public void ReadsTheRoomTileset()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners, "terreno World1/FujinArena/Clouds", "World1/Props/pillar 88 84"));
+            Assert.AreEqual("World1/FujinArena/Clouds", room.Tileset);
+            Assert.AreEqual(1, room.Props.Count, "a linha do terreno não é adereço");
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(WithList(PlateauCorners, "terreno World1/FujinArena/Clouds")), "planalto com um tileset só");
+            StringAssert.Contains("terreno", error.Message);
+        }
+
         // Só o chão deixa passar: parede, água, portas e todo adereço (com colisor na layer Wall) bloqueiam.
         [Test]
         public void OnlyFloor_LetsEnemiesThrough()
