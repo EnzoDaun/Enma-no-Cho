@@ -636,7 +636,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-03 · Mundo 2 e Arena do Raijin
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Raijin") e 7
   ("Cenários"); `arte-propria/World2`.
 - **Branch:** `bloco-6-mundos-1-e-2`
@@ -646,7 +646,39 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a arena tem o meio livre, de 16×7 tiles, as lanternas só nos cantos e as marcas
     queimadas no chão, sem poças.
 - **Fora do escopo:** o tom e a luz (MU-05); a chuva (MU-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o formato e o montador do MU-02 (design, seção 8), sem código novo; se
+  alguma sala pedir código, o card para e volta ao Enzo.
+  - *Importação:* `Props` (pinheiro, hokora, taiko, rocha sagrada, torii, lanterna) e
+    `RaijinArena` copiados de `arte-propria/World2` para `Art/World2`, com o
+    "Enma/Arte própria/Importar", que já percorre essas pastas: PPU 16, Point, sem
+    compressão, um prefab por arte em `Prefabs/Props/World2`. A lanterna do Mundo 2 é
+    parada (um quadro só) e ganha a luz clara pelo nome, como a do Mundo 1.
+  - *Mundo em asset:* `Settings/World2.asset`, "A Montanha", com `World2Room1`,
+    `World2Room2`, `World2ChestRoom`, `World2Room3` e `RaijinArena`, nessa ordem. É o
+    asset que dá à sala a arte do mundo (`Art/World2/Terrain`); sem ele, a sala monta
+    com a do Mundo 1. O Mundo 2 não entra na cena (MU-07).
+  - *Arena do Raijin:* a grade dos cantos da cena aprovada; a entrada é uma porta de 2
+    tiles embaixo, no meio (linha 10, colunas 9 e 10), e não há `S`: o torii com o selo
+    fecha a saída até o CH-05, como na Arena do Fujin. Na lista: o santuário, os dois
+    cones, o torii e o selo `acima`, as quatro lanternas e as marcas queimadas com
+    `chão`, na posição do centro.
+  - *Salas sem cena aprovada:* compostas pelas seções 3 e 7, com a sala de teste
+    (`test_room_board.png`) como guia de adereços e de terreno. Sala 1, a trilha entre
+    penhascos; Sala 2, o planalto com a mesa de rocha e o taiko no meio; sala do baú,
+    pequena e fechada; Sala 3, a encosta aberta. A Sala 3 sai por uma porta de 2 tiles
+    em cima, que encaixa na entrada da arena.
+  - *Prova:* a suíte inteira e o console sem erro antes de cada commit; a arena
+    renderizada a 1:1, sem tom, ao lado de `raijin_arena_raw.png`, com a porcentagem de
+    pixels iguais; as quatro salas compostas, com a captura aprovada pelo Enzo antes do
+    commit de cada uma; o `WorldLayout` encaixando o Mundo 2 inteiro; "Enma/Montar
+    salas" duas vezes, com o md5 igual na segunda; a barreira do NI-02 passando.
+  - *Commits:* `card MU-03: plano`; `card MU-03: importação dos adereços do Mundo 2`;
+    `card MU-03: Arena do Raijin` (com o `World2.asset` só com a arena);
+    `card MU-03: Sala 1`; `card MU-03: Sala 2`; `card MU-03: sala do baú`;
+    `card MU-03: Sala 3`; `card MU-03: salas no mundo` (o `World2.asset` com as cinco);
+    `card MU-03: conclusão`, que muda o estado para CONCLUÍDO.
+  - *Fica de fora:* os inimigos (MU-07); os baús e o que eles dão (SA-08); a trilha
+    (`World2/Ground`); as poças e a chuva da sala de teste (MU-06); o tom (MU-05).
 
 ## Bloco 7 — Pausa, armas, equipáveis e save (Miguel)
 
