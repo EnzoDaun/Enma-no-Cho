@@ -499,7 +499,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-02 · Atirador
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Atirador", "Navegação"); seção 8 ("Projétil
   único").
 - **Branch:** `bloco-5-inimigos`
@@ -510,7 +510,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a bola de fogo usa o `Projectile` com o pool, e nada se acumula no Hierarchy;
   - a barrinha de vida aparece depois do primeiro dano.
 - **Fora do escopo:** a vida por mundo (IN-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Core/WindupCycle.cs` (aviso, golpe uma vez e recuperação, e o piscar
+    durante o aviso; serve também ao tanque e ao explosivo) e `Core/RangedTactic.cs`
+    (aproxima, recua ou atira, pela distância e pela vista), com
+    `WindupCycleTests.cs` e `RangedTacticTests.cs`. `Runtime/EnemyBrain.cs`, a base do
+    que todo inimigo comum faz: a navegação da seção 6, o empurrão, a vida e a
+    barrinha, o `HitFeedback`, a morte em fumaça, as moedas e o `LogError` desligando o
+    componente sem o asset ou sem o ninja; o `MonkBrain` passa a herdar dela, com o
+    código só mudando de lugar e os campos com os mesmos nomes. `Runtime/ShooterBrain.cs`
+    atira a bola de fogo (`FX/Projectile/Fireball`) pelo `Projectile`, com a camada do
+    ninja como alvo. O `EnemyStats` ganha a distância de recuo e a velocidade do tiro.
+    A lanterna vermelha (`Prefabs/Lantern.prefab`, com `Settings/LanternStats.asset`) é
+    o atirador do Mundo 1; a lanterna verde e a caveira azul entram com os números por
+    mundo, no IN-05.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; o
+    monge igual depois da base comum; no jogo, a lanterna posta por objeto temporário
+    numa sala (nada gravado na `Game.unity`), com a captura dela brilhando e atirando e
+    o Hierarchy sem tiros acumulados.
+  - *Commits:* `card IN-02: plano`; `card IN-02: aviso e distância do atirador`;
+    `card IN-02: base comum dos inimigos`; `card IN-02: lanterna atiradora`, que muda o
+    estado para CONCLUÍDO.
 
 ### IN-03 · Tanque
 
