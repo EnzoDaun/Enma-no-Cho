@@ -158,7 +158,7 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 | Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 tengus |
 | Sala 2, o pátio | anel em volta de um lago central | 2 tengus e 1 lanterna |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
-| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
+| Sala 3, o cemitério | aberta, com os túmulos em fileiras e o meio livre | 1 kappa e 2 lanternas |
 | Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
 
 **Salas dos Mundos 2 e 3** (aprovadas em 2026-11-19): a mesma estrutura do Mundo 1, com
