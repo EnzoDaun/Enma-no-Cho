@@ -319,6 +319,16 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(PropLayer.Over, room.Props[3].Layer, "'acima' é desenhado por cima de outro adereço");
         }
 
+        // A ponte e as pedras de travessia do Mundo 3: sem colisor, e a água debaixo delas deixa passar.
+        [Test]
+        public void PassageWord_MakesACrossing()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners, "World3/Props/bridge 240 142 passagem", "World3/Props/stepping_stones 80 128 espelhado passagem"));
+            Assert.AreEqual(PropLayer.Crossing, room.Props[0].Layer, "'passagem' é um adereço por onde se atravessa a água");
+            Assert.IsTrue(room.Props[1].Mirrored, "'passagem' combina com 'espelhado'");
+            Assert.AreEqual(PropLayer.Crossing, room.Props[1].Layer, "'passagem' depois de 'espelhado' também vale");
+        }
+
         [Test]
         public void PropOutsideTheRoom_IsRefused()
         {

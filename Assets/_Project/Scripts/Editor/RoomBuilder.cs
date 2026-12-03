@@ -107,6 +107,17 @@ namespace Game.EditorTools
                 floor.ClearAllTiles();
                 walls.ClearAllTiles();
                 water.ClearAllTiles();
+                // A água debaixo de uma passagem (MU-04): a mesma peça, sem colisor, para andar por cima. Só na sala
+                // que tem passagem: um tilemap vazio nas outras mudaria o prefab de todas.
+                var crossed = CrossedTiles(layout);
+                Tilemap crossing = null;
+                if (crossed.Count > 0)
+                {
+                    crossing = TilemapIn(grid, "Crossing", "Default", -6, false);
+                    crossing.ClearAllTiles();
+                }
+                else if (grid.Find("Crossing") != null)
+                    Object.DestroyImmediate(grid.Find("Crossing").gameObject);
 
                 var floorTile = Load<TileBase>(Tiles + "Floor.asset");
                 for (int row = 0; row < RoomLayout.Height; row++)
@@ -118,7 +129,8 @@ namespace Game.EditorTools
                         if (cornerTiles != null)
                         {
                             // A água e o penhasco bloqueiam pelo tilemap com colisor, como o RoomLayout.Blocks.
-                            var target = TouchesWater(layout, column, row) ? water : OnRock(layout, column, row) ? walls : floor;
+                            var target = TouchesWater(layout, column, row) ? (crossed.Contains((column, row)) ? crossing : water)
+                                : OnRock(layout, column, row) ? walls : floor;
                             target.SetTile(cell, cornerTiles[column, row]);
                         }
                         else if (kind == TileKind.Wall)
@@ -319,9 +331,31 @@ namespace Game.EditorTools
         }
 
         // Marca no chão: acima do tilemap do chão (-10) e debaixo de quem anda (0, ordenado pelo pé). Por cima de
-        // outro adereço: à frente dele, que tem o mesmo pé.
+        // outro adereço: à frente dele, que tem o mesmo pé. Passagem: acima da água (-6) e da parede (-5), e
+        // debaixo de todo adereço de pé e de quem anda por cima dela.
         const int GroundMarkOrder = -9;
         const int OverOrder = 1;
+        const int CrossingOrder = -4;
+
+        // Os tiles que a tela de cada passagem cobre (MU-04): a largura vem da arte, e não do texto.
+        static HashSet<(int, int)> CrossedTiles(RoomLayout layout)
+        {
+            var tiles = new HashSet<(int, int)>();
+            foreach (var p in layout.Props)
+            {
+                if (p.Layer != PropLayer.Crossing)
+                    continue;
+                var sprite = Load<GameObject>($"{Props}{p.Art}.prefab").GetComponent<SpriteRenderer>().sprite;
+                var (x, y) = RoomLayout.PixelToRoom(p.X, p.Y);
+                Vector2 size = sprite.rect.size / sprite.pixelsPerUnit;
+                // Espelhada, a tela vira em volta do pivô: a esquerda passa a ficar a (largura - pivô) dele.
+                float pivotX = (p.Mirrored ? sprite.rect.width - sprite.pivot.x : sprite.pivot.x) / sprite.pixelsPerUnit;
+                float left = x - pivotX, bottom = y - sprite.pivot.y / sprite.pixelsPerUnit;
+                foreach (var tile in RoomLayout.TilesUnder(left, bottom, left + size.x, bottom + size.y))
+                    tiles.Add(tile);
+            }
+            return tiles;
+        }
 
         class WantedProp
         {
@@ -378,10 +412,12 @@ namespace Game.EditorTools
                 if (w.Layer == PropLayer.Standing)
                     continue;
                 // A marca no chão e o que vai por cima de outro adereço não têm colisor (aprovado no MU-02): no
-                // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia.
+                // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia. A
+                // passagem também não: anda-se por cima dela.
                 foreach (var collider in prop.GetComponents<Collider2D>())
                     collider.enabled = false;
-                prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder : OverOrder;
+                prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder
+                    : w.Layer == PropLayer.Crossing ? CrossingOrder : OverOrder;
             }
         }
 
@@ -642,13 +678,14 @@ namespace Game.EditorTools
             // Pelo Blocks do tile, e não pelo caractere: com a grade dos cantos, o penhasco e a água estão em tiles de
             // '.'. E pelos colisores dos adereços, que bloqueiam o caminho do mesmo jeito (RoomController.Path).
             var props = RoomController.PropTiles(room);
+            var crossing = RoomController.CrossingTiles(room);
             foreach (var t in standing)
             {
                 Vector2 local = room.InverseTransformPoint(t.position);
                 int column = Mathf.FloorToInt(local.x) + RoomLayout.Width / 2;
                 int row = RoomLayout.Height / 2 - Mathf.RoundToInt(local.y);
                 bool inside = column >= 0 && row >= 0 && column < RoomLayout.Width && row < RoomLayout.Height;
-                if (!inside || layout.Blocks(column, row) || props[column, row])
+                if (!inside || (layout.Blocks(column, row) && !crossing[column, row]) || props[column, row])
                     Debug.LogError($"Enma: em {name}, {t.name} em {local} não está em cima de chão (coluna {column}, linha {row})");
             }
         }
