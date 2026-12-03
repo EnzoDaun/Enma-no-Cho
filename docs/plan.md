@@ -534,7 +534,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-03 · Tanque
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Tanque", "Navegação").
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** o `TankBrain`, com o kappa (Mundos 1 e 2) e o esqueleto-demônio (Mundo
@@ -543,7 +543,21 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - lento, não é empurrado pelos golpes, avisa com o arco largo no chão e acerta o arco;
   - a janela para atacar é depois do golpe.
 - **Fora do escopo:** a vida por mundo (IN-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Core/WindupCycle.cs` ganha o `TryBegin` (o aviso só começa no alcance e
+    com o inimigo livre: é quando o tanque golpeia, e o explosivo usa o mesmo), com dois
+    casos novos em `WindupCycleTests.cs`. `Runtime/TankBrain.cs`, na base comum: persegue
+    devagar, no alcance trava a direção, mostra o arco largo no chão e pisca, acerta o
+    arco e fica parado na recuperação, que é a janela do ninja. "Não é empurrado" é o
+    empurrão zerado no asset, e o dano entra normalmente. O kappa verde
+    (`Prefabs/Kappa.prefab`, com `Settings/KappaStats.asset`) é o tanque do Mundo 1; o
+    kappa vermelho e o esqueleto-demônio entram no IN-05.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; no
+    jogo, o kappa posto por objeto temporário numa sala: a captura do arco no chão e do
+    golpe, o golpe do ninja tirando vida sem empurrar o kappa, e a recuperação parada
+    depois do golpe.
+  - *Commits:* `card IN-03: plano`; `card IN-03: quando o tanque golpeia`;
+    `card IN-03: kappa tanque`, que muda o estado para CONCLUÍDO.
 
 ### IN-04 · Explosivo
 
