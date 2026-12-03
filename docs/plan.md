@@ -534,7 +534,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-03 · Tanque
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Tanque", "Navegação").
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** o `TankBrain`, com o kappa (Mundos 1 e 2) e o esqueleto-demônio (Mundo
