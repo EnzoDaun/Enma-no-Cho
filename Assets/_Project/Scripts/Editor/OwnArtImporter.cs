@@ -144,14 +144,18 @@ namespace Game.EditorTools
         const int FootRows = 4;
         const float ColliderHeight = 0.5f;
 
-        // Os adereços animados tocam em laço (LEIA.txt de World1): a chama da lanterna mais rápida que o vento no
-        // salgueiro, na bandeira e na fita.
+        // Os adereços animados tocam em laço (LEIA.txt de World1 e World3): a chama mais rápida que o vento no
+        // salgueiro, na bandeira e na fita. A lanterna azul é a mesma chama da lanterna; os cata-ventos giram no
+        // vento mais rápido que o pano (0,8 s por volta); o vapor da fumarola sobe devagar, como o pano.
         static readonly Dictionary<string, float> PropFrameTimes = new Dictionary<string, float>
         {
             { "lantern", 0.10f },
             { "willow", 0.125f },
             { "banner", 0.125f },
             { "ribbon", 0.125f },
+            { "blue_lantern", 0.10f },
+            { "pinwheels", 0.10f },
+            { "fumarole", 0.125f },
         };
 
         // A arte que divide a tela com outra e vai no mesmo lugar usa o pivô da outra (LEIA.txt de World1 e World2):
