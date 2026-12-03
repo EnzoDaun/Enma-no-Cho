@@ -601,8 +601,10 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Entrega:** os números de cada inimigo por mundo, nos assets de stats, e um prefab
   por inimigo e mundo.
 - **Critérios de aceite:**
-  - a vida sobe junto com o dano do ninja, e cada inimigo continua caindo com dois ou
-    três golpes em cada mundo (conferido jogando, com o dano de cada mundo);
+  - a vida sobe junto com o dano do ninja, e o lutador e o atirador continuam caindo
+    com dois ou três golpes em cada mundo; o tanque pede mais golpes e o explosivo cai
+    com um, pelo papel de cada um (design, seção 6), e com a lança o atirador do Mundo 1
+    cai com um (conferido jogando, com o dano de cada mundo);
   - os avisos ficam mais curtos nos Mundos 2 e 3, como na seção 5, com a cor e a forma
     da seção 6.
 - **Fora do escopo:** pôr os inimigos nas salas (MU-07).
@@ -623,21 +625,35 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     | Explosivo (— / 2 / 3) | — | 1 | 1 |
 
     Com a lança no Mundo 1 (dano 2), o atirador cai com 1 golpe.
-  - *A conta não fecha* com o critério de dois ou três golpes: o tanque pede de 4 a 6
-    em todo mundo, e o explosivo cai com 1. A seção 6 dá ao tanque os 6 de vida e ao
-    explosivo 1 de propósito, pelo papel de cada um. Parado aqui, antes de mexer nos
-    números, até a decisão do Enzo (`BLOQUEIOS.md`).
-  - *Arquivos, depois da decisão:* um asset de stats e um prefab por inimigo e mundo,
-    pela tabela da seção 6. Mundo 1: `Monk`, `Lantern` e `Kappa`, que já existem.
-    Mundo 2: `Monk2` (hoje variante do `Monk`, com o `MonkStats`; ganha o asset dele),
-    `LanternGreen`, `KappaRed` e `FlameOrange`. Mundo 3: os três esqueletos com o
-    `MonkBrain` e um asset só, o do lutador do Mundo 3, `SkullBlue`, `SkeletonDemon` e
-    `SoulWhite`. Os avisos ficam 10% e 20% mais curtos nos Mundos 2 e 3. Nenhum nome
-    de prefab do `Monk` muda.
+  - *A conta não fechava* com o critério de dois ou três golpes para todos: o tanque
+    pede de 4 a 6 em todo mundo, e o explosivo cai com 1. Decisão do Enzo em
+    2026-12-03, a opção (a): os números da seção 5 ficam como estão, e os dois ou três
+    golpes valem para o lutador e o atirador; o tanque e o explosivo seguem o papel de
+    cada um (seção 6). A frase da seção 3 do design e o critério de aceite acima mudam
+    do mesmo jeito.
+  - *Números* (seção 5): a vida dobra no Mundo 2 e triplica no Mundo 3, e o aviso fica
+    10% e 20% mais curto. Lutador 6 e 9 de vida, aviso de 0,36 e 0,32 s; atirador 4 e
+    6, de 0,45 e 0,4 s; tanque 12 e 18, de 0,72 e 0,64 s; explosivo 2 e 3, de 0,54 e
+    0,48 s. O resto (velocidade, alcances, recuperação, dano e moedas) é o do papel no
+    Mundo 1.
+  - *Arquivos:* um asset de stats e um prefab por inimigo e mundo, pela tabela da seção
+    6. Cada prefab novo é variante do prefab do mesmo papel no Mundo 1, como o `Monk2`
+    já é do `Monk`: troca o controller (o `overrideController` da arte, quando a pasta
+    tem um), o sprite e o asset. Mundo 1: `Monk`, `Lantern` e `Kappa`, que ficam como
+    estão. Mundo 2: o `Monk2` ganha o `Monk2Stats` (hoje usa o `MonkStats`),
+    `LanternGreen`, `KappaRed`, e o `FlameOrangeStats` passa aos números do Mundo 2.
+    Mundo 3: `SkeletonRonin`, `SkeletonJingasa` e `SkeletonKabuto`, com o `MonkBrain` e
+    um asset só, o `SkeletonStats`; `SkullBlue`, `SkeletonDemon` e `SoulWhite`. Nenhum
+    nome de prefab do `Monk` muda. Sem caso novo no Core: o IN-05 só tem números.
   - *Prova:* cada inimigo de cada mundo posto por objeto temporário numa sala, com o
-    dano do mundo mudado no `PlayerStats` fora do Play Mode e devolvido no fim, com o
-    `git diff` do asset vazio: os golpes contados para cada um cair.
-  - *Commits:* `card IN-05: plano`; `card IN-05: inimigos do Mundo 2`;
+    dano do mundo mudado no `PlayerStats` fora do Play Mode (a Força: a katana dá 1, e
+    o ferreiro ainda não está no código) e devolvido no fim, com o `git diff` do asset
+    vazio: os golpes contados para cada um cair, nas pontas de cada mundo (dano 1; 2 e
+    3; 3 e 5). Os golpes saem pelo `TakeDamage`, com o dano do ninja lido no jogo (arma
+    + Força), porque não dá para apertar o mouse daqui. O aviso de um inimigo por mundo
+    é medido, e uma captura por mundo mostra os inimigos atacando.
+  - *Commits:* `card IN-05: plano`; `card IN-05: traz a camada-2 com o Bloco 6`;
+    `card IN-05: critério dos golpes`; `card IN-05: inimigos do Mundo 2`;
     `card IN-05: inimigos do Mundo 3`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 6 — Mundos 1 e 2 (Enzo)
