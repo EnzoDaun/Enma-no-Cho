@@ -561,7 +561,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-04 · Explosivo
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Explosivo").
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** o explosivo, com a chama laranja (Mundo 2) e a alma branca (Mundo 3).
@@ -570,7 +570,26 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o círculo é um componente que o Raijin (CH-03) e o Raiton (SA-06) reaproveitam;
   - a explosão é a do Ninja Adventure, e dá para escapar com o dash.
 - **Fora do escopo:** a vida por mundo (IN-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Runtime/GroundMark.cs` ganha o `ShowCircle`: o mesmo setor que enche, a
+    360°, sem o traço do contorno até o centro. `Runtime/CircleStrike.cs` é o componente
+    do círculo: mostra o círculo no chão e, na hora do golpe, dá o dano em quem está
+    dentro, na camada configurada no componente, e toca o efeito. O Raijin (CH-03) e o
+    Raiton (SA-06) põem o mesmo componente, com a camada e o efeito deles.
+    `Runtime/ExplosiveBrain.cs`, na base comum: vem flutuando pela mesma navegação, para
+    no alcance, pisca com o círculo e explode. A explosão é a morte dele (a porta da sala
+    conta e a moeda cai); morto antes, não explode. Quando começa e o piscar são do
+    `WindupCycle` (o `TryBegin` do IN-03), sem caso novo no Core. A explosão é a
+    `FX/Explosion.png` do conjunto de arte, a mesma do Oni (no conjunto original,
+    `FX/Elemental/Explosion`). A chama laranja (`Prefabs/FlameOrange.prefab`, com
+    `Settings/FlameOrangeStats.asset`) entra com os números da seção 5, sem a regra por
+    mundo; a alma branca entra no IN-05.
+  - *Prova:* no jogo, a chama posta por objeto temporário numa sala: a captura do
+    círculo e da explosão; o ninja dentro do círculo leva 1 de dano; com o dash na hora
+    da explosão, não leva. O dash é ligado pelo código, porque não dá para apertar
+    Espaço daqui, e passa pela mesma checagem de invulnerabilidade do jogo.
+  - *Commits:* `card IN-04: plano`; `card IN-04: círculo do aviso`;
+    `card IN-04: chama explosiva`, que muda o estado para CONCLUÍDO.
 
 ### IN-05 · Inimigos por mundo
 
