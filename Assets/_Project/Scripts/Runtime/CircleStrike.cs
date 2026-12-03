@@ -43,8 +43,9 @@ namespace Game.Runtime
         public int Strike(int damage)
         {
             mark.Hide();
+            // Acima da fumaça (ordem 10): o explosivo morre na explosão, e a fumaça da morte, no mesmo ponto, a cobria.
             if (effectFrames != null && effectFrames.Length > 0)
-                FxSprite.Play(effectFrames, effectFrameTime, center, effectScale);
+                FxSprite.Play(effectFrames, effectFrameTime, center, effectScale, sortingOrder: 11);
             int count = Physics2D.OverlapCircle(center, radius, filter, results);
             // O mesmo alvo pode ter dois colliders (pés e corpo): cada um leva no máximo um golpe.
             alreadyHit.Clear();
