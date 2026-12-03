@@ -593,7 +593,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-05 · Inimigos por mundo
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3") e 5.
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** os números de cada inimigo por mundo, nos assets de stats, e um prefab
@@ -604,7 +604,39 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - os avisos ficam mais curtos nos Mundos 2 e 3, como na seção 5, com a cor e a forma
     da seção 6.
 - **Fora do escopo:** pôr os inimigos nas salas (MU-07).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *O dano do ninja em cada mundo* (seções 4 e 5): o dano é o da arma, mais o
+    ferreiro, mais a Força. No Mundo 1, a katana dá 1, e ainda não há ferreiro nem
+    Força; a lança do baú dá 2, e o sai, 1. No Mundo 2 entram o ferreiro (+1 por 10
+    moedas), a Bandana (Força +1) e a ōdachi (3). No Mundo 3, o segundo nível do
+    ferreiro e a Máscara de Oni (Força +2). É a faixa que a seção 3 já escreve: 1 no
+    Mundo 1, de 2 a 3 no Mundo 2 e de 3 a 5 no Mundo 3.
+  - *Golpes para cair, com a vida da seção 5* (vida ÷ dano, arredondado para cima):
+
+    | Inimigo (vida 1 / 2 / 3) | Mundo 1, dano 1 | Mundo 2, dano 2 a 3 | Mundo 3, dano 3 a 5 |
+    |---|---|---|---|
+    | Lutador (3 / 6 / 9) | 3 | 3 a 2 | 3 a 2 |
+    | Atirador (2 / 4 / 6) | 2 | 2 | 2 |
+    | Tanque (6 / 12 / 18) | 6 | 6 a 4 | 6 a 4 |
+    | Explosivo (— / 2 / 3) | — | 1 | 1 |
+
+    Com a lança no Mundo 1 (dano 2), o atirador cai com 1 golpe.
+  - *A conta não fecha* com o critério de dois ou três golpes: o tanque pede de 4 a 6
+    em todo mundo, e o explosivo cai com 1. A seção 6 dá ao tanque os 6 de vida e ao
+    explosivo 1 de propósito, pelo papel de cada um. Parado aqui, antes de mexer nos
+    números, até a decisão do Enzo (`BLOQUEIOS.md`).
+  - *Arquivos, depois da decisão:* um asset de stats e um prefab por inimigo e mundo,
+    pela tabela da seção 6. Mundo 1: `Monk`, `Lantern` e `Kappa`, que já existem.
+    Mundo 2: `Monk2` (hoje variante do `Monk`, com o `MonkStats`; ganha o asset dele),
+    `LanternGreen`, `KappaRed` e `FlameOrange`. Mundo 3: os três esqueletos com o
+    `MonkBrain` e um asset só, o do lutador do Mundo 3, `SkullBlue`, `SkeletonDemon` e
+    `SoulWhite`. Os avisos ficam 10% e 20% mais curtos nos Mundos 2 e 3. Nenhum nome
+    de prefab do `Monk` muda.
+  - *Prova:* cada inimigo de cada mundo posto por objeto temporário numa sala, com o
+    dano do mundo mudado no `PlayerStats` fora do Play Mode e devolvido no fim, com o
+    `git diff` do asset vazio: os golpes contados para cada um cair.
+  - *Commits:* `card IN-05: plano`; `card IN-05: inimigos do Mundo 2`;
+    `card IN-05: inimigos do Mundo 3`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 6 — Mundos 1 e 2 (Enzo)
 
