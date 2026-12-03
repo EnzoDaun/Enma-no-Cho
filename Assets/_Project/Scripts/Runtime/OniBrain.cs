@@ -298,15 +298,32 @@ namespace Game.Runtime
                 rb.linearVelocity = Vector2.zero;
         }
 
-        void OnCollisionEnter2D(Collision2D collision)
+        // Parede, pilar, água do Sanzu ou nuvem (todos na layer Wall) param a investida e abrem a janela de ataque.
+        void OnCollisionEnter2D(Collision2D collision) => TryStun(collision, false);
+
+        // A investida que começa encostada não tem primeiro contato, e sem isto ele deslizava pela parede. Aqui só a
+        // parede à frente conta: a das costas o atordoaria assim que ele saísse dela.
+        void OnCollisionStay2D(Collision2D collision) => TryStun(collision, true);
+
+        void TryStun(Collision2D collision, bool onlyAhead)
         {
-            // Parede, pilar ou água do Sanzu (todos na layer Wall) param a investida e abrem a janela de ataque.
             if (state != State.Charging || collision.collider.gameObject.layer != wallLayer)
+                return;
+            if (onlyAhead && !WallAhead(collision))
                 return;
 
             animator.speed = 1f;
             Enter(State.Stunned, stats.stunDuration);
             Restart("hurt");
+        }
+
+        // A normal do contato aponta da parede para o Oni: contra a corrida, a parede está à frente.
+        bool WallAhead(Collision2D collision)
+        {
+            for (int i = 0; i < collision.contactCount; i++)
+                if (Vector2.Dot(collision.GetContact(i).normal, lockedDirection) < -0.5f)
+                    return true;
+            return false;
         }
 
         public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
