@@ -574,8 +574,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Porta do tamanho da abertura:* de 1 a 3 `E` ou `S` seguidos na mesma borda são
     uma porta só, e o `Door` ganha o comprimento; o tile da porta precisa dos quatro
     cantos de chão. O `WorldLayout` recusa portas vizinhas de comprimentos diferentes e
-    alinha pelo primeiro tile. O `RoomBuilder` cobre a fileira com a porta (um colisor e
-    um sprite por tile), o gatilho e o ponto de entrada (no meio da fileira), e põe uma
+    alinha pelo primeiro tile. O `RoomBuilder` cobre a fileira com a porta (um colisor do
+    tamanho da abertura e um sprite por tile), o gatilho e o ponto de entrada (no meio da
+    fileira), e põe uma
     parede invisível na layer `Wall` em todo tile de chão da borda fora da porta, o que
     fecha também os recuos do altar e do santuário e as saídas das arenas, que só abrem
     no CH-05.
@@ -782,7 +783,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a área que recebe golpes é o corpo dele; o lado esquerdo é o espelho;
   - cada golpe recomeça a animação do primeiro quadro;
   - o leque marca as 5 linhas antes e usa o `Projectile`; dá para ficar entre as
-    linhas ou atravessar com o dash.
+    linhas ou atravessar com o dash;
+  - a investida que começa encostada numa parede, na água ou na nuvem também atordoa.
 - **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
 - **Plano:** a escrever quando o card entrar em andamento.
 
@@ -885,7 +887,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** as partículas (chuva, névoa, folhas, brasas, chamas espirituais, vapor),
-  os adereços animados e as manchas do chão, e as pedras molhadas na beira da água.
+  os adereços animados, as manchas do chão, as pedras molhadas na beira da água e as
+  linhas de ancinho no cascalho do santuário.
 - **Critérios de aceite:**
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
