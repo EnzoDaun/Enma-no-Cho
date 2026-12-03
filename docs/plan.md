@@ -559,7 +559,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-02 · Mundo 1 e Arena do Fujin
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 (salas do Mundo 1, "Arena do Fujin") e 7
   ("Cenários"); `arte-propria/World1`.
 - **Branch:** `bloco-6-mundos-1-e-2`
@@ -570,7 +570,68 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - todo adereço tem colisor sólido, e as nuvens bloqueiam como a água;
   - o torii da saída da arena tem o selo por cima.
 - **Fora do escopo:** o tom e a luz (já existem no Mundo 1); as partículas (MU-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Porta do tamanho da abertura:* de 1 a 3 `E` ou `S` seguidos na mesma borda são
+    uma porta só, e o `Door` ganha o comprimento; o tile da porta precisa dos quatro
+    cantos de chão. O `WorldLayout` recusa portas vizinhas de comprimentos diferentes e
+    alinha pelo primeiro tile. O `RoomBuilder` cobre a fileira com a porta (um colisor e
+    um sprite por tile), o gatilho e o ponto de entrada (no meio da fileira), e põe uma
+    parede invisível na layer `Wall` em todo tile de chão da borda fora da porta, o que
+    fecha também os recuos do altar e do santuário e as saídas das arenas, que só abrem
+    no CH-05.
+  - *a) Legenda:* os adereços novos não gastam caractere. O texto ganha, depois da grade
+    dos cantos e de uma linha em branco, uma lista, uma linha por adereço: o caminho da
+    arte e a posição em pixel, como nas cenas aprovadas, e as palavras opcionais
+    `espelhado`, `chão` (marca no chão: sem colisor, debaixo dos personagens, posição no
+    centro) e `acima` (desenhado por cima de outro adereço, sem colisor), por exemplo
+    `World1/Animated/willow 92 78`. Um adereço novo é um prefab novo, sem mudar a
+    legenda. Os caracteres da demo (`P`, `T`, `F`, `L`, `1`, `2`) continuam para a sala
+    segura e os baús. Na mesma lista, a linha `terreno <pasta>` dá à sala um tileset só
+    (item c).
+  - *b) Posição em pixel:* o `RoomLayout` lê a lista e converte o pixel para a sala:
+    x = px/16 − 10 e y = 5,5 − py/16 (o Grid fica em y = −0,5). Medido nas três cenas
+    aprovadas, com casamento de 100% dos pixels opacos: o x é o centro da tela da arte,
+    e o y é a borda de baixo da linha mais baixa do desenho. Por isso o pivô do adereço
+    é (centro da tela, linha mais baixa do desenho), e o espelhado é a escala x = −1,
+    que vira o colisor junto. O selo tem a tela do torii e usa o pivô dele. A fita fica
+    29 px à esquerda e 22 px acima do pé do pilar (medido na referência). O colisor é
+    uma caixa na layer `Wall` por trecho contínuo do desenho nas 4 linhas de baixo, com
+    meio tile de altura: o torii ganha duas caixas, uma por pé, e o vão fica livre. O
+    caminho dos inimigos marca como bloqueado todo tile que um colisor de adereço toca,
+    lido dos colisores da sala no `RoomController`, sem cópia no texto.
+  - *c) Arena do Fujin:* com `terreno World1/FujinArena/Clouds`, todo tile sai do
+    tileset das nuvens, como hoje sai a água: `~` é a nuvem (o `lower` do `meta.json`)
+    e `.` é o palco; a nuvem vai para o tilemap com colisor e bloqueia como a água.
+    Sala com tileset só recusa `^`.
+  - *Arquivos:* `Core/RoomLayout.cs` (portas, lista de adereços, `terreno`, pixel para
+    a sala, tiles debaixo de uma caixa); `Core/WorldLayout.cs`; testes em
+    `RoomLayoutTests.cs` e `WorldLayoutTests.cs`. `Editor/OwnArtImporter.cs` importa
+    `World1/Props`, `World1/Animated`, `World1/FujinArena` e, do Mundo 2, o capim e as
+    pedras, com o pivô acima, e grava um prefab por arte em `Prefabs/Props/<caminho da
+    arte>`: animados em laço, com o quadro 00 parado no prefab. `Editor/RoomBuilder.cs`
+    (porta, parede da borda, lista, `terreno`; a conferência dos inimigos passa a usar
+    `layout.Blocks(c, r)` e os colisores dos adereços; todo mundo em asset é conferido
+    pelo `WorldLayout`). `Runtime/RoomController.cs` (tiles dos adereços no caminho).
+    `Room1`, `Room2`, `ChestRoom`, `Room3` e `Arena` (`.txt` e prefab);
+    `Settings/World1.asset` com a Room3 entre o baú e a arena; `Scenes/Game.unity`.
+  - *Números a decidir no import:* lanterna a 100 ms por quadro, salgueiro, bandeira e
+    fita a 125 ms; ordem de desenho da marca no chão −9 (acima do chão, −10) e de
+    `acima` +1.
+  - *Prova:* o RED discriminante e o GREEN; a Sala 2 e a arena renderizadas a 1:1, sem
+    tom, a 320x176, ao lado de `room2_raw.png` e `fujin_arena_raw.png`, com a
+    porcentagem de pixels iguais; as Salas 1 e 3 e a sala do baú, compostas pelas
+    seções 3 e 7, com a captura aprovada pelo Enzo antes do commit de cada uma; no
+    jogo, do menu até a arena, sem sair pela borda e com o tengu contornando os
+    adereços; "Enma/Montar salas" duas vezes, com o `git diff` vazio na segunda; a
+    barreira do NI-02 passando.
+  - *Commits:* `card MU-02: plano`; `card MU-02: porta do tamanho da abertura`;
+    `card MU-02: adereços em pixel e tileset da sala`; `card MU-02: importação dos
+    adereços do Mundo 1`; `card MU-02: montagem com portas, borda e adereços`;
+    `card MU-02: Sala 2`; `card MU-02: Arena do Fujin`; `card MU-02: Sala 1`;
+    `card MU-02: sala do baú`; `card MU-02: Sala 3 no mundo`; `card MU-02: conclusão`,
+    que escreve o formato novo na seção 8 do design e muda o estado para CONCLUÍDO.
+  - *Fica de fora:* a trilha do Mundo 2 (`World2/Ground`), que nenhuma sala aprovada
+    usa; abrir a saída das arenas e queimar o selo (CH-05); a arte da porta (MU-08).
 
 ### MU-03 · Mundo 2 e Arena do Raijin
 
