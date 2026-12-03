@@ -67,6 +67,10 @@ namespace Game.Runtime
             DrawSector();
         }
 
+        // O círculo do explosivo e dos raios (design, seção 6): o mesmo preenchimento que enche, em volta toda.
+        public void ShowCircle(Vector2 center, float radius, float duration) =>
+            ShowSector(center, Vector2.right, radius, 360f, duration);
+
         // Polígono convexo (a faixa da investida): só o contorno; o que corre por dentro são as setas.
         public void ShowPolygon(IList<Vector2> points)
         {
@@ -118,8 +122,10 @@ namespace Game.Runtime
                 if (i > 0)
                     AddTriangle(first, first + i, first + i + 1);
             }
-            // O contorno: o centro, o arco inteiro e de volta ao centro.
-            var outline = new List<Vector2> { sectorCenter };
+            // O contorno: o centro, o arco inteiro e de volta ao centro; no círculo, só a volta, sem o traço até o centro.
+            var outline = new List<Vector2>();
+            if (sectorAngle < 360f)
+                outline.Add(sectorCenter);
             for (int i = 0; i <= segments; i++)
             {
                 float a = (baseAngle + Mathf.Lerp(-sectorAngle / 2f, sectorAngle / 2f, (float)i / segments)) * Mathf.Deg2Rad;
