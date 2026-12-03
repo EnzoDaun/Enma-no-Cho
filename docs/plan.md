@@ -636,7 +636,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-03 · Mundo 2 e Arena do Raijin
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Raijin") e 7
   ("Cenários"); `arte-propria/World2`.
 - **Branch:** `bloco-6-mundos-1-e-2`
