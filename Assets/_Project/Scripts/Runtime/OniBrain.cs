@@ -13,7 +13,7 @@ namespace Game.Runtime
     [RequireComponent(typeof(Rigidbody2D))]
     public class OniBrain : MonoBehaviour, IDamageable, IHealthView
     {
-        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, Stunned, Transition, Dead }
+        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, FanWindup, Stunned, Transition, Dead }
 
         // A morte do Oni abre a Vitória; a vida alimenta a barra do HUD.
         public event Action Died;
@@ -57,6 +57,8 @@ namespace Game.Runtime
         [SerializeField] float fxFrameTime = 0.08f;
         // O desenho do corte cresce até o tamanho do arco que acerta: o SlashCurved tem ~0,9 de alcance.
         [SerializeField] float slashEffectScale = 2.4f;
+        // A bola de fogo do Ninja Adventure (FX/Projectile/Fireball), a mesma do atirador.
+        [SerializeField] Sprite[] fireballFrames;
         [SerializeField] Color phaseTwoTint = new Color(1f, 0.6f, 0.6f);
         [SerializeField] float flashInterval = 0.1f;
         [SerializeField] float phaseTwoBlinkDuration = 1f;
@@ -81,6 +83,8 @@ namespace Game.Runtime
         float phaseTwoBlinkEndsAt = float.NegativeInfinity;
         float nextFlashAt;
         float slamReadyAt;
+        float fanReadyAt;
+        (float x, float y)[] fanDirections;
         float vanishAt = float.PositiveInfinity;
         // A morte toca a animação dela inteira antes da fumaça; na arte da demo, sem morte, a fumaça vinha na hora.
         float smokeAt = float.PositiveInfinity;
@@ -165,7 +169,13 @@ namespace Game.Runtime
                         StartSlash(toTarget.normalized);
                     }
                     else if (distance >= stats.chargeMinDistance)
-                        StartCharge(toTarget.normalized);
+                    {
+                        // Longe, na segunda fase, o leque sai no lugar da investida quando a recarga dele acabou.
+                        if (phases.Phase == 2 && now >= fanReadyAt)
+                            StartFan(toTarget.normalized);
+                        else
+                            StartCharge(toTarget.normalized);
+                    }
                     else if (now >= slamReadyAt)
                         StartSlam(toTarget.normalized);
                     else
@@ -237,6 +247,18 @@ namespace Game.Runtime
                         Enter(State.Charging, stats.chargeMaxDuration);
                         Play("walk");
                         animator.speed = stats.chargeSpeedMultiplier;
+                    }
+                    break;
+
+                case State.FanWindup:
+                    Flash(now);
+                    if (now >= stateEndsAt)
+                    {
+                        warning.Hide();
+                        Restart("sweep");
+                        FireFan();
+                        fanReadyAt = now + stats.fanCooldown;
+                        Enter(State.Recover, stats.fanRecover);
                     }
                     break;
 
@@ -338,6 +360,47 @@ namespace Game.Runtime
             // As setas correm pelo meio da faixa, que é a área varrida pelo corpo, e não pelos pés: saindo dos
             // pés, elas corriam na borda de baixo da faixa. Elas têm a largura da faixa.
             warning.ShowArrows(bodyHitbox.bounds.center, direction, travel, SweepWidth(sweep, direction));
+        }
+
+        // Leque de fogo (design, seção 6): a mira trava, ele brilha e marca as linhas, cada uma da largura do tiro e
+        // até a parede, que é onde o tiro some.
+        void StartFan(Vector2 direction)
+        {
+            lockedDirection = direction;
+            Enter(State.FanWindup, stats.fanWindup);
+            Face(direction.x);
+            Restart("idle");
+            nextFlashAt = Time.time;
+            fanDirections = FanLines.Directions(direction.x, direction.y, stats.fanLines, stats.fanSpacing);
+            Vector2 from = slash.transform.position;
+            var lines = new List<IList<Vector2>>();
+            foreach (var (x, y) in fanDirections)
+            {
+                var along = new Vector2(x, y);
+                var hit = Physics2D.CircleCast(from, stats.fanRadius, along, 50f, 1 << wallLayer);
+                Vector2 to = from + along * (hit.collider != null ? hit.distance : 50f);
+                var side = new Vector2(-along.y, along.x) * stats.fanRadius;
+                lines.Add(new[] { from + side, to + side, to - side, from - side });
+            }
+            warning.ShowPolygons(lines);
+        }
+
+        void FireFan()
+        {
+            var shot = new Projectile.Shot
+            {
+                Frames = fireballFrames,
+                FrameTime = fxFrameTime,
+                Speed = stats.fanSpeed,
+                Damage = stats.fanDamage,
+                Knockback = 1f,
+                Targets = playerMask,
+                Radius = stats.fanRadius,
+            };
+            foreach (var (x, y) in fanDirections)
+                Projectile.Fire(shot, slash.transform.position, new Vector2(x, y));
+            if (feedback != null)
+                feedback.Play(Sfx.Swing);
         }
 
         // A área que o corpo varre até os pés baterem na parede. O corpo é convexo, então essa área é

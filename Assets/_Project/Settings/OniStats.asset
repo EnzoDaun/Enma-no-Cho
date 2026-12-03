@@ -37,3 +37,11 @@ MonoBehaviour:
   ringSpeed: 5
   ringMaxRadius: 10
   ringThickness: 0.8
+  fanLines: 5
+  fanSpacing: 30
+  fanWindup: 0.6
+  fanSpeed: 6
+  fanDamage: 1
+  fanRadius: 0.3
+  fanRecover: 0.8
+  fanCooldown: 4

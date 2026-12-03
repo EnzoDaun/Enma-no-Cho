@@ -871,6 +871,11 @@ MonoBehaviour:
   - {fileID: 4592505451740018765, guid: 5debfd85e3b224848a63e208d5bb4e4c, type: 3}
   fxFrameTime: 0.08
   slashEffectScale: 2.4
+  fireballFrames:
+  - {fileID: -6607481912129624618, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
+  - {fileID: -7250195882505504687, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
+  - {fileID: 4403933487624526528, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
+  - {fileID: 8927358698389672400, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
   phaseTwoTint: {r: 1, g: 0.6, b: 0.6, a: 1}
   flashInterval: 0.1
   phaseTwoBlinkDuration: 1

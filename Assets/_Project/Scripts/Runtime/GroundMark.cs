@@ -68,11 +68,15 @@ namespace Game.Runtime
         }
 
         // Polígono convexo (a faixa da investida): só o contorno; o que corre por dentro são as setas.
-        public void ShowPolygon(IList<Vector2> points)
+        public void ShowPolygon(IList<Vector2> points) => ShowPolygons(new[] { points });
+
+        // Vários polígonos de uma vez (as linhas do leque de fogo): um aviso só, com o contorno de cada um.
+        public void ShowPolygons(IList<IList<Vector2>> polygons)
         {
             sectorActive = false;
             Begin();
-            AddOutline(points, true);
+            foreach (var points in polygons)
+                AddOutline(points, true);
             Finish();
         }
 
