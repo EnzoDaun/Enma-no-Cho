@@ -39,7 +39,7 @@ namespace Game.Core
             Current = Math.Min(Max, Current + amount);
         }
 
-        // O equipável muda só o máximo: subir não cura, e tirar corta o que passar (combinado com o Enzo).
+        // O equipável muda só o máximo: subir não cura, e tirar corta o que passar (design, seção 4).
         public void SetMax(int max)
         {
             Max = max;

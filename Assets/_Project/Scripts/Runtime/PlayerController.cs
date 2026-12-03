@@ -290,7 +290,7 @@ namespace Game.Runtime
         }
 
         // Os itens do SA-04 entram por aqui. O equipável muda só o máximo da vida e do Ki (pôr não enche, tirar
-        // corta o que passar); o amuleto soma ao máximo e chega cheio (combinado com o Enzo).
+        // corta o que passar); o amuleto soma ao máximo e chega cheio (design, seção 4).
         public void EquipItem(AttributeBonus item)
         {
             Attributes.Equip(item);

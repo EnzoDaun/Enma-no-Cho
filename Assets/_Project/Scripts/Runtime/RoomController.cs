@@ -23,6 +23,7 @@ namespace Game.Runtime
         public AudioClip Music => music;
 
         RoomLayout layout;
+        bool[,] propTiles;
         RoomState state;
         // O ninja tem dois colliders (pés e corpo): sem a trava, a saída dispararia duas vezes e pularia uma sala.
         bool exited;
@@ -31,6 +32,7 @@ namespace Game.Runtime
         {
             if (layoutText != null)
                 layout = RoomLayout.Parse(layoutText.text);
+            propTiles = PropTiles(transform);
             var monks = GetComponentsInChildren<MonkBrain>(true);
             state = new RoomState(monks.Length);
             state.Cleared += Open;
@@ -62,11 +64,35 @@ namespace Game.Runtime
             var points = new List<Vector2>();
             if (layout == null)
                 return points;
-            // Por tile: com a grade dos cantos, o penhasco e a água também bloqueiam (design, seção 8).
-            var cells = GridPath.Find(layout.Blocks, RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
+            // Por tile: com a grade dos cantos, o penhasco e a água também bloqueiam (design, seção 8), e os adereços
+            // da lista bloqueiam onde o colisor deles toca. Sem isso, o monge empurraria o pilar no caminho reto.
+            var cells = GridPath.Find((c, r) => layout.Blocks(c, r) || propTiles[c, r], RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
             foreach (var cell in cells)
                 points.Add(transform.TransformPoint(new Vector3(cell.Column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - cell.Row, 0f)));
             return points;
+        }
+
+        // Os tiles que algum colisor sólido de adereço toca, lidos dos colisores da sala montada, que são os mesmos
+        // que seguram o ninja: o texto só tem o pixel do pé, e não a largura de cada arte. O RoomBuilder confere os
+        // inimigos por aqui também.
+        public static bool[,] PropTiles(Transform room)
+        {
+            var tiles = new bool[RoomLayout.Width, RoomLayout.Height];
+            var props = room.Find("Props");
+            if (props == null)
+                return tiles;
+            foreach (var collider in props.GetComponentsInChildren<BoxCollider2D>(true))
+            {
+                if (!collider.enabled || collider.isTrigger)
+                    continue;
+                // Pela caixa local do colisor, e não pelo bounds: o bounds só existe com a física rodando.
+                var t = collider.transform;
+                Vector2 a = room.InverseTransformPoint(t.TransformPoint(collider.offset - collider.size / 2f));
+                Vector2 b = room.InverseTransformPoint(t.TransformPoint(collider.offset + collider.size / 2f));
+                foreach (var (column, row) in RoomLayout.TilesUnder(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y)))
+                    tiles[column, row] = true;
+            }
+            return tiles;
         }
 
         // A mesma conta do RoomBuilder: coluna e linha do texto, com a sala centrada na origem e o Grid meio tile abaixo.

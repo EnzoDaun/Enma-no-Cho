@@ -44,7 +44,26 @@ namespace Game.EditorTools
             foreach (var textPath in Directory.GetFiles(RoomsFolder, "*.txt"))
                 Build(textPath.Replace('\\', '/'));
             AssetDatabase.SaveAssets();
+            CheckWorlds();
             PlaceWorld();
+        }
+
+        // Todo mundo em asset tem de se encaixar, e não só o da cena aberta: o Mundo 2 só entra na cena no MU-07, e
+        // um encaixe errado nele só apareceria lá.
+        static void CheckWorlds()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:WorldDefinition"))
+            {
+                var world = AssetDatabase.LoadAssetAtPath<WorldDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                try
+                {
+                    WorldLayout.Place(world.Rooms.Select(r => RoomLayout.Parse(File.ReadAllText($"{RoomsFolder}/{r.name}.txt"))).ToList());
+                }
+                catch (System.FormatException error)
+                {
+                    Debug.LogError($"Enma: o mundo {world.name} não se encaixa: {error.Message}");
+                }
+            }
         }
 
         public static void Build(string textPath)
@@ -112,6 +131,7 @@ namespace Game.EditorTools
                 }
 
                 BuildProps(root.transform, layout);
+                BuildBorder(root.transform, layout);
                 var controller = root.GetComponent<RoomController>();
                 var so = new SerializedObject(controller);
                 so.FindProperty("door").objectReferenceValue = DoorAt(root.transform, "Door", layout.Exit);
@@ -139,6 +159,18 @@ namespace Game.EditorTools
             tiles = new TileBase[RoomLayout.Width, RoomLayout.Height];
             try
             {
+                // Sala com tileset só (a Arena do Fujin, design, seção 3): todo tile sai dele, como a água, com '~'
+                // embaixo; a nuvem bloqueia pelo mesmo tilemap da água.
+                if (layout.Tileset != null)
+                {
+                    string only = $"Assets/_Project/Art/{layout.Tileset}/";
+                    var single = Tileset(only);
+                    for (int row = 0; row < RoomLayout.Height; row++)
+                        for (int column = 0; column < RoomLayout.Width; column++)
+                            tiles[column, row] = PieceTile(only, single.Piece((x, y) => layout.Water(x, y) ? 0 : 1, column, row));
+                    return true;
+                }
+
                 var cliff = Tileset(art + "Terrain/");
                 CornerTileset lake = null;
                 for (int row = 0; row < RoomLayout.Height; row++)
@@ -286,9 +318,22 @@ namespace Game.EditorTools
             return tile;
         }
 
+        // Marca no chão: acima do tilemap do chão (-10) e debaixo de quem anda (0, ordenado pelo pé). Por cima de
+        // outro adereço: à frente dele, que tem o mesmo pé.
+        const int GroundMarkOrder = -9;
+        const int OverOrder = 1;
+
+        class WantedProp
+        {
+            public GameObject Prefab;
+            public Vector2 Position;
+            public bool Mirrored;
+            public PropLayer Layer;
+        }
+
         static void BuildProps(Transform room, RoomLayout layout)
         {
-            var wanted = new List<KeyValuePair<GameObject, Vector2>>();
+            var wanted = new List<WantedProp>();
             for (int row = 0; row < RoomLayout.Height; row++)
             {
                 for (int column = 0; column < RoomLayout.Width; column++)
@@ -296,8 +341,23 @@ namespace Game.EditorTools
                     if (!PropPrefabs.TryGetValue(layout[column, row], out var prefabName))
                         continue;
                     // Pivô nos pés: o adereço fica de pé na base da célula.
-                    wanted.Add(new KeyValuePair<GameObject, Vector2>(Load<GameObject>(Props + prefabName + ".prefab"), CellCenter(column, row) + new Vector2(0f, -0.5f)));
+                    wanted.Add(new WantedProp { Prefab = Load<GameObject>(Props + prefabName + ".prefab"), Position = CellCenter(column, row) + new Vector2(0f, -0.5f) });
                 }
+            }
+
+            // A lista do texto (design, seção 8): o prefab tem o caminho da arte, e a posição é o pixel da cena.
+            foreach (var p in layout.Props)
+            {
+                var prefab = Load<GameObject>($"{Props}{p.Art}.prefab");
+                var (x, y) = RoomLayout.PixelToRoom(p.X, p.Y);
+                var position = new Vector2(x, y);
+                if (p.Layer == PropLayer.Ground)
+                {
+                    // A marca no chão vem pelo centro do desenho; o pivô é o pé, como em todo adereço.
+                    var sprite = prefab.GetComponent<SpriteRenderer>().sprite;
+                    position -= (sprite.rect.size / 2f - sprite.pivot) / sprite.pixelsPerUnit;
+                }
+                wanted.Add(new WantedProp { Prefab = prefab, Position = position, Mirrored = p.Mirrored, Layer = p.Layer });
             }
 
             // Iguais ao texto, os adereços ficam: recriá-los trocaria os ids do prefab e sujaria o diff a cada rodada.
@@ -310,24 +370,89 @@ namespace Game.EditorTools
             container.SetParent(room, false);
             foreach (var w in wanted)
             {
-                var prop = (GameObject)PrefabUtility.InstantiatePrefab(w.Key, container);
-                prop.transform.localPosition = w.Value;
+                var prop = (GameObject)PrefabUtility.InstantiatePrefab(w.Prefab, container);
+                prop.transform.localPosition = w.Position;
+                // Escala -1, e não flipX: vira o colisor junto com o desenho.
+                if (w.Mirrored)
+                    prop.transform.localScale = new Vector3(-1f, 1f, 1f);
+                if (w.Layer == PropLayer.Standing)
+                    continue;
+                // A marca no chão e o que vai por cima de outro adereço não têm colisor (aprovado no MU-02): no
+                // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia.
+                foreach (var collider in prop.GetComponents<Collider2D>())
+                    collider.enabled = false;
+                prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder : OverOrder;
             }
         }
 
-        static bool SameProps(Transform container, List<KeyValuePair<GameObject, Vector2>> wanted)
+        static bool SameProps(Transform container, List<WantedProp> wanted)
         {
             if (container.childCount != wanted.Count)
                 return false;
             for (int i = 0; i < wanted.Count; i++)
             {
                 var child = container.GetChild(i);
-                if (PrefabUtility.GetCorrespondingObjectFromSource(child.gameObject) != wanted[i].Key)
+                var w = wanted[i];
+                if (PrefabUtility.GetCorrespondingObjectFromSource(child.gameObject) != w.Prefab)
                     return false;
-                if ((Vector2)child.localPosition != wanted[i].Value)
+                if ((Vector2)child.localPosition != w.Position || child.localScale.x != (w.Mirrored ? -1f : 1f))
+                    return false;
+                bool solid = w.Layer == PropLayer.Standing;
+                if (child.GetComponents<Collider2D>().Any(c => c.enabled != solid))
                     return false;
             }
             return true;
+        }
+
+        // A parede invisível na borda (aprovada no MU-02): todo tile de chão da borda fora da porta ganha, do lado de
+        // fora, uma faixa na layer Wall. Sem ela, o ninja sairia pela abertura que a porta não cobre e pelos recuos
+        // abertos até a borda (o altar do Fujin, o santuário do Raijin). Fora do tile, a faixa não tira chão da sala.
+        const float BorderThickness = 0.25f;
+
+        static void BuildBorder(Transform room, RoomLayout layout)
+        {
+            var wanted = new List<Rect>();
+            for (int row = 0; row < RoomLayout.Height; row++)
+            {
+                for (int column = 0; column < RoomLayout.Width; column++)
+                {
+                    // A porta bloqueia no RoomLayout (fica fechada enquanto há inimigo); o chão de verdade, não.
+                    if (layout.Blocks(column, row))
+                        continue;
+                    var center = CellCenter(column, row);
+                    if (row == 0)
+                        wanted.Add(new Rect(center.x - 0.5f, center.y + 0.5f, 1f, BorderThickness));
+                    if (row == RoomLayout.Height - 1)
+                        wanted.Add(new Rect(center.x - 0.5f, center.y - 0.5f - BorderThickness, 1f, BorderThickness));
+                    if (column == 0)
+                        wanted.Add(new Rect(center.x - 0.5f - BorderThickness, center.y - 0.5f, BorderThickness, 1f));
+                    if (column == RoomLayout.Width - 1)
+                        wanted.Add(new Rect(center.x + 0.5f, center.y - 0.5f, BorderThickness, 1f));
+                }
+            }
+
+            var border = room.Find("Border");
+            if (wanted.Count == 0)
+            {
+                if (border != null)
+                    Object.DestroyImmediate(border.gameObject);
+                return;
+            }
+            var current = border != null ? border.GetComponents<BoxCollider2D>() : new BoxCollider2D[0];
+            bool same = current.Length == wanted.Count
+                && current.Zip(wanted, (c, w) => c.offset == w.center && c.size == w.size).All(s => s);
+            if (same)
+                return;
+            if (border != null)
+                Object.DestroyImmediate(border.gameObject);
+            var go = new GameObject("Border") { layer = LayerMask.NameToLayer("Wall") };
+            go.transform.SetParent(room, false);
+            foreach (var w in wanted)
+            {
+                var box = go.AddComponent<BoxCollider2D>();
+                box.offset = w.center;
+                box.size = w.size;
+            }
         }
 
         // Põe as salas do mundo da cena aberta lado a lado (design, seção 3), com as portas alinhadas pelo
@@ -416,8 +541,45 @@ namespace Game.EditorTools
                 go.AddComponent<BoxCollider2D>().size = Vector2.one;
             }
             go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row);
+
+            // A porta cobre a abertura inteira (MU-02): o primeiro tile é o próprio objeto, e cada tile a mais é um
+            // filho com o mesmo desenho; um colisor só cobre a fileira. Porta de um tile fica como a da demo.
+            var step = Along(door.Value);
+            var box = go.GetComponent<BoxCollider2D>();
+            var size = new Vector2(Mathf.Abs(step.x) * (door.Value.Length - 1) + 1f, Mathf.Abs(step.y) * (door.Value.Length - 1) + 1f);
+            var offset = step * (door.Value.Length - 1) / 2f;
+            if (box.size != size)
+                box.size = size;
+            if (box.offset != offset)
+                box.offset = offset;
+            var sprite = go.GetComponent<SpriteRenderer>();
+            for (int i = 1; i < Mathf.Max(door.Value.Length, go.transform.childCount + 1); i++)
+            {
+                var piece = go.transform.Find($"Tile{i}");
+                if (i >= door.Value.Length)
+                {
+                    if (piece != null)
+                        Object.DestroyImmediate(piece.gameObject);
+                    continue;
+                }
+                if (piece == null)
+                {
+                    piece = new GameObject($"Tile{i}").transform;
+                    piece.SetParent(go.transform, false);
+                    piece.gameObject.layer = go.layer;
+                    var r = piece.gameObject.AddComponent<SpriteRenderer>();
+                    r.sprite = sprite.sprite;
+                    r.sortingOrder = sprite.sortingOrder;
+                }
+                piece.localPosition = step * i;
+            }
             return go;
         }
+
+        // A direção da fileira da porta, em coordenadas da sala: para a direita em cima e embaixo, para baixo nas
+        // laterais (a linha do texto cresce para baixo).
+        static Vector2 Along(Door door) =>
+            door.Side == DoorSide.Top || door.Side == DoorSide.Bottom ? Vector2.right : Vector2.down;
 
         // O gatilho de saída fica na raiz: o OnTriggerEnter2D só chega ao RoomController por colliders do próprio objeto.
         static Collider2D ExitTrigger(GameObject room, Door? exit)
@@ -432,8 +594,14 @@ namespace Game.EditorTools
             if (trigger == null)
                 trigger = room.AddComponent<BoxCollider2D>();
             trigger.isTrigger = true;
-            trigger.size = Vector2.one;
-            trigger.offset = CellCenter(exit.Value.Column, exit.Value.Row);
+            var step = Along(exit.Value);
+            int extra = exit.Value.Length - 1;
+            var size = new Vector2(Mathf.Abs(step.x) * extra + 1f, Mathf.Abs(step.y) * extra + 1f);
+            var offset = CellCenter(exit.Value.Column, exit.Value.Row) + step * extra / 2f;
+            if (trigger.size != size)
+                trigger.size = size;
+            if (trigger.offset != offset)
+                trigger.offset = offset;
             return trigger;
         }
 
@@ -451,7 +619,10 @@ namespace Game.EditorTools
                 var e = entrance.Value;
                 int column = e.Column + (e.Side == DoorSide.Left ? 1 : e.Side == DoorSide.Right ? -1 : 0);
                 int row = e.Row + (e.Side == DoorSide.Top ? 1 : e.Side == DoorSide.Bottom ? -1 : 0);
-                point.localPosition = CellCenter(column, row);
+                // No meio da fileira: o ninja entra pelo centro da abertura.
+                Vector3 position = CellCenter(column, row) + Along(e) * (e.Length - 1) / 2f;
+                if (point.localPosition != position)
+                    point.localPosition = position;
             }
             return point;
         }
@@ -468,13 +639,16 @@ namespace Game.EditorTools
             if (entry != null)
                 standing.Add(entry);
 
+            // Pelo Blocks do tile, e não pelo caractere: com a grade dos cantos, o penhasco e a água estão em tiles de
+            // '.'. E pelos colisores dos adereços, que bloqueiam o caminho do mesmo jeito (RoomController.Path).
+            var props = RoomController.PropTiles(room);
             foreach (var t in standing)
             {
                 Vector2 local = room.InverseTransformPoint(t.position);
                 int column = Mathf.FloorToInt(local.x) + RoomLayout.Width / 2;
                 int row = RoomLayout.Height / 2 - Mathf.RoundToInt(local.y);
                 bool inside = column >= 0 && row >= 0 && column < RoomLayout.Width && row < RoomLayout.Height;
-                if (!inside || layout[column, row] != TileKind.Floor)
+                if (!inside || layout.Blocks(column, row) || props[column, row])
                     Debug.LogError($"Enma: em {name}, {t.name} em {local} não está em cima de chão (coluna {column}, linha {row})");
             }
         }
