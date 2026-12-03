@@ -250,7 +250,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-01 · Terreno gerado
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seções 7 ("Cenários", "Água das salas") e 8 ("Salas em
   texto"); o `meta.json` dos tilesets em `arte-propria`.
 - **Branch:** `bloco-3-terreno`
@@ -263,11 +263,37 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a água sai do tileset de 16 peças, com qualquer forma de lago ou rio;
   - remontar uma sala não duplica nada.
 - **Fora do escopo:** desenhar as salas de cada mundo (MU-02 a MU-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Formato* (decidido com o Enzo): o `.txt` da sala continua com as 11 linhas de 20
+    tiles e ganha, depois de uma linha em branco, 12 linhas de 21 caracteres com o
+    terreno nos cantos dos tiles: `.` chão, `^` planalto, `~` água. Com a grade dos
+    cantos, `#` e `~` não valem na grade dos tiles; sem ela, a sala monta como hoje.
+  - *Arquivos:* `Core/RoomLayout.cs` lê a grade dos cantos: o canto vale 0 (chão), 1
+    (planalto) ou 2 (parede, o canto de chão logo abaixo de um de planalto); um tile
+    bloqueia se algum canto dele não é chão; e o tile que toca a água sem os quatro
+    cantos de chão no terreno recusa a sala. `Core/CornerTileset.cs` escolhe a peça
+    pelos 4x4 cantos em volta do tile, repetindo a borda da sala: entre os padrões do
+    `meta.json` que casam (255 vale qualquer um), a que casa mais valores; nenhuma
+    recusa a sala com a linha e a coluna do tile. A escolha não sabe que é água: serve
+    também à trilha, ao caminho e às nuvens. `Editor/RoomBuilder.cs` monta a sala com
+    cantos pelos tilesets do mundo dela (o `WorldDefinition` diz a pasta da arte do
+    mundo); a peça vira um `Tile` ao lado do PNG; tile que bloqueia vai para o tilemap
+    com colisor. Testes em `RoomLayoutTests.cs` e `CornerTilesetTests.cs`.
+  - *Arte:* o `Terrain` dos três mundos e o `Water` dos Mundos 1 e 3, com os
+    `meta.json`, em `Art/` na mesma estrutura da `arte-propria`; PPU 16, Point, sem
+    compressão; a barreira do NI-02 passa com eles.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; a
+    sala de teste (a Sala 2 do Mundo 1, com os tilesets do Mundo 1) ao lado de
+    `World1/Reference/room2_raw.png`, sem entrar no mundo, na `Game.unity` nem em
+    commit; "Enma/Montar salas" duas vezes, com o `git diff` vazio depois da segunda.
+  - *Commits:* `card MU-01: plano`; `card MU-01: grade dos cantos`;
+    `card MU-01: peça pelos quatro cantos`; `card MU-01: tilesets dos três mundos`;
+    `card MU-01: salas montadas pelos cantos`, que escreve o formato na seção 8 do
+    design e muda o estado para CONCLUÍDO.
 
 ### NI-03 · Atributos
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seções 4 ("Atributos") e 5; seção 8 (`Attributes`).
 - **Branch:** `bloco-3-terreno`
 - **Entrega:** a classe `Attributes` (Vida, Ki, Força e Velocidade: os valores de
@@ -278,7 +304,29 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a Força soma ao dano de cada golpe de arma, e não ao shuriken; a Velocidade muda o
     andar, e não o dash; a Vida e o Ki mudam os máximos do HUD.
 - **Fora do escopo:** os itens no jogo (SA-04) e a tela da pausa (NI-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Regra do máximo* (combinada com o Enzo): equipável muda só o máximo da vida e do
+    Ki, e subir não enche, e tirar corta o que passar do novo máximo, para que trocar a
+    Contas de Oração no chão não encha o Ki; amuleto soma ao máximo e enche o que somou.
+  - *Arquivos:* `Core/Attributes.cs`, com os quatro valores de partida, o `Equip` e o
+    `Unequip` de um `AttributeBonus` (os quatro números de um item) e o `AddAmulet`;
+    `Core/Health.cs` e `Core/KiMeter.cs` ganham o máximo que muda (`SetMax`, sem
+    encher, e `AddToMax`, que enche o que somou). Testes em `AttributesTests.cs`,
+    `HealthTests.cs` e `KiMeterTests.cs`, com os números da seção 5. No `PlayerStats`,
+    a Força e a Velocidade de partida e os 5% por ponto de Velocidade; a Vida e o Ki de
+    partida continuam no `maxHealth` e no `kiCharges`. No `PlayerController`, a vida e o
+    Ki nascem dos atributos, a Força soma ao dano de cada golpe de arma (o giro da lança
+    incluído) e a Velocidade ao andar, também atacando; o shuriken, o dash e o passo da
+    estocada não mudam; `EquipItem`, `UnequipItem` e `AddAmulet` aplicam a regra do
+    máximo para o SA-04. No `Hud`, os ícones de Ki somem quando o máximo cai, como os
+    corações, e o comentário da vida máxima passa a falar do atributo Vida.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; no
+    jogo, com Força 1, Velocidade 2, Vida 6 e Ki 4 no `PlayerStats` (mudados fora do
+    Play e voltados no fim, com o `git diff` do asset vazio): o monge cai com menos
+    golpes de katana, o shuriken não muda, o andar fica 10% mais rápido e o dash não, e
+    o HUD mostra 6 corações e 4 de Ki.
+  - *Commits:* `card NI-03: plano`; `card NI-03: atributos e o máximo que muda`;
+    `card NI-03: atributos ligados ao ninja`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 4 — Arte dos personagens (Enzo)
 

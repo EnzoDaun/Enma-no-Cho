@@ -16,6 +16,13 @@ namespace Game.Runtime
         public float dashDuration = 0.15f;
         public float dashCooldown = 0.6f;
 
+        // A Vida e o Ki de partida são o maxHealth e o kiCharges.
+        [Header("Atributos de partida (design, seções 4 e 5)")]
+        public int strength = 0;
+        public int speed = 0;
+        // Quanto cada ponto de Velocidade soma ao andar; o dash fica igual, porque a esquiva dos chefes foi ajustada nele.
+        public float speedPerPoint = 0.05f;
+
         // Dano, golpes, alcance, arco e recarga são de cada arma (WeaponStats); aqui fica o que vale para todas.
         [Header("Ataque")]
         public float comboWindow = 0.5f;

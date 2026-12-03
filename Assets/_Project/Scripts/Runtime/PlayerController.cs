@@ -24,6 +24,8 @@ namespace Game.Runtime
         public Wallet Wallet { get; } = new Wallet();
         public WeaponStats Weapon => weapon;
         public float InteractRange => stats.interactRange;
+        // A Força e a Velocidade valem a cada golpe e a cada passo; a Vida e o Ki mudam pelos três métodos abaixo.
+        public Attributes Attributes { get; private set; }
 
         [SerializeField] PlayerStats stats;
         // A katana: toda partida e todo renascimento começam com ela (design, seção 3).
@@ -94,10 +96,11 @@ namespace Game.Runtime
             interact = map.FindAction("Interact", true);
             power = map.FindAction("Power", true);
 
-            health = new Health(stats.maxHealth, stats.hurtInvulnerability);
+            Attributes = new Attributes(stats.maxHealth, stats.kiCharges, stats.strength, stats.speed);
+            health = new Health(Attributes.Health, stats.hurtInvulnerability);
             // Renascer recarrega a cena e cria a conta cheia de novo.
             provisions = new Provisions(stats.onigiriCount, stats.onigiriHeal);
-            ki = new KiMeter(stats.kiCharges, stats.kiHitsPerCharge);
+            ki = new KiMeter(Attributes.Ki, stats.kiHitsPerCharge);
             enemyMask = LayerMask.GetMask("Enemy");
             if (eatEffect != null)
                 eatEffect.enabled = false;
@@ -172,7 +175,8 @@ namespace Game.Runtime
                     Reach = weapon.slashRadius,
                     Angle = weapon.slashAngle,
                     StripWidth = weapon.strip ? weapon.stripWidth : 0f,
-                    Damage = weapon.damage,
+                    // A Força soma a cada golpe de arma; o shuriken é poder de Ki e não soma (design, seção 4).
+                    Damage = weapon.damage + Attributes.Strength,
                     // O golpe final empurra mais, como sai maior.
                     Knockback = weapon.knockback * scale,
                     Frames = finisher && weapon.finisherFrames.Length > 0 ? weapon.finisherFrames : weapon.effectFrames,
@@ -230,8 +234,9 @@ namespace Game.Runtime
                 rb.linearVelocity = stepVelocity;
             else
             {
+                float walk = stats.moveSpeed * (1f + stats.speedPerPoint * Attributes.Speed);
                 // Atacando, o ninja anda na fração da arma: a katana mais devagar, a lança parada, o sai solto.
-                float speed = Time.time < attackEndsAt ? stats.moveSpeed * weapon.moveWhileAttacking : stats.moveSpeed;
+                float speed = Time.time < attackEndsAt ? walk * weapon.moveWhileAttacking : walk;
                 rb.linearVelocity = move.ReadValue<Vector2>() * speed;
             }
         }
@@ -266,7 +271,7 @@ namespace Game.Runtime
         {
             Reach = weapon.spinRadius,
             Angle = 360f,
-            Damage = weapon.spinDamage,
+            Damage = weapon.spinDamage + Attributes.Strength,
             Knockback = weapon.spinKnockback,
             Frames = weapon.finisherFrames,
             EffectScale = weapon.spinEffectScale,
@@ -282,6 +287,29 @@ namespace Game.Runtime
             combo = new ComboCounter(weapon.comboSteps, stats.comboWindow, weapon.attackCooldown);
             attackCooldown = new Cooldown(weapon.attackCooldown);
             return previous;
+        }
+
+        // Os itens do SA-04 entram por aqui. O equipável muda só o máximo da vida e do Ki (pôr não enche, tirar
+        // corta o que passar); o amuleto soma ao máximo e chega cheio (combinado com o Enzo).
+        public void EquipItem(AttributeBonus item)
+        {
+            Attributes.Equip(item);
+            health.SetMax(Attributes.Health);
+            ki.SetMax(Attributes.Ki);
+        }
+
+        public void UnequipItem(AttributeBonus item)
+        {
+            Attributes.Unequip(item);
+            health.SetMax(Attributes.Health);
+            ki.SetMax(Attributes.Ki);
+        }
+
+        public void AddAmulet(AttributeBonus amulet)
+        {
+            Attributes.AddAmulet(amulet);
+            health.AddToMax(amulet.Health);
+            ki.AddToMax(amulet.Ki);
         }
 
         // Empurra o ninja sem tirar vida: o Oni afasta o ninja na virada da fase (design, seção 6).

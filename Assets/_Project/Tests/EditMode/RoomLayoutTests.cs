@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Game.Core;
 using NUnit.Framework;
 
@@ -111,6 +112,125 @@ namespace Game.Tests.EditMode
             var corner = EmptyRoom();
             corner[0][0] = 'E';
             Assert.Throws<FormatException>(() => RoomLayout.Parse(Text(corner)), "porta no canto não tem lado e deveria ser recusada");
+        }
+
+        // A sala com a grade dos cantos (design, seção 8): os tiles de chão, uma linha em branco e os 12x21 cantos.
+        static string WithCorners(char[][] tileRows, params string[] cornerRows) => Text(tileRows) + "\n\n" + string.Join("\n", cornerRows);
+
+        static char[][] FloorRoom()
+        {
+            var rows = EmptyRoom();
+            foreach (var row in rows)
+                for (int c = 0; c < row.Length; c++)
+                    row[c] = '.';
+            return rows;
+        }
+
+        // O planalto nos cantos das colunas 4 a 6 e das linhas 2 e 3.
+        static readonly string[] PlateauCorners =
+        {
+            ".....................",
+            ".....................",
+            "....^^^..............",
+            "....^^^..............",
+            ".....................",
+            ".....................",
+            ".....................",
+            ".....................",
+            ".....................",
+            ".....................",
+            ".....................",
+            ".....................",
+        };
+
+        static string[] WithCorner(string[] rows, int x, int y, char c)
+        {
+            var copy = (string[])rows.Clone();
+            copy[y] = copy[y].Substring(0, x) + c + copy[y].Substring(x + 1);
+            return copy;
+        }
+
+        [Test]
+        public void RoomWithoutCorners_IsReadAsToday()
+        {
+            var room = RoomLayout.Parse(Text(EmptyRoom()));
+            Assert.IsFalse(room.HasCorners, "as salas da demo não têm a grade dos cantos");
+            Assert.IsFalse(room.Blocks(1, 1), "o chão deixa passar, como hoje");
+            Assert.IsTrue(room.Blocks(0, 0), "a parede bloqueia, como hoje");
+        }
+
+        [Test]
+        public void ReadsTheCornerGrid()
+        {
+            var room = RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(PlateauCorners, 12, 8, '~')));
+            Assert.IsTrue(room.HasCorners);
+            Assert.AreEqual(RoomLayout.Plateau, room.Terrain(5, 2), "'^' é planalto");
+            Assert.AreEqual(RoomLayout.Ground, room.Terrain(10, 6), "'.' é chão");
+            Assert.IsTrue(room.Water(12, 8), "'~' é água");
+            Assert.IsFalse(room.Water(10, 6), "'.' não é água");
+            Assert.AreEqual(TileKind.Floor, room[5, 5], "a grade dos tiles continua lida");
+        }
+
+        [Test]
+        public void CornerGridOutOfShape_IsRefused()
+        {
+            var shortGrid = PlateauCorners.Take(11).ToArray();
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), shortGrid)), "11 linhas de cantos");
+            var narrow = (string[])PlateauCorners.Clone();
+            narrow[5] = narrow[5].Substring(1);
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), narrow)), "uma linha de 20 cantos");
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(PlateauCorners, 7, 9, '#'))), "'#' fora da legenda dos cantos");
+            StringAssert.Contains("linha 9, coluna 7", error.Message);
+        }
+
+        // Com a grade dos cantos, parede e água vêm só dela.
+        [Test]
+        public void WallOrWaterInTheTileGrid_IsRefusedWithCorners()
+        {
+            var walled = FloorRoom();
+            walled[0][0] = '#';
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(walled, PlateauCorners)), "'#' na grade dos tiles");
+            var flooded = FloorRoom();
+            flooded[5][5] = '~';
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(flooded, PlateauCorners)), "'~' na grade dos tiles");
+        }
+
+        // A parede do penhasco ocupa as duas linhas de tiles abaixo da borda: o canto de chão logo abaixo de um de
+        // planalto vira parede.
+        [Test]
+        public void GroundCornerRightBelowThePlateau_BecomesCliff()
+        {
+            var room = RoomLayout.Parse(WithCorners(FloorRoom(), PlateauCorners));
+            Assert.AreEqual(RoomLayout.Plateau, room.Terrain(5, 3), "a última linha de planalto");
+            Assert.AreEqual(RoomLayout.Cliff, room.Terrain(5, 4), "logo abaixo dela, parede");
+            Assert.AreEqual(RoomLayout.Ground, room.Terrain(5, 5), "abaixo da parede, chão");
+            Assert.AreEqual(RoomLayout.Ground, room.Terrain(3, 4), "ao lado da parede, chão");
+            Assert.AreEqual(RoomLayout.Ground, room.Terrain(5, 1), "acima do planalto, chão");
+        }
+
+        [Test]
+        public void TileBlocks_WhenAnyCornerIsNotGround()
+        {
+            var tiles = FloorRoom();
+            tiles[10][9] = 'E';
+            var room = RoomLayout.Parse(WithCorners(tiles, WithCorner(PlateauCorners, 12, 8, '~')));
+            Assert.IsTrue(room.Blocks(3, 2), "um canto de planalto");
+            Assert.IsTrue(room.Blocks(5, 2), "os quatro de planalto");
+            Assert.IsTrue(room.Blocks(5, 3), "1ª linha da parede");
+            Assert.IsTrue(room.Blocks(5, 4), "2ª linha da parede");
+            Assert.IsFalse(room.Blocks(5, 5), "abaixo da parede, os quatro cantos de chão");
+            Assert.IsTrue(room.Blocks(11, 7), "um canto de água");
+            Assert.IsFalse(room.Blocks(9, 7), "longe da água e do penhasco");
+            Assert.IsTrue(room.Blocks(9, 10), "a porta continua bloqueando");
+        }
+
+        // Nenhuma peça junta água e penhasco: o tile que toca a água precisa dos quatro cantos de chão no terreno.
+        [Test]
+        public void WaterTouchingTheCliff_IsRefused()
+        {
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(PlateauCorners, 7, 4, '~'))), "água no canto ao lado da parede");
+            StringAssert.Contains("linha 3, coluna 6", error.Message, "a recusa aponta o tile");
+            Assert.DoesNotThrow(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(PlateauCorners, 8, 4, '~'))), "com um canto de chão entre os dois, a sala passa");
         }
 
         // Só o chão deixa passar: parede, água, portas e todo adereço (com colisor na layer Wall) bloqueiam.

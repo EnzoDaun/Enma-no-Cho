@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Core;
 using Game.Runtime;
 using UnityEditor;
@@ -61,6 +62,11 @@ namespace Game.EditorTools
                 return;
             }
 
+            // Com a grade dos cantos, as peças saem antes de mexer no prefab: tile sem peça recusa a sala inteira.
+            TileBase[,] cornerTiles = null;
+            if (layout.HasCorners && !CornerTiles(name, layout, WorldArt(prefabPath), out cornerTiles))
+                return;
+
             // Sala nova (sala do baú, Sala 3, sala segura) nasce só com o controlador; o resto vem do texto.
             if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) == null)
             {
@@ -90,7 +96,13 @@ namespace Game.EditorTools
                     {
                         var cell = Cell(column, row);
                         var kind = layout[column, row];
-                        if (kind == TileKind.Wall)
+                        if (cornerTiles != null)
+                        {
+                            // A água e o penhasco bloqueiam pelo tilemap com colisor, como o RoomLayout.Blocks.
+                            var target = TouchesWater(layout, column, row) ? water : OnRock(layout, column, row) ? walls : floor;
+                            target.SetTile(cell, cornerTiles[column, row]);
+                        }
+                        else if (kind == TileKind.Wall)
                             walls.SetTile(cell, WallTile(layout, column, row));
                         else if (kind == TileKind.Water)
                             water.SetTile(cell, WaterTile(name, layout, column, row));
@@ -118,6 +130,100 @@ namespace Game.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        // A peça de cada tile de uma sala com a grade dos cantos (design, seção 8): a da água onde algum canto é água,
+        // a do penhasco no resto. Falso, com o erro no console, quando o tileset não tem a peça de algum tile.
+        static bool CornerTiles(string room, RoomLayout layout, string art, out TileBase[,] tiles)
+        {
+            tiles = new TileBase[RoomLayout.Width, RoomLayout.Height];
+            try
+            {
+                var cliff = Tileset(art + "Terrain/");
+                CornerTileset lake = null;
+                for (int row = 0; row < RoomLayout.Height; row++)
+                {
+                    for (int column = 0; column < RoomLayout.Width; column++)
+                    {
+                        if (TouchesWater(layout, column, row))
+                        {
+                            lake ??= Tileset(art + "Water/");
+                            // No meta.json da água, o lower (0) é a água.
+                            tiles[column, row] = PieceTile(art + "Water/", lake.Piece((x, y) => layout.Water(x, y) ? 0 : 1, column, row));
+                        }
+                        else
+                            tiles[column, row] = PieceTile(art + "Terrain/", cliff.Piece(layout.Terrain, column, row));
+                    }
+                }
+                return true;
+            }
+            catch (System.FormatException error)
+            {
+                Debug.LogError($"Enma: {room}.txt não foi montado: {error.Message}");
+                return false;
+            }
+        }
+
+        static bool TouchesWater(RoomLayout layout, int column, int row) =>
+            layout.HasCorners && (layout.Water(column, row) || layout.Water(column + 1, row) || layout.Water(column, row + 1) || layout.Water(column + 1, row + 1));
+
+        // Algum canto de planalto ou de parede: o tile é rocha e bloqueia.
+        static bool OnRock(RoomLayout layout, int column, int row)
+        {
+            for (int y = row; y <= row + 1; y++)
+                for (int x = column; x <= column + 1; x++)
+                    if (layout.Terrain(x, y) != RoomLayout.Ground)
+                        return true;
+            return false;
+        }
+
+        // O mundo é o asset que lista a sala, e a pasta da arte dele tem o mesmo nome (World1 -> Art/World1).
+        // shortcut: sala fora de qualquer mundo (a sala de teste) monta com o Mundo 1; dar um mundo a ela se um dia
+        // houver sala de teste de outro mundo.
+        static string WorldArt(string prefabPath)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:WorldDefinition"))
+            {
+                var world = AssetDatabase.LoadAssetAtPath<WorldDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                foreach (var room in world.Rooms)
+                    if (room != null && AssetDatabase.GetAssetPath(room) == prefabPath)
+                        return $"Assets/_Project/Art/{world.name}/";
+            }
+            return "Assets/_Project/Art/World1/";
+        }
+
+        [System.Serializable] class MetaPiece { public int k; public MetaPattern pattern; }
+        [System.Serializable] class MetaPattern { public int[] row_0, row_1, row_2, row_3; }
+        [System.Serializable] class MetaPieces { public MetaPiece[] pieces; }
+
+        // O meta.json da arte própria é uma lista na raiz, e o JsonUtility só lê objeto: a lista ganha um nome.
+        static CornerTileset Tileset(string folder)
+        {
+            var meta = AssetDatabase.LoadAssetAtPath<TextAsset>(folder + "meta.json");
+            if (meta == null)
+                throw new System.FormatException($"falta o tileset {folder}meta.json");
+            var pieces = JsonUtility.FromJson<MetaPieces>("{\"pieces\":" + meta.text + "}").pieces;
+            var patterns = new int[pieces.Length][];
+            foreach (var piece in pieces)
+            {
+                var p = piece.pattern;
+                patterns[piece.k] = new[] { p.row_0, p.row_1, p.row_2, p.row_3 }.SelectMany(r => r).ToArray();
+            }
+            return new CornerTileset(patterns);
+        }
+
+        // A peça k é o tNN.png com NN = k; o Tile dela fica ao lado, criado na primeira montagem.
+        static TileBase PieceTile(string folder, int k)
+        {
+            string path = $"{folder}t{k:00}.asset";
+            var tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
+            if (tile != null)
+                return tile;
+            tile = ScriptableObject.CreateInstance<Tile>();
+            tile.sprite = Load<Sprite>($"{folder}t{k:00}.png");
+            tile.colliderType = Tile.ColliderType.Grid;
+            AssetDatabase.CreateAsset(tile, path);
+            return tile;
         }
 
         // Coluna e linha do texto (linha 0 em cima) -> célula do tilemap, com a sala centrada na origem.
