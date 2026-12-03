@@ -595,7 +595,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-05 · Inimigos por mundo
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3") e 5.
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** os números de cada inimigo por mundo, nos assets de stats, e um prefab
