@@ -499,7 +499,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-02 · Atirador
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Atirador", "Navegação"); seção 8 ("Projétil
   único").
 - **Branch:** `bloco-5-inimigos`
