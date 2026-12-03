@@ -277,7 +277,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-03 · Atributos
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** —
 - **Referências:** design, seções 4 ("Atributos") e 5; seção 8 (`Attributes`).
 - **Branch:** `bloco-3-terreno`
 - **Entrega:** a classe `Attributes` (Vida, Ki, Força e Velocidade: os valores de
