@@ -559,7 +559,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-02 · Mundo 1 e Arena do Fujin
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 (salas do Mundo 1, "Arena do Fujin") e 7
   ("Cenários"); `arte-propria/World1`.
 - **Branch:** `bloco-6-mundos-1-e-2`
@@ -628,7 +628,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `card MU-02: adereços em pixel e tileset da sala`; `card MU-02: importação dos
     adereços do Mundo 1`; `card MU-02: montagem com portas, borda e adereços`;
     `card MU-02: Sala 2`; `card MU-02: Arena do Fujin`; `card MU-02: Sala 1`;
-    `card MU-02: sala do baú`; `card MU-02: Sala 3 no mundo`; `card MU-02: conclusão`,
+    `card MU-02: sala do baú`; `card MU-02: Sala 3`; `card MU-02: Sala 3 no mundo`;
+    `card MU-02: conclusão`,
     que escreve o formato novo na seção 8 do design e muda o estado para CONCLUÍDO.
   - *Fica de fora:* a trilha do Mundo 2 (`World2/Ground`), que nenhuma sala aprovada
     usa; abrir a saída das arenas e queimar o selo (CH-05); a arte da porta (MU-08).
@@ -852,7 +853,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** as partículas (chuva, névoa, folhas, brasas, chamas espirituais, vapor),
-  os adereços animados e as manchas do chão.
+  os adereços animados e as manchas do chão, e as pedras molhadas na beira da água.
 - **Critérios de aceite:**
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).

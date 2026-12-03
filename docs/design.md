@@ -911,6 +911,26 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   sala aprovada, canto a canto. Descartamos marcar o planalto só na grade dos tiles, com
   um caractere: a borda de um tileset de cantos cai no meio do tile, e toda borda ficava
   meio tile deslocada em relação às salas aprovadas.
+  De 1 a 3 `E` ou `S` seguidos na mesma borda são uma porta só, do tamanho da abertura,
+  e o `WorldLayout` recusa portas vizinhas de comprimentos diferentes. O tile da porta
+  precisa dos quatro cantos de chão, e por isso a abertura no planalto começa uma linha
+  de cantos acima da porta. Todo tile de chão da borda fora da porta ganha uma parede
+  invisível na layer `Wall`, que fecha os recuos e as saídas das arenas até o CH-05.
+  Depois da grade dos cantos e de outra linha em branco vem a lista dos adereços, um por
+  linha: o caminho da arte e a posição em pixel da cena aprovada, de 320x176, com as
+  palavras opcionais `espelhado`, `chão` (marca sem colisor, debaixo dos personagens) e
+  `acima` (desenhado por cima de outro adereço, sem colisor). O pixel vira sala por
+  x = px/16 − 10 e y = 5,5 − py/16: o x é o centro da tela da arte, e o y é a borda de
+  baixo da linha mais baixa do desenho, que é o pivô do adereço (medido com 100% dos
+  pixels opacos iguais nas cenas aprovadas do Mundo 1). Cada adereço sólido tem uma caixa
+  na layer `Wall` por trecho do desenho nas 4 linhas de baixo, e o caminho dos inimigos
+  bloqueia todo tile que uma caixa toca, lido dos colisores da sala montada. A linha
+  `terreno <pasta>` dá à sala um tileset só, como as nuvens da Arena do Fujin, e aí `^` é
+  recusado. O tileset não tem a peça em que o planalto desce ao lado da frente de um
+  penhasco (os cantos `1220`): a frente do penhasco não pode ficar na mesma linha em que
+  o planalto vizinho desce (medido nas Salas 1 e do baú do Mundo 1 em 2026-12-03).
+  Descartamos um caractere por adereço na grade: cada arte nova gastaria uma letra, e a
+  posição ficaria presa ao tile, quando as cenas aprovadas põem os adereços no pixel.
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
   com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
   pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a
