@@ -119,8 +119,10 @@ namespace Game.EditorTools
                 ImportBoss(folder, report);
             if (AssetDatabase.IsValidFolder(ArtRoot + "/Bosses/Objects"))
                 ImportObjects(ArtRoot + "/Bosses/Objects", report);
+            foreach (var folder in PropFolders())
+                ImportProps(folder, report);
             AssetDatabase.SaveAssets();
-            Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes e {report.Controllers} controladores gravados.");
+            Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes, {report.Controllers} controladores e {report.Prefabs} adereços gravados.");
         }
 
         [MenuItem(MenuPath, true)]
@@ -128,8 +130,40 @@ namespace Game.EditorTools
 
         class Report
         {
-            public int Textures, Clips, Controllers;
+            public int Textures, Clips, Controllers, Prefabs;
         }
+
+        // Os adereços dos mundos (design, seção 7, "Cenários"): um prefab por arte, em Prefabs/Props com o caminho
+        // da arte (Art/World1/Animated/willow_00..07 -> Prefabs/Props/World1/Animated/willow), que a lista da sala
+        // cita pelo mesmo caminho (design, seção 8).
+        const string PropPrefabRoot = "Assets/_Project/Prefabs/Props";
+        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena" };
+
+        // O colisor olha as 4 linhas de baixo do desenho e tem meio tile de altura, como o pilar da demo: segura o
+        // ninja pelos pés, que é o colisor dele que bate em parede (design, seção 7, item 5).
+        const int FootRows = 4;
+        const float ColliderHeight = 0.5f;
+
+        // Os adereços animados tocam em laço (LEIA.txt de World1): a chama da lanterna mais rápida que o vento no
+        // salgueiro, na bandeira e na fita.
+        static readonly Dictionary<string, float> PropFrameTimes = new Dictionary<string, float>
+        {
+            { "lantern", 0.10f },
+            { "willow", 0.125f },
+            { "banner", 0.125f },
+            { "ribbon", 0.125f },
+        };
+
+        // A arte que divide a tela com outra e vai no mesmo lugar usa o pivô da outra (LEIA.txt de World1 e World2):
+        // pelo desenho próprio, o selo ficaria 13 px acima do vão do torii.
+        static readonly Dictionary<string, string> SharedCanvas = new Dictionary<string, string> { { "torii_seal", "torii" } };
+
+        // A lanterna de pedra tem chama clara, e não laranja, que é a cor dos avisos (design, seção 7). A luz é a
+        // da lanterna da demo, com a cor trocada.
+        static readonly Dictionary<string, Color> PropLights = new Dictionary<string, Color> { { "lantern", new Color(1f, 0.95f, 0.85f) } };
+        const string DemoLantern = "Assets/_Project/Prefabs/Props/Lantern.prefab";
+        // O material dos adereços da demo, que a luz 2D ilumina.
+        const string DemoPillar = "Assets/_Project/Prefabs/Props/Pillar.prefab";
 
         static IEnumerable<string> CharacterFolders()
         {
@@ -267,6 +301,158 @@ namespace Game.EditorTools
                         ApplyImport(path, new Vector2(0.5f, 0.5f), report);
                 }
             }
+        }
+
+        static IEnumerable<string> PropFolders()
+        {
+            foreach (var world in AssetDatabase.GetSubFolders(ArtRoot).Where(f => Path.GetFileName(f).StartsWith("World")).OrderBy(f => f))
+                foreach (var name in PropFolderNames)
+                    if (AssetDatabase.IsValidFolder($"{world}/{name}"))
+                        yield return $"{world}/{name}";
+        }
+
+        static void ImportProps(string folder, Report report)
+        {
+            // A subpasta com meta.json é um tileset (as nuvens da Arena do Fujin): peças com o pivô no centro, como o
+            // terreno, que o RoomBuilder escolhe pelos cantos.
+            foreach (var sub in AssetDatabase.GetSubFolders(folder))
+                if (File.Exists(sub + "/meta.json"))
+                    foreach (var path in Pngs(sub))
+                        ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+
+            var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
+                .ToDictionary(g => g.Key, g => g.ToList());
+            foreach (var group in groups)
+            {
+                string name = group.Key;
+                var frames = group.Value;
+                // Medido nas cenas aprovadas (MU-02): x é o centro da tela, e y, a borda de baixo da linha mais
+                // baixa do desenho do quadro 00, que é o parado e o que as cenas mostram.
+                var pivotFrames = SharedCanvas.TryGetValue(name, out var owner) && groups.ContainsKey(owner) ? groups[owner] : frames;
+                int? feet = LowestRow(new List<string> { pivotFrames[0] }, out int height);
+                if (feet == null)
+                    continue;
+                var pivot = new Vector2(0.5f, (float)feet.Value / height);
+                foreach (var path in frames)
+                    ApplyImport(path, pivot, report);
+                var sprites = frames.Select(p => AssetDatabase.LoadAssetAtPath<Sprite>(p)).ToArray();
+
+                RuntimeAnimatorController controller = null;
+                if (sprites.Length > 1)
+                {
+                    if (!PropFrameTimes.TryGetValue(name, out float frameTime))
+                    {
+                        Debug.LogError($"{folder}: o adereço animado {name} não tem linha na tabela de tempos; sem ela o tempo por quadro seria chutado.");
+                        continue;
+                    }
+                    WriteClip(folder, name, "loop", sprites, 1f / frameTime, true, report);
+                    BuildController(folder, name, new[] { "loop" }, "loop", report);
+                    controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{folder}/{name}.controller");
+                }
+
+                var boxes = FootBoxes(frames[0], feet.Value);
+                string prefabPath = $"{PropPrefabRoot}/{folder.Substring(ArtRoot.Length + 1)}/{name}.prefab";
+                PropLights.TryGetValue(name, out var light);
+                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, PropLights.ContainsKey(name) ? light : (Color?)null))
+                    report.Prefabs++;
+            }
+        }
+
+        // Uma caixa por trecho contínuo do pé (o torii ganha duas, e o vão fica livre), com a base na linha dos pés
+        // do próprio desenho; em unidades, a partir do pivô.
+        static List<Rect> FootBoxes(string path, int pivotRow)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            var alpha = texture.GetPixels32().Select(c => c.a).ToArray();
+            int width = texture.width;
+            Object.DestroyImmediate(texture);
+
+            float bottom = (ArtFrames.BottomRow(alpha, width) - pivotRow) / (float)PixelsPerUnit;
+            return ArtFrames.FootRuns(alpha, width, FootRows)
+                .Select(run => new Rect((run.first - width / 2f) / PixelsPerUnit, bottom, (run.last - run.first + 1f) / PixelsPerUnit, ColliderHeight))
+                .ToList();
+        }
+
+        // Grava o prefab só se mudou: refazer sempre trocaria os ids internos e sujaria o git diff a cada rodada.
+        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, Color? light)
+        {
+            var material = AssetDatabase.LoadAssetAtPath<GameObject>(DemoPillar).GetComponent<SpriteRenderer>().sharedMaterial;
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (existing != null && SameProp(existing, sprite, material, controller, boxes, light))
+                return false;
+
+            string dir = Path.GetDirectoryName(path).Replace('\\', '/');
+            CreateFolders(dir);
+            var go = new GameObject(Path.GetFileNameWithoutExtension(path));
+            try
+            {
+                // Todo adereço tem colisor sólido na layer Wall (design, seção 3): é o que segura a rajada do Fujin.
+                go.layer = LayerMask.NameToLayer("Wall");
+                var renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = sprite;
+                renderer.sharedMaterial = material;
+                // Ordenado pelo pé, como os personagens (design, seção 7, item 6).
+                renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                foreach (var box in boxes)
+                {
+                    var collider = go.AddComponent<BoxCollider2D>();
+                    collider.size = box.size;
+                    collider.offset = box.center;
+                }
+                if (controller != null)
+                    go.AddComponent<Animator>().runtimeAnimatorController = controller;
+                if (light.HasValue)
+                {
+                    var source = AssetDatabase.LoadAssetAtPath<GameObject>(DemoLantern).transform.Find("Light");
+                    var copy = Object.Instantiate(source.gameObject, go.transform);
+                    copy.name = "Light";
+                    var lightSo = new SerializedObject(copy.GetComponents<Component>().First(c => c.GetType().Name == "Light2D"));
+                    lightSo.FindProperty("m_Color").colorValue = light.Value;
+                    lightSo.ApplyModifiedPropertiesWithoutUndo();
+                }
+                PrefabUtility.SaveAsPrefabAsset(go, path);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+            return true;
+        }
+
+        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, Color? light)
+        {
+            var renderer = prop.GetComponent<SpriteRenderer>();
+            if (renderer == null || renderer.sprite != sprite || renderer.sharedMaterial != material || prop.layer != LayerMask.NameToLayer("Wall"))
+                return false;
+            var animator = prop.GetComponent<Animator>();
+            if ((animator != null ? animator.runtimeAnimatorController : null) != controller)
+                return false;
+            var colliders = prop.GetComponents<BoxCollider2D>();
+            if (colliders.Length != boxes.Count)
+                return false;
+            for (int i = 0; i < boxes.Count; i++)
+                if (colliders[i].size != boxes[i].size || colliders[i].offset != boxes[i].center)
+                    return false;
+            var lightChild = prop.transform.Find("Light");
+            if ((lightChild != null) != light.HasValue)
+                return false;
+            if (light.HasValue)
+            {
+                var so = new SerializedObject(lightChild.GetComponents<Component>().First(c => c.GetType().Name == "Light2D"));
+                if (so.FindProperty("m_Color").colorValue != light.Value)
+                    return false;
+            }
+            return true;
+        }
+
+        static void CreateFolders(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path))
+                return;
+            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            CreateFolders(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
         }
 
         // A linha mais baixa do desenho entre os quadros; nulo, com o erro no console, se um quadro estiver vazio

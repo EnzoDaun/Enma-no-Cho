@@ -158,7 +158,7 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 | Sala 1, o corredor | corredor comprido com pilares, que servem de cobertura | 2 tengus |
 | Sala 2, o pátio | anel em volta de um lago central | 2 tengus e 1 lanterna |
 | Sala do baú | pequena e fechada, sem inimigos | dois baús, um com a lança e outro com o sai (seção 4) |
-| Sala 3, o cemitério | aberta, com lápides espalhadas | 1 kappa e 2 lanternas |
+| Sala 3, o cemitério | aberta, com os túmulos em fileiras e o meio livre | 1 kappa e 2 lanternas |
 | Arena do Fujin | aberta, com quatro pilares fora do centro, dois de cada lado | só o Fujin |
 
 **Salas dos Mundos 2 e 3** (aprovadas em 2026-11-19): a mesma estrutura do Mundo 1, com
@@ -426,7 +426,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
 - **Equipáveis e amuletos** (aprovado em 2026-11-18): o ninja tem 2 espaços de
   equipável, e qualquer equipável cabe em qualquer um. Achar um terceiro com os dois
   cheios funciona como a troca de arma: com o E, o novo vai para o espaço e o antigo fica
-  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço. Os equipáveis são a escolha de montagem; os amuletos, o
+  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço.
+  O equipável muda só o máximo da vida e do Ki: pôr não enche, e tirar corta o que passar
+  do novo máximo, para que trocar a Contas de Oração no chão não encha o Ki. O amuleto
+  soma ao máximo e enche o que somou. Os equipáveis são a escolha de montagem; os amuletos, o
   crescimento ao longo dos mundos. Os ícones são do Ninja Adventure. Descartamos um
   espaço de amuleto com troca: vida e Ki virariam troca em vez de crescimento, com mais
   um quadro na tela. Descartamos também um inventário genérico, que pediria uma tela
@@ -908,6 +911,26 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   sala aprovada, canto a canto. Descartamos marcar o planalto só na grade dos tiles, com
   um caractere: a borda de um tileset de cantos cai no meio do tile, e toda borda ficava
   meio tile deslocada em relação às salas aprovadas.
+  De 1 a 3 `E` ou `S` seguidos na mesma borda são uma porta só, do tamanho da abertura,
+  e o `WorldLayout` recusa portas vizinhas de comprimentos diferentes. O tile da porta
+  precisa dos quatro cantos de chão, e por isso a abertura no planalto começa uma linha
+  de cantos acima da porta. Todo tile de chão da borda fora da porta ganha uma parede
+  invisível na layer `Wall`, que fecha os recuos e as saídas das arenas até o CH-05.
+  Depois da grade dos cantos e de outra linha em branco vem a lista dos adereços, um por
+  linha: o caminho da arte e a posição em pixel da cena aprovada, de 320x176, com as
+  palavras opcionais `espelhado`, `chão` (marca sem colisor, debaixo dos personagens) e
+  `acima` (desenhado por cima de outro adereço, sem colisor). O pixel vira sala por
+  x = px/16 − 10 e y = 5,5 − py/16: o x é o centro da tela da arte, e o y é a borda de
+  baixo da linha mais baixa do desenho, que é o pivô do adereço (medido com 100% dos
+  pixels opacos iguais nas cenas aprovadas do Mundo 1). Cada adereço sólido tem uma caixa
+  na layer `Wall` por trecho do desenho nas 4 linhas de baixo, e o caminho dos inimigos
+  bloqueia todo tile que uma caixa toca, lido dos colisores da sala montada. A linha
+  `terreno <pasta>` dá à sala um tileset só, como as nuvens da Arena do Fujin, e aí `^` é
+  recusado. O tileset não tem a peça em que o planalto desce ao lado da frente de um
+  penhasco (os cantos `1220`): a frente do penhasco não pode ficar na mesma linha em que
+  o planalto vizinho desce (medido nas Salas 1 e do baú do Mundo 1 em 2026-12-03).
+  Descartamos um caractere por adereço na grade: cada arte nova gastaria uma letra, e a
+  posição ficaria presa ao tile, quando as cenas aprovadas põem os adereços no pixel.
   Descartamos a pintura à mão no Tile Palette como caminho principal: são seis salas,
   com horas de aprendizado, e o formato ficaria preso no desenho. Descartamos também
   pintar tile a tile pelo MCP, sem texto: ninguém conseguiria alterar depois. Retocar uma sala à mão continua possível, mas o retoque se perde quando a

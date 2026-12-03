@@ -1,6 +1,6 @@
 # Enma no Chō — Plano da versão final
 
-Atualizado em 2026-12-02. O [`design.md`](design.md) é o dono das decisões e dos
+Atualizado em 2026-12-03. O [`design.md`](design.md) é o dono das decisões e dos
 números; este plano é o dono das tarefas, que aqui se chamam cards. A avaliação final é
 em 2026-12-08, com a rubrica da seção 2 do design.
 
@@ -89,7 +89,7 @@ atirador faz o papel dela.
 | 5 | Miguel | Inimigos | 4 |
 | 6 | Enzo | Mundos 1 e 2 | 3 |
 | 7 | Miguel | Pausa, armas, equipáveis e save | 3 |
-| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 |
+| 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
 | 9 | Miguel | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
 | 11 | Miguel | NPCs | 8 |
@@ -103,16 +103,17 @@ Se o bloco seguinte de alguém estiver esperando um pull request do outro, adian
 bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
 do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel.
 
-**Linha de corte:** cinco cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
+**Linha de corte:** seis cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
 
 | Ordem | Card | Sem ele |
 |---|---|---|
-| 1 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
-| 2 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
-| 3 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
-| 4 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
-| 5 | SF-03, final | a morte do Oni abre a Vitória da demo |
+| 1 | IN-06, ninjas da abertura em 32 px | os ninjas de 16 px na abertura |
+| 2 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
+| 3 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
+| 4 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
+| 5 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
+| 6 | SF-03, final | a morte do Oni abre a Vitória da demo |
 
 O pull request de um bloco não espera um card abaixo da linha de corte: se o prazo
 apertar, o card vira DESCARTADO e o bloco segue sem ele.
@@ -141,13 +142,14 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 8 | MU-04 | Mundo 3 e Arena do Sanzu | Enzo | MU-01 |
 | 8 | SA-01 | O pátio do santuário | Enzo | MU-01 |
 | 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
+| 8 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
+| 8 | MU-08 | Arte própria da porta trancada | Enzo | MU-02 |
 | 9 | CH-02 | Fujin | Miguel | CH-01, MU-02 |
 | 9 | CH-03 | Raijin | Miguel | CH-01, MU-03 |
 | 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
-| 10 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
-| 10 | IN-06 | Ninjas da abertura em 32 px | Enzo | NI-04 |
+| 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
@@ -642,7 +644,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-02 · Mundo 1 e Arena do Fujin
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 (salas do Mundo 1, "Arena do Fujin") e 7
   ("Cenários"); `arte-propria/World1`.
 - **Branch:** `bloco-6-mundos-1-e-2`
@@ -653,11 +655,73 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - todo adereço tem colisor sólido, e as nuvens bloqueiam como a água;
   - o torii da saída da arena tem o selo por cima.
 - **Fora do escopo:** o tom e a luz (já existem no Mundo 1); as partículas (MU-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Porta do tamanho da abertura:* de 1 a 3 `E` ou `S` seguidos na mesma borda são
+    uma porta só, e o `Door` ganha o comprimento; o tile da porta precisa dos quatro
+    cantos de chão. O `WorldLayout` recusa portas vizinhas de comprimentos diferentes e
+    alinha pelo primeiro tile. O `RoomBuilder` cobre a fileira com a porta (um colisor e
+    um sprite por tile), o gatilho e o ponto de entrada (no meio da fileira), e põe uma
+    parede invisível na layer `Wall` em todo tile de chão da borda fora da porta, o que
+    fecha também os recuos do altar e do santuário e as saídas das arenas, que só abrem
+    no CH-05.
+  - *a) Legenda:* os adereços novos não gastam caractere. O texto ganha, depois da grade
+    dos cantos e de uma linha em branco, uma lista, uma linha por adereço: o caminho da
+    arte e a posição em pixel, como nas cenas aprovadas, e as palavras opcionais
+    `espelhado`, `chão` (marca no chão: sem colisor, debaixo dos personagens, posição no
+    centro) e `acima` (desenhado por cima de outro adereço, sem colisor), por exemplo
+    `World1/Animated/willow 92 78`. Um adereço novo é um prefab novo, sem mudar a
+    legenda. Os caracteres da demo (`P`, `T`, `F`, `L`, `1`, `2`) continuam para a sala
+    segura e os baús. Na mesma lista, a linha `terreno <pasta>` dá à sala um tileset só
+    (item c).
+  - *b) Posição em pixel:* o `RoomLayout` lê a lista e converte o pixel para a sala:
+    x = px/16 − 10 e y = 5,5 − py/16 (o Grid fica em y = −0,5). Medido nas três cenas
+    aprovadas, com casamento de 100% dos pixels opacos: o x é o centro da tela da arte,
+    e o y é a borda de baixo da linha mais baixa do desenho. Por isso o pivô do adereço
+    é (centro da tela, linha mais baixa do desenho), e o espelhado é a escala x = −1,
+    que vira o colisor junto. O selo tem a tela do torii e usa o pivô dele. A fita fica
+    29 px à esquerda e 22 px acima do pé do pilar (medido na referência). O colisor é
+    uma caixa na layer `Wall` por trecho contínuo do desenho nas 4 linhas de baixo, com
+    meio tile de altura: o torii ganha duas caixas, uma por pé, e o vão fica livre. O
+    caminho dos inimigos marca como bloqueado todo tile que um colisor de adereço toca,
+    lido dos colisores da sala no `RoomController`, sem cópia no texto.
+  - *c) Arena do Fujin:* com `terreno World1/FujinArena/Clouds`, todo tile sai do
+    tileset das nuvens, como hoje sai a água: `~` é a nuvem (o `lower` do `meta.json`)
+    e `.` é o palco; a nuvem vai para o tilemap com colisor e bloqueia como a água.
+    Sala com tileset só recusa `^`.
+  - *Arquivos:* `Core/RoomLayout.cs` (portas, lista de adereços, `terreno`, pixel para
+    a sala, tiles debaixo de uma caixa); `Core/WorldLayout.cs`; testes em
+    `RoomLayoutTests.cs` e `WorldLayoutTests.cs`. `Editor/OwnArtImporter.cs` importa
+    `World1/Props`, `World1/Animated`, `World1/FujinArena` e, do Mundo 2, o capim e as
+    pedras, com o pivô acima, e grava um prefab por arte em `Prefabs/Props/<caminho da
+    arte>`: animados em laço, com o quadro 00 parado no prefab. `Editor/RoomBuilder.cs`
+    (porta, parede da borda, lista, `terreno`; a conferência dos inimigos passa a usar
+    `layout.Blocks(c, r)` e os colisores dos adereços; todo mundo em asset é conferido
+    pelo `WorldLayout`). `Runtime/RoomController.cs` (tiles dos adereços no caminho).
+    `Room1`, `Room2`, `ChestRoom`, `Room3` e `Arena` (`.txt` e prefab);
+    `Settings/World1.asset` com a Room3 entre o baú e a arena; `Scenes/Game.unity`.
+  - *Números a decidir no import:* lanterna a 100 ms por quadro, salgueiro, bandeira e
+    fita a 125 ms; ordem de desenho da marca no chão −9 (acima do chão, −10) e de
+    `acima` +1.
+  - *Prova:* o RED discriminante e o GREEN; a Sala 2 e a arena renderizadas a 1:1, sem
+    tom, a 320x176, ao lado de `room2_raw.png` e `fujin_arena_raw.png`, com a
+    porcentagem de pixels iguais; as Salas 1 e 3 e a sala do baú, compostas pelas
+    seções 3 e 7, com a captura aprovada pelo Enzo antes do commit de cada uma; no
+    jogo, do menu até a arena, sem sair pela borda e com o tengu contornando os
+    adereços; "Enma/Montar salas" duas vezes, com o `git diff` vazio na segunda; a
+    barreira do NI-02 passando.
+  - *Commits:* `card MU-02: plano`; `card MU-02: porta do tamanho da abertura`;
+    `card MU-02: adereços em pixel e tileset da sala`; `card MU-02: importação dos
+    adereços do Mundo 1`; `card MU-02: montagem com portas, borda e adereços`;
+    `card MU-02: Sala 2`; `card MU-02: Arena do Fujin`; `card MU-02: Sala 1`;
+    `card MU-02: sala do baú`; `card MU-02: Sala 3`; `card MU-02: Sala 3 no mundo`;
+    `card MU-02: conclusão`,
+    que escreve o formato novo na seção 8 do design e muda o estado para CONCLUÍDO.
+  - *Fica de fora:* a trilha do Mundo 2 (`World2/Ground`), que nenhuma sala aprovada
+    usa; abrir a saída das arenas e queimar o selo (CH-05); a arte da porta (MU-08).
 
 ### MU-03 · Mundo 2 e Arena do Raijin
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Raijin") e 7
   ("Cenários"); `arte-propria/World2`.
 - **Branch:** `bloco-6-mundos-1-e-2`
@@ -667,7 +731,39 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a arena tem o meio livre, de 16×7 tiles, as lanternas só nos cantos e as marcas
     queimadas no chão, sem poças.
 - **Fora do escopo:** o tom e a luz (MU-05); a chuva (MU-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o formato e o montador do MU-02 (design, seção 8), sem código novo; se
+  alguma sala pedir código, o card para e volta ao Enzo.
+  - *Importação:* `Props` (pinheiro, hokora, taiko, rocha sagrada, torii, lanterna) e
+    `RaijinArena` copiados de `arte-propria/World2` para `Art/World2`, com o
+    "Enma/Arte própria/Importar", que já percorre essas pastas: PPU 16, Point, sem
+    compressão, um prefab por arte em `Prefabs/Props/World2`. A lanterna do Mundo 2 é
+    parada (um quadro só) e ganha a luz clara pelo nome, como a do Mundo 1.
+  - *Mundo em asset:* `Settings/World2.asset`, "A Montanha", com `World2Room1`,
+    `World2Room2`, `World2ChestRoom`, `World2Room3` e `RaijinArena`, nessa ordem. É o
+    asset que dá à sala a arte do mundo (`Art/World2/Terrain`); sem ele, a sala monta
+    com a do Mundo 1. O Mundo 2 não entra na cena (MU-07).
+  - *Arena do Raijin:* a grade dos cantos da cena aprovada; a entrada é uma porta de 2
+    tiles embaixo, no meio (linha 10, colunas 9 e 10), e não há `S`: o torii com o selo
+    fecha a saída até o CH-05, como na Arena do Fujin. Na lista: o santuário, os dois
+    cones, o torii e o selo `acima`, as quatro lanternas e as marcas queimadas com
+    `chão`, na posição do centro.
+  - *Salas sem cena aprovada:* compostas pelas seções 3 e 7, com a sala de teste
+    (`test_room_board.png`) como guia de adereços e de terreno. Sala 1, a trilha entre
+    penhascos; Sala 2, o planalto com a mesa de rocha e o taiko no meio; sala do baú,
+    pequena e fechada; Sala 3, a encosta aberta. A Sala 3 sai por uma porta de 2 tiles
+    em cima, que encaixa na entrada da arena.
+  - *Prova:* a suíte inteira e o console sem erro antes de cada commit; a arena
+    renderizada a 1:1, sem tom, ao lado de `raijin_arena_raw.png`, com a porcentagem de
+    pixels iguais; as quatro salas compostas, com a captura aprovada pelo Enzo antes do
+    commit de cada uma; o `WorldLayout` encaixando o Mundo 2 inteiro; "Enma/Montar
+    salas" duas vezes, com o md5 igual na segunda; a barreira do NI-02 passando.
+  - *Commits:* `card MU-03: plano`; `card MU-03: importação dos adereços do Mundo 2`;
+    `card MU-03: Arena do Raijin` (com o `World2.asset` só com a arena);
+    `card MU-03: Sala 1`; `card MU-03: Sala 2`; `card MU-03: sala do baú`;
+    `card MU-03: Sala 3`; `card MU-03: salas no mundo` (o `World2.asset` com as cinco);
+    `card MU-03: conclusão`, que muda o estado para CONCLUÍDO.
+  - *Fica de fora:* os inimigos (MU-07); os baús e o que eles dão (SA-08); a trilha
+    (`World2/Ground`); as poças e a chuva da sala de teste (MU-06); o tom (MU-05).
 
 ## Bloco 7 — Pausa, armas, equipáveis e save (Miguel)
 
@@ -775,6 +871,38 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
 - **Plano:** a escrever quando o card entrar em andamento.
 
+### NI-07 · Uma arma só no ataque para a esquerda
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
+- **Branch:** `bloco-8-mundo-3-e-santuario`
+- **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
+  `attack_left` tem uma katana desenhada, e a arma do jogo aparece por cima dela, até
+  com a lança e o sai.
+- **Critérios de aceite:**
+  - nas quatro direções e com as três armas, uma arma só aparece no golpe;
+  - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
+    passa.
+- **Fora do escopo:** mudar os golpes ou os números das armas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### MU-08 · Arte própria da porta trancada
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02
+- **Referências:** design, seções 3 ("Salas de combate") e 7 ("Cenários"); achado do
+  MU-02.
+- **Branch:** `bloco-8-mundo-3-e-santuario`
+- **Entrega:** a porta trancada das salas de combate com arte própria, na densidade do
+  terreno de cada mundo: hoje ela é a peça de parede do Ninja Adventure
+  (`TilesetWallSimple`), que traz o visual de caixa de volta ao lado do terreno gerado.
+  A `arte-propria` não tem a porta: de onde vem a arte é a primeira decisão do card.
+- **Critérios de aceite:**
+  - a porta cobre a abertura inteira, de 1 a 3 tiles, nos três mundos, e some quando o
+    último inimigo morre, como hoje;
+  - a importação segue as regras deste plano, e a barreira do NI-02 passa.
+- **Fora do escopo:** o selo das arenas, o torii com a shimenawa (MU-02, MU-03 e CH-05).
+- **Plano:** a escrever quando o card entrar em andamento.
+
 ## Bloco 9 — Fujin e Raijin (Miguel)
 
 ### CH-02 · Fujin
@@ -842,29 +970,14 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** as partículas (chuva, névoa, folhas, brasas, chamas espirituais, vapor),
-  os adereços animados e as manchas do chão.
+  os adereços animados e as manchas do chão, e as pedras molhadas na beira da água.
 - **Critérios de aceite:**
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
 - **Fora do escopo:** mudar o desenho das salas.
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### NI-07 · Uma arma só no ataque para a esquerda
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
-- **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
-- **Branch:** `bloco-10-acabamento`
-- **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
-  `attack_left` tem uma katana desenhada, e a arma do jogo aparece por cima dela, até
-  com a lança e o sai.
-- **Critérios de aceite:**
-  - nas quatro direções e com as três armas, uma arma só aparece no golpe;
-  - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
-    passa.
-- **Fora do escopo:** mudar os golpes ou os números das armas.
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### IN-06 · Ninjas da abertura em 32 px
+### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado

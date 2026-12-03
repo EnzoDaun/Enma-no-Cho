@@ -12,13 +12,31 @@ namespace Game.Core
         public int Column;
         public int Row;
         public DoorSide Side;
+        // Quantos tiles seguidos a porta ocupa, a partir deste: para a direita nas bordas de cima e de baixo, para
+        // baixo nas laterais.
+        public int Length;
 
-        public Door(int column, int row, DoorSide side)
+        public Door(int column, int row, DoorSide side, int length = 1)
         {
             Column = column;
             Row = row;
             Side = side;
+            Length = length;
         }
+    }
+
+    // Standing: de pé, com colisor; Ground: marca no chão, debaixo dos personagens; Over: por cima de outro adereço.
+    public enum PropLayer { Standing, Ground, Over }
+
+    // Um adereço da lista da sala, na posição em pixel da cena aprovada (320x176, (0, 0) no canto de cima à
+    // esquerda): x é o centro da tela da arte, e y, o pé (o centro, na marca no chão).
+    public struct PropPlacement
+    {
+        public string Art;
+        public int X;
+        public int Y;
+        public bool Mirrored;
+        public PropLayer Layer;
     }
 
     // O formato de uma sala lido do texto dela (design, seção 8): um caractere por tile, a linha 0 em cima.
@@ -87,6 +105,33 @@ namespace Game.Core
 
         public TileKind this[int column, int row] => tiles[column, row];
 
+        public IReadOnlyList<PropPlacement> Props => props;
+        readonly List<PropPlacement> props = new List<PropPlacement>();
+
+        public string Tileset { get; private set; }
+
+        // O tamanho em pixel da cena aprovada: a sala inteira, a 16 px por tile.
+        public const int PixelsPerTile = 16;
+        public const int PixelWidth = Width * PixelsPerTile, PixelHeight = Height * PixelsPerTile;
+
+        // Pixel da cena aprovada -> posição na sala, com a sala centrada na origem. O Grid fica meio tile abaixo
+        // (RoomBuilder), por isso o topo da sala é y = 5,5, e não 6: com o 6, todo adereço subiria 8 px.
+        public static (float x, float y) PixelToRoom(int px, int py) =>
+            ((float)px / PixelsPerTile - Width / 2, Height / 2f - (float)py / PixelsPerTile);
+
+        // Os tiles que uma caixa, em coordenadas da sala, cobre de fato: encostar na divisa não conta. O tile
+        // (c, r) vai de x = c - 10 a c - 9 e de y = 4,5 - r a 5,5 - r.
+        public static IEnumerable<(int column, int row)> TilesUnder(float xMin, float yMin, float xMax, float yMax)
+        {
+            int c0 = Math.Max(0, (int)Math.Floor(xMin + Width / 2 - 1) + 1);
+            int c1 = Math.Min(Width - 1, (int)Math.Ceiling(xMax + Width / 2) - 1);
+            int r0 = Math.Max(0, (int)Math.Floor(Height / 2f - 1 - yMax) + 1);
+            int r1 = Math.Min(Height - 1, (int)Math.Ceiling(Height / 2f - yMin) - 1);
+            for (int row = r0; row <= r1; row++)
+                for (int column = c0; column <= c1; column++)
+                    yield return (column, row);
+        }
+
         RoomLayout(TileKind[,] tiles)
         {
             this.tiles = tiles;
@@ -99,12 +144,16 @@ namespace Game.Core
             while (lines.Count > 0 && lines[lines.Count - 1].Length == 0)
                 lines.RemoveAt(lines.Count - 1);
             // Sem a grade dos cantos, a sala monta como as da demo; com ela, vem depois de uma linha em branco.
-            bool withCorners = lines.Count == Height + 1 + CornerHeight && lines[Height].Length == 0;
+            int listStart = Height + 1 + CornerHeight + 1;
+            bool withList = lines.Count > listStart && lines[listStart - 1].Length == 0;
+            bool withCorners = (lines.Count == Height + 1 + CornerHeight || withList) && lines[Height].Length == 0;
             if (lines.Count != Height && !withCorners)
                 throw new FormatException($"a sala tem {lines.Count} linhas; precisa de {Height}, ou de {Height} mais uma em branco e as {CornerHeight} da grade dos cantos");
 
             var tiles = new TileKind[Width, Height];
             var layout = new RoomLayout(tiles);
+            var entrance = new List<Door>();
+            var exit = new List<Door>();
             for (int row = 0; row < Height; row++)
             {
                 if (lines[row].Length != Width)
@@ -118,14 +167,103 @@ namespace Game.Core
                         throw new FormatException($"'{c}' na linha {row}, coluna {column}: com a grade dos cantos, parede e água vêm dos cantos");
                     tiles[column, row] = kind;
                     if (kind == TileKind.Entrance)
-                        layout.Entrance = DoorAt(column, row, layout.Entrance, "entrada");
+                        entrance.Add(DoorAt(column, row, "entrada"));
                     else if (kind == TileKind.Exit)
-                        layout.Exit = DoorAt(column, row, layout.Exit, "saída");
+                        exit.Add(DoorAt(column, row, "saída"));
                 }
             }
+            layout.Entrance = Join(entrance, "entrada");
+            layout.Exit = Join(exit, "saída");
             if (withCorners)
+            {
                 layout.ReadCorners(lines.GetRange(Height + 1, CornerHeight));
+                layout.CheckDoorOnGround(layout.Entrance, "entrada");
+                layout.CheckDoorOnGround(layout.Exit, "saída");
+                if (withList)
+                    layout.ReadList(lines.GetRange(listStart, lines.Count - listStart));
+            }
             return layout;
+        }
+
+        // A lista depois da grade dos cantos (design, seção 8): "terreno <pasta>" dá à sala um tileset só; cada
+        // outra linha é um adereço, "<arte> <x> <y>" em pixel, com as palavras opcionais abaixo.
+        void ReadList(List<string> lines)
+        {
+            for (int i = 0; i < lines.Count; i++)
+            {
+                int number = i + 1;
+                var words = lines[i].Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                if (words.Length == 2 && words[0] == "terreno")
+                {
+                    Tileset = words[1];
+                    continue;
+                }
+                if (words.Length < 3 || !int.TryParse(words[1], out int x) || !int.TryParse(words[2], out int y))
+                    throw new FormatException($"a linha {number} da lista precisa de \"<arte> <x> <y>\": \"{lines[i]}\"");
+                if (x < 0 || x > PixelWidth || y < 0 || y > PixelHeight)
+                    throw new FormatException($"o adereço da linha {number} da lista, em ({x}, {y}), fica fora da sala de {PixelWidth}x{PixelHeight} px");
+
+                var prop = new PropPlacement { Art = words[0], X = x, Y = y, Layer = PropLayer.Standing };
+                for (int w = 3; w < words.Length; w++)
+                {
+                    if (words[w] == "espelhado")
+                        prop.Mirrored = true;
+                    else if (words[w] == "chão")
+                        prop.Layer = PropLayer.Ground;
+                    else if (words[w] == "acima")
+                        prop.Layer = PropLayer.Over;
+                    else
+                        throw new FormatException($"a palavra \"{words[w]}\" na linha {number} da lista não é espelhado, chão nem acima");
+                }
+                props.Add(prop);
+            }
+
+            // O tileset único é de 16 peças, como o da água: não tem a parede do penhasco.
+            if (Tileset != null)
+                for (int y = 0; y < CornerHeight; y++)
+                    for (int x = 0; x < CornerWidth; x++)
+                        if (terrain[x, y] == Plateau)
+                            throw new FormatException($"com terreno {Tileset}, a sala tem um tileset só e não aceita planalto ('^'); há um na linha {y}, coluna {x} dos cantos");
+        }
+
+        // A abertura das salas aprovadas tem até 3 tiles; mais que isso é erro no texto.
+        const int MaxDoorLength = 3;
+
+        // Os tiles de uma porta, na ordem da leitura (de cima para baixo, da esquerda para a direita), viram uma porta
+        // só se ficam na mesma borda e seguidos. Dois pedaços seriam duas portas, e a sala tem uma de cada.
+        static Door? Join(List<Door> doorTiles, string name)
+        {
+            if (doorTiles.Count == 0)
+                return null;
+            var first = doorTiles[0];
+            for (int i = 1; i < doorTiles.Count; i++)
+            {
+                var t = doorTiles[i];
+                bool along = first.Side == DoorSide.Top || first.Side == DoorSide.Bottom
+                    ? t.Row == first.Row && t.Column == first.Column + i
+                    : t.Column == first.Column && t.Row == first.Row + i;
+                if (t.Side != first.Side || !along)
+                    throw new FormatException($"a sala tem mais de uma {name}");
+            }
+            if (doorTiles.Count > MaxDoorLength)
+                throw new FormatException($"a {name} tem {doorTiles.Count} tiles; a porta vai de 1 até {MaxDoorLength} tiles seguidos");
+            return new Door(first.Column, first.Row, first.Side, doorTiles.Count);
+        }
+
+        // Porta encostada no penhasco ou na água levaria para dentro da rocha: cada tile dela precisa dos quatro
+        // cantos de chão.
+        void CheckDoorOnGround(Door? door, string name)
+        {
+            if (!door.HasValue)
+                return;
+            var d = door.Value;
+            bool across = d.Side == DoorSide.Top || d.Side == DoorSide.Bottom;
+            for (int i = 0; i < d.Length; i++)
+            {
+                int column = d.Column + (across ? i : 0), row = d.Row + (across ? 0 : i);
+                if (!AllGround(column, row) || TouchesWater(column, row))
+                    throw new FormatException($"a {name} na linha {row}, coluna {column} precisa dos quatro cantos de chão");
+            }
         }
 
         void ReadCorners(List<string> lines)
@@ -169,10 +307,8 @@ namespace Game.Core
             terrain[column, row] == Ground && terrain[column + 1, row] == Ground && terrain[column, row + 1] == Ground && terrain[column + 1, row + 1] == Ground;
 
         // A porta fica na borda e fora dos cantos: é o lado dela que diz onde a sala vizinha encosta.
-        static Door DoorAt(int column, int row, Door? existing, string name)
+        static Door DoorAt(int column, int row, string name)
         {
-            if (existing.HasValue)
-                throw new FormatException($"a sala tem mais de uma {name}");
             bool left = column == 0, right = column == Width - 1, top = row == 0, bottom = row == Height - 1;
             int sides = (left ? 1 : 0) + (right ? 1 : 0) + (top ? 1 : 0) + (bottom ? 1 : 0);
             if (sides != 1)

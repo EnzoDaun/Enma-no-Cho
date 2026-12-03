@@ -59,6 +59,30 @@ namespace Game.Tests.EditMode
                 "qualquer alfa acima de zero é desenho: um pixel quase transparente ainda aparece na tela");
         }
 
+        // O colisor do adereço é uma caixa por trecho contínuo do pé: o torii ganha uma caixa por coluna, e o vão
+        // entre elas fica livre para passar.
+        [Test]
+        public void FootRuns_SplitsTheFeetByTheGap()
+        {
+            // 6x3, de baixo para cima: a linha 0 vazia (folga), dois pés na linha 1 e a viga em cima.
+            var alpha = new byte[]
+            {
+                0, 0, 0, 0, 0, 0,
+                255, 255, 0, 0, 255, 0,
+                255, 255, 255, 255, 255, 255,
+            };
+            CollectionAssert.AreEqual(new[] { (0, 1), (4, 4) }, ArtFrames.FootRuns(alpha, 6, 1),
+                "uma linha de pé: dois trechos, colunas 0 a 1 e a coluna 4");
+            CollectionAssert.AreEqual(new[] { (0, 5) }, ArtFrames.FootRuns(alpha, 6, 2),
+                "com a viga dentro das linhas olhadas, vira um trecho só");
+        }
+
+        [Test]
+        public void FootRuns_EmptyImage_HasNone()
+        {
+            CollectionAssert.IsEmpty(ArtFrames.FootRuns(new byte[] { 0, 0, 0, 0 }, 2, 4), "sem desenho, sem colisor");
+        }
+
         [Test]
         public void BottomRow_EmptyImage_IsMinusOne()
         {

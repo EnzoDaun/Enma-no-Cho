@@ -31,6 +31,9 @@ namespace Game.Core
                     throw new FormatException($"a sala {i - 1} precisa de saída e a sala {i} de entrada para se encostarem");
                 if (entrance.Value.Side != Opposite(exit.Value.Side))
                     throw new FormatException($"a saída da sala {i - 1} ({exit.Value.Side}) não encara a entrada da sala {i} ({entrance.Value.Side})");
+                // Com comprimentos diferentes, um tile de uma abertura daria para a parede, ou para fora, da outra sala.
+                if (exit.Value.Length != entrance.Value.Length)
+                    throw new FormatException($"a saída da sala {i - 1} tem comprimento {exit.Value.Length} e a entrada da sala {i}, {entrance.Value.Length}");
 
                 // A entrada fica no tile vizinho da saída, do lado de fora dela.
                 var exitTile = DoorTile(places[i - 1], exit.Value);
