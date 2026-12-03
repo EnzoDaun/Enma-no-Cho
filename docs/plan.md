@@ -775,7 +775,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-04 · Oni: arte nova e leque de fogo
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-01
 - **Referências:** design, seções 5 e 6 ("Oni", "Segunda fase").
 - **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** o Oni com a arte nova e o leque de fogo da segunda fase.
@@ -786,7 +786,48 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     linhas ou atravessar com o dash;
   - a investida que começa encostada numa parede, na água ou na nuvem também atordoa.
 - **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arte nova:* o `Oni.prefab` passa ao `Art/Bosses/Oni/Oni.controller` do CH-01. Os
+    estados da demo viram os novos: o corte toca `sweep`, segurado no `sweep_00` durante o
+    aviso; a pancada e a investida tocam `club_raise`; o atordoado toca `hurt`. A arte
+    golpeia para a direita (medido: o `sweep` anda de x 8–71 para 21–85 na tela de 96 px),
+    e a esquerda é o `flipX`, com o corpo que leva golpe espelhado junto (os pontos do
+    polígono com o x trocado de sinal), para a área seguir o desenho. O polígono do corpo
+    sai do `idle_00`, sem a clava erguida. A morte toca `death` (9 quadros a 100 ms) e só
+    então a fumaça e o sumiço; hoje ela toca o parado, porque a arte da demo não tinha
+    morte. Todo golpe continua recomeçando do quadro 0 pelo `Restart`.
+  - *Leque de fogo (Game.Core, TDD):* `FanLines.Directions(aimX, aimY, count, spacing)`
+    devolve as direções das linhas, de um lado ao outro, com a do meio na mira; mira zero
+    vira "para baixo", como o `Facing` começa. O Fujin (CH-02) usa a mesma conta com 3
+    linhas. No `OniBrain`, na segunda fase e longe do ninja, o leque sai no lugar da
+    investida quando a recarga dele acabou: é o golpe de longe. Ele trava a mira, pisca
+    como o corte por 0,6 s (sem a redução da segunda fase: ele só existe nela, e os 0,6 s
+    da seção 6 já são o tempo dela) e marca as 5 linhas com contorno no `GroundMark`, cada
+    uma da largura do tiro e até a parede; depois toca `sweep` e dispara 5 bolas de fogo
+    (`FX/Projectile/Fireball`) pelo `Projectile`, com o pool, do mesmo ponto de onde as
+    linhas saem. O `GroundMark` ganha o contorno de vários polígonos de uma vez.
+  - *Números no `OniStats`:* 5 linhas a 20° uma da outra (a 5 unidades do Oni, o vão
+    entre duas tem 1,8, onde o ninja cabe; perto dele, o vão fecha e a saída é o dash);
+    velocidade de 6 unidades/s (mais lenta que o shuriken, de 10, para dar para ler e
+    sair); dano 1 (seção 6: cada golpe tira 1); raio do tiro de 0,3, que é meia largura
+    da linha marcada; recarga de 4 s, como a pancada; parado 0,8 s depois do disparo,
+    como os outros golpes.
+  - *Investida encostada:* hoje o choque só conta no primeiro contato
+    (`OnCollisionEnter2D`), e a investida que começa encostada desliza. O contato que
+    continua (`OnCollisionStay2D`) também atordoa, se a parede está à frente da corrida
+    (normal do contato contra a direção travada): sem essa conferência, a parede às
+    costas o atordoaria assim que ele saísse dela.
+  - *Prova:* o RED discriminante e o GREEN do `FanLines`; no editor, o Oni na arena do
+    Mundo 1, com objetos criados só durante o Play: parado, corte segurado no
+    `sweep_00` dos dois lados, investida, pancada, leque com as 5 linhas e o tiro passando
+    entre elas, a investida começando encostada na nuvem, e a morte; o `git diff` depois
+    de cada Play; a suíte inteira e o console sem erro antes de cada commit. O teste na
+    Arena do Sanzu fica no MU-04, depois de ela existir.
+  - *Commits:* `card CH-04: plano`; `card CH-04: direções do leque`;
+    `card CH-04: arte nova no Oni`; `card CH-04: leque de fogo`;
+    `card CH-04: investida encostada`; `card CH-04: conclusão`.
+  - *Fica de fora:* as moedas (CH-05), o final (SF-03), a vida e os outros números do
+    Oni, e a conferência dele no Sanzu (MU-04).
 
 ### NI-07 · Uma arma só no ataque para a esquerda
 
