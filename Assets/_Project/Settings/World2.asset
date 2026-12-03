@@ -14,4 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WorldDefinition
   displayName: A Montanha
   rooms:
+  - {fileID: 3941748706986477562, guid: 5a6fd7926e80f12468296622d096278f, type: 3}
+  - {fileID: 1995358763734566687, guid: 2b48135a099aea041993c94a5d85a000, type: 3}
+  - {fileID: 708724344636243932, guid: 5818ec87a8dffdd40ad76467648a8bc6, type: 3}
+  - {fileID: 7621933363212788137, guid: d72faa5e78f4e8341aa466782bc9926d, type: 3}
   - {fileID: 2257919996144791461, guid: 3edf89903a1014846970128246552306, type: 3}
