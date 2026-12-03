@@ -775,7 +775,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-04 · Oni: arte nova e leque de fogo
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-01
 - **Referências:** design, seções 5 e 6 ("Oni", "Segunda fase").
 - **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** o Oni com a arte nova e o leque de fogo da segunda fase.
@@ -806,9 +806,10 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     uma da largura do tiro e até a parede; depois toca `sweep` e dispara 5 bolas de fogo
     (`FX/Projectile/Fireball`) pelo `Projectile`, com o pool, do mesmo ponto de onde as
     linhas saem. O `GroundMark` ganha o contorno de vários polígonos de uma vez.
-  - *Números no `OniStats`:* 5 linhas a 20° uma da outra (a 5 unidades do Oni, o vão
-    entre duas tem 1,8, onde o ninja cabe; perto dele, o vão fecha e a saída é o dash);
-    velocidade de 6 unidades/s (mais lenta que o shuriken, de 10, para dar para ler e
+  - *Números no `OniStats`:* 5 linhas a 30° uma da outra (a área do ninja que leva golpe
+    tem 1,5 de altura, e com 30° o vão entre as bordas de duas linhas passa disso a cerca
+    de 4 unidades, a distância mínima do leque; perto dele, o vão fecha e a saída é o
+    dash); velocidade de 6 unidades/s (mais lenta que o shuriken, de 10, para dar para ler e
     sair); dano 1 (seção 6: cada golpe tira 1); raio do tiro de 0,3, que é meia largura
     da linha marcada; recarga de 4 s, como a pancada; parado 0,8 s depois do disparo,
     como os outros golpes.
@@ -828,6 +829,23 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `card CH-04: investida encostada`; `card CH-04: conclusão`.
   - *Fica de fora:* as moedas (CH-05), o final (SF-03), a vida e os outros números do
     Oni, e a conferência dele no Sanzu (MU-04).
+- **Resultado:** provado em 2026-12-03, no editor, na arena do Mundo 1, com objetos e
+  valores mudados só durante o Play. O `FanLines` teve o RED discriminante (passaram a
+  quantidade, a linha do meio e o comprimento 1; falharam o espaçamento e o sentido, com
+  0°, e a mira zero, com NaN) e o GREEN, com a suíte inteira, 162 testes. O Oni toca o
+  corte segurado no `sweep_00` para os dois lados, com a clava atrás e o arco do lado do
+  golpe; a investida com a faixa e as setas; o `hurt` no atordoado ao bater no pilar; a
+  pancada; e a morte até o `death_08`, depois a fumaça e o sumiço. Na segunda fase,
+  longe dele, o leque marca as 5 linhas até a parede (a que encontra um pilar para nele)
+  e dispara as 5 bolas de fogo pelo `Projectile`. O ângulo do plano, 20°, caiu na
+  medida: com o ninja a 10° da mira e a 5 unidades, ele levou o golpe, porque o corpo
+  dele tem 1,5 de altura e o vão tinha 1,1; com 30°, a 15° da mira e a 5 unidades, a
+  vida não mudou. O dash atravessa o tiro pela regra que já existe, que ignora o dano
+  durante o dash (`PlayerController.TakeDamage`, conferido no código, sem jogar). A
+  investida que começa encostada no pilar atordoa em 0,01 s, sem andar; com o pilar às
+  costas, ela corre 5,6 unidades e acaba pela duração máxima, sem atordoar. O console
+  ficou sem erro, e o `git diff` depois de cada Play só mostrou o ruído conhecido da
+  `Game.unity`. Fica para o MU-04: o Oni na Arena do Sanzu e o choque no rio.
 
 ### NI-07 · Uma arma só no ataque para a esquerda
 
