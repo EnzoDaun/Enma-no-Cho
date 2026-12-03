@@ -426,7 +426,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
 - **Equipáveis e amuletos** (aprovado em 2026-11-18): o ninja tem 2 espaços de
   equipável, e qualquer equipável cabe em qualquer um. Achar um terceiro com os dois
   cheios funciona como a troca de arma: com o E, o novo vai para o espaço e o antigo fica
-  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço. Os equipáveis são a escolha de montagem; os amuletos, o
+  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço.
+  O equipável muda só o máximo da vida e do Ki: pôr não enche, e tirar corta o que passar
+  do novo máximo, para que trocar a Contas de Oração no chão não encha o Ki. O amuleto
+  soma ao máximo e enche o que somou. Os equipáveis são a escolha de montagem; os amuletos, o
   crescimento ao longo dos mundos. Os ícones são do Ninja Adventure. Descartamos um
   espaço de amuleto com troca: vida e Ki virariam troca em vez de crescimento, com mais
   um quadro na tela. Descartamos também um inventário genérico, que pediria uma tela

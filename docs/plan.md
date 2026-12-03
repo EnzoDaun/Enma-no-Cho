@@ -1,6 +1,6 @@
 # Enma no Chō — Plano da versão final
 
-Atualizado em 2026-12-02. O [`design.md`](design.md) é o dono das decisões e dos
+Atualizado em 2026-12-03. O [`design.md`](design.md) é o dono das decisões e dos
 números; este plano é o dono das tarefas, que aqui se chamam cards. A avaliação final é
 em 2026-12-08, com a rubrica da seção 2 do design.
 
@@ -89,7 +89,7 @@ atirador faz o papel dela.
 | 5 | Miguel | Inimigos | 4 |
 | 6 | Enzo | Mundos 1 e 2 | 3 |
 | 7 | Miguel | Pausa, armas, equipáveis e save | 3 |
-| 8 | Enzo | Mundo 3, santuário e Oni | 3 e 4 |
+| 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
 | 9 | Miguel | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
 | 11 | Miguel | NPCs | 8 |
@@ -103,16 +103,17 @@ Se o bloco seguinte de alguém estiver esperando um pull request do outro, adian
 bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
 do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel.
 
-**Linha de corte:** cinco cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
+**Linha de corte:** seis cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
 
 | Ordem | Card | Sem ele |
 |---|---|---|
-| 1 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
-| 2 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
-| 3 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
-| 4 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
-| 5 | SF-03, final | a morte do Oni abre a Vitória da demo |
+| 1 | IN-06, ninjas da abertura em 32 px | os ninjas de 16 px na abertura |
+| 2 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
+| 3 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
+| 4 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
+| 5 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
+| 6 | SF-03, final | a morte do Oni abre a Vitória da demo |
 
 O pull request de um bloco não espera um card abaixo da linha de corte: se o prazo
 apertar, o card vira DESCARTADO e o bloco segue sem ele.
@@ -141,13 +142,14 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 8 | MU-04 | Mundo 3 e Arena do Sanzu | Enzo | MU-01 |
 | 8 | SA-01 | O pátio do santuário | Enzo | MU-01 |
 | 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
+| 8 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
+| 8 | MU-08 | Arte própria da porta trancada | Enzo | MU-02 |
 | 9 | CH-02 | Fujin | Miguel | CH-01, MU-02 |
 | 9 | CH-03 | Raijin | Miguel | CH-01, MU-03 |
 | 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
-| 10 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
-| 10 | IN-06 | Ninjas da abertura em 32 px | Enzo | NI-04 |
+| 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
@@ -690,6 +692,38 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
 - **Plano:** a escrever quando o card entrar em andamento.
 
+### NI-07 · Uma arma só no ataque para a esquerda
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
+- **Branch:** `bloco-8-mundo-3-e-santuario`
+- **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
+  `attack_left` tem uma katana desenhada, e a arma do jogo aparece por cima dela, até
+  com a lança e o sai.
+- **Critérios de aceite:**
+  - nas quatro direções e com as três armas, uma arma só aparece no golpe;
+  - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
+    passa.
+- **Fora do escopo:** mudar os golpes ou os números das armas.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### MU-08 · Arte própria da porta trancada
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02
+- **Referências:** design, seções 3 ("Salas de combate") e 7 ("Cenários"); achado do
+  MU-02.
+- **Branch:** `bloco-8-mundo-3-e-santuario`
+- **Entrega:** a porta trancada das salas de combate com arte própria, na densidade do
+  terreno de cada mundo: hoje ela é a peça de parede do Ninja Adventure
+  (`TilesetWallSimple`), que traz o visual de caixa de volta ao lado do terreno gerado.
+  A `arte-propria` não tem a porta: de onde vem a arte é a primeira decisão do card.
+- **Critérios de aceite:**
+  - a porta cobre a abertura inteira, de 1 a 3 tiles, nos três mundos, e some quando o
+    último inimigo morre, como hoje;
+  - a importação segue as regras deste plano, e a barreira do NI-02 passa.
+- **Fora do escopo:** o selo das arenas, o torii com a shimenawa (MU-02, MU-03 e CH-05).
+- **Plano:** a escrever quando o card entrar em andamento.
+
 ## Bloco 9 — Fujin e Raijin (Miguel)
 
 ### CH-02 · Fujin
@@ -764,22 +798,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Fora do escopo:** mudar o desenho das salas.
 - **Plano:** a escrever quando o card entrar em andamento.
 
-### NI-07 · Uma arma só no ataque para a esquerda
-
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
-- **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
-- **Branch:** `bloco-10-acabamento`
-- **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
-  `attack_left` tem uma katana desenhada, e a arma do jogo aparece por cima dela, até
-  com a lança e o sai.
-- **Critérios de aceite:**
-  - nas quatro direções e com as três armas, uma arma só aparece no golpe;
-  - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
-    passa.
-- **Fora do escopo:** mudar os golpes ou os números das armas.
-- **Plano:** a escrever quando o card entrar em andamento.
-
-### IN-06 · Ninjas da abertura em 32 px
+### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado

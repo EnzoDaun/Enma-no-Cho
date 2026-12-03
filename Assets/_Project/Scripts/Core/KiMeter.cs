@@ -18,7 +18,7 @@ namespace Game.Core
         }
 
         // O equipável muda só o máximo: pôr não enche, e tirar corta o que passar. Assim trocar a Contas de Oração
-        // no chão não vira um jeito de encher o Ki (combinado com o Enzo).
+        // no chão não vira um jeito de encher o Ki (design, seção 4).
         public void SetMax(int max)
         {
             Max = max;
