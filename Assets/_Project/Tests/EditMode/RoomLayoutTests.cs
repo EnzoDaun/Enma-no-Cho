@@ -114,6 +114,66 @@ namespace Game.Tests.EditMode
             Assert.Throws<FormatException>(() => RoomLayout.Parse(Text(corner)), "porta no canto não tem lado e deveria ser recusada");
         }
 
+        // A abertura das salas aprovadas tem até 3 tiles (a Sala 2 entra por 2, embaixo): os tiles seguidos de
+        // porta na mesma borda são uma porta só, que começa no primeiro.
+        [Test]
+        public void DoorOfTwoTiles_IsOneDoorWithLengthTwo()
+        {
+            var rows = EmptyRoom();
+            rows[RoomLayout.Height - 1][9] = 'E';
+            rows[RoomLayout.Height - 1][10] = 'E';
+            var room = RoomLayout.Parse(Text(rows));
+            Assert.AreEqual(9, room.Entrance.Value.Column, "a porta começa no primeiro tile, o da esquerda");
+            Assert.AreEqual(RoomLayout.Height - 1, room.Entrance.Value.Row);
+            Assert.AreEqual(DoorSide.Bottom, room.Entrance.Value.Side);
+            Assert.AreEqual(2, room.Entrance.Value.Length, "dois tiles seguidos são uma porta de comprimento 2");
+
+            var side = EmptyRoom();
+            side[5][RoomLayout.Width - 1] = 'S';
+            side[6][RoomLayout.Width - 1] = 'S';
+            var right = RoomLayout.Parse(Text(side));
+            Assert.AreEqual(5, right.Exit.Value.Row, "na borda lateral, a porta começa no tile de cima");
+            Assert.AreEqual(2, right.Exit.Value.Length);
+        }
+
+        [Test]
+        public void DoorOfOneTile_HasLengthOne()
+        {
+            var rows = EmptyRoom();
+            rows[5][0] = 'E';
+            Assert.AreEqual(1, RoomLayout.Parse(Text(rows)).Entrance.Value.Length, "as portas da demo continuam com um tile");
+        }
+
+        [Test]
+        public void DoorLongerThanThreeTiles_IsRefused()
+        {
+            var rows = EmptyRoom();
+            for (int c = 8; c < 12; c++)
+                rows[0][c] = 'S';
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(Text(rows)), "porta de 4 tiles");
+            StringAssert.Contains("até 3", error.Message, "a recusa diz o limite");
+        }
+
+        [Test]
+        public void DoorSplitInTwo_IsRefused()
+        {
+            var rows = EmptyRoom();
+            rows[0][8] = 'S';
+            rows[0][10] = 'S';
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(Text(rows)), "dois pedaços na mesma borda");
+            StringAssert.Contains("mais de uma saída", error.Message);
+        }
+
+        // Uma porta encostada no penhasco levaria para dentro da rocha.
+        [Test]
+        public void DoorOnRock_IsRefused()
+        {
+            var tiles = FloorRoom();
+            tiles[0][5] = 'S';
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(tiles, WithCorner(PlateauCorners, 5, 0, '^'))), "porta com um canto de planalto");
+            StringAssert.Contains("linha 0, coluna 5", error.Message, "a recusa aponta o tile");
+        }
+
         // A sala com a grade dos cantos (design, seção 8): os tiles de chão, uma linha em branco e os 12x21 cantos.
         static string WithCorners(char[][] tileRows, params string[] cornerRows) => Text(tileRows) + "\n\n" + string.Join("\n", cornerRows);
 

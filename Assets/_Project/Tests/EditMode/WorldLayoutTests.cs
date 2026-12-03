@@ -52,6 +52,28 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(exit.Y + 1, entrance.Y, "a entrada fica logo acima da saída");
         }
 
+        // Saída de 2 tiles com entrada de 1 deixaria um tile da abertura dando para fora da sala seguinte.
+        [Test]
+        public void DoorsOfDifferentLengths_AreRefused()
+        {
+            var first = Room(('E', 0, 5), ('S', 19, 5), ('S', 19, 6));
+            var second = Room(('E', 0, 5));
+            var error = Assert.Throws<FormatException>(() => WorldLayout.Place(new[] { first, second }), "saída de 2 com entrada de 1");
+            StringAssert.Contains("comprimento", error.Message, "a recusa diz por quê");
+        }
+
+        [Test]
+        public void LongDoors_LineUpByTheFirstTile()
+        {
+            var first = Room(('E', 0, 5), ('S', 9, 0), ('S', 10, 0));
+            var second = Room(('E', 9, RoomLayout.Height - 1), ('E', 10, RoomLayout.Height - 1));
+            var places = WorldLayout.Place(new[] { first, second });
+            var exit = WorldLayout.DoorTile(places[0], first.Exit.Value);
+            var entrance = WorldLayout.DoorTile(places[1], second.Entrance.Value);
+            Assert.AreEqual(exit.X, entrance.X, "o primeiro tile da entrada fica na coluna do primeiro tile da saída");
+            Assert.AreEqual(exit.Y + 1, entrance.Y, "a entrada fica logo acima da saída");
+        }
+
         [Test]
         public void ExitAndEntranceThatDoNotFaceEachOther_AreRefused()
         {
