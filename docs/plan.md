@@ -1014,7 +1014,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-07 · Uma arma só no ataque para a esquerda
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
@@ -1044,6 +1044,15 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - **Commits:** `card NI-07: plano`, `card NI-07: pose sem katana` (a arte e o teste)
     e `card NI-07: conclusão`.
   - **Fora:** as outras poses do ninja e o desenho das armas na mão.
+- **Resultado:** o `NinjaPoseTests` falhou no RED com 327 pixels fora do espelho, e
+  só ele; depois da cópia, a suíte passou inteira (170). O hash da pose bate com o
+  `MANIFESTO.csv`. A importação não gravou nada, porque o `.meta` já seguia as regras
+  (PPU 16, Point, sem compressão, conferido no importador da textura), e a textura
+  manteve o GUID, de modo que os clipes não mudaram. Em Play, os 12 golpes (quatro
+  direções, três armas), compostos pelo `ShowWeaponInHand` e pelo Animator do jogo,
+  mostram uma lâmina só. As poses para cima e para baixo têm uma empunhadura curta,
+  sem lâmina (no quadril e sobre o ombro), que já existia antes e fica como está. O
+  `git diff` depois do Play só mostrou o ruído conhecido da `Game.unity`.
 
 ### MU-08 · Arte própria da porta trancada
 
