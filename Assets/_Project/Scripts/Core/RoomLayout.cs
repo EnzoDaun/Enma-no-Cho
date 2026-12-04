@@ -82,6 +82,8 @@ namespace Game.Core
 
         public bool Water(int x, int y) => water[x, y];
 
+        public bool Path(int x, int y) => path[x, y];
+
         // O tile sai do tileset do caminho se toca um canto de caminho e tem os quatro cantos de chão. Nenhuma peça junta
         // caminho e penhasco: o tile que toca os dois fica com a peça do penhasco (o pé do altar, no pátio aprovado).
         public bool PathTile(int column, int row) =>

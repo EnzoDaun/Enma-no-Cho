@@ -183,8 +183,10 @@ namespace Game.EditorTools
                     return true;
                 }
 
-                var cliff = Tileset(art + "Terrain/");
-                CornerTileset lake = null;
+                // O santuário diz a própria arte (SA-01); as salas dos mundos usam a do mundo.
+                string cliffFolder = layout.CliffTileset != null ? $"Assets/_Project/Art/{layout.CliffTileset}/" : art + "Terrain/";
+                var cliff = Tileset(cliffFolder);
+                CornerTileset lake = null, stones = null;
                 for (int row = 0; row < RoomLayout.Height; row++)
                 {
                     for (int column = 0; column < RoomLayout.Width; column++)
@@ -195,8 +197,15 @@ namespace Game.EditorTools
                             // No meta.json da água, o lower (0) é a água.
                             tiles[column, row] = PieceTile(art + "Water/", lake.Piece((x, y) => layout.Water(x, y) ? 0 : 1, column, row));
                         }
+                        else if (layout.PathTile(column, row))
+                        {
+                            string pathFolder = $"Assets/_Project/Art/{layout.PathTileset}/";
+                            stones ??= Tileset(pathFolder);
+                            // No meta.json do caminho, o upper (1) é o caminho, e o lower, o cascalho.
+                            tiles[column, row] = PieceTile(pathFolder, stones.Piece((x, y) => layout.Path(x, y) ? 1 : 0, column, row));
+                        }
                         else
-                            tiles[column, row] = PieceTile(art + "Terrain/", cliff.Piece(layout.Terrain, column, row));
+                            tiles[column, row] = PieceTile(cliffFolder, cliff.Piece(layout.Terrain, column, row));
                     }
                 }
                 return true;
