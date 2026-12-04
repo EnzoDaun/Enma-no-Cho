@@ -122,6 +122,7 @@ namespace Game.EditorTools
             foreach (var folder in PropFolders())
                 ImportProps(folder, report);
             ImportSafeRoom(report);
+            ImportShared(report);
             AssetDatabase.SaveAssets();
             Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes, {report.Controllers} controladores e {report.Prefabs} adereços gravados.");
         }
@@ -343,6 +344,24 @@ namespace Game.EditorTools
         }
 
         const string SafeRoomArt = ArtRoot + "/SafeRoom";
+        const string SharedArt = ArtRoot + "/Shared";
+        // As pontas da corda da porta trancada (LEIA.txt de Shared): 8 px em cada ponta do eixo comprido.
+        const int DoorRopeEnd = 8;
+
+        // A porta trancada (MU-08): pivô no centro e a borda nas pontas, para o modo Tiled repetir só o meio de 16 px.
+        // Sem a borda, o Tiled repetiria a corda inteira, com as pontas no meio da porta.
+        static void ImportShared(Report report)
+        {
+            if (!AssetDatabase.IsValidFolder(SharedArt))
+                return;
+            foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("locked_door_")))
+            {
+                var border = TextureWidth(path) >= TextureHeight(path)
+                    ? new Vector4(DoorRopeEnd, 0f, DoorRopeEnd, 0f)
+                    : new Vector4(0f, DoorRopeEnd, 0f, DoorRopeEnd);
+                ApplyImport(path, new Vector2(0.5f, 0.5f), border, report);
+            }
+        }
 
         // O idle dos NPCs (LEIA.txt de SafeRoom não dá o tempo): 150 ms por quadro, mais calmo que o parado dos chefes
         // (100 a 130 ms), porque eles só respiram na estação; o sapo tem 2 quadros, e a 150 ms piscaria.
@@ -628,7 +647,10 @@ namespace Game.EditorTools
             importer.wrapMode = TextureWrapMode.Clamp;
         }
 
-        static void ApplyImport(string path, Vector2 pivot, Report report)
+        static void ApplyImport(string path, Vector2 pivot, Report report) => ApplyImport(path, pivot, Vector4.zero, report);
+
+        // A borda (esquerda, baixo, direita, cima, em px) é o que o modo Tiled do SpriteRenderer não repete.
+        static void ApplyImport(string path, Vector2 pivot, Vector4 border, Report report)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var settings = new TextureImporterSettings();
@@ -637,7 +659,8 @@ namespace Game.EditorTools
             bool same = SameBaseSettings(importer, SpriteImportMode.Single)
                 && settings.spriteAlignment == (int)SpriteAlignment.Custom
                 && settings.spriteMeshType == SpriteMeshType.FullRect
-                && settings.spritePivot == pivot;
+                && settings.spritePivot == pivot
+                && importer.spriteBorder == border;
             if (same)
                 return;
 
@@ -649,6 +672,7 @@ namespace Game.EditorTools
             // Retângulo inteiro: o recorte justo muda a malha de um quadro para outro e não ganha nada em 40 px.
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);
+            importer.spriteBorder = border;
             SetBaseSettings(importer, SpriteImportMode.Single);
             importer.SaveAndReimport();
             report.Textures++;
