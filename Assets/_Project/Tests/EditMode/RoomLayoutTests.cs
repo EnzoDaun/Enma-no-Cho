@@ -386,6 +386,67 @@ namespace Game.Tests.EditMode
             StringAssert.Contains("terreno", error.Message);
         }
 
+        // O caminho de pedra do santuário (SA-01): ':' nos cantos, com o tileset dele na lista.
+        static readonly string[] PathLines = { "penhasco SafeRoom/Courtyard", "caminho SafeRoom/Path" };
+
+        // O tile que toca um canto de caminho e tem os quatro cantos de chão sai do tileset do caminho; sem isso o
+        // pátio sairia só de cascalho.
+        [Test]
+        public void TileTouchingThePath_ComesFromThePath()
+        {
+            var room = RoomLayout.Parse(WithList(WithCorner(FlatCorners, 10, 5, ':'), PathLines));
+            foreach (var (column, row) in new[] { (9, 4), (10, 4), (9, 5), (10, 5) })
+                Assert.IsTrue(room.PathTile(column, row), $"o tile ({column}, {row}) toca o canto de caminho");
+            Assert.AreEqual(RoomLayout.Ground, room.Terrain(10, 5), "o caminho é chão");
+            Assert.IsFalse(room.Blocks(10, 5), "e não bloqueia o andar nem o caminho dos inimigos");
+        }
+
+        // Nenhuma peça junta caminho e penhasco: o tile que toca os dois fica com a peça do penhasco, como o do pé
+        // do altar no pátio aprovado.
+        [Test]
+        public void TileTouchingPathAndCliff_KeepsTheCliff()
+        {
+            var room = RoomLayout.Parse(WithList(WithCorner(PlateauCorners, 5, 5, ':'), PathLines));
+            Assert.IsFalse(room.PathTile(5, 4), "o tile entre a parede (linha 4 dos cantos) e o caminho fica com o penhasco");
+        }
+
+        [Test]
+        public void TileWithoutPath_IsNotPath()
+        {
+            var room = RoomLayout.Parse(WithList(WithCorner(FlatCorners, 10, 5, ':'), PathLines));
+            Assert.IsFalse(room.PathTile(2, 2), "longe do caminho, o tile é do cascalho");
+        }
+
+        // A entrada do pátio fica em cima do caminho, pelo torii.
+        [Test]
+        public void DoorOnThePath_IsAccepted()
+        {
+            var tiles = FloorRoom();
+            tiles[5][0] = 'E';
+            var corners = WithCorner(WithCorner(WithCorner(WithCorner(FlatCorners, 0, 5, ':'), 1, 5, ':'), 0, 6, ':'), 1, 6, ':');
+            var room = RoomLayout.Parse(WithCorners(tiles, corners) + "\n\n" + string.Join("\n", PathLines));
+            Assert.IsTrue(room.Entrance.HasValue, "a porta com os quatro cantos de caminho é aceita");
+        }
+
+        // O santuário não é de mundo nenhum: a lista diz os tilesets dele.
+        [Test]
+        public void ReadsTheCliffAndPathTilesets()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners, "penhasco SafeRoom/Courtyard", "caminho SafeRoom/Path", "SafeRoom/Props/torii 2 118"));
+            Assert.AreEqual("SafeRoom/Courtyard", room.CliffTileset);
+            Assert.AreEqual("SafeRoom/Path", room.PathTileset);
+            Assert.AreEqual(1, room.Props.Count, "as duas linhas não são adereços");
+        }
+
+        // Sem o tileset do caminho, o ':' sairia com uma peça qualquer.
+        [Test]
+        public void PathWithoutPathTileset_IsRefused()
+        {
+            var error = Assert.Throws<FormatException>(() => RoomLayout.Parse(WithList(WithCorner(FlatCorners, 10, 5, ':'), "penhasco SafeRoom/Courtyard")), "':' sem a linha caminho");
+            StringAssert.Contains("caminho", error.Message, "a recusa diz o que falta");
+            Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(FlatCorners, 10, 5, ':'))), "':' sem lista nenhuma");
+        }
+
         // Só o chão deixa passar: parede, água, portas e todo adereço (com colisor na layer Wall) bloqueiam.
         [Test]
         public void OnlyFloor_LetsEnemiesThrough()
