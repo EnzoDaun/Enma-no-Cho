@@ -1014,7 +1014,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-07 · Uma arma só no ataque para a esquerda
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
@@ -1025,7 +1025,25 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
     passa.
 - **Fora do escopo:** mudar os golpes ou os números das armas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Arte:** a pose nova é `arte-propria/Ninja/attack_left.png`, o espelho exato da
+    `attack_right`, sem a katana. A arma do jogo continua sendo a única, pelo
+    `weaponInHand` do `PlayerController`, que não muda. A escolha foi feita em
+    2026-12-03: descartamos apagar a katana e pôr um punho perto do rosto, que lia
+    como guarda, e não como golpe.
+  - **Prova automática:** um teste de EditMode diz que a `attack_left` do projeto é o
+    espelho, pixel a pixel, da `attack_right`. No RED, com a pose antiga, só ele falha,
+    porque a katana não existe no espelho. No GREEN, depois da cópia, ele passa. É ele
+    que impede a katana de voltar numa importação futura.
+  - **Importação:** copiar só `Ninja/attack_left.png` para `Art/Ninja` e rodar "Enma/Arte
+    própria/Importar" (PPU 16, Point, sem compressão). O hash bate com o
+    `MANIFESTO.csv`, e a barreira do NI-02 (`ArtMetadataTests`) passa.
+  - **Prova no jogo:** em Play, golpear nas quatro direções com a katana, a lança e o
+    sai, e capturar cada golpe: uma arma só aparece em cada um.
+  - **Arquivos:** `Art/Ninja/attack_left.png` e um teste novo em `Tests/EditMode`.
+  - **Commits:** `card NI-07: plano`, `card NI-07: pose sem katana` (a arte e o teste)
+    e `card NI-07: conclusão`.
+  - **Fora:** as outras poses do ninja e o desenho das armas na mão.
 
 ### MU-08 · Arte própria da porta trancada
 
