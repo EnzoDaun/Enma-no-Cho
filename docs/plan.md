@@ -1056,7 +1056,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-08 · Arte própria da porta trancada
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-02
 - **Referências:** design, seções 3 ("Salas de combate") e 7 ("Cenários"); achado do
   MU-02.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -1069,7 +1069,35 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     último inimigo morre, como hoje;
   - a importação segue as regras deste plano, e a barreira do NI-02 passa.
 - **Fora do escopo:** o selo das arenas, o torii com a shimenawa (MU-02, MU-03 e CH-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Arte:** a corda do selo com shide, `arte-propria/Shared/locked_door_h.png` nas
+    portas de cima e de baixo e `locked_door_v.png` nas dos lados, espelhada na borda
+    direita (design, seção 3, "Salas de combate", e o `LEIA.txt` do Shared). A
+    `BackDoor` também vira a corda.
+  - **Desenho:** um SpriteRenderer só, em modo Tiled, no objeto da porta, no lugar dos
+    filhos de um tile. O sprite tem borda de 8 px no eixo comprido, e o meio de 16 px
+    se repete. O tamanho é o comprimento da porta mais 1 tile no eixo dela, por 1 tile
+    no outro, centrado na fileira: a abertura que se vê é mais larga que os tiles, e o
+    desenho passa meio tile para cada lado, por cima da beirada. Descartamos uma
+    ponta, N meios e outra ponta em objetos separados, que faziam com três objetos o
+    que o modo Tiled faz com um. A ordem de desenho é −4: acima das paredes (−5), para
+    a corda passar por cima da beirada, e abaixo dos personagens. O `RoomBuilder`
+    passa a trocar o desenho também numa porta que já existe, o que hoje não acontece.
+  - **Igual a hoje:** o colisor do tamanho da abertura e a porta que some quando o
+    último inimigo morre.
+  - **TDD:** `LockedDoorShape.For(Door)` em `Game.Core` devolve o tamanho, se é
+    vertical, se espelha e o centro. Os casos são a porta de cima de 2 tiles, a de
+    baixo de 1, a da esquerda de 3, a da direita espelhada e o centro no meio da
+    fileira. O esqueleto devolve (1, 1), horizontal, sem espelho e centro zero.
+  - **Importação:** só `Shared/locked_door_h.png` e `locked_door_v.png`, por "Enma/Arte
+    própria/Importar", com pivô no centro, FullRect, PPU 16, Point e sem compressão. Os
+    hashes batem com o `MANIFESTO.csv`, e a barreira do NI-02 passa.
+  - **Prova:** montar as salas, capturar uma porta horizontal e uma vertical em cada
+    mundo e, em Play, conferir que a porta some com o último inimigo. Se o `flipX`
+    não espelhar no modo Tiled, a escala −1 em x faz o espelho.
+  - **Commits:** `card MU-08: plano`, `card MU-08: forma da porta`, `card MU-08:
+    importação da porta`, `card MU-08: porta nas salas` e `card MU-08: conclusão`.
+  - **Fora:** as manchas do chão do Shared (MU-06).
 
 ## Bloco 9 — Fujin e Raijin (Miguel)
 

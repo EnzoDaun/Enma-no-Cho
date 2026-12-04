@@ -153,7 +153,12 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
   o movimento distrai. A tecla "apertada" é o desenho solto descido 1 px, com a letra
   ainda branca; trocar a cor da letra a cada batida faz a tecla parecer piscar.
 - **Salas de combate:** cada uma tem forma, tema e mistura de inimigos próprios. As
-  portas trancam ao entrar e abrem quando o último inimigo morre.
+  portas trancam ao entrar e abrem quando o último inimigo morre. A porta trancada é a
+  corda do selo com shide, a mesma do torii das arenas, para que a primeira sala já
+  ensine a regra da arena. Ficaram de fora a cerca de bambu (vista de lado, vira um
+  pau em pé, sem ligação com a história), a cortina de fogo-fátuo (no Mundo 3 o fogo é
+  ataque, e a porta pareceria dano) e uma peça de outro conjunto de arte (traz de
+  volta o visual de caixa).
 
 | Sala | Forma | Inimigos |
 |---|---|---|
