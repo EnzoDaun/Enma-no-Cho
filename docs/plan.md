@@ -1056,7 +1056,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-08 · Arte própria da porta trancada
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-02
 - **Referências:** design, seções 3 ("Salas de combate") e 7 ("Cenários"); achado do
   MU-02.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -1098,6 +1098,20 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - **Commits:** `card MU-08: plano`, `card MU-08: forma da porta`, `card MU-08:
     importação da porta`, `card MU-08: porta nas salas` e `card MU-08: conclusão`.
   - **Fora:** as manchas do chão do Shared (MU-06).
+- **Resultado:** no RED, os 6 casos do `LockedDoorShapeTests` falharam pelo valor
+  neutro do esqueleto, e só eles; no GREEN, a suíte passou inteira (176). As duas
+  imagens batem com o `MANIFESTO.csv` e entraram com borda de 8 px no eixo comprido
+  (8, 0, 8, 0 na `_h`; 0, 8, 0, 8 na `_v`), pivô no centro, FullRect, PPU 16, Point e
+  sem compressão; a segunda importação gravou 0. A montagem trocou a porta e a
+  `BackDoor` dos 16 prefabs de sala que têm porta, e a segunda montagem deixou os 18
+  prefabs com o mesmo md5. Em cada porta, a corda tem o comprimento mais 1 tile, o
+  colisor tem só os tiles da porta, e a borda direita é a única espelhada. O `flipX`
+  espelha no modo Tiled: na captura a 4×, o papel fica do lado de dentro nas duas
+  bordas. Na Sala 2 do Mundo 3, a corda de cima vai de x = 136 a 184 e cobre a
+  abertura de 137 a 182. Em Play, no Room1, a corda ficou com o primeiro monge morto e
+  sumiu com o segundo. O `git diff` depois do Play só mostrou o ruído conhecido da
+  `Game.unity`. O santuário também tem a corda na `BackDoor`, ao pé do torii da
+  chegada.
 
 ## Bloco 9 — Fujin e Raijin (Miguel)
 
