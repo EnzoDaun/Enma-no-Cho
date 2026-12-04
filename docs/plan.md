@@ -841,7 +841,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-01 · O pátio do santuário
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Sala segura") e 7 ("Sala segura: arte própria", "O
   pátio do santuário"); `arte-propria/SafeRoom`.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -909,6 +909,34 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `card SA-01: pátio`; `card SA-01: conclusão`.
   - *Fica de fora:* falar com os NPCs (SA-02); o altar salvar (SF-02); o fade e o nome
     na tela (MU-07); os vaga-lumes e as linhas de ancinho (MU-06).
+- **Resultado:** provado em 2026-12-04, no editor, com objetos e valores mudados só durante
+  o Play. O `RoomLayout` teve o RED discriminante (169 testes; falharam só o tile com
+  caminho, com falso, a leitura das duas linhas, com nulo, e a recusa da grade com `:` sem
+  `caminho`, sem exceção) e o GREEN, com a suíte inteira. Mudaram duas coisas do Plano:
+  as portas têm 2 tiles (linhas 5 e 6, py 80–112), e não 3, porque o canto logo abaixo do
+  planalto da linha 3 vira parede e o montador recusou a porta na linha 4; e o acesso
+  `Path(x, y)` do `RoomLayout`, que o montador pede para escolher a peça, entrou no commit
+  da montagem, e não no do formato. A importação gravou 78 imagens, 4 clipes, 4
+  controladores e 14 prefabs, e a segunda rodada não gravou nada; os 78 PNGs batem com o
+  `MANIFESTO.csv`. O pátio a 1:1, sem as luzes, tem 93,6% dos pixels iguais à metade crua
+  de `courtyard_board.png`; o ringue e o degrau caem no lugar (o melhor deslocamento é 0).
+  O resto é o ninja, as linhas de ancinho (MU-06) e os 6 px de baixo do ringue (py
+  160–166), que ficam debaixo do tile de rocha da linha 10: a marca no chão (ordem −9) é
+  desenhada abaixo da parede (−5), e na cena aprovada o ringue fica por cima. Os tiles do
+  pé do altar que tocam o penhasco ficam escondidos pelo altar, como no plano. A luz
+  quente, medida no Play contra o painel "ao entardecer", com a luz global da cena
+  ((0,75; 0,78; 1) × 0,45): uma luz do tamanho da sala, cor (1; 0,56; 0) e intensidade
+  0,14, e a chama da lanterna da demo na lanterna (1,69 un acima do pé), na forja
+  (−0,66; 1,35) e nas velas do altar (0; 1,49). No cascalho, o jogo fica em (0,68; 0,60;
+  0,54) contra (0,69; 0,60; 0,50) da referência; o azul fica acima, porque a luz global
+  da cena já passa do da referência e a luz 2D não tira cor; a diferença média no quadro
+  é de 11 em 255. Na cena de pré-visualização do editor, as luzes locais não aparecem, e
+  por isso a medida é a do Play. No Play, os NPCs trocam de quadro, a porta da saída some
+  ao começar (a sala não tem inimigo), a de trás fica fechada na chegada, e o ninja posto
+  no gatilho da direita dispara a saída, e fora dele não; do ponto de chegada à saída, a
+  caixa do pé do ninja passa livre na linha py 108. A música é o `9 - Quiet.ogg`. O
+  "Enma/Montar salas" duas vezes deu o md5 igual nos 18 prefabs; a suíte inteira, com a
+  barreira do NI-02, passou, e o console ficou sem erro.
 
 ### CH-04 · Oni: arte nova e leque de fogo
 
