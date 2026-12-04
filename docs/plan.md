@@ -1,6 +1,6 @@
 # Enma no Chō — Plano da versão final
 
-Atualizado em 2026-12-03. O [`design.md`](design.md) é o dono das decisões e dos
+Atualizado em 2026-12-04. O [`design.md`](design.md) é o dono das decisões e dos
 números; este plano é o dono das tarefas, que aqui se chamam cards. A avaliação final é
 em 2026-12-08, com a rubrica da seção 2 do design.
 
@@ -747,7 +747,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-04 · Mundo 3 e Arena do Sanzu
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Sanzu") e 7
   ("Cenários"); `arte-propria/World3`.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -813,6 +813,31 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     o estado para CONCLUÍDO.
   - *Fica de fora:* os inimigos e os baús (MU-07 e SA-08); o tom, a luz e a névoa (MU-05
     e MU-06); as chamas espirituais sobre o rio da arena (MU-06).
+- **Resultado:** provado em 2026-12-04, no editor, com objetos criados só durante o Play.
+  A Sala 2 e a arena, renderizadas a 1:1 e sem tom, têm 86% e 79% dos pixels iguais aos de
+  `room2_raw.png` e `sanzu_arena_raw.png`. O resto são os personagens e o aviso do Oni,
+  as manchas do chão (MU-06), a peça da porta (MU-08) e uma faixa de até 8 px na margem
+  da água, mais escura na cena aprovada (de 5 a 14 pontos por canal): o tile da margem
+  renderizado é igual pixel a pixel ao `Water/t03.png` da arte própria, e a sombra só
+  existe na cena aprovada. A Sala 1, a sala do baú e a Sala 3 foram aprovadas pela
+  captura; a Sala 1 foi recomposta antes, com as pilhas e os cata-ventos em três grupos
+  encostados nas paredes e nenhum colisor de adereço entre y = 64 e y = 140, onde ficam
+  o caminho da porta à saída e o meio do chão. Os commits mudaram em dois pontos: as
+  salas entram no `World3.asset` junto com o commit de cada uma, porque o montador
+  escolhe a arte do terreno pelo mundo que lista a sala, e por isso o commit
+  `card MU-04: salas no mundo` deixou de existir; e a sala do baú e a Sala 3 entraram
+  num commit só (`card MU-04: sala do baú e Sala 3`), porque cada commit deixa o Mundo 3
+  encaixando no `WorldLayout`, e a sala do baú sozinha não encaixa (ela sai pela direita,
+  e a arena entra por baixo). O Mundo 3 inteiro encaixa, com as salas em (0, 0),
+  (0, 11), (0, 22), (20, 22) e (20, 33). Na arena, a água fica na layer `Wall`, e a
+  investida contra o rio de cima, o da esquerda e o da direita atordoou o Oni cerca de
+  1,1 s depois de começar a correr, antes do fim dela (1,5 s); a que começa encostada no
+  rio atordoa no primeiro quadro. Na Sala 2, a caixa do pé do ninja não toca nada da
+  layer `Wall` da margem de baixo à de cima, pela ponte e pelas pedras, e na água ao lado
+  bate no rio; o caminho dos inimigos atravessa pelas colunas da ponte e das pedras. O
+  "Enma/Montar salas" duas vezes deu o md5 igual nos 18 prefabs; a suíte inteira, com a
+  barreira do NI-02, passou (163 testes), e o console ficou sem erro. Para o MU-07: o Oni
+  começa no centro da arena, em (160, 84).
 
 ### SA-01 · O pátio do santuário
 

@@ -918,8 +918,13 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   invisível na layer `Wall`, que fecha os recuos e as saídas das arenas até o CH-05.
   Depois da grade dos cantos e de outra linha em branco vem a lista dos adereços, um por
   linha: o caminho da arte e a posição em pixel da cena aprovada, de 320x176, com as
-  palavras opcionais `espelhado`, `chão` (marca sem colisor, debaixo dos personagens) e
-  `acima` (desenhado por cima de outro adereço, sem colisor). O pixel vira sala por
+  palavras opcionais `espelhado`, `chão` (marca sem colisor, debaixo dos personagens),
+  `acima` (desenhado por cima de outro adereço, sem colisor) e `passagem` (ponte ou pedras
+  sobre a água, sem colisor, desenhada acima da água e da parede e debaixo de todo adereço
+  de pé; cada tile de água que a tela da arte cobre sai do tilemap com colisor e vai para
+  um sem colisor, com a mesma peça, e o caminho dos inimigos passa por ele, lido da sala
+  montada). Descartamos marcar a passagem na grade dos cantos: a água em volta viraria
+  chão, e a margem desenhada apareceria debaixo da ponte. O pixel vira sala por
   x = px/16 − 10 e y = 5,5 − py/16: o x é o centro da tela da arte, e o y é a borda de
   baixo da linha mais baixa do desenho, que é o pivô do adereço (medido com 100% dos
   pixels opacos iguais nas cenas aprovadas do Mundo 1). Cada adereço sólido tem uma caixa
