@@ -580,46 +580,45 @@ namespace Game.EditorTools
                 go = new GameObject(name);
                 go.transform.SetParent(room, false);
                 go.layer = LayerMask.NameToLayer("Wall");
-                var renderer = go.AddComponent<SpriteRenderer>();
-                renderer.sprite = Load<Sprite>(Tiles + "Wall/TilesetWallSimple_c1_r7.asset", true);
-                renderer.sortingOrder = -5;
-                go.AddComponent<BoxCollider2D>().size = Vector2.one;
+                go.AddComponent<SpriteRenderer>();
+                go.AddComponent<BoxCollider2D>();
             }
-            go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row);
 
-            // A porta cobre a abertura inteira (MU-02): o primeiro tile é o próprio objeto, e cada tile a mais é um
-            // filho com o mesmo desenho; um colisor só cobre a fileira. Porta de um tile fica como a da demo.
-            var step = Along(door.Value);
+            // A porta é a corda do selo (MU-08), um desenho só em modo Tiled, centrado na fileira: o colisor cobre os
+            // tiles da porta, e a corda passa meio tile para cada lado, por cima da beirada da abertura.
+            var shape = LockedDoorShape.For(door.Value);
+            go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row) + new Vector2(shape.CenterX, shape.CenterY);
             var box = go.GetComponent<BoxCollider2D>();
-            var size = new Vector2(Mathf.Abs(step.x) * (door.Value.Length - 1) + 1f, Mathf.Abs(step.y) * (door.Value.Length - 1) + 1f);
-            var offset = step * (door.Value.Length - 1) / 2f;
+            var size = shape.Vertical ? new Vector2(1f, door.Value.Length) : new Vector2(door.Value.Length, 1f);
             if (box.size != size)
                 box.size = size;
-            if (box.offset != offset)
-                box.offset = offset;
-            var sprite = go.GetComponent<SpriteRenderer>();
-            for (int i = 1; i < Mathf.Max(door.Value.Length, go.transform.childCount + 1); i++)
-            {
-                var piece = go.transform.Find($"Tile{i}");
-                if (i >= door.Value.Length)
-                {
-                    if (piece != null)
-                        Object.DestroyImmediate(piece.gameObject);
-                    continue;
-                }
-                if (piece == null)
-                {
-                    piece = new GameObject($"Tile{i}").transform;
-                    piece.SetParent(go.transform, false);
-                    piece.gameObject.layer = go.layer;
-                    var r = piece.gameObject.AddComponent<SpriteRenderer>();
-                    r.sprite = sprite.sprite;
-                    r.sortingOrder = sprite.sortingOrder;
-                }
-                piece.localPosition = step * i;
-            }
+            if (box.offset != Vector2.zero)
+                box.offset = Vector2.zero;
+
+            var rope = go.GetComponent<SpriteRenderer>();
+            var sprite = Load<Sprite>(SharedArt + (shape.Vertical ? "locked_door_v.png" : "locked_door_h.png"));
+            var drawSize = new Vector2(shape.Width, shape.Height);
+            if (rope.sprite != sprite)
+                rope.sprite = sprite;
+            if (rope.drawMode != SpriteDrawMode.Tiled)
+                rope.drawMode = SpriteDrawMode.Tiled;
+            if (rope.tileMode != SpriteTileMode.Continuous)
+                rope.tileMode = SpriteTileMode.Continuous;
+            if (rope.size != drawSize)
+                rope.size = drawSize;
+            if (rope.flipX != shape.Mirrored)
+                rope.flipX = shape.Mirrored;
+            // Acima das paredes (−5), para a corda cobrir a beirada; abaixo dos personagens.
+            if (rope.sortingOrder != -4)
+                rope.sortingOrder = -4;
+
+            // Os pedaços de um tile da parede antiga saem: a corda já cobre a fileira inteira.
+            for (int i = go.transform.childCount - 1; i >= 0; i--)
+                Object.DestroyImmediate(go.transform.GetChild(i).gameObject);
             return go;
         }
+
+        const string SharedArt = "Assets/_Project/Art/Shared/";
 
         // A direção da fileira da porta, em coordenadas da sala: para a direita em cima e embaixo, para baixo nas
         // laterais (a linha do texto cresce para baixo).
