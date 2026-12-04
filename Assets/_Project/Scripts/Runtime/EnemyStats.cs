@@ -23,6 +23,11 @@ namespace Game.Runtime
         // Moedas que caem ao morrer, sempre (design, seção 5): sorte não dá para planejar.
         public int coins = 1;
 
+        [Header("Atirador (design, seção 6)")]
+        // Mais perto que isto, o atirador recua antes de atirar de novo; o attackRange é até onde ele atira.
+        public float retreatRange = 2.5f;
+        public float projectileSpeed = 6f;
+
         [Header("Ao ser acertado (design, seção 5)")]
         public float knockbackDuration = 0.1f;
         public float knockbackSpeed = 6f;

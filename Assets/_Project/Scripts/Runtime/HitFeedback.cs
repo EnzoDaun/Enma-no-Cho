@@ -56,6 +56,10 @@ namespace Game.Runtime
 
         public void Flash(SpriteRenderer body) => StartCoroutine(FlashOneFrame(body));
 
+        // O brilho do aviso do atirador (design, seção 6): o mesmo clarão branco do golpe, aceso e apagado no ritmo do aviso.
+        // A cor do sprite só multiplica, e um tom claro mal aparecia sobre a lanterna vermelha.
+        public void Glow(SpriteRenderer body, bool on) => body.sharedMaterial = on ? flashMaterial : litMaterial;
+
         // O som do golpe é da arma (design, seção 4): pelo enum, as três soariam iguais.
         public void PlayClip(AudioClip clip)
         {

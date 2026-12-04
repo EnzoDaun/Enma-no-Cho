@@ -501,7 +501,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-02 · Atirador
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Atirador", "Navegação"); seção 8 ("Projétil
   único").
 - **Branch:** `bloco-5-inimigos`
@@ -512,11 +512,31 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a bola de fogo usa o `Projectile` com o pool, e nada se acumula no Hierarchy;
   - a barrinha de vida aparece depois do primeiro dano.
 - **Fora do escopo:** a vida por mundo (IN-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Core/WindupCycle.cs` (aviso, golpe uma vez e recuperação, e o piscar
+    durante o aviso; serve também ao tanque e ao explosivo) e `Core/RangedTactic.cs`
+    (aproxima, recua ou atira, pela distância e pela vista), com
+    `WindupCycleTests.cs` e `RangedTacticTests.cs`. `Runtime/EnemyBrain.cs`, a base do
+    que todo inimigo comum faz: a navegação da seção 6, o empurrão, a vida e a
+    barrinha, o `HitFeedback`, a morte em fumaça, as moedas e o `LogError` desligando o
+    componente sem o asset ou sem o ninja; o `MonkBrain` passa a herdar dela, com o
+    código só mudando de lugar e os campos com os mesmos nomes. `Runtime/ShooterBrain.cs`
+    atira a bola de fogo (`FX/Projectile/Fireball`) pelo `Projectile`, com a camada do
+    ninja como alvo. O `EnemyStats` ganha a distância de recuo e a velocidade do tiro.
+    A lanterna vermelha (`Prefabs/Lantern.prefab`, com `Settings/LanternStats.asset`) é
+    o atirador do Mundo 1; a lanterna verde e a caveira azul entram com os números por
+    mundo, no IN-05.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; o
+    monge igual depois da base comum; no jogo, a lanterna posta por objeto temporário
+    numa sala (nada gravado na `Game.unity`), com a captura dela brilhando e atirando e
+    o Hierarchy sem tiros acumulados.
+  - *Commits:* `card IN-02: plano`; `card IN-02: aviso e distância do atirador`;
+    `card IN-02: base comum dos inimigos`; `card IN-02: lanterna atiradora`, que muda o
+    estado para CONCLUÍDO.
 
 ### IN-03 · Tanque
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Tanque", "Navegação").
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** o `TankBrain`, com o kappa (Mundos 1 e 2) e o esqueleto-demônio (Mundo
@@ -525,11 +545,25 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - lento, não é empurrado pelos golpes, avisa com o arco largo no chão e acerta o arco;
   - a janela para atacar é depois do golpe.
 - **Fora do escopo:** a vida por mundo (IN-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Core/WindupCycle.cs` ganha o `TryBegin` (o aviso só começa no alcance e
+    com o inimigo livre: é quando o tanque golpeia, e o explosivo usa o mesmo), com dois
+    casos novos em `WindupCycleTests.cs`. `Runtime/TankBrain.cs`, na base comum: persegue
+    devagar, no alcance trava a direção, mostra o arco largo no chão e pisca, acerta o
+    arco e fica parado na recuperação, que é a janela do ninja. "Não é empurrado" é o
+    empurrão zerado no asset, e o dano entra normalmente. O kappa verde
+    (`Prefabs/Kappa.prefab`, com `Settings/KappaStats.asset`) é o tanque do Mundo 1; o
+    kappa vermelho e o esqueleto-demônio entram no IN-05.
+  - *Prova:* o RED com o esqueleto em `NotImplementedException` e depois o GREEN; no
+    jogo, o kappa posto por objeto temporário numa sala: a captura do arco no chão e do
+    golpe, o golpe do ninja tirando vida sem empurrar o kappa, e a recuperação parada
+    depois do golpe.
+  - *Commits:* `card IN-03: plano`; `card IN-03: quando o tanque golpeia`;
+    `card IN-03: kappa tanque`, que muda o estado para CONCLUÍDO.
 
 ### IN-04 · Explosivo
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-01
 - **Referências:** design, seções 5 e 6 ("Explosivo").
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** o explosivo, com a chama laranja (Mundo 2) e a alma branca (Mundo 3).
@@ -538,22 +572,89 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o círculo é um componente que o Raijin (CH-03) e o Raiton (SA-06) reaproveitam;
   - a explosão é a do Ninja Adventure, e dá para escapar com o dash.
 - **Fora do escopo:** a vida por mundo (IN-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Runtime/GroundMark.cs` ganha o `ShowCircle`: o mesmo setor que enche, a
+    360°, sem o traço do contorno até o centro. `Runtime/CircleStrike.cs` é o componente
+    do círculo: mostra o círculo no chão e, na hora do golpe, dá o dano em quem está
+    dentro, na camada configurada no componente, e toca o efeito. O Raijin (CH-03) e o
+    Raiton (SA-06) põem o mesmo componente, com a camada e o efeito deles.
+    `Runtime/ExplosiveBrain.cs`, na base comum: vem flutuando pela mesma navegação, para
+    no alcance, pisca com o círculo e explode. A explosão é a morte dele (a porta da sala
+    conta e a moeda cai); morto antes, não explode. Quando começa e o piscar são do
+    `WindupCycle` (o `TryBegin` do IN-03), sem caso novo no Core. A explosão é a
+    `FX/Explosion.png` do conjunto de arte, a mesma do Oni (no conjunto original,
+    `FX/Elemental/Explosion`). A chama laranja (`Prefabs/FlameOrange.prefab`, com
+    `Settings/FlameOrangeStats.asset`) entra com os números da seção 5, sem a regra por
+    mundo; a alma branca entra no IN-05.
+  - *Prova:* no jogo, a chama posta por objeto temporário numa sala: a captura do
+    círculo e da explosão; o ninja dentro do círculo leva 1 de dano; com o dash na hora
+    da explosão, não leva. O dash é ligado pelo código, porque não dá para apertar
+    Espaço daqui, e passa pela mesma checagem de invulnerabilidade do jogo.
+  - *Commits:* `card IN-04: plano`; `card IN-04: círculo do aviso`;
+    `card IN-04: chama explosiva`, que muda o estado para CONCLUÍDO.
 
 ### IN-05 · Inimigos por mundo
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-02, IN-03, IN-04
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3") e 5.
 - **Branch:** `bloco-5-inimigos`
 - **Entrega:** os números de cada inimigo por mundo, nos assets de stats, e um prefab
   por inimigo e mundo.
 - **Critérios de aceite:**
-  - a vida sobe junto com o dano do ninja, e cada inimigo continua caindo com dois ou
-    três golpes em cada mundo (conferido jogando, com o dano de cada mundo);
+  - a vida sobe junto com o dano do ninja, e o lutador e o atirador continuam caindo
+    com dois ou três golpes em cada mundo; o tanque pede mais golpes e o explosivo cai
+    com um, pelo papel de cada um (design, seção 6), e com a lança o atirador do Mundo 1
+    cai com um (conferido jogando, com o dano de cada mundo);
   - os avisos ficam mais curtos nos Mundos 2 e 3, como na seção 5, com a cor e a forma
     da seção 6.
 - **Fora do escopo:** pôr os inimigos nas salas (MU-07).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *O dano do ninja em cada mundo* (seções 4 e 5): o dano é o da arma, mais o
+    ferreiro, mais a Força. No Mundo 1, a katana dá 1, e ainda não há ferreiro nem
+    Força; a lança do baú dá 2, e o sai, 1. No Mundo 2 entram o ferreiro (+1 por 10
+    moedas), a Bandana (Força +1) e a ōdachi (3). No Mundo 3, o segundo nível do
+    ferreiro e a Máscara de Oni (Força +2). É a faixa que a seção 3 já escreve: 1 no
+    Mundo 1, de 2 a 3 no Mundo 2 e de 3 a 5 no Mundo 3.
+  - *Golpes para cair, com a vida da seção 5* (vida ÷ dano, arredondado para cima):
+
+    | Inimigo (vida 1 / 2 / 3) | Mundo 1, dano 1 | Mundo 2, dano 2 a 3 | Mundo 3, dano 3 a 5 |
+    |---|---|---|---|
+    | Lutador (3 / 6 / 9) | 3 | 3 a 2 | 3 a 2 |
+    | Atirador (2 / 4 / 6) | 2 | 2 | 2 |
+    | Tanque (6 / 12 / 18) | 6 | 6 a 4 | 6 a 4 |
+    | Explosivo (— / 2 / 3) | — | 1 | 1 |
+
+    Com a lança no Mundo 1 (dano 2), o atirador cai com 1 golpe.
+  - *A conta não fechava* com o critério de dois ou três golpes para todos: o tanque
+    pede de 4 a 6 em todo mundo, e o explosivo cai com 1. Decisão do Enzo em
+    2026-12-03, a opção (a): os números da seção 5 ficam como estão, e os dois ou três
+    golpes valem para o lutador e o atirador; o tanque e o explosivo seguem o papel de
+    cada um (seção 6). A frase da seção 3 do design e o critério de aceite acima mudam
+    do mesmo jeito.
+  - *Números* (seção 5): a vida dobra no Mundo 2 e triplica no Mundo 3, e o aviso fica
+    10% e 20% mais curto. Lutador 6 e 9 de vida, aviso de 0,36 e 0,32 s; atirador 4 e
+    6, de 0,45 e 0,4 s; tanque 12 e 18, de 0,72 e 0,64 s; explosivo 2 e 3, de 0,54 e
+    0,48 s. O resto (velocidade, alcances, recuperação, dano e moedas) é o do papel no
+    Mundo 1.
+  - *Arquivos:* um asset de stats e um prefab por inimigo e mundo, pela tabela da seção
+    6. Cada prefab novo é variante do prefab do mesmo papel no Mundo 1, como o `Monk2`
+    já é do `Monk`: troca o controller (o `overrideController` da arte, quando a pasta
+    tem um), o sprite e o asset. Mundo 1: `Monk`, `Lantern` e `Kappa`, que ficam como
+    estão. Mundo 2: o `Monk2` ganha o `Monk2Stats` (hoje usa o `MonkStats`),
+    `LanternGreen`, `KappaRed`, e o `FlameOrangeStats` passa aos números do Mundo 2.
+    Mundo 3: `SkeletonRonin`, `SkeletonJingasa` e `SkeletonKabuto`, com o `MonkBrain` e
+    um asset só, o `SkeletonStats`; `SkullBlue`, `SkeletonDemon` e `SoulWhite`. Nenhum
+    nome de prefab do `Monk` muda. Sem caso novo no Core: o IN-05 só tem números.
+  - *Prova:* cada inimigo de cada mundo posto por objeto temporário numa sala, com o
+    dano do mundo mudado no `PlayerStats` fora do Play Mode (a Força: a katana dá 1, e
+    o ferreiro ainda não está no código) e devolvido no fim, com o `git diff` do asset
+    vazio: os golpes contados para cada um cair, nas pontas de cada mundo (dano 1; 2 e
+    3; 3 e 5). Os golpes saem pelo `TakeDamage`, com o dano do ninja lido no jogo (arma
+    + Força), porque não dá para apertar o mouse daqui. O aviso de um inimigo por mundo
+    é medido, e uma captura por mundo mostra os inimigos atacando.
+  - *Commits:* `card IN-05: plano`; `card IN-05: traz a camada-2 com o Bloco 6`;
+    `card IN-05: critério dos golpes`; `card IN-05: inimigos do Mundo 2`;
+    `card IN-05: inimigos do Mundo 3`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 6 — Mundos 1 e 2 (Enzo)
 
