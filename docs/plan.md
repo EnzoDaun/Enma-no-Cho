@@ -103,17 +103,18 @@ Se o bloco seguinte de alguém estiver esperando um pull request do outro, adian
 bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
 do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel.
 
-**Linha de corte:** seis cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
+**Linha de corte:** sete cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
 
 | Ordem | Card | Sem ele |
 |---|---|---|
-| 1 | IN-06, ninjas da abertura em 32 px | os ninjas de 16 px na abertura |
-| 2 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
-| 3 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
-| 4 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
-| 5 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
-| 6 | SF-03, final | a morte do Oni abre a Vitória da demo |
+| 1 | SA-09, anel do boneco inteiro | os 6 px de baixo do anel ficam sob a pedra |
+| 2 | IN-06, ninjas da abertura em 32 px | os ninjas de 16 px na abertura |
+| 3 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
+| 4 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
+| 5 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
+| 6 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
+| 7 | SF-03, final | a morte do Oni abre a Vitória da demo |
 
 O pull request de um bloco não espera um card abaixo da linha de corte: se o prazo
 apertar, o card vira DESCARTADO e o bloco segue sem ele.
@@ -150,6 +151,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
 | 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
+| 10 | SA-09 | Anel do boneco inteiro (abaixo da linha de corte) | Enzo | SA-01 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
@@ -922,7 +924,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   de `courtyard_board.png`; o ringue e o degrau caem no lugar (o melhor deslocamento é 0).
   O resto é o ninja, as linhas de ancinho (MU-06) e os 6 px de baixo do ringue (py
   160–166), que ficam debaixo do tile de rocha da linha 10: a marca no chão (ordem −9) é
-  desenhada abaixo da parede (−5), e na cena aprovada o ringue fica por cima. Os tiles do
+  desenhada abaixo da parede (−5), e na cena aprovada o ringue fica por cima (SA-09). Os tiles do
   pé do altar que tocam o penhasco ficam escondidos pelo altar, como no plano. A luz
   quente, medida no Play contra o painel "ao entardecer", com a luz global da cena
   ((0,75; 0,78; 1) × 0,45): uma luz do tamanho da sala, cor (1; 0,56; 0) e intensidade
@@ -1202,6 +1204,21 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `attack_up`), e o console fica sem erro;
   - nenhum personagem de 16 px aparece ao lado do ninja na abertura.
 - **Fora do escopo:** mudar a história ou os passos da abertura.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-01
+- **Referências:** design, seção 8 (a marca no chão); Resultado do SA-01.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** o anel de corda do boneco de palha do santuário (`SafeRoom/Props/ring`,
+  marca no chão) aparece inteiro: hoje os 6 px de baixo ficam sob a pedra da beirada,
+  porque a marca no chão desenha na ordem −9, abaixo das paredes (−5).
+- **Critérios de aceite:**
+  - na captura do pátio, o anel aparece inteiro, como na cena aprovada;
+  - as marcas no chão das outras salas continuam abaixo dos personagens, e os prefabs
+    que o card não precisa mudar ficam com o mesmo md5.
+- **Fora do escopo:** mudar a posição aprovada do anel ou o desenho do pátio.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 11 — NPCs (Miguel)
