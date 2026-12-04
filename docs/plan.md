@@ -841,7 +841,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-01 · O pátio do santuário
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Sala segura") e 7 ("Sala segura: arte própria", "O
   pátio do santuário"); `arte-propria/SafeRoom`.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -849,9 +849,66 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   a luz quente e a música da sala segura (`Audio/Music/9 - Quiet.ogg`).
 - **Critérios de aceite:**
   - o pátio bate com a montagem aprovada em `SafeRoom/Reference`;
-  - o meio fica vazio para andar, e a sala encosta na arena pela porta do torii.
+  - o meio fica vazio para andar; a entrada fica à esquerda e a saída à direita, pelos
+    torii (design, seção 3, "Salas conectadas").
 - **Fora do escopo:** falar com os NPCs (SA-02) e o altar salvar (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o formato e o montador do MU-02 (design, seção 8), com o caminho de pedra
+  como um valor novo da grade dos cantos.
+  - *Caminho no formato:* o `:` na grade dos cantos é chão com caminho: não bloqueia, e a
+    porta pode ficar em cima dele. O `Courtyard` tem as 25 peças do penhasco, com os
+    mesmos padrões do `World3/Terrain`; o `Path` tem 16 peças opacas, com o cascalho
+    desenhado no `lower` (medido: nenhum pixel transparente). Por isso o caminho é
+    escolhido como a água: o tile que toca um `:` e tem os quatro cantos de chão sai do
+    `Path`, no tilemap do chão, sem colisor; o que toca `:` e penhasco fica com a peça do
+    penhasco. Na grade aprovada, são os tiles da linha 2, colunas 8 a 11, debaixo do
+    altar. Descartei recusar a sala, como a água faz: a grade aprovada teria de mudar.
+  - *Arte de sala fora de mundo:* as linhas `penhasco <pasta>` e `caminho <pasta>` na
+    lista (`penhasco SafeRoom/Courtyard`, `caminho SafeRoom/Path`). O montador escolhe a
+    arte pelo mundo que lista a sala, e o santuário não é de mundo nenhum. A grade com `:`
+    e sem `caminho` é recusada. Descartei pôr o santuário num `WorldDefinition`, que o
+    `GameFlow` percorreria como mundo, e renomear as pastas na cópia (`Courtyard` para
+    `Terrain`), que separaria o caminho da arte do da origem.
+  - *TDD no `RoomLayout`:* o esqueleto lê o `:` como chão, com o `PathTile` falso e as
+    duas linhas nulas. No RED falham só o tile com caminho e quatro cantos de chão, a
+    leitura das duas linhas e a recusa da grade com `:` sem `caminho`; passam o tile que
+    toca caminho e penhasco, o tile sem caminho, a porta em cima do caminho e os 163
+    testes de hoje.
+  - *A sala:* o `SafeRoom.txt` da demo vira o pátio, com o mesmo prefab e o mesmo GUID
+    (nenhuma cena nem asset o referencia, conferido em 2026-12-04). A entrada e a saída
+    têm 3 tiles, nas linhas 4 a 6, à esquerda e à direita, pelos torii. O pé do torii tem
+    um trecho só, de +4 a +17 px do centro da tela: em x = 2, o colisor fica em py
+    110–118, e a passagem pela porta continua livre de py 80 a 108. O ringue e o degrau
+    vão com `chão` (sem colisor, debaixo dos personagens, e por isso o mestre fica por
+    cima do degrau), com o y no centro da tela: (244, 142) e (118, 149), conferidos na
+    referência.
+  - *Importação:* `Courtyard`, `Path`, `Props` e `Npcs` copiados de
+    `arte-propria/SafeRoom` para `Art/SafeRoom`. O "Enma/Arte própria/Importar" passa a
+    percorrer o `SafeRoom`: os tilesets com o pivô no centro; os adereços como os dos
+    mundos; os NPCs com um prefab por personagem, o colisor do pé e o idle em laço (o
+    boneco com o `hit_00` parado, sem clipe). A luz do adereço passa a ser escolhida pela
+    arte, e não só pelo nome: a `SafeRoom/Props/lantern` tem a chama quente, e o nome só
+    daria a clara dos mundos. A forja e o altar ganham o brilho pela mesma tabela.
+  - *Luz e música:* o `SafeRoom.prefab` ganha uma luz quente do tamanho da sala, que o
+    montador não toca, e a música `9 - Quiet.ogg`. A luz 2D só soma claridade: ela não
+    escurece como o painel "ao entardecer", e fica o mais perto que a medida der.
+    Descartei trocar a luz global ao entrar, que é fluxo (MU-07), e a luz global é a das
+    cenas também.
+  - *Números a decidir:* o idle dos NPCs a 150 ms por quadro, mais calmo que o dos chefes
+    (100 a 130 ms); o sapo, de 2 quadros, a 400 ms; a cor e a intensidade das luzes,
+    medidas contra o painel "ao entardecer".
+  - *Arquivos:* `Core/RoomLayout.cs`, com teste em `RoomLayoutTests.cs`;
+    `Editor/RoomBuilder.cs`; `Editor/OwnArtImporter.cs`; `Art/SafeRoom` e
+    `Prefabs/Props/SafeRoom`; `SafeRoom.txt` e `SafeRoom.prefab`.
+  - *Prova:* o RED discriminante e o GREEN; a captura a 1:1, sem tom, ao lado da metade
+    crua de `courtyard_board.png`, com a porcentagem de pixels iguais; "Enma/Montar salas"
+    duas vezes, com o md5 igual; a barreira do NI-02; com objetos criados só durante o
+    Play, o ninja entrando pela esquerda e saindo pela direita, e os NPCs animando; a
+    suíte inteira e o console sem erro antes de cada commit.
+  - *Commits:* `card SA-01: plano`; `card SA-01: caminho no formato da sala`;
+    `card SA-01: montagem do caminho`; `card SA-01: importação do santuário`;
+    `card SA-01: pátio`; `card SA-01: conclusão`.
+  - *Fica de fora:* falar com os NPCs (SA-02); o altar salvar (SF-02); o fade e o nome
+    na tela (MU-07); os vaga-lumes e as linhas de ancinho (MU-06).
 
 ### CH-04 · Oni: arte nova e leque de fogo
 
