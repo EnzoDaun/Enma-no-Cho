@@ -158,6 +158,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
 | 12 | SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
+| 12 | IN-08 | Ataque dos três ninjas na abertura | Enzo | IN-06 |
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
@@ -1631,6 +1632,24 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o Raiton cai no ponto do cursor, com o círculo e o raio do Raijin;
   - os dois gastam Ki, e a troca só acontece no santuário.
 - **Fora do escopo:** salvar o poder escolhido (SF-01).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### IN-08 · Ataque dos três ninjas na abertura
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** IN-06
+- **Referências:** design, seção 7 (itens 1 e 2); `Settings/Opening.asset`; Resultado do
+  IN-06.
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** na emboscada da abertura, os três ninjas aparecem atacando ao mesmo tempo.
+- **Por que** (achado no IN-06, em 2026-12-05): os passos de ataque começam quando o
+  ninja de baixo chega (0,84 s); os dois dos lados, mais longe, ainda andam, e chegam em
+  1,79 s. Ao chegar, o `MoveActor` do `CutscenePlayer` toca o parado, que apaga o ataque
+  deles. Na captura do quadro do ataque, só o de baixo ataca. Já era assim antes do
+  IN-06.
+- **Critérios de aceite:**
+  - no quadro do ataque, os três estão na pose de ataque virada para o ninja;
+  - o console fica sem erro.
+- **Fora do escopo:** mudar a história da abertura.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 13 — Fluxo e save (Miguel)
