@@ -1534,7 +1534,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seção 8 (a marca no chão); Resultado do SA-01.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** o anel de corda do boneco de palha do santuário (`SafeRoom/Props/ring`,
@@ -1545,7 +1545,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - as marcas no chão das outras salas continuam abaixo dos personagens, e os prefabs
     que o card não precisa mudar ficam com o mesmo md5.
 - **Fora do escopo:** mudar a posição aprovada do anel ou o desenho do pátio.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *A mudança:* a linha do anel no `SafeRoom.txt` passa de `ring 244 142 chão` para
+    `ring 244 166 sobre`, sem código novo. O `sobre` desenha na ordem −4, acima da parede
+    (−5) e abaixo de quem anda (0), e sem colisor, como a marca no chão. O `chão` posiciona
+    pelo centro do desenho, e o `sobre`, pelo pivô no pé: o y desce metade da altura do anel
+    (24 px de 48), e a posição na sala fica a mesma, (5,25; −4,875). O pátio não tem
+    passagem, que empataria na mesma ordem. Descartados: subir a ordem de toda marca no
+    chão (muda as outras salas), uma palavra nova (código para o que o `sobre` já faz) e
+    cortar os 6 px do PNG (muda a arte aprovada).
+  - *Arquivos e commits:*
+    1. `card SA-09: plano` — este plano, e o estado muda para EM ANDAMENTO.
+    2. `card SA-09: anel por cima da beirada` — a linha do `SafeRoom.txt` e o
+       `SafeRoom.prefab` remontado.
+    3. `card SA-09: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* sem lógica nova, sem TDD; o md5 dos 18 prefabs antes e depois, com só o
+    `SafeRoom.prefab` mudando e, nele, só a ordem do anel; "Enma/Montar salas" duas vezes
+    com o md5 igual; a captura do pátio ao lado da cena aprovada; a suíte inteira e o
+    console sem erro.
+  - *Efeito a conferir:* onde cruza as linhas do ancinho (as duas na ordem −9 hoje), o anel
+    passa a ficar por cima delas.
+  - *Fica de fora:* o boneco de palha (SA-08) e o desenho do pátio.
 
 ## Bloco 11 — NPCs (Miguel)
 
