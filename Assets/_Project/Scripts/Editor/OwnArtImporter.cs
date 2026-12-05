@@ -121,6 +121,8 @@ namespace Game.EditorTools
                 ImportObjects(ArtRoot + "/Bosses/Objects", report);
             foreach (var folder in PropFolders())
                 ImportProps(folder, report);
+            ImportSafeRoom(report);
+            ImportShared(report);
             AssetDatabase.SaveAssets();
             Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes, {report.Controllers} controladores e {report.Prefabs} adereços gravados.");
         }
@@ -144,23 +146,50 @@ namespace Game.EditorTools
         const int FootRows = 4;
         const float ColliderHeight = 0.5f;
 
-        // Os adereços animados tocam em laço (LEIA.txt de World1): a chama da lanterna mais rápida que o vento no
-        // salgueiro, na bandeira e na fita.
+        // Os adereços animados tocam em laço (LEIA.txt de World1 e World3): a chama mais rápida que o vento no
+        // salgueiro, na bandeira e na fita. A lanterna azul é a mesma chama da lanterna; os cata-ventos giram no
+        // vento mais rápido que o pano (0,8 s por volta); o vapor da fumarola sobe devagar, como o pano.
         static readonly Dictionary<string, float> PropFrameTimes = new Dictionary<string, float>
         {
             { "lantern", 0.10f },
             { "willow", 0.125f },
             { "banner", 0.125f },
             { "ribbon", 0.125f },
+            { "blue_lantern", 0.10f },
+            { "pinwheels", 0.10f },
+            { "fumarole", 0.125f },
         };
 
         // A arte que divide a tela com outra e vai no mesmo lugar usa o pivô da outra (LEIA.txt de World1 e World2):
         // pelo desenho próprio, o selo ficaria 13 px acima do vão do torii.
         static readonly Dictionary<string, string> SharedCanvas = new Dictionary<string, string> { { "torii_seal", "torii" } };
 
-        // A lanterna de pedra tem chama clara, e não laranja, que é a cor dos avisos (design, seção 7). A luz é a
-        // da lanterna da demo, com a cor trocada.
-        static readonly Dictionary<string, Color> PropLights = new Dictionary<string, Color> { { "lantern", new Color(1f, 0.95f, 0.85f) } };
+        // A luz é a da lanterna da demo, com a cor e o lugar de cada arte; a chave é o caminho da arte, e senão o nome.
+        // A lanterna de pedra dos mundos tem chama clara, e não laranja, que é a cor dos avisos (design, seção 7). No
+        // santuário não há aviso: a lanterna, a forja e as velas do altar ficam com a chama quente da demo, no ponto
+        // medido no desenho (o centro dos pixels da chama, em unidades a partir do pé). Pelo nome só, a lanterna do
+        // santuário ganharia a chama clara dos mundos.
+        static readonly Dictionary<string, PropLight> PropLights = new Dictionary<string, PropLight>
+        {
+            { "lantern", new PropLight(new Color(1f, 0.95f, 0.85f), null) },
+            { "SafeRoom/Props/lantern", new PropLight(null, new Vector2(0f, 1.69f)) },
+            { "SafeRoom/Props/workshop", new PropLight(null, new Vector2(-0.66f, 1.35f)) },
+            { "SafeRoom/Props/jizo_shrine", new PropLight(null, new Vector2(0f, 1.49f)) },
+        };
+
+        // Nulo, em cada campo: o da luz da lanterna da demo, que é a dona da chama quente.
+        struct PropLight
+        {
+            public Color? Color;
+            public Vector2? Position;
+
+            public PropLight(Color? color, Vector2? position)
+            {
+                Color = color;
+                Position = position;
+            }
+        }
+
         const string DemoLantern = "Assets/_Project/Prefabs/Props/Lantern.prefab";
         // O material dos adereços da demo, que a luz 2D ilumina.
         const string DemoPillar = "Assets/_Project/Prefabs/Props/Pillar.prefab";
@@ -309,6 +338,90 @@ namespace Game.EditorTools
                 foreach (var name in PropFolderNames)
                     if (AssetDatabase.IsValidFolder($"{world}/{name}"))
                         yield return $"{world}/{name}";
+            // Os adereços do santuário (SA-01) seguem a regra dos mundos: a lista da sala cita SafeRoom/Props/<arte>.
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Props"))
+                yield return SafeRoomArt + "/Props";
+        }
+
+        const string SafeRoomArt = ArtRoot + "/SafeRoom";
+        const string SharedArt = ArtRoot + "/Shared";
+        // As pontas da corda da porta trancada (LEIA.txt de Shared): 8 px em cada ponta do eixo comprido.
+        const int DoorRopeEnd = 8;
+
+        // A porta trancada (MU-08): pivô no centro e a borda nas pontas, para o modo Tiled repetir só o meio de 16 px.
+        // Sem a borda, o Tiled repetiria a corda inteira, com as pontas no meio da porta.
+        static void ImportShared(Report report)
+        {
+            if (!AssetDatabase.IsValidFolder(SharedArt))
+                return;
+            foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("locked_door_")))
+            {
+                var border = TextureWidth(path) >= TextureHeight(path)
+                    ? new Vector4(DoorRopeEnd, 0f, DoorRopeEnd, 0f)
+                    : new Vector4(0f, DoorRopeEnd, 0f, DoorRopeEnd);
+                ApplyImport(path, new Vector2(0.5f, 0.5f), border, report);
+            }
+        }
+
+        // O idle dos NPCs (LEIA.txt de SafeRoom não dá o tempo): 150 ms por quadro, mais calmo que o parado dos chefes
+        // (100 a 130 ms), porque eles só respiram na estação; o sapo tem 2 quadros, e a 150 ms piscaria.
+        static readonly Dictionary<string, float> NpcFrameTimes = new Dictionary<string, float>
+        {
+            { "Blacksmith", 0.15f },
+            { "Merchant", 0.15f },
+            { "Master", 0.15f },
+            { "Frog", 0.40f },
+        };
+
+        // O pátio do santuário (SA-01): os tilesets (Courtyard e Path) com o pivô no centro, como o terreno dos
+        // mundos, e um prefab por NPC em Prefabs/Props/SafeRoom/Npcs, que a lista da sala cita como um adereço.
+        static void ImportSafeRoom(Report report)
+        {
+            if (!AssetDatabase.IsValidFolder(SafeRoomArt))
+                return;
+            foreach (var sub in AssetDatabase.GetSubFolders(SafeRoomArt))
+                if (File.Exists(sub + "/meta.json"))
+                    foreach (var path in Pngs(sub))
+                        ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Npcs"))
+                foreach (var sub in AssetDatabase.GetSubFolders(SafeRoomArt + "/Npcs").OrderBy(s => s))
+                    ImportNpc(sub, report);
+        }
+
+        // O NPC fica parado na estação: o idle em laço; o boneco não tem idle, e o hit_00 serve de parado (LEIA.txt de
+        // SafeRoom). O golpe do boneco é de outro card. Sólido pelo pé, como os adereços, para o ninja não atravessá-lo.
+        static void ImportNpc(string folder, Report report)
+        {
+            string name = Path.GetFileName(folder);
+            var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
+                .ToDictionary(g => g.Key, g => g.ToList());
+            if (groups.Count == 0)
+                return;
+            var still = groups.TryGetValue("idle", out var idle) ? idle : groups.OrderBy(g => g.Key).First().Value;
+            int? feet = LowestRow(new List<string> { still[0] }, out int height);
+            if (feet == null)
+                return;
+            var pivot = new Vector2(0.5f, (float)feet.Value / height);
+            foreach (var path in still)
+                ApplyImport(path, pivot, report);
+            var sprites = still.Select(p => AssetDatabase.LoadAssetAtPath<Sprite>(p)).ToArray();
+
+            RuntimeAnimatorController controller = null;
+            if (idle != null && sprites.Length > 1)
+            {
+                if (!NpcFrameTimes.TryGetValue(name, out float frameTime))
+                {
+                    Debug.LogError($"{folder}: o NPC {name} não tem linha na tabela de tempos; sem ela o tempo por quadro seria chutado.");
+                    return;
+                }
+                WriteClip(folder, name, "idle", sprites, 1f / frameTime, true, report);
+                BuildController(folder, name, new[] { "idle" }, "idle", report);
+                controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{folder}/{name}.controller");
+            }
+
+            string prefabPath = $"{PropPrefabRoot}/SafeRoom/Npcs/{name}.prefab";
+            if (WritePropPrefab(prefabPath, sprites[0], controller, FootBoxes(still[0], feet.Value), null))
+                report.Prefabs++;
         }
 
         static void ImportProps(string folder, Report report)
@@ -351,9 +464,11 @@ namespace Game.EditorTools
                 }
 
                 var boxes = FootBoxes(frames[0], feet.Value);
-                string prefabPath = $"{PropPrefabRoot}/{folder.Substring(ArtRoot.Length + 1)}/{name}.prefab";
-                PropLights.TryGetValue(name, out var light);
-                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, PropLights.ContainsKey(name) ? light : (Color?)null))
+                string art = $"{folder.Substring(ArtRoot.Length + 1)}/{name}";
+                string prefabPath = $"{PropPrefabRoot}/{art}.prefab";
+                PropLight? light = PropLights.TryGetValue(art, out var byArt) ? byArt
+                    : PropLights.TryGetValue(name, out var byName) ? byName : (PropLight?)null;
+                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, light))
                     report.Prefabs++;
             }
         }
@@ -375,7 +490,7 @@ namespace Game.EditorTools
         }
 
         // Grava o prefab só se mudou: refazer sempre trocaria os ids internos e sujaria o git diff a cada rodada.
-        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, Color? light)
+        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light)
         {
             var material = AssetDatabase.LoadAssetAtPath<GameObject>(DemoPillar).GetComponent<SpriteRenderer>().sharedMaterial;
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -407,8 +522,9 @@ namespace Game.EditorTools
                     var source = AssetDatabase.LoadAssetAtPath<GameObject>(DemoLantern).transform.Find("Light");
                     var copy = Object.Instantiate(source.gameObject, go.transform);
                     copy.name = "Light";
+                    copy.transform.localPosition = LightPosition(light.Value);
                     var lightSo = new SerializedObject(copy.GetComponents<Component>().First(c => c.GetType().Name == "Light2D"));
-                    lightSo.FindProperty("m_Color").colorValue = light.Value;
+                    lightSo.FindProperty("m_Color").colorValue = LightColor(light.Value);
                     lightSo.ApplyModifiedPropertiesWithoutUndo();
                 }
                 PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -420,7 +536,15 @@ namespace Game.EditorTools
             return true;
         }
 
-        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, Color? light)
+        static Transform DemoLight() => AssetDatabase.LoadAssetAtPath<GameObject>(DemoLantern).transform.Find("Light");
+
+        static Vector3 LightPosition(PropLight light) =>
+            light.Position.HasValue ? (Vector3)light.Position.Value : DemoLight().localPosition;
+
+        static Color LightColor(PropLight light) =>
+            light.Color ?? new SerializedObject(DemoLight().GetComponents<Component>().First(c => c.GetType().Name == "Light2D")).FindProperty("m_Color").colorValue;
+
+        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light)
         {
             var renderer = prop.GetComponent<SpriteRenderer>();
             if (renderer == null || renderer.sprite != sprite || renderer.sharedMaterial != material || prop.layer != LayerMask.NameToLayer("Wall"))
@@ -440,7 +564,7 @@ namespace Game.EditorTools
             if (light.HasValue)
             {
                 var so = new SerializedObject(lightChild.GetComponents<Component>().First(c => c.GetType().Name == "Light2D"));
-                if (so.FindProperty("m_Color").colorValue != light.Value)
+                if (so.FindProperty("m_Color").colorValue != LightColor(light.Value) || lightChild.localPosition != LightPosition(light.Value))
                     return false;
             }
             return true;
@@ -523,7 +647,10 @@ namespace Game.EditorTools
             importer.wrapMode = TextureWrapMode.Clamp;
         }
 
-        static void ApplyImport(string path, Vector2 pivot, Report report)
+        static void ApplyImport(string path, Vector2 pivot, Report report) => ApplyImport(path, pivot, Vector4.zero, report);
+
+        // A borda (esquerda, baixo, direita, cima, em px) é o que o modo Tiled do SpriteRenderer não repete.
+        static void ApplyImport(string path, Vector2 pivot, Vector4 border, Report report)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var settings = new TextureImporterSettings();
@@ -532,7 +659,8 @@ namespace Game.EditorTools
             bool same = SameBaseSettings(importer, SpriteImportMode.Single)
                 && settings.spriteAlignment == (int)SpriteAlignment.Custom
                 && settings.spriteMeshType == SpriteMeshType.FullRect
-                && settings.spritePivot == pivot;
+                && settings.spritePivot == pivot
+                && importer.spriteBorder == border;
             if (same)
                 return;
 
@@ -544,6 +672,7 @@ namespace Game.EditorTools
             // Retângulo inteiro: o recorte justo muda a malha de um quadro para outro e não ganha nada em 40 px.
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);
+            importer.spriteBorder = border;
             SetBaseSettings(importer, SpriteImportMode.Single);
             importer.SaveAndReimport();
             report.Textures++;

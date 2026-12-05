@@ -13,7 +13,7 @@ namespace Game.Runtime
     [RequireComponent(typeof(Rigidbody2D))]
     public class OniBrain : MonoBehaviour, IDamageable, IHealthView
     {
-        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, Stunned, Transition, Dead }
+        enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, FanWindup, Stunned, Transition, Dead }
 
         // A morte do Oni abre a Vitória; a vida alimenta a barra do HUD.
         public event Action Died;
@@ -57,6 +57,8 @@ namespace Game.Runtime
         [SerializeField] float fxFrameTime = 0.08f;
         // O desenho do corte cresce até o tamanho do arco que acerta: o SlashCurved tem ~0,9 de alcance.
         [SerializeField] float slashEffectScale = 2.4f;
+        // A bola de fogo do Ninja Adventure (FX/Projectile/Fireball), a mesma do atirador.
+        [SerializeField] Sprite[] fireballFrames;
         [SerializeField] Color phaseTwoTint = new Color(1f, 0.6f, 0.6f);
         [SerializeField] float flashInterval = 0.1f;
         [SerializeField] float phaseTwoBlinkDuration = 1f;
@@ -81,7 +83,14 @@ namespace Game.Runtime
         float phaseTwoBlinkEndsAt = float.NegativeInfinity;
         float nextFlashAt;
         float slamReadyAt;
+        float fanReadyAt;
+        (float x, float y)[] fanDirections;
         float vanishAt = float.PositiveInfinity;
+        // A morte toca a animação dela inteira antes da fumaça; na arte da demo, sem morte, a fumaça vinha na hora.
+        float smokeAt = float.PositiveInfinity;
+        // O corpo desenhado para a direita (LEIA.txt de Bosses); a esquerda é o espelho, com a área junto.
+        Vector2[] rightBody;
+        bool facingLeft;
         bool contactDone;
         FxSprite feetSmoke;
         System.Reflection.PropertyInfo rageLightIntensityProperty;
@@ -120,6 +129,7 @@ namespace Game.Runtime
             wallFilter = ContactFilter2D.noFilter;
             wallFilter.SetLayerMask(1 << wallLayer);
             wallFilter.useTriggers = false;
+            rightBody = bodyHitbox.points;
         }
 
         void Update()
@@ -128,6 +138,13 @@ namespace Game.Runtime
 
             if (state == State.Dead)
             {
+                if (now >= smokeAt)
+                {
+                    smokeAt = float.PositiveInfinity;
+                    vanishAt = now;
+                    if (feedback != null)
+                        vanishAt += feedback.SpawnSmoke(transform.position);
+                }
                 if (now >= vanishAt)
                     gameObject.SetActive(false);
                 return;
@@ -152,11 +169,20 @@ namespace Game.Runtime
                         StartSlash(toTarget.normalized);
                     }
                     else if (distance >= stats.chargeMinDistance)
-                        StartCharge(toTarget.normalized);
+                    {
+                        // Longe, na segunda fase, o leque sai no lugar da investida quando a recarga dele acabou.
+                        if (phases.Phase == 2 && now >= fanReadyAt)
+                            StartFan(toTarget.normalized);
+                        else
+                            StartCharge(toTarget.normalized);
+                    }
                     else if (now >= slamReadyAt)
                         StartSlam(toTarget.normalized);
                     else
+                    {
+                        Face(toTarget.x);
                         Play("walk");
+                    }
                     break;
 
                 case State.SlashWindup:
@@ -224,6 +250,18 @@ namespace Game.Runtime
                     }
                     break;
 
+                case State.FanWindup:
+                    Flash(now);
+                    if (now >= stateEndsAt)
+                    {
+                        warning.Hide();
+                        Restart("sweep");
+                        FireFan();
+                        fanReadyAt = now + stats.fanCooldown;
+                        Enter(State.Recover, stats.fanRecover);
+                    }
+                    break;
+
                 case State.Charging:
                     if (!contactDone)
                         TryContactDamage();
@@ -260,15 +298,32 @@ namespace Game.Runtime
                 rb.linearVelocity = Vector2.zero;
         }
 
-        void OnCollisionEnter2D(Collision2D collision)
+        // Parede, pilar, água do Sanzu ou nuvem (todos na layer Wall) param a investida e abrem a janela de ataque.
+        void OnCollisionEnter2D(Collision2D collision) => TryStun(collision, false);
+
+        // A investida que começa encostada não tem primeiro contato, e sem isto ele deslizava pela parede. Aqui só a
+        // parede à frente conta: a das costas o atordoaria assim que ele saísse dela.
+        void OnCollisionStay2D(Collision2D collision) => TryStun(collision, true);
+
+        void TryStun(Collision2D collision, bool onlyAhead)
         {
-            // Parede, pilar ou água do Sanzu (todos na layer Wall) param a investida e abrem a janela de ataque.
             if (state != State.Charging || collision.collider.gameObject.layer != wallLayer)
+                return;
+            if (onlyAhead && !WallAhead(collision))
                 return;
 
             animator.speed = 1f;
             Enter(State.Stunned, stats.stunDuration);
-            Play("hit");
+            Restart("hurt");
+        }
+
+        // A normal do contato aponta da parede para o Oni: contra a corrida, a parede está à frente.
+        bool WallAhead(Collision2D collision)
+        {
+            for (int i = 0; i < collision.contactCount; i++)
+                if (Vector2.Dot(collision.GetContact(i).normal, lockedDirection) < -0.5f)
+                    return true;
+            return false;
         }
 
         public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
@@ -292,7 +347,8 @@ namespace Game.Runtime
         {
             lockedDirection = direction;
             Enter(State.SlashWindup, Warning(stats.slashWindup));
-            Restart(Side("attack"));
+            Face(direction.x);
+            Restart("sweep");
             animator.speed = 0f;
             nextFlashAt = Time.time;
             // Mesmo centro, raio e ângulo que o SlashArc usa para acertar.
@@ -305,20 +361,63 @@ namespace Game.Runtime
         {
             lockedDirection = direction;
             Enter(State.SlamWindup, Warning(stats.slamWindup));
-            // O aviso é a arma erguida (os quadros de carga): o anel de fogo é o próprio golpe, sem marca no chão.
-            Restart(Side("charge"));
+            // O aviso é a clava erguida: o anel de fogo é o próprio golpe, sem marca no chão.
+            Face(direction.x);
+            Restart("club_raise");
         }
 
         void StartCharge(Vector2 direction)
         {
             lockedDirection = direction;
             Enter(State.ChargeWindup, Warning(stats.chargeWarning));
-            Restart(Side("charge"));
+            Face(direction.x);
+            Restart("club_raise");
             var sweep = ChargeSweep(direction, out float travel);
             warning.ShowPolygon(sweep);
             // As setas correm pelo meio da faixa, que é a área varrida pelo corpo, e não pelos pés: saindo dos
             // pés, elas corriam na borda de baixo da faixa. Elas têm a largura da faixa.
             warning.ShowArrows(bodyHitbox.bounds.center, direction, travel, SweepWidth(sweep, direction));
+        }
+
+        // Leque de fogo (design, seção 6): a mira trava, ele brilha e marca as linhas, cada uma da largura do tiro e
+        // até a parede, que é onde o tiro some.
+        void StartFan(Vector2 direction)
+        {
+            lockedDirection = direction;
+            Enter(State.FanWindup, stats.fanWindup);
+            Face(direction.x);
+            Restart("idle");
+            nextFlashAt = Time.time;
+            fanDirections = FanLines.Directions(direction.x, direction.y, stats.fanLines, stats.fanSpacing);
+            Vector2 from = slash.transform.position;
+            var lines = new List<IList<Vector2>>();
+            foreach (var (x, y) in fanDirections)
+            {
+                var along = new Vector2(x, y);
+                var hit = Physics2D.CircleCast(from, stats.fanRadius, along, 50f, 1 << wallLayer);
+                Vector2 to = from + along * (hit.collider != null ? hit.distance : 50f);
+                var side = new Vector2(-along.y, along.x) * stats.fanRadius;
+                lines.Add(new[] { from + side, to + side, to - side, from - side });
+            }
+            warning.ShowPolygons(lines);
+        }
+
+        void FireFan()
+        {
+            var shot = new Projectile.Shot
+            {
+                Frames = fireballFrames,
+                FrameTime = fxFrameTime,
+                Speed = stats.fanSpeed,
+                Damage = stats.fanDamage,
+                Knockback = 1f,
+                Targets = playerMask,
+                Radius = stats.fanRadius,
+            };
+            foreach (var (x, y) in fanDirections)
+                Projectile.Fire(shot, slash.transform.position, new Vector2(x, y));
+            if (feedback != null)
+                feedback.Play(Sfx.Swing);
         }
 
         // A área que o corpo varre até os pés baterem na parede. O corpo é convexo, então essa área é
@@ -438,13 +537,10 @@ namespace Game.Runtime
             foreach (var hitbox in GetComponents<Collider2D>())
                 hitbox.enabled = false;
             rb.linearVelocity = Vector2.zero;
-            Play("idle");
-            vanishAt = Time.time;
+            Restart("death");
+            smokeAt = Time.time + ClipLength("Oni_death");
             if (feedback != null)
-            {
                 feedback.Play(Sfx.Death);
-                vanishAt += feedback.SpawnSmoke(transform.position);
-            }
             Died?.Invoke();
         }
 
@@ -504,8 +600,27 @@ namespace Game.Runtime
             stateEndsAt = Time.time + duration;
         }
 
-        // O GiantRedSamurai só tem ataque e carga para a esquerda e a direita (design, seção 6).
-        string Side(string action) => action + (lockedDirection.x < 0f ? "_left" : "_right");
+        // Vira para o lado do golpe ou do ninja; no empate (x = 0) fica como está, para não tremer.
+        void Face(float x)
+        {
+            if (x == 0f || (x < 0f) == facingLeft)
+                return;
+            facingLeft = x < 0f;
+            body.flipX = facingLeft;
+            var points = new Vector2[rightBody.Length];
+            for (int i = 0; i < points.Length; i++)
+                points[i] = new Vector2(facingLeft ? -rightBody[i].x : rightBody[i].x, rightBody[i].y);
+            bodyHitbox.points = points;
+        }
+
+        // A duração vem do clipe, que é o dono do tempo por quadro (OwnArtImporter); 0 sem o clipe.
+        float ClipLength(string clipName)
+        {
+            foreach (var clip in animator.runtimeAnimatorController.animationClips)
+                if (clip.name == clipName)
+                    return clip.length;
+            return 0f;
+        }
 
         // Todo começo de golpe recomeça a animação do quadro 0 (design, seção 6). O Play pula o estado que já
         // está tocando, e o corte segura o quadro com a velocidade zero: com o ninja ainda no alcance, o Oni

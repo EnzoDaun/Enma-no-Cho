@@ -136,10 +136,12 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
   (seção 7), e a tela abre num fade. Vale para a saída da abertura (jogada ou
   pulada) e para a do tribunal depois de renascer. O tempo de jogo fica parado
   enquanto o nome está na tela, e o ninja só ganha o controle depois do fade. As
-  salas não têm nome na tela; quem tem nome é o mundo.
+  salas não têm nome na tela; quem tem nome é o mundo e o santuário (abaixo).
 - **Salas conectadas:** dentro de um mundo, as salas ficam lado a lado no mapa, e a
-  porta de saída de uma encosta na porta de entrada da próxima; a sala segura encosta
-  na arena do mesmo jeito. Ao cruzar a porta, o tempo para, a câmera desliza até a
+  porta de saída de uma encosta na porta de entrada da próxima. A sala segura não
+  encosta na arena: as arenas saem pelo alto, e o pátio aprovado tem o torii da chegada
+  à esquerda e o da saída à direita. Da arena ao santuário se chega por um fade, como na
+  troca de mundo, com o nome "Santuário de Jizō" na tela. Ao cruzar a porta, o tempo para, a câmera desliza até a
   sala nova (cerca de 0,5 s, a ajustar jogando) e o ninja aparece logo depois da
   porta. Entre salas do mesmo mundo não há tela preta. Só se anda para a frente: a
   porta de trás fecha, porque voltar a uma sala limpa não teria o que fazer e pediria
@@ -151,7 +153,12 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
   o movimento distrai. A tecla "apertada" é o desenho solto descido 1 px, com a letra
   ainda branca; trocar a cor da letra a cada batida faz a tecla parecer piscar.
 - **Salas de combate:** cada uma tem forma, tema e mistura de inimigos próprios. As
-  portas trancam ao entrar e abrem quando o último inimigo morre.
+  portas trancam ao entrar e abrem quando o último inimigo morre. A porta trancada é a
+  corda do selo com shide, a mesma do torii das arenas, para que a primeira sala já
+  ensine a regra da arena. Ficaram de fora a cerca de bambu (vista de lado, vira um
+  pau em pé, sem ligação com a história), a cortina de fogo-fátuo (no Mundo 3 o fogo é
+  ataque, e a porta pareceria dano) e uma peça de outro conjunto de arte (traz de
+  volta o visual de caixa).
 
 | Sala | Forma | Inimigos |
 |---|---|---|
@@ -895,7 +902,7 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   `WorldLayout` confere que as salas vizinhas se encaixam, os dois com testes.
   Com o terreno gerado (seção 7), o arquivo ganha, depois de uma linha em branco, a
   grade dos cantos: 12 linhas de 21 caracteres, um por canto de tile, com `.` chão, `^`
-  planalto e `~` água. Com ela, `#` e `~` não valem na grade dos tiles, porque parede e
+  planalto, `~` água e `:` chão com o caminho de pedra do santuário. Com ela, `#` e `~` não valem na grade dos tiles, porque parede e
   água vêm dos cantos; a sala sem ela monta como as da demo. O canto de chão logo abaixo
   de um de planalto vira parede, e por isso a parede do penhasco ocupa as duas linhas de
   tiles abaixo da borda. Cada tile recebe a peça do `meta.json` do tileset do mundo cujo
@@ -911,7 +918,10 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   chão. A escolha pelos quatro cantos não sabe que é água: serve também à trilha do Mundo
   2, ao caminho do santuário e às nuvens da Arena do Fujin. Conferido em 2026-12-02 com a
   Sala 2 do Mundo 1 montada pela grade dos cantos: bordas, parede e lago iguais aos da
-  sala aprovada, canto a canto. Descartamos marcar o planalto só na grade dos tiles, com
+  sala aprovada, canto a canto. O caminho (`:`) é chão e não bloqueia; ele vem de um
+  tileset de 16 peças, como a água, com o cascalho no `lower`, e só o tile que toca um `:`
+  e tem os quatro cantos de chão sai dele: o que toca o penhasco fica com a peça do
+  penhasco, porque nenhuma peça junta os dois. Descartamos marcar o planalto só na grade dos tiles, com
   um caractere: a borda de um tileset de cantos cai no meio do tile, e toda borda ficava
   meio tile deslocada em relação às salas aprovadas.
   De 1 a 3 `E` ou `S` seguidos na mesma borda são uma porta só, do tamanho da abertura,
@@ -921,15 +931,23 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   invisível na layer `Wall`, que fecha os recuos e as saídas das arenas até o CH-05.
   Depois da grade dos cantos e de outra linha em branco vem a lista dos adereços, um por
   linha: o caminho da arte e a posição em pixel da cena aprovada, de 320x176, com as
-  palavras opcionais `espelhado`, `chão` (marca sem colisor, debaixo dos personagens) e
-  `acima` (desenhado por cima de outro adereço, sem colisor). O pixel vira sala por
+  palavras opcionais `espelhado`, `chão` (marca sem colisor, debaixo dos personagens),
+  `acima` (desenhado por cima de outro adereço, sem colisor) e `passagem` (ponte ou pedras
+  sobre a água, sem colisor, desenhada acima da água e da parede e debaixo de todo adereço
+  de pé; cada tile de água que a tela da arte cobre sai do tilemap com colisor e vai para
+  um sem colisor, com a mesma peça, e o caminho dos inimigos passa por ele, lido da sala
+  montada). Descartamos marcar a passagem na grade dos cantos: a água em volta viraria
+  chão, e a margem desenhada apareceria debaixo da ponte. O pixel vira sala por
   x = px/16 − 10 e y = 5,5 − py/16: o x é o centro da tela da arte, e o y é a borda de
   baixo da linha mais baixa do desenho, que é o pivô do adereço (medido com 100% dos
-  pixels opacos iguais nas cenas aprovadas do Mundo 1). Cada adereço sólido tem uma caixa
+  pixels opacos iguais nas cenas aprovadas do Mundo 1). A exceção é a marca no chão
+  (`chão`), que lê o y pelo centro da tela da arte. Cada adereço sólido tem uma caixa
   na layer `Wall` por trecho do desenho nas 4 linhas de baixo, e o caminho dos inimigos
   bloqueia todo tile que uma caixa toca, lido dos colisores da sala montada. A linha
   `terreno <pasta>` dá à sala um tileset só, como as nuvens da Arena do Fujin, e aí `^` é
-  recusado. O tileset não tem a peça em que o planalto desce ao lado da frente de um
+  recusado. A sala fora dos mundos, o santuário, diz a própria arte, porque o montador
+  escolhe os tilesets pelo mundo que lista a sala: `penhasco <pasta>` dá o tileset do
+  penhasco, e `caminho <pasta>`, o do `:`; a grade com `:` e sem `caminho` é recusada. O tileset não tem a peça em que o planalto desce ao lado da frente de um
   penhasco (os cantos `1220`): a frente do penhasco não pode ficar na mesma linha em que
   o planalto vizinho desce (medido nas Salas 1 e do baú do Mundo 1 em 2026-12-03).
   Descartamos um caractere por adereço na grade: cada arte nova gastaria uma letra, e a

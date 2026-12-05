@@ -1,6 +1,6 @@
 # Enma no Chō — Plano da versão final
 
-Atualizado em 2026-12-03. O [`design.md`](design.md) é o dono das decisões e dos
+Atualizado em 2026-12-04. O [`design.md`](design.md) é o dono das decisões e dos
 números; este plano é o dono das tarefas, que aqui se chamam cards. A avaliação final é
 em 2026-12-08, com a rubrica da seção 2 do design.
 
@@ -103,17 +103,18 @@ Se o bloco seguinte de alguém estiver esperando um pull request do outro, adian
 bloco que não espera: o 7, do Miguel, só precisa do 3, e pode vir antes do 5 se a arte
 do Bloco 4 atrasar; o 10, do Enzo, é o que ele faz enquanto espera o Miguel.
 
-**Linha de corte:** seis cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
+**Linha de corte:** sete cards ficam abaixo dela. Se o prazo apertar, eles saem nesta
 ordem, do que menos muda o jogo para o que mais muda:
 
 | Ordem | Card | Sem ele |
 |---|---|---|
-| 1 | IN-06, ninjas da abertura em 32 px | os ninjas de 16 px na abertura |
-| 2 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
-| 3 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
-| 4 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
-| 5 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
-| 6 | SF-03, final | a morte do Oni abre a Vitória da demo |
+| 1 | SA-09, anel do boneco inteiro | os 6 px de baixo do anel ficam sob a pedra |
+| 2 | IN-06, ninjas da abertura em 32 px | os ninjas de 16 px na abertura |
+| 3 | MU-06, vida das salas | as salas sem partículas e sem as manchas do chão |
+| 4 | MU-05, tom e luz dos Mundos 2 e 3 | os dois mundos com a cor e a luz padrão |
+| 5 | NI-05, Enma vivo | o Enma da demo no tribunal e no retrato |
+| 6 | SA-05, mercador | as Contas de Oração vão para um baú do Mundo 2 |
+| 7 | SF-03, final | a morte do Oni abre a Vitória da demo |
 
 O pull request de um bloco não espera um card abaixo da linha de corte: se o prazo
 apertar, o card vira DESCARTADO e o bloco segue sem ele.
@@ -150,6 +151,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
 | 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
+| 10 | SA-09 | Anel do boneco inteiro (abaixo da linha de corte) | Enzo | SA-01 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
@@ -675,8 +677,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Porta do tamanho da abertura:* de 1 a 3 `E` ou `S` seguidos na mesma borda são
     uma porta só, e o `Door` ganha o comprimento; o tile da porta precisa dos quatro
     cantos de chão. O `WorldLayout` recusa portas vizinhas de comprimentos diferentes e
-    alinha pelo primeiro tile. O `RoomBuilder` cobre a fileira com a porta (um colisor e
-    um sprite por tile), o gatilho e o ponto de entrada (no meio da fileira), e põe uma
+    alinha pelo primeiro tile. O `RoomBuilder` cobre a fileira com a porta (um colisor do
+    tamanho da abertura e um sprite por tile), o gatilho e o ponto de entrada (no meio da
+    fileira), e põe uma
     parede invisível na layer `Wall` em todo tile de chão da borda fora da porta, o que
     fecha também os recuos do altar e do santuário e as saídas das arenas, que só abrem
     no CH-05.
@@ -847,7 +850,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-04 · Mundo 3 e Arena do Sanzu
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas dos Mundos 2 e 3", "Arena do Sanzu") e 7
   ("Cenários"); `arte-propria/World3`.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -857,11 +860,91 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - na arena, o rio fica na camada `Wall`, e o Oni fica atordoado quando bate nele
     correndo.
 - **Fora do escopo:** o tom e a luz (MU-05); a margem do final (SF-03).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o formato e o montador do MU-02 (design, seção 8), com uma palavra nova na
+  lista para as passagens sobre a água.
+  - *a) Passagem sobre a água:* a palavra opcional `passagem` na lista (por exemplo
+    `World3/Props/bridge 240 142 passagem`). O adereço com ela não tem colisor e é
+    desenhado acima da água e da parede (ordem −4, entre a água, −6, e quem anda, 0), por
+    baixo de todo adereço de pé e dos personagens. Cada tile de água que a tela da arte
+    cobre (a mesma conta do `RoomLayout.TilesUnder`, que já não conta a divisa) sai do
+    tilemap `Water`, que tem colisor na layer `Wall`, e vai para um tilemap novo,
+    `Crossing`, com a mesma peça e a mesma ordem, sem colisor: o desenho não muda, e o
+    ninja e os inimigos andam por cima. O caminho dos inimigos libera esses tiles lendo o
+    `Crossing` da sala montada, como o `RoomController.PropTiles` já lê os colisores dos
+    adereços: o texto continua sem cópia da largura da arte. Medido nas telas: a ponte,
+    de 32×64, cobre as colunas 14 e 15 das linhas 5 a 8; as pedras, de 32×48, as colunas
+    4 e 5 das linhas 5 a 7; ao lado delas, a água continua sólida. Descartei marcar a
+    passagem com um caractere na grade dos cantos: a água em volta teria de virar chão,
+    e a margem desenhada apareceria debaixo da ponte.
+  - *Importação:* `Props` e `Animated` copiados de `arte-propria/World3` para
+    `Art/World3`, com o "Enma/Arte própria/Importar", que já percorre essas pastas.
+    `Terrain` e `Water` já estão no projeto desde o MU-01 e conferem com a origem (os PNGs
+    pelo `MANIFESTO.csv`, os `meta.json` iguais fora o fim de linha). Tempos por quadro, a
+    decidir, porque a LEIA.txt não os dá: a lanterna de chama azul a 100 ms, como a
+    lanterna do Mundo 1, porque é a mesma chama; os cata-ventos a 100 ms, 0,8 s por volta,
+    girando no vento, mais rápido que o pano; a fumarola a 125 ms, o vapor devagar, como
+    o vento no salgueiro e na bandeira. A luz da lanterna azul fica para o MU-05.
+  - *Mundo em asset:* `Settings/World3.asset`, "A Margem do Sanzu", com `World3Room1`,
+    `World3Room2`, `World3ChestRoom`, `World3Room3` e `SanzuArena`, nessa ordem. O
+    Mundo 3 não entra na cena (MU-07).
+  - *Salas aprovadas:* a Sala 2 e a Arena do Sanzu pela grade e pelos adereços do pedido,
+    renderizadas a 1:1, sem tom, ao lado de `room2_raw.png` e `sanzu_arena_raw.png`, com a
+    porcentagem de pixels iguais. A Sala 2 entra por baixo e sai por cima, as duas portas
+    com 2 tiles (colunas 9 e 10); a arena entra por baixo, também com 2 tiles, e não tem
+    saída. O Oni não entra no prefab da arena: o começo dele, em (160, 84), fica no
+    Resultado, para o MU-07.
+  - *Salas compostas* (seções 3 e 7), cada uma com a captura aprovada antes do commit:
+    Sala 1, o leito de pedras com as pilhas, entrando pela esquerda e saindo por cima; a
+    sala do baú, pequena e fechada, de baixo para a direita; Sala 3, os Jizō, da esquerda
+    para cima, encaixando na entrada da arena.
+  - *Oni no Sanzu* (critério do card e do CH-04): com objetos temporários, que saem antes
+    do commit, a investida bate no rio e o Oni fica atordoado.
+  - *Arquivos:* `Core/RoomLayout.cs` (a palavra `passagem`), com teste em
+    `RoomLayoutTests.cs`; `Editor/RoomBuilder.cs` (a ordem, o colisor e o tilemap
+    `Crossing`); `Runtime/RoomController.cs` (o caminho pelo `Crossing`); as cinco salas
+    (`.txt` e prefab); `Settings/World3.asset`.
+  - *Prova:* o RED discriminante e o GREEN da palavra nova (só o teste dela falha no
+    RED); a suíte inteira e o console sem erro antes de cada commit; o ninja atravessando
+    a ponte e as pedras, e o caminho de um inimigo passando por elas, com objetos
+    criados só durante o Play; "Enma/Montar salas" duas vezes, com o md5 igual na
+    segunda; o `WorldLayout` encaixando o Mundo 3 inteiro; a barreira do NI-02 passando.
+  - *Commits:* `card MU-04: plano`; `card MU-04: passagem sobre a água`;
+    `card MU-04: importação dos adereços do Mundo 3`; `card MU-04: Arena do Sanzu` (com o
+    `World3.asset` só com a arena); `card MU-04: Sala 2`; `card MU-04: Sala 1`;
+    `card MU-04: sala do baú`; `card MU-04: Sala 3`; `card MU-04: salas no mundo`;
+    `card MU-04: conclusão`, que escreve a palavra `passagem` na seção 8 do design e muda
+    o estado para CONCLUÍDO.
+  - *Fica de fora:* os inimigos e os baús (MU-07 e SA-08); o tom, a luz e a névoa (MU-05
+    e MU-06); as chamas espirituais sobre o rio da arena (MU-06).
+- **Resultado:** provado em 2026-12-04, no editor, com objetos criados só durante o Play.
+  A Sala 2 e a arena, renderizadas a 1:1 e sem tom, têm 86% e 79% dos pixels iguais aos de
+  `room2_raw.png` e `sanzu_arena_raw.png`. O resto são os personagens e o aviso do Oni,
+  as manchas do chão (MU-06), a peça da porta (MU-08) e uma faixa de até 8 px na margem
+  da água, mais escura na cena aprovada (de 5 a 14 pontos por canal): o tile da margem
+  renderizado é igual pixel a pixel ao `Water/t03.png` da arte própria, e a sombra só
+  existe na cena aprovada. A Sala 1, a sala do baú e a Sala 3 foram aprovadas pela
+  captura; a Sala 1 foi recomposta antes, com as pilhas e os cata-ventos em três grupos
+  encostados nas paredes e nenhum colisor de adereço entre y = 64 e y = 140, onde ficam
+  o caminho da porta à saída e o meio do chão. Os commits mudaram em dois pontos: as
+  salas entram no `World3.asset` junto com o commit de cada uma, porque o montador
+  escolhe a arte do terreno pelo mundo que lista a sala, e por isso o commit
+  `card MU-04: salas no mundo` deixou de existir; e a sala do baú e a Sala 3 entraram
+  num commit só (`card MU-04: sala do baú e Sala 3`), porque cada commit deixa o Mundo 3
+  encaixando no `WorldLayout`, e a sala do baú sozinha não encaixa (ela sai pela direita,
+  e a arena entra por baixo). O Mundo 3 inteiro encaixa, com as salas em (0, 0),
+  (0, 11), (0, 22), (20, 22) e (20, 33). Na arena, a água fica na layer `Wall`, e a
+  investida contra o rio de cima, o da esquerda e o da direita atordoou o Oni cerca de
+  1,1 s depois de começar a correr, antes do fim dela (1,5 s); a que começa encostada no
+  rio atordoa no primeiro quadro. Na Sala 2, a caixa do pé do ninja não toca nada da
+  layer `Wall` da margem de baixo à de cima, pela ponte e pelas pedras, e na água ao lado
+  bate no rio; o caminho dos inimigos atravessa pelas colunas da ponte e das pedras. O
+  "Enma/Montar salas" duas vezes deu o md5 igual nos 18 prefabs; a suíte inteira, com a
+  barreira do NI-02, passou (163 testes), e o console ficou sem erro. Para o MU-07: o Oni
+  começa no centro da arena, em (160, 84).
 
 ### SA-01 · O pátio do santuário
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Sala segura") e 7 ("Sala segura: arte própria", "O
   pátio do santuário"); `arte-propria/SafeRoom`.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -869,13 +952,98 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   a luz quente e a música da sala segura (`Audio/Music/9 - Quiet.ogg`).
 - **Critérios de aceite:**
   - o pátio bate com a montagem aprovada em `SafeRoom/Reference`;
-  - o meio fica vazio para andar, e a sala encosta na arena pela porta do torii.
+  - o meio fica vazio para andar; a entrada fica à esquerda e a saída à direita, pelos
+    torii (design, seção 3, "Salas conectadas").
 - **Fora do escopo:** falar com os NPCs (SA-02) e o altar salvar (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:** o formato e o montador do MU-02 (design, seção 8), com o caminho de pedra
+  como um valor novo da grade dos cantos.
+  - *Caminho no formato:* o `:` na grade dos cantos é chão com caminho: não bloqueia, e a
+    porta pode ficar em cima dele. O `Courtyard` tem as 25 peças do penhasco, com os
+    mesmos padrões do `World3/Terrain`; o `Path` tem 16 peças opacas, com o cascalho
+    desenhado no `lower` (medido: nenhum pixel transparente). Por isso o caminho é
+    escolhido como a água: o tile que toca um `:` e tem os quatro cantos de chão sai do
+    `Path`, no tilemap do chão, sem colisor; o que toca `:` e penhasco fica com a peça do
+    penhasco. Na grade aprovada, são os tiles da linha 2, colunas 8 a 11, debaixo do
+    altar. Descartei recusar a sala, como a água faz: a grade aprovada teria de mudar.
+  - *Arte de sala fora de mundo:* as linhas `penhasco <pasta>` e `caminho <pasta>` na
+    lista (`penhasco SafeRoom/Courtyard`, `caminho SafeRoom/Path`). O montador escolhe a
+    arte pelo mundo que lista a sala, e o santuário não é de mundo nenhum. A grade com `:`
+    e sem `caminho` é recusada. Descartei pôr o santuário num `WorldDefinition`, que o
+    `GameFlow` percorreria como mundo, e renomear as pastas na cópia (`Courtyard` para
+    `Terrain`), que separaria o caminho da arte do da origem.
+  - *TDD no `RoomLayout`:* o esqueleto lê o `:` como chão, com o `PathTile` falso e as
+    duas linhas nulas. No RED falham só o tile com caminho e quatro cantos de chão, a
+    leitura das duas linhas e a recusa da grade com `:` sem `caminho`; passam o tile que
+    toca caminho e penhasco, o tile sem caminho, a porta em cima do caminho e os 163
+    testes de hoje.
+  - *A sala:* o `SafeRoom.txt` da demo vira o pátio, com o mesmo prefab e o mesmo GUID
+    (nenhuma cena nem asset o referencia, conferido em 2026-12-04). A entrada e a saída
+    têm 3 tiles, nas linhas 4 a 6, à esquerda e à direita, pelos torii. O pé do torii tem
+    um trecho só, de +4 a +17 px do centro da tela: em x = 2, o colisor fica em py
+    110–118, e a passagem pela porta continua livre de py 80 a 108. O ringue e o degrau
+    vão com `chão` (sem colisor, debaixo dos personagens, e por isso o mestre fica por
+    cima do degrau), com o y no centro da tela: (244, 142) e (118, 149), conferidos na
+    referência.
+  - *Importação:* `Courtyard`, `Path`, `Props` e `Npcs` copiados de
+    `arte-propria/SafeRoom` para `Art/SafeRoom`. O "Enma/Arte própria/Importar" passa a
+    percorrer o `SafeRoom`: os tilesets com o pivô no centro; os adereços como os dos
+    mundos; os NPCs com um prefab por personagem, o colisor do pé e o idle em laço (o
+    boneco com o `hit_00` parado, sem clipe). A luz do adereço passa a ser escolhida pela
+    arte, e não só pelo nome: a `SafeRoom/Props/lantern` tem a chama quente, e o nome só
+    daria a clara dos mundos. A forja e o altar ganham o brilho pela mesma tabela.
+  - *Luz e música:* o `SafeRoom.prefab` ganha uma luz quente do tamanho da sala, que o
+    montador não toca, e a música `9 - Quiet.ogg`. A luz 2D só soma claridade: ela não
+    escurece como o painel "ao entardecer", e fica o mais perto que a medida der.
+    Descartei trocar a luz global ao entrar, que é fluxo (MU-07), e a luz global é a das
+    cenas também.
+  - *Números a decidir:* o idle dos NPCs a 150 ms por quadro, mais calmo que o dos chefes
+    (100 a 130 ms); o sapo, de 2 quadros, a 400 ms; a cor e a intensidade das luzes,
+    medidas contra o painel "ao entardecer".
+  - *Arquivos:* `Core/RoomLayout.cs`, com teste em `RoomLayoutTests.cs`;
+    `Editor/RoomBuilder.cs`; `Editor/OwnArtImporter.cs`; `Art/SafeRoom` e
+    `Prefabs/Props/SafeRoom`; `SafeRoom.txt` e `SafeRoom.prefab`.
+  - *Prova:* o RED discriminante e o GREEN; a captura a 1:1, sem tom, ao lado da metade
+    crua de `courtyard_board.png`, com a porcentagem de pixels iguais; "Enma/Montar salas"
+    duas vezes, com o md5 igual; a barreira do NI-02; com objetos criados só durante o
+    Play, o ninja entrando pela esquerda e saindo pela direita, e os NPCs animando; a
+    suíte inteira e o console sem erro antes de cada commit.
+  - *Commits:* `card SA-01: plano`; `card SA-01: caminho no formato da sala`;
+    `card SA-01: montagem do caminho`; `card SA-01: importação do santuário`;
+    `card SA-01: pátio`; `card SA-01: conclusão`.
+  - *Fica de fora:* falar com os NPCs (SA-02); o altar salvar (SF-02); o fade e o nome
+    na tela (MU-07); os vaga-lumes e as linhas de ancinho (MU-06).
+- **Resultado:** provado em 2026-12-04, no editor, com objetos e valores mudados só durante
+  o Play. O `RoomLayout` teve o RED discriminante (169 testes; falharam só o tile com
+  caminho, com falso, a leitura das duas linhas, com nulo, e a recusa da grade com `:` sem
+  `caminho`, sem exceção) e o GREEN, com a suíte inteira. Mudaram duas coisas do Plano:
+  as portas têm 2 tiles (linhas 5 e 6, py 80–112), e não 3, porque o canto logo abaixo do
+  planalto da linha 3 vira parede e o montador recusou a porta na linha 4; e o acesso
+  `Path(x, y)` do `RoomLayout`, que o montador pede para escolher a peça, entrou no commit
+  da montagem, e não no do formato. A importação gravou 78 imagens, 4 clipes, 4
+  controladores e 14 prefabs, e a segunda rodada não gravou nada; os 78 PNGs batem com o
+  `MANIFESTO.csv`. O pátio a 1:1, sem as luzes, tem 93,6% dos pixels iguais à metade crua
+  de `courtyard_board.png`; o ringue e o degrau caem no lugar (o melhor deslocamento é 0).
+  O resto é o ninja, as linhas de ancinho (MU-06) e os 6 px de baixo do ringue (py
+  160–166), que ficam debaixo do tile de rocha da linha 10: a marca no chão (ordem −9) é
+  desenhada abaixo da parede (−5), e na cena aprovada o ringue fica por cima (SA-09). Os tiles do
+  pé do altar que tocam o penhasco ficam escondidos pelo altar, como no plano. A luz
+  quente, medida no Play contra o painel "ao entardecer", com a luz global da cena
+  ((0,75; 0,78; 1) × 0,45): uma luz do tamanho da sala, cor (1; 0,56; 0) e intensidade
+  0,14, e a chama da lanterna da demo na lanterna (1,69 un acima do pé), na forja
+  (−0,66; 1,35) e nas velas do altar (0; 1,49). No cascalho, o jogo fica em (0,68; 0,60;
+  0,54) contra (0,69; 0,60; 0,50) da referência; o azul fica acima, porque a luz global
+  da cena já passa do da referência e a luz 2D não tira cor; a diferença média no quadro
+  é de 11 em 255. Na cena de pré-visualização do editor, as luzes locais não aparecem, e
+  por isso a medida é a do Play. No Play, os NPCs trocam de quadro, a porta da saída some
+  ao começar (a sala não tem inimigo), a de trás fica fechada na chegada, e o ninja posto
+  no gatilho da direita dispara a saída, e fora dele não; do ponto de chegada à saída, a
+  caixa do pé do ninja passa livre na linha py 108. A música é o `9 - Quiet.ogg`. O
+  "Enma/Montar salas" duas vezes deu o md5 igual nos 18 prefabs; a suíte inteira, com a
+  barreira do NI-02, passou, e o console ficou sem erro.
 
 ### CH-04 · Oni: arte nova e leque de fogo
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-01
 - **Referências:** design, seções 5 e 6 ("Oni", "Segunda fase").
 - **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** o Oni com a arte nova e o leque de fogo da segunda fase.
@@ -883,13 +1051,73 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a área que recebe golpes é o corpo dele; o lado esquerdo é o espelho;
   - cada golpe recomeça a animação do primeiro quadro;
   - o leque marca as 5 linhas antes e usa o `Projectile`; dá para ficar entre as
-    linhas ou atravessar com o dash.
+    linhas ou atravessar com o dash;
+  - a investida que começa encostada numa parede, na água ou na nuvem também atordoa.
 - **Fora do escopo:** as seis moedas (CH-05) e o final (SF-03).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arte nova:* o `Oni.prefab` passa ao `Art/Bosses/Oni/Oni.controller` do CH-01. Os
+    estados da demo viram os novos: o corte toca `sweep`, segurado no `sweep_00` durante o
+    aviso; a pancada e a investida tocam `club_raise`; o atordoado toca `hurt`. A arte
+    golpeia para a direita (medido: o `sweep` anda de x 8–71 para 21–85 na tela de 96 px),
+    e a esquerda é o `flipX`, com o corpo que leva golpe espelhado junto (os pontos do
+    polígono com o x trocado de sinal), para a área seguir o desenho. O polígono do corpo
+    sai do `idle_00`, sem a clava erguida. A morte toca `death` (9 quadros a 100 ms) e só
+    então a fumaça e o sumiço; hoje ela toca o parado, porque a arte da demo não tinha
+    morte. Todo golpe continua recomeçando do quadro 0 pelo `Restart`.
+  - *Leque de fogo (Game.Core, TDD):* `FanLines.Directions(aimX, aimY, count, spacing)`
+    devolve as direções das linhas, de um lado ao outro, com a do meio na mira; mira zero
+    vira "para baixo", como o `Facing` começa. O Fujin (CH-02) usa a mesma conta com 3
+    linhas. No `OniBrain`, na segunda fase e longe do ninja, o leque sai no lugar da
+    investida quando a recarga dele acabou: é o golpe de longe. Ele trava a mira, pisca
+    como o corte por 0,6 s (sem a redução da segunda fase: ele só existe nela, e os 0,6 s
+    da seção 6 já são o tempo dela) e marca as 5 linhas com contorno no `GroundMark`, cada
+    uma da largura do tiro e até a parede; depois toca `sweep` e dispara 5 bolas de fogo
+    (`FX/Projectile/Fireball`) pelo `Projectile`, com o pool, do mesmo ponto de onde as
+    linhas saem. O `GroundMark` ganha o contorno de vários polígonos de uma vez.
+  - *Números no `OniStats`:* 5 linhas a 30° uma da outra (a área do ninja que leva golpe
+    tem 1,5 de altura, e com 30° o vão entre as bordas de duas linhas passa disso a cerca
+    de 4 unidades, a distância mínima do leque; perto dele, o vão fecha e a saída é o
+    dash); velocidade de 6 unidades/s (mais lenta que o shuriken, de 10, para dar para ler e
+    sair); dano 1 (seção 6: cada golpe tira 1); raio do tiro de 0,3, que é meia largura
+    da linha marcada; recarga de 4 s, como a pancada; parado 0,8 s depois do disparo,
+    como os outros golpes.
+  - *Investida encostada:* hoje o choque só conta no primeiro contato
+    (`OnCollisionEnter2D`), e a investida que começa encostada desliza. O contato que
+    continua (`OnCollisionStay2D`) também atordoa, se a parede está à frente da corrida
+    (normal do contato contra a direção travada): sem essa conferência, a parede às
+    costas o atordoaria assim que ele saísse dela.
+  - *Prova:* o RED discriminante e o GREEN do `FanLines`; no editor, o Oni na arena do
+    Mundo 1, com objetos criados só durante o Play: parado, corte segurado no
+    `sweep_00` dos dois lados, investida, pancada, leque com as 5 linhas e o tiro passando
+    entre elas, a investida começando encostada na nuvem, e a morte; o `git diff` depois
+    de cada Play; a suíte inteira e o console sem erro antes de cada commit. O teste na
+    Arena do Sanzu fica no MU-04, depois de ela existir.
+  - *Commits:* `card CH-04: plano`; `card CH-04: direções do leque`;
+    `card CH-04: arte nova no Oni`; `card CH-04: leque de fogo`;
+    `card CH-04: investida encostada`; `card CH-04: conclusão`.
+  - *Fica de fora:* as moedas (CH-05), o final (SF-03), a vida e os outros números do
+    Oni, e a conferência dele no Sanzu (MU-04).
+- **Resultado:** provado em 2026-12-03, no editor, na arena do Mundo 1, com objetos e
+  valores mudados só durante o Play. O `FanLines` teve o RED discriminante (passaram a
+  quantidade, a linha do meio e o comprimento 1; falharam o espaçamento e o sentido, com
+  0°, e a mira zero, com NaN) e o GREEN, com a suíte inteira, 162 testes. O Oni toca o
+  corte segurado no `sweep_00` para os dois lados, com a clava atrás e o arco do lado do
+  golpe; a investida com a faixa e as setas; o `hurt` no atordoado ao bater no pilar; a
+  pancada; e a morte até o `death_08`, depois a fumaça e o sumiço. Na segunda fase,
+  longe dele, o leque marca as 5 linhas até a parede (a que encontra um pilar para nele)
+  e dispara as 5 bolas de fogo pelo `Projectile`. O ângulo do plano, 20°, caiu na
+  medida: com o ninja a 10° da mira e a 5 unidades, ele levou o golpe, porque o corpo
+  dele tem 1,5 de altura e o vão tinha 1,1; com 30°, a 15° da mira e a 5 unidades, a
+  vida não mudou. O dash atravessa o tiro pela regra que já existe, que ignora o dano
+  durante o dash (`PlayerController.TakeDamage`, conferido no código, sem jogar). A
+  investida que começa encostada no pilar atordoa em 0,01 s, sem andar; com o pilar às
+  costas, ela corre 5,6 unidades e acaba pela duração máxima, sem atordoar. O console
+  ficou sem erro, e o `git diff` depois de cada Play só mostrou o ruído conhecido da
+  `Game.unity`. Fica para o MU-04: o Oni na Arena do Sanzu e o choque no rio.
 
 ### NI-07 · Uma arma só no ataque para a esquerda
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 4 (a arma na mão) e 7 (item 1); achado do NI-04.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
 - **Entrega:** o ninja atacando para a esquerda com uma arma só na mão: hoje a pose
@@ -900,11 +1128,38 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - se a arte mudar, a importação segue as regras deste plano, e a barreira do NI-02
     passa.
 - **Fora do escopo:** mudar os golpes ou os números das armas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Arte:** a pose nova é `arte-propria/Ninja/attack_left.png`, o espelho exato da
+    `attack_right`, sem a katana. A arma do jogo continua sendo a única, pelo
+    `weaponInHand` do `PlayerController`, que não muda. A escolha foi feita em
+    2026-12-03: descartamos apagar a katana e pôr um punho perto do rosto, que lia
+    como guarda, e não como golpe.
+  - **Prova automática:** um teste de EditMode diz que a `attack_left` do projeto é o
+    espelho, pixel a pixel, da `attack_right`. No RED, com a pose antiga, só ele falha,
+    porque a katana não existe no espelho. No GREEN, depois da cópia, ele passa. É ele
+    que impede a katana de voltar numa importação futura.
+  - **Importação:** copiar só `Ninja/attack_left.png` para `Art/Ninja` e rodar "Enma/Arte
+    própria/Importar" (PPU 16, Point, sem compressão). O hash bate com o
+    `MANIFESTO.csv`, e a barreira do NI-02 (`ArtMetadataTests`) passa.
+  - **Prova no jogo:** em Play, golpear nas quatro direções com a katana, a lança e o
+    sai, e capturar cada golpe: uma arma só aparece em cada um.
+  - **Arquivos:** `Art/Ninja/attack_left.png` e um teste novo em `Tests/EditMode`.
+  - **Commits:** `card NI-07: plano`, `card NI-07: pose sem katana` (a arte e o teste)
+    e `card NI-07: conclusão`.
+  - **Fora:** as outras poses do ninja e o desenho das armas na mão.
+- **Resultado:** o `NinjaPoseTests` falhou no RED com 327 pixels fora do espelho, e
+  só ele; depois da cópia, a suíte passou inteira (170). O hash da pose bate com o
+  `MANIFESTO.csv`. A importação não gravou nada, porque o `.meta` já seguia as regras
+  (PPU 16, Point, sem compressão, conferido no importador da textura), e a textura
+  manteve o GUID, de modo que os clipes não mudaram. Em Play, os 12 golpes (quatro
+  direções, três armas), compostos pelo `ShowWeaponInHand` e pelo Animator do jogo,
+  mostram uma lâmina só. As poses para cima e para baixo têm uma empunhadura curta,
+  sem lâmina (no quadril e sobre o ombro), que já existia antes e fica como está. O
+  `git diff` depois do Play só mostrou o ruído conhecido da `Game.unity`.
 
 ### MU-08 · Arte própria da porta trancada
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-02
 - **Referências:** design, seções 3 ("Salas de combate") e 7 ("Cenários"); achado do
   MU-02.
 - **Branch:** `bloco-8-mundo-3-e-santuario`
@@ -917,7 +1172,49 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     último inimigo morre, como hoje;
   - a importação segue as regras deste plano, e a barreira do NI-02 passa.
 - **Fora do escopo:** o selo das arenas, o torii com a shimenawa (MU-02, MU-03 e CH-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Arte:** a corda do selo com shide, `arte-propria/Shared/locked_door_h.png` nas
+    portas de cima e de baixo e `locked_door_v.png` nas dos lados, espelhada na borda
+    direita (design, seção 3, "Salas de combate", e o `LEIA.txt` do Shared). A
+    `BackDoor` também vira a corda.
+  - **Desenho:** um SpriteRenderer só, em modo Tiled, no objeto da porta, no lugar dos
+    filhos de um tile. O sprite tem borda de 8 px no eixo comprido, e o meio de 16 px
+    se repete. O tamanho é o comprimento da porta mais 1 tile no eixo dela, por 1 tile
+    no outro, centrado na fileira: a abertura que se vê é mais larga que os tiles, e o
+    desenho passa meio tile para cada lado, por cima da beirada. Descartamos uma
+    ponta, N meios e outra ponta em objetos separados, que faziam com três objetos o
+    que o modo Tiled faz com um. A ordem de desenho é −4: acima das paredes (−5), para
+    a corda passar por cima da beirada, e abaixo dos personagens. O `RoomBuilder`
+    passa a trocar o desenho também numa porta que já existe, o que hoje não acontece.
+  - **Igual a hoje:** o colisor do tamanho da abertura e a porta que some quando o
+    último inimigo morre.
+  - **TDD:** `LockedDoorShape.For(Door)` em `Game.Core` devolve o tamanho, se é
+    vertical, se espelha e o centro. Os casos são a porta de cima de 2 tiles, a de
+    baixo de 1, a da esquerda de 3, a da direita espelhada e o centro no meio da
+    fileira. O esqueleto devolve (1, 1), horizontal, sem espelho e centro zero.
+  - **Importação:** só `Shared/locked_door_h.png` e `locked_door_v.png`, por "Enma/Arte
+    própria/Importar", com pivô no centro, FullRect, PPU 16, Point e sem compressão. Os
+    hashes batem com o `MANIFESTO.csv`, e a barreira do NI-02 passa.
+  - **Prova:** montar as salas, capturar uma porta horizontal e uma vertical em cada
+    mundo e, em Play, conferir que a porta some com o último inimigo. Se o `flipX`
+    não espelhar no modo Tiled, a escala −1 em x faz o espelho.
+  - **Commits:** `card MU-08: plano`, `card MU-08: forma da porta`, `card MU-08:
+    importação da porta`, `card MU-08: porta nas salas` e `card MU-08: conclusão`.
+  - **Fora:** as manchas do chão do Shared (MU-06).
+- **Resultado:** no RED, os 6 casos do `LockedDoorShapeTests` falharam pelo valor
+  neutro do esqueleto, e só eles; no GREEN, a suíte passou inteira (176). As duas
+  imagens batem com o `MANIFESTO.csv` e entraram com borda de 8 px no eixo comprido
+  (8, 0, 8, 0 na `_h`; 0, 8, 0, 8 na `_v`), pivô no centro, FullRect, PPU 16, Point e
+  sem compressão; a segunda importação gravou 0. A montagem trocou a porta e a
+  `BackDoor` dos 16 prefabs de sala que têm porta, e a segunda montagem deixou os 18
+  prefabs com o mesmo md5. Em cada porta, a corda tem o comprimento mais 1 tile, o
+  colisor tem só os tiles da porta, e a borda direita é a única espelhada. O `flipX`
+  espelha no modo Tiled: na captura a 4×, o papel fica do lado de dentro nas duas
+  bordas. Na Sala 2 do Mundo 3, a corda de cima vai de x = 136 a 184 e cobre a
+  abertura de 137 a 182. Em Play, no Room1, a corda ficou com o primeiro monge morto e
+  sumiu com o segundo. O `git diff` depois do Play só mostrou o ruído conhecido da
+  `Game.unity`. O santuário também tem a corda na `BackDoor`, ao pé do torii da
+  chegada.
 
 ## Bloco 9 — Fujin e Raijin (Miguel)
 
@@ -986,7 +1283,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** as partículas (chuva, névoa, folhas, brasas, chamas espirituais, vapor),
-  os adereços animados e as manchas do chão, e as pedras molhadas na beira da água.
+  os adereços animados, as manchas do chão, as pedras molhadas na beira da água e as
+  linhas de ancinho no cascalho do santuário.
 - **Critérios de aceite:**
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
@@ -1007,6 +1305,21 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `attack_up`), e o console fica sem erro;
   - nenhum personagem de 16 px aparece ao lado do ninja na abertura.
 - **Fora do escopo:** mudar a história ou os passos da abertura.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-01
+- **Referências:** design, seção 8 (a marca no chão); Resultado do SA-01.
+- **Branch:** `bloco-10-acabamento`
+- **Entrega:** o anel de corda do boneco de palha do santuário (`SafeRoom/Props/ring`,
+  marca no chão) aparece inteiro: hoje os 6 px de baixo ficam sob a pedra da beirada,
+  porque a marca no chão desenha na ordem −9, abaixo das paredes (−5).
+- **Critérios de aceite:**
+  - na captura do pátio, o anel aparece inteiro, como na cena aprovada;
+  - as marcas no chão das outras salas continuam abaixo dos personagens, e os prefabs
+    que o card não precisa mudar ficam com o mesmo md5.
+- **Fora do escopo:** mudar a posição aprovada do anel ou o desenho do pátio.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 11 — NPCs (Miguel)

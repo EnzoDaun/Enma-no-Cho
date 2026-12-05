@@ -107,6 +107,17 @@ namespace Game.EditorTools
                 floor.ClearAllTiles();
                 walls.ClearAllTiles();
                 water.ClearAllTiles();
+                // A água debaixo de uma passagem (MU-04): a mesma peça, sem colisor, para andar por cima. Só na sala
+                // que tem passagem: um tilemap vazio nas outras mudaria o prefab de todas.
+                var crossed = CrossedTiles(layout);
+                Tilemap crossing = null;
+                if (crossed.Count > 0)
+                {
+                    crossing = TilemapIn(grid, "Crossing", "Default", -6, false);
+                    crossing.ClearAllTiles();
+                }
+                else if (grid.Find("Crossing") != null)
+                    Object.DestroyImmediate(grid.Find("Crossing").gameObject);
 
                 var floorTile = Load<TileBase>(Tiles + "Floor.asset");
                 for (int row = 0; row < RoomLayout.Height; row++)
@@ -118,7 +129,8 @@ namespace Game.EditorTools
                         if (cornerTiles != null)
                         {
                             // A água e o penhasco bloqueiam pelo tilemap com colisor, como o RoomLayout.Blocks.
-                            var target = TouchesWater(layout, column, row) ? water : OnRock(layout, column, row) ? walls : floor;
+                            var target = TouchesWater(layout, column, row) ? (crossed.Contains((column, row)) ? crossing : water)
+                                : OnRock(layout, column, row) ? walls : floor;
                             target.SetTile(cell, cornerTiles[column, row]);
                         }
                         else if (kind == TileKind.Wall)
@@ -171,8 +183,10 @@ namespace Game.EditorTools
                     return true;
                 }
 
-                var cliff = Tileset(art + "Terrain/");
-                CornerTileset lake = null;
+                // O santuário diz a própria arte (SA-01); as salas dos mundos usam a do mundo.
+                string cliffFolder = layout.CliffTileset != null ? $"Assets/_Project/Art/{layout.CliffTileset}/" : art + "Terrain/";
+                var cliff = Tileset(cliffFolder);
+                CornerTileset lake = null, stones = null;
                 for (int row = 0; row < RoomLayout.Height; row++)
                 {
                     for (int column = 0; column < RoomLayout.Width; column++)
@@ -183,8 +197,15 @@ namespace Game.EditorTools
                             // No meta.json da água, o lower (0) é a água.
                             tiles[column, row] = PieceTile(art + "Water/", lake.Piece((x, y) => layout.Water(x, y) ? 0 : 1, column, row));
                         }
+                        else if (layout.PathTile(column, row))
+                        {
+                            string pathFolder = $"Assets/_Project/Art/{layout.PathTileset}/";
+                            stones ??= Tileset(pathFolder);
+                            // No meta.json do caminho, o upper (1) é o caminho, e o lower, o cascalho.
+                            tiles[column, row] = PieceTile(pathFolder, stones.Piece((x, y) => layout.Path(x, y) ? 1 : 0, column, row));
+                        }
                         else
-                            tiles[column, row] = PieceTile(art + "Terrain/", cliff.Piece(layout.Terrain, column, row));
+                            tiles[column, row] = PieceTile(cliffFolder, cliff.Piece(layout.Terrain, column, row));
                     }
                 }
                 return true;
@@ -319,9 +340,31 @@ namespace Game.EditorTools
         }
 
         // Marca no chão: acima do tilemap do chão (-10) e debaixo de quem anda (0, ordenado pelo pé). Por cima de
-        // outro adereço: à frente dele, que tem o mesmo pé.
+        // outro adereço: à frente dele, que tem o mesmo pé. Passagem: acima da água (-6) e da parede (-5), e
+        // debaixo de todo adereço de pé e de quem anda por cima dela.
         const int GroundMarkOrder = -9;
         const int OverOrder = 1;
+        const int CrossingOrder = -4;
+
+        // Os tiles que a tela de cada passagem cobre (MU-04): a largura vem da arte, e não do texto.
+        static HashSet<(int, int)> CrossedTiles(RoomLayout layout)
+        {
+            var tiles = new HashSet<(int, int)>();
+            foreach (var p in layout.Props)
+            {
+                if (p.Layer != PropLayer.Crossing)
+                    continue;
+                var sprite = Load<GameObject>($"{Props}{p.Art}.prefab").GetComponent<SpriteRenderer>().sprite;
+                var (x, y) = RoomLayout.PixelToRoom(p.X, p.Y);
+                Vector2 size = sprite.rect.size / sprite.pixelsPerUnit;
+                // Espelhada, a tela vira em volta do pivô: a esquerda passa a ficar a (largura - pivô) dele.
+                float pivotX = (p.Mirrored ? sprite.rect.width - sprite.pivot.x : sprite.pivot.x) / sprite.pixelsPerUnit;
+                float left = x - pivotX, bottom = y - sprite.pivot.y / sprite.pixelsPerUnit;
+                foreach (var tile in RoomLayout.TilesUnder(left, bottom, left + size.x, bottom + size.y))
+                    tiles.Add(tile);
+            }
+            return tiles;
+        }
 
         class WantedProp
         {
@@ -378,10 +421,12 @@ namespace Game.EditorTools
                 if (w.Layer == PropLayer.Standing)
                     continue;
                 // A marca no chão e o que vai por cima de outro adereço não têm colisor (aprovado no MU-02): no
-                // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia.
+                // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia. A
+                // passagem também não: anda-se por cima dela.
                 foreach (var collider in prop.GetComponents<Collider2D>())
                     collider.enabled = false;
-                prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder : OverOrder;
+                prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder
+                    : w.Layer == PropLayer.Crossing ? CrossingOrder : OverOrder;
             }
         }
 
@@ -535,46 +580,45 @@ namespace Game.EditorTools
                 go = new GameObject(name);
                 go.transform.SetParent(room, false);
                 go.layer = LayerMask.NameToLayer("Wall");
-                var renderer = go.AddComponent<SpriteRenderer>();
-                renderer.sprite = Load<Sprite>(Tiles + "Wall/TilesetWallSimple_c1_r7.asset", true);
-                renderer.sortingOrder = -5;
-                go.AddComponent<BoxCollider2D>().size = Vector2.one;
+                go.AddComponent<SpriteRenderer>();
+                go.AddComponent<BoxCollider2D>();
             }
-            go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row);
 
-            // A porta cobre a abertura inteira (MU-02): o primeiro tile é o próprio objeto, e cada tile a mais é um
-            // filho com o mesmo desenho; um colisor só cobre a fileira. Porta de um tile fica como a da demo.
-            var step = Along(door.Value);
+            // A porta é a corda do selo (MU-08), um desenho só em modo Tiled, centrado na fileira: o colisor cobre os
+            // tiles da porta, e a corda passa meio tile para cada lado, por cima da beirada da abertura.
+            var shape = LockedDoorShape.For(door.Value);
+            go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row) + new Vector2(shape.CenterX, shape.CenterY);
             var box = go.GetComponent<BoxCollider2D>();
-            var size = new Vector2(Mathf.Abs(step.x) * (door.Value.Length - 1) + 1f, Mathf.Abs(step.y) * (door.Value.Length - 1) + 1f);
-            var offset = step * (door.Value.Length - 1) / 2f;
+            var size = shape.Vertical ? new Vector2(1f, door.Value.Length) : new Vector2(door.Value.Length, 1f);
             if (box.size != size)
                 box.size = size;
-            if (box.offset != offset)
-                box.offset = offset;
-            var sprite = go.GetComponent<SpriteRenderer>();
-            for (int i = 1; i < Mathf.Max(door.Value.Length, go.transform.childCount + 1); i++)
-            {
-                var piece = go.transform.Find($"Tile{i}");
-                if (i >= door.Value.Length)
-                {
-                    if (piece != null)
-                        Object.DestroyImmediate(piece.gameObject);
-                    continue;
-                }
-                if (piece == null)
-                {
-                    piece = new GameObject($"Tile{i}").transform;
-                    piece.SetParent(go.transform, false);
-                    piece.gameObject.layer = go.layer;
-                    var r = piece.gameObject.AddComponent<SpriteRenderer>();
-                    r.sprite = sprite.sprite;
-                    r.sortingOrder = sprite.sortingOrder;
-                }
-                piece.localPosition = step * i;
-            }
+            if (box.offset != Vector2.zero)
+                box.offset = Vector2.zero;
+
+            var rope = go.GetComponent<SpriteRenderer>();
+            var sprite = Load<Sprite>(SharedArt + (shape.Vertical ? "locked_door_v.png" : "locked_door_h.png"));
+            var drawSize = new Vector2(shape.Width, shape.Height);
+            if (rope.sprite != sprite)
+                rope.sprite = sprite;
+            if (rope.drawMode != SpriteDrawMode.Tiled)
+                rope.drawMode = SpriteDrawMode.Tiled;
+            if (rope.tileMode != SpriteTileMode.Continuous)
+                rope.tileMode = SpriteTileMode.Continuous;
+            if (rope.size != drawSize)
+                rope.size = drawSize;
+            if (rope.flipX != shape.Mirrored)
+                rope.flipX = shape.Mirrored;
+            // Acima das paredes (−5), para a corda cobrir a beirada; abaixo dos personagens.
+            if (rope.sortingOrder != -4)
+                rope.sortingOrder = -4;
+
+            // Os pedaços de um tile da parede antiga saem: a corda já cobre a fileira inteira.
+            for (int i = go.transform.childCount - 1; i >= 0; i--)
+                Object.DestroyImmediate(go.transform.GetChild(i).gameObject);
             return go;
         }
+
+        const string SharedArt = "Assets/_Project/Art/Shared/";
 
         // A direção da fileira da porta, em coordenadas da sala: para a direita em cima e embaixo, para baixo nas
         // laterais (a linha do texto cresce para baixo).
@@ -642,13 +686,14 @@ namespace Game.EditorTools
             // Pelo Blocks do tile, e não pelo caractere: com a grade dos cantos, o penhasco e a água estão em tiles de
             // '.'. E pelos colisores dos adereços, que bloqueiam o caminho do mesmo jeito (RoomController.Path).
             var props = RoomController.PropTiles(room);
+            var crossing = RoomController.CrossingTiles(room);
             foreach (var t in standing)
             {
                 Vector2 local = room.InverseTransformPoint(t.position);
                 int column = Mathf.FloorToInt(local.x) + RoomLayout.Width / 2;
                 int row = RoomLayout.Height / 2 - Mathf.RoundToInt(local.y);
                 bool inside = column >= 0 && row >= 0 && column < RoomLayout.Width && row < RoomLayout.Height;
-                if (!inside || layout.Blocks(column, row) || props[column, row])
+                if (!inside || (layout.Blocks(column, row) && !crossing[column, row]) || props[column, row])
                     Debug.LogError($"Enma: em {name}, {t.name} em {local} não está em cima de chão (coluna {column}, linha {row})");
             }
         }

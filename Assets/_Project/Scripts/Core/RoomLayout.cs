@@ -25,8 +25,9 @@ namespace Game.Core
         }
     }
 
-    // Standing: de pé, com colisor; Ground: marca no chão, debaixo dos personagens; Over: por cima de outro adereço.
-    public enum PropLayer { Standing, Ground, Over }
+    // Standing: de pé, com colisor; Ground: marca no chão, debaixo dos personagens; Over: por cima de outro adereço;
+    // Crossing: a ponte ou as pedras sobre a água, sem colisor, e a água coberta por ela deixa passar.
+    public enum PropLayer { Standing, Ground, Over, Crossing }
 
     // Um adereço da lista da sala, na posição em pixel da cena aprovada (320x176, (0, 0) no canto de cima à
     // esquerda): x é o centro da tela da arte, e y, o pé (o centro, na marca no chão).
@@ -81,6 +82,14 @@ namespace Game.Core
 
         public bool Water(int x, int y) => water[x, y];
 
+        public bool Path(int x, int y) => path[x, y];
+
+        // O tile sai do tileset do caminho se toca um canto de caminho e tem os quatro cantos de chão. Nenhuma peça junta
+        // caminho e penhasco: o tile que toca os dois fica com a peça do penhasco (o pé do altar, no pátio aprovado).
+        public bool PathTile(int column, int row) =>
+            HasCorners && !TouchesWater(column, row) && AllGround(column, row)
+            && (path[column, row] || path[column + 1, row] || path[column, row + 1] || path[column + 1, row + 1]);
+
         // Com a grade dos cantos, um tile bloqueia (colisor e caminho dos inimigos) se algum canto dele não é chão.
         public bool Blocks(int column, int row)
         {
@@ -98,6 +107,7 @@ namespace Game.Core
         readonly TileKind[,] tiles;
         int[,] terrain;
         bool[,] water;
+        bool[,] path;
 
         public Door? Entrance { get; private set; }
         // Opcional: a arena só ganha saída quando a sala segura existir (Tarefa 26).
@@ -109,6 +119,11 @@ namespace Game.Core
         readonly List<PropPlacement> props = new List<PropPlacement>();
 
         public string Tileset { get; private set; }
+
+        // A sala fora dos mundos (o santuário) diz a própria arte: o montador escolhe os tilesets pelo mundo que lista a
+        // sala, e sem as linhas o pátio sairia com o penhasco do Mundo 1.
+        public string CliffTileset { get; private set; }
+        public string PathTileset { get; private set; }
 
         // O tamanho em pixel da cena aprovada: a sala inteira, a 16 px por tile.
         public const int PixelsPerTile = 16;
@@ -181,12 +196,19 @@ namespace Game.Core
                 layout.CheckDoorOnGround(layout.Exit, "saída");
                 if (withList)
                     layout.ReadList(lines.GetRange(listStart, lines.Count - listStart));
+                // Sem o tileset do caminho, o ':' sairia com uma peça qualquer.
+                if (layout.PathTileset == null)
+                    for (int y = 0; y < CornerHeight; y++)
+                        for (int x = 0; x < CornerWidth; x++)
+                            if (layout.path[x, y])
+                                throw new FormatException($"a grade dos cantos tem caminho (':') na linha {y}, coluna {x}, e a lista não tem a linha \"caminho <pasta>\"");
             }
             return layout;
         }
 
-        // A lista depois da grade dos cantos (design, seção 8): "terreno <pasta>" dá à sala um tileset só; cada
-        // outra linha é um adereço, "<arte> <x> <y>" em pixel, com as palavras opcionais abaixo.
+        // A lista depois da grade dos cantos (design, seção 8): "terreno <pasta>" dá à sala um tileset só, e
+        // "penhasco <pasta>" e "caminho <pasta>", os do santuário; cada outra linha é um adereço, "<arte> <x> <y>" em
+        // pixel, com as palavras opcionais abaixo.
         void ReadList(List<string> lines)
         {
             for (int i = 0; i < lines.Count; i++)
@@ -196,6 +218,16 @@ namespace Game.Core
                 if (words.Length == 2 && words[0] == "terreno")
                 {
                     Tileset = words[1];
+                    continue;
+                }
+                if (words.Length == 2 && words[0] == "penhasco")
+                {
+                    CliffTileset = words[1];
+                    continue;
+                }
+                if (words.Length == 2 && words[0] == "caminho")
+                {
+                    PathTileset = words[1];
                     continue;
                 }
                 if (words.Length < 3 || !int.TryParse(words[1], out int x) || !int.TryParse(words[2], out int y))
@@ -212,8 +244,10 @@ namespace Game.Core
                         prop.Layer = PropLayer.Ground;
                     else if (words[w] == "acima")
                         prop.Layer = PropLayer.Over;
+                    else if (words[w] == "passagem")
+                        prop.Layer = PropLayer.Crossing;
                     else
-                        throw new FormatException($"a palavra \"{words[w]}\" na linha {number} da lista não é espelhado, chão nem acima");
+                        throw new FormatException($"a palavra \"{words[w]}\" na linha {number} da lista não é espelhado, chão, acima nem passagem");
                 }
                 props.Add(prop);
             }
@@ -270,6 +304,7 @@ namespace Game.Core
         {
             terrain = new int[CornerWidth, CornerHeight];
             water = new bool[CornerWidth, CornerHeight];
+            path = new bool[CornerWidth, CornerHeight];
             for (int y = 0; y < CornerHeight; y++)
             {
                 if (lines[y].Length != CornerWidth)
@@ -281,8 +316,10 @@ namespace Game.Core
                         terrain[x, y] = Plateau;
                     else if (c == '~')
                         water[x, y] = true;
+                    else if (c == ':')
+                        path[x, y] = true;
                     else if (c != '.')
-                        throw new FormatException($"caractere '{c}' fora da legenda dos cantos (. ^ ~) na linha {y}, coluna {x}");
+                        throw new FormatException($"caractere '{c}' fora da legenda dos cantos (. ^ ~ :) na linha {y}, coluna {x}");
                 }
             }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace Game.Runtime
 {
@@ -24,6 +25,7 @@ namespace Game.Runtime
 
         RoomLayout layout;
         bool[,] propTiles;
+        bool[,] crossingTiles;
         RoomState state;
         // O ninja tem dois colliders (pés e corpo): sem a trava, a saída dispararia duas vezes e pularia uma sala.
         bool exited;
@@ -33,6 +35,7 @@ namespace Game.Runtime
             if (layoutText != null)
                 layout = RoomLayout.Parse(layoutText.text);
             propTiles = PropTiles(transform);
+            crossingTiles = CrossingTiles(transform);
             // Todo inimigo comum conta: a porta só abre com o atirador, o tanque e o explosivo mortos também.
             var enemies = GetComponentsInChildren<EnemyBrain>(true);
             state = new RoomState(enemies.Length);
@@ -67,7 +70,8 @@ namespace Game.Runtime
                 return points;
             // Por tile: com a grade dos cantos, o penhasco e a água também bloqueiam (design, seção 8), e os adereços
             // da lista bloqueiam onde o colisor deles toca. Sem isso, o monge empurraria o pilar no caminho reto.
-            var cells = GridPath.Find((c, r) => layout.Blocks(c, r) || propTiles[c, r], RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
+            // A água debaixo da ponte e das pedras (MU-04) não bloqueia.
+            var cells = GridPath.Find((c, r) => (layout.Blocks(c, r) && !crossingTiles[c, r]) || propTiles[c, r], RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
             foreach (var cell in cells)
                 points.Add(transform.TransformPoint(new Vector3(cell.Column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - cell.Row, 0f)));
             return points;
@@ -91,6 +95,25 @@ namespace Game.Runtime
                 Vector2 a = room.InverseTransformPoint(t.TransformPoint(collider.offset - collider.size / 2f));
                 Vector2 b = room.InverseTransformPoint(t.TransformPoint(collider.offset + collider.size / 2f));
                 foreach (var (column, row) in RoomLayout.TilesUnder(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y)))
+                    tiles[column, row] = true;
+            }
+            return tiles;
+        }
+
+        // Os tiles de água que uma passagem cobre, lidos do tilemap Crossing da sala montada, que é o mesmo que deixa o
+        // ninja passar: o texto só tem o pixel do pé da ponte, e não a largura dela.
+        public static bool[,] CrossingTiles(Transform room)
+        {
+            var tiles = new bool[RoomLayout.Width, RoomLayout.Height];
+            var crossing = room.Find("Grid/Crossing");
+            var tilemap = crossing != null ? crossing.GetComponent<Tilemap>() : null;
+            if (tilemap == null)
+                return tiles;
+            // A célula (x, y) do tilemap é a coluna x + 10 e a linha 5 - y do texto (RoomBuilder.Cell).
+            foreach (var cell in tilemap.cellBounds.allPositionsWithin)
+            {
+                int column = cell.x + RoomLayout.Width / 2, row = RoomLayout.Height / 2 - cell.y;
+                if (tilemap.HasTile(cell) && column >= 0 && row >= 0 && column < RoomLayout.Width && row < RoomLayout.Height)
                     tiles[column, row] = true;
             }
             return tiles;

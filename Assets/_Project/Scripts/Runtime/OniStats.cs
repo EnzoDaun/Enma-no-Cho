@@ -44,5 +44,22 @@ namespace Game.Runtime
         public float ringSpeed = 5f;
         public float ringMaxRadius = 10f;
         public float ringThickness = 0.5f;
+
+        // Só na segunda fase, no lugar da investida quando a recarga acabou (design, seção 6). O aviso já é o
+        // tempo da segunda fase: o leque não existe na primeira, e não leva a redução dos outros avisos.
+        [Header("Leque de fogo")]
+        public int fanLines = 5;
+        // O corpo do ninja tem 1,5 de altura: com 30°, o vão entre as bordas de duas linhas já passa disso a ~4
+        // unidades, a distância mínima do leque. Com 20°, a 5 unidades ele tinha 1,1, e o ninja não cabia (medido no
+        // CH-04). Perto do Oni o vão fecha, e a saída é o dash.
+        public float fanSpacing = 30f;
+        public float fanWindup = 0.6f;
+        // Mais lento que o shuriken (10), para dar para ler as linhas e sair delas.
+        public float fanSpeed = 6f;
+        public int fanDamage = 1;
+        // O raio do tiro é meia largura da linha marcada: o aviso mostra exatamente o que machuca.
+        public float fanRadius = 0.3f;
+        public float fanRecover = 0.8f;
+        public float fanCooldown = 4f;
     }
 }

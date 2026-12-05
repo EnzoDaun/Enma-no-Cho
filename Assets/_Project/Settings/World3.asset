@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88166651d2311cb43b67abc78fef8cdb, type: 3}
+  m_Name: World3
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WorldDefinition
+  displayName: A Margem do Sanzu
+  rooms:
+  - {fileID: 3189379831149452550, guid: 5302a4763ebe4294db7ddfcf66b6d883, type: 3}
+  - {fileID: 521823983356389584, guid: 8fcd7613770285447a8af075083afbb9, type: 3}
+  - {fileID: 7302308242783583402, guid: 9cdb0b7dcd71a174c81666d2a6d17c20, type: 3}
+  - {fileID: 277928641048628940, guid: 709f51b8ea7277a40ac56113ac064860, type: 3}
+  - {fileID: 7306907818847989857, guid: 76fc59ca2faaa174dbcdd21c0177a0c6, type: 3}
