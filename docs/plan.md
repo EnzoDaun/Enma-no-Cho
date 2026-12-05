@@ -1487,7 +1487,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado
   do NI-04.
 - **Branch:** `bloco-10-acabamento`
@@ -1499,7 +1499,28 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `attack_up`), e o console fica sem erro;
   - nenhum personagem de 16 px aparece ao lado do ninja na abertura.
 - **Fora do escopo:** mudar a história ou os passos da abertura.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *A arte:* o ninja de 32 px da arte própria, com outro tom, sem PNG novo. O
+    `Ninja.controller` tem os estados que a abertura toca (`attack_right`, `attack_left` e
+    `attack_up`, de 1 s e uma vez só, como os do NinjaRed), então o `Opening.asset` não
+    muda. O tom vem do `SpriteRenderer.color`, que multiplica as cores do desenho.
+    Descartados: um inimigo de 32 px da `arte-propria/Enemies` (nenhum é ninja, e a
+    história é uma emboscada de ninjas) e um shader de troca de cor (código novo para três
+    personagens que aparecem por um segundo).
+  - *Arquivos e commits:*
+    1. `card IN-06: plano` — este plano, e o estado muda para EM ANDAMENTO.
+    2. `card IN-06: ninjas da abertura` — no `Prologue.prefab`, os três inimigos passam ao
+       `Ninja.controller`, ao primeiro quadro virado para o ninja (`idle_right`,
+       `idle_left` e `idle_up`) e à cor do tom.
+    3. `card IN-06: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* sem lógica nova, sem TDD; a abertura no Play, com a captura no quadro do
+    ataque dos três ao lado da de hoje; o console sem erro; a suíte inteira.
+  - *Número a decidir:* o tom, escolhido pela captura com a luz da abertura; começa no azul
+    (0,55; 0,65; 1), porque a sombra pode sumir no fundo escuro.
+  - *Risco:* os inimigos ficam a 1,3 unidade do ninja; com 32 px (40 px no ataque), podem
+    cobri-lo. Se a captura mostrar isso, a mudança das posições do `Opening.asset` é
+    perguntada antes.
+  - *Fica de fora:* apagar o NinjaRed, que fica sem uso.
 
 ### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
 
