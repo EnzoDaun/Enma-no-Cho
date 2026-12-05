@@ -210,6 +210,7 @@ namespace Game.EditorTools
         static readonly Dictionary<string, PropParticle> PropParticles = new Dictionary<string, PropParticle>
         {
             { "World1/Animated/lantern", new PropParticle("Embers", new Vector2(0f, 1.5f)) },
+            { "World3/Animated/fumarole", new PropParticle("Steam", new Vector2(0f, 0.8f)) },
         };
 
         const string ParticleRoot = "Assets/_Project/Prefabs/Particles";
