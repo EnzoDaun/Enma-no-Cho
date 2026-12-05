@@ -254,6 +254,16 @@ MonoBehaviour:
     flag: 0
     clip: {fileID: 0}
   - type: 8
+    target: enma
+    speaker: 0
+    text: eyes_closed
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 8
     target: ninja
     speaker: 0
     text: death_down
@@ -313,11 +323,31 @@ MonoBehaviour:
     color: {r: 0, g: 0, b: 0, a: 1}
     flag: 1
     clip: {fileID: 0}
+  - type: 8
+    target: enma
+    speaker: 0
+    text: eyes_open
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
   - type: 3
     target: 
     speaker: 0
     text: 
     duration: 0.6
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 8
+    target: enma
+    speaker: 0
+    text: idle
+    duration: 0
     amount: 0
     position: {x: 0, y: 0}
     color: {r: 0, g: 0, b: 0, a: 1}
