@@ -147,7 +147,10 @@ namespace Game.EditorTools
         // da arte (Art/World1/Animated/willow_00..07 -> Prefabs/Props/World1/Animated/willow), que a lista da sala
         // cita pelo mesmo caminho (design, seção 8).
         const string PropPrefabRoot = "Assets/_Project/Prefabs/Props";
-        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena" };
+        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena", OverlayFolder };
+        // As pedras molhadas e o ancinho (MU-06): um desenho da sala inteira, posto com 'sobre', que o montador deixa
+        // sem colisor. Sem caixas no prefab: as do pé seriam dezenas de trechos da margem, todas desligadas.
+        const string OverlayFolder = "Overlays";
 
         // O colisor olha as 4 linhas de baixo do desenho e tem meio tile de altura, como o pilar da demo: segura o
         // ninja pelos pés, que é o colisor dele que bate em parede (design, seção 7, item 5).
@@ -482,7 +485,7 @@ namespace Game.EditorTools
                     controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{folder}/{name}.controller");
                 }
 
-                var boxes = FootBoxes(frames[0], feet.Value);
+                var boxes = Path.GetFileName(folder) == OverlayFolder ? new List<Rect>() : FootBoxes(frames[0], feet.Value);
                 string art = $"{folder.Substring(ArtRoot.Length + 1)}/{name}";
                 string prefabPath = $"{PropPrefabRoot}/{art}.prefab";
                 PropLight? light = PropLights.TryGetValue(art, out var byArt) ? byArt

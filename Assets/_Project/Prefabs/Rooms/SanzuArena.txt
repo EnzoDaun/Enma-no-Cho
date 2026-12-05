@@ -27,3 +27,4 @@ World3/Animated/blue_lantern 18 150
 World3/Animated/blue_lantern 302 150
 World3/Props/higanbana 38 38
 World3/Props/higanbana 282 38 espelhado
+World3/Overlays/sanzu_wet_stones 160 144 sobre
