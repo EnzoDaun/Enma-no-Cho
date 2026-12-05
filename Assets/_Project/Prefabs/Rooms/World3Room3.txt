@@ -35,3 +35,5 @@ World3/Animated/pinwheels 112 150
 World3/Props/jizo 240 150
 World3/Animated/pinwheels 208 150 espelhado
 World3/Animated/fumarole 280 168
+Shared/ground_spot_l 149 90 chão
+Shared/ground_spot_s 67 87 chão

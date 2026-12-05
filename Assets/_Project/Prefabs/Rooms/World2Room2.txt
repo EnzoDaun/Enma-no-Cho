@@ -39,3 +39,5 @@ World2/Props/grass 36 128
 World2/Props/grass 306 124
 World2/Props/grass 176 176
 World2/Props/grass 126 30
+Shared/ground_spot_l 90 111 chão
+Shared/ground_spot_m 224 106 chão

@@ -385,6 +385,19 @@ namespace Game.EditorTools
                     : new Vector4(0f, DoorRopeEnd, 0f, DoorRopeEnd);
                 ApplyImport(path, new Vector2(0.5f, 0.5f), border, report);
             }
+            // As manchas do chão (MU-06): adereço como os dos mundos, citado na lista como Shared/ground_spot_<tamanho>
+            // com a palavra 'chão'. Sem caixas: a marca no chão não segura ninguém, e o montador desliga o colisor.
+            foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("ground_spot_")))
+            {
+                int? feet = LowestRow(new List<string> { path }, out int height);
+                if (feet == null)
+                    continue;
+                ApplyImport(path, new Vector2(0.5f, (float)feet.Value / height), report);
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                string prefabPath = $"{PropPrefabRoot}/Shared/{Path.GetFileNameWithoutExtension(path)}.prefab";
+                if (WritePropPrefab(prefabPath, sprite, null, new List<Rect>(), null))
+                    report.Prefabs++;
+            }
         }
 
         // O idle dos NPCs (LEIA.txt de SafeRoom não dá o tempo): 150 ms por quadro, mais calmo que o parado dos chefes
