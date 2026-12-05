@@ -180,6 +180,9 @@ namespace Game.EditorTools
         static readonly Dictionary<string, PropLight> PropLights = new Dictionary<string, PropLight>
         {
             { "lantern", new PropLight(new Color(1f, 0.95f, 0.85f), null) },
+            // A chama azul do Mundo 3 (MU-05): a cor média da chama (0,44; 0,71; 0,93), com o azul em 1, e o centro dela,
+            // igual nos 6 quadros; com o lugar da lanterna da demo, a luz sairia 0,1 un abaixo da chama.
+            { "blue_lantern", new PropLight(new Color(0.47f, 0.76f, 1f), new Vector2(-0.06f, 1.51f)) },
             { "SafeRoom/Props/lantern", new PropLight(null, new Vector2(0f, 1.69f)) },
             { "SafeRoom/Props/workshop", new PropLight(null, new Vector2(-0.66f, 1.35f)) },
             { "SafeRoom/Props/jizo_shrine", new PropLight(null, new Vector2(0f, 1.49f)) },
