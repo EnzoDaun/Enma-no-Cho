@@ -108,8 +108,9 @@ Morte em qualquer sala de combate -> Game Over -> Tribunal -> começo do mundo e
 - **Cada sala é um prefab** (o tribunal e a sala segura também). As salas dos mundos
   e a sala segura são montadas a partir de um texto com o formato delas (seção 8);
   mudar uma sala mexe só no texto e no prefab dela, e não na cena.
-- **Tribunal:** salão de piso vermelho, com pilares e torii; Enma fica sentado à mesa
-  de juiz, ao fundo (seção 7). As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
+- **Tribunal:** salão de piso de tijolo claro e paredes de pedra escura, com quatro
+  pilares e duas lanternas na parede do fundo; Enma fica sentado à mesa de juiz, ao fundo
+  e no meio, na metade de cima da sala (seção 7). As falas (seção 1) aparecem numa caixa de diálogo com o retrato e o nome
   de quem fala; o texto entra letra a letra, um clique completa a fala e outro
   avança, e uma seta indica que há mais texto (How to Make an RPG, "What makes a good
   dialog box", consultado em 2026-10-05). Na primeira vez, Enma diz as falas de

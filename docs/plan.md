@@ -1252,7 +1252,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-05 · Enma vivo no tribunal (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 1 ("Abertura"), 3 ("Tribunal", "Game Over") e 7 (item
   3); `arte-propria/Bosses/Enma`.
 - **Branch:** `bloco-10-acabamento`
@@ -1294,6 +1294,24 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     abertos, do Enma falando no meio de uma fala dele e parado depois dela, e do Game
     Over com o retrato; o console sem erro e o `git diff` depois de cada Play.
   - *Fica de fora:* mudar as falas; o Enma no menu.
+- **Resultado:** provado em 2026-12-05, no Play, com a abertura de verdade. O plano mudou
+  num ponto, aprovado pelo Enzo: o Enma não coube no lugar da `Statue`. O desenho tem
+  84 px de altura (5,25 un), contra 48 px da estátua, e com os pés em y = 2,5 a coroa
+  passaria da tela; com os pés em y = 0,25, a coroa fica onde ficava a da estátua (5,5),
+  mas a mesa esconde o torii do meio da sala (0,5 a 2,5). O torii saiu do tribunal, e a
+  seção 3 do design passou a dizer o que a sala é. A luz `EnmaEyes` foi para (−0,09;
+  3,97), o centro dos olhos no idle_00; o colisor da mesa cobre as 4 linhas de baixo do
+  desenho, de x 11 a 82. A importação gravou 13 imagens, 4 clipes e 1 controlador, e a
+  segunda e a terceira rodadas não gravaram nada; os 13 PNGs batem com o
+  `MANIFESTO.csv`. O `EnmaPoseTests` tem 4 casos; no RED, com o esqueleto devolvendo
+  sempre o parado, só `EnmaLineTyping_Talks` falhou. No Play: na fala do ninja, antes
+  dos olhos, o Enma fica em `eyes_closed`; depois do clique, em `eyes_open`; com a fala
+  dele entrando, em `talk` (quadro talk_01 na captura); com a fala inteira na tela,
+  em `idle`. O retrato novo aparece na caixa de diálogo e no Game Over. As capturas
+  renderizam a câmera a 320x180 vezes 2, porque a janela Game do editor é menor que a
+  resolução de referência, e o Game Over foi aberto pelo mesmo painel que o `GameFlow`
+  liga na morte. A suíte inteira, com a barreira do NI-02, passou (189 testes), e o
+  console ficou sem erro.
 
 ### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
 
