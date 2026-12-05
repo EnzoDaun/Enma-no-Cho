@@ -671,12 +671,12 @@ namespace Game.EditorTools
             return point;
         }
 
-        // Um monge dentro da parede ou da água nunca alcança o ninja e trava a sala fechada.
+        // Um inimigo dentro da parede ou da água nunca alcança o ninja e trava a sala fechada.
         static void CheckStandingOnFloor(string name, Transform room, RoomLayout layout)
         {
             var standing = new List<Transform>();
-            foreach (var monk in room.GetComponentsInChildren<MonkBrain>(true))
-                standing.Add(monk.transform);
+            foreach (var enemy in room.GetComponentsInChildren<EnemyBrain>(true))
+                standing.Add(enemy.transform);
             foreach (var oni in room.GetComponentsInChildren<OniBrain>(true))
                 standing.Add(oni.transform);
             var entry = room.Find("EntryPoint");

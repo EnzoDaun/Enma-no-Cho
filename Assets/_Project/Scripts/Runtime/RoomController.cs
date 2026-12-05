@@ -36,11 +36,12 @@ namespace Game.Runtime
                 layout = RoomLayout.Parse(layoutText.text);
             propTiles = PropTiles(transform);
             crossingTiles = CrossingTiles(transform);
-            var monks = GetComponentsInChildren<MonkBrain>(true);
-            state = new RoomState(monks.Length);
+            // Todo inimigo comum conta: a porta só abre com o atirador, o tanque e o explosivo mortos também.
+            var enemies = GetComponentsInChildren<EnemyBrain>(true);
+            state = new RoomState(enemies.Length);
             state.Cleared += Open;
-            foreach (var monk in monks)
-                monk.Died += state.RegisterEnemyDeath;
+            foreach (var enemy in enemies)
+                enemy.Died += state.RegisterEnemyDeath;
 
             if (exitTrigger != null)
                 exitTrigger.enabled = false;

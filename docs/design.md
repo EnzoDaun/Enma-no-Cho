@@ -172,9 +172,12 @@ Shinigami, uma figura recente e sem um golpe próprio claro (escolha do Enzo em
 a sala do baú no mesmo lugar (o que cada baú tem está na seção 4), e mais inimigos por
 sala: de 3 a 6, contra 2 a 3 no Mundo 1. O explosivo estreia no Mundo 2, e a sala 3 de
 cada mundo junta os quatro papéis. A vida dos inimigos sobe junto com o dano do ninja,
-que vai de 1 no Mundo 1 a 2 ou 3 no Mundo 2 e de 3 a 5 no Mundo 3 (seção 5): assim cada
-inimigo continua caindo com dois ou três golpes. O desenho exato de cada sala sai na
-montagem, com a regra da altura dos penhascos (seção 8).
+que vai de 1 no Mundo 1 a 2 ou 3 no Mundo 2 e de 3 a 5 no Mundo 3 (seção 5): assim o
+lutador e o atirador continuam caindo com dois ou três golpes. O tanque pede mais golpes e
+o explosivo cai com um, pelo papel de cada um (seção 6); e com a lança o atirador do Mundo
+1 cai com um golpe, porque a lança é a arma de longe (seção 4) (decisão do Enzo em
+2026-12-03). O desenho exato de cada sala sai na montagem, com a regra da altura dos
+penhascos (seção 8).
 
 | Sala | Mundo 2, "A Montanha" | Mundo 3, "A Margem do Sanzu" |
 |---|---|---|
