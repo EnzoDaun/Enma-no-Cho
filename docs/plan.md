@@ -1381,7 +1381,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-06 · Vida das salas (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
 - **Referências:** design, seção 7 ("Cenários", item 3); `arte-propria/*/Animated` e
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
@@ -1392,7 +1392,65 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
 - **Fora do escopo:** mudar o desenho das salas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Os adereços animados* (lanternas, salgueiro, cata-ventos, fumarola, lanterna azul) já
+    estão nas salas desde o MU-02 e o MU-04; o Mundo 2 não tem arte animada.
+  - *Pedras molhadas e linhas de ancinho:* não têm arquivo, mas aparecem na diferença entre
+    a cena aprovada crua e a sala montada, renderizada sem tom e sem luz: na Sala 2 dos
+    Mundos 1 e 3 e na Arena do Sanzu, uma faixa mais escura acompanhando a margem da água;
+    no pátio, linhas horizontais mais escuras no cascalho. Toda sala com água ou cascalho
+    tem cena aprovada, então elas saem dali: para cada uma dessas quatro salas, um PNG da
+    sala inteira (320x176), preto com a transparência que escurece a sala montada até a cena
+    aprovada, como as manchas e as marcas de raio. Só entram os pixels de uma máscara: na
+    água, os tiles de margem e o chão a até 8 px dela; no pátio, os tiles de cascalho fora
+    dos adereços. Assim o personagem, a mancha e o quadro diferente de um adereço animado,
+    que também aparecem na diferença, ficam de fora. Os PNGs vão para
+    `Art/<mundo>/Overlays` e entram na lista da sala como um adereço. A faixa fica em cima
+    do tile de margem, que é da água (ordem −6), e a marca no chão (−9) ficaria debaixo dela.
+    Por isso o montador ganha a palavra `sobre`: desenhada na ordem −4, acima da água e da
+    parede e debaixo de tudo que fica de pé, sem colisor e sem mexer na água (a `passagem`
+    tira o colisor da água que a tela cobre, e a tela aqui é a sala inteira). O SA-09 usa a
+    mesma palavra no anel. Ficou de fora gerar a faixa e as linhas por regra no montador:
+    mais código, e não bateria com a cena aprovada.
+  - *Manchas do chão:* `ground_spot_s`, `_m` e `_l` com a palavra `chão` (ordem −9). Nas
+    salas com cena aprovada, nos lugares dela, medidos na diferença; nas outras, 3 por sala
+    (uma de cada tamanho), no chão a pelo menos 2 tiles de parede, água, porta e adereço, e a
+    pelo menos 4 tiles uma da outra, escolhidas uma vez e escritas no texto da sala.
+  - *Partículas*, da pasta `FX` do Ninja Adventure, que já é a dos efeitos:
+    - Mundo 1: folhas (`Particle/Leaf`) caindo devagar na diagonal, nas 5 salas; brasas
+      (`Particle/Spark`, branco-azulado) subindo das lanternas de pedra de chama clara.
+    - Mundo 2: chuva (`Particle/Rain`) na diagonal e os respingos no chão
+      (`Particle/RainOnFloor`), nas 5 salas.
+    - Mundo 3: névoa baixa (`Environment/Fog`, em violeta) andando devagar, nas 5 salas;
+      chamas espirituais (a `SpiritFlame` do menu) subindo do rio, só na Sala 2 e na Arena do
+      Sanzu, as salas com rio; vapor da fumarola (`Smoke`, claro e transparente).
+    - A chuva, as folhas e a névoa são um prefab por mundo, como as luzes do MU-05, posto nas
+      5 salas; as brasas e o vapor saem do importador, como a luz da lanterna; as chamas do
+      rio ficam no prefab de cada sala, com a forma do rio.
+    - Nenhuma tem a cor dos avisos: a `Particle/Fire` (laranja) ficou de fora das brasas.
+      Nenhuma tem a forma de um projétil: a bola de fogo é laranja e redonda, a lâmina de
+      vento é uma meia-lua de 32 px voando reto, e o shuriken é uma estrela cinza; a chuva é
+      um traço de 1 px, e as chamas sobem devagar e somem. As partículas ficam abaixo da
+      ordem 20, a dos avisos; a névoa fica na ordem −3, debaixo dos personagens.
+  - *Arquivos e commits:*
+    1. `card MU-06: palavra sobre` — `RoomBuilder` e a seção 8 do design; nenhum prefab muda
+       (md5 igual nos 18).
+    2. `card MU-06: pedras molhadas` — os 3 PNGs das salas com água e a linha `sobre` em
+       `Room2.txt`, `World3Room2.txt` e `SanzuArena.txt`, com as salas remontadas.
+    3. `card MU-06: linhas de ancinho` — o PNG do pátio e a linha em `SafeRoom.txt`.
+    4. `card MU-06: manchas do chão` — os 3 PNGs de `Shared` e as linhas `chão` nos textos
+       das salas dos mundos.
+    5. `card MU-06: partículas do Mundo 1`, `do Mundo 2` e `do Mundo 3` — um commit por
+       mundo, com os prefabs, as texturas copiadas do Ninja Adventure e as salas.
+    6. `card MU-06: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* as salas com cena aprovada a 1:1, sem tom, com a porcentagem de pixels iguais
+    antes e depois; as capturas de cada mundo antes do commit; os quadros por segundo da
+    sala mais cheia, medidos no Play; "Enma/Montar salas" duas vezes com o md5 igual; a
+    suíte inteira e o console sem erro.
+  - *Números a decidir:* a quantidade, a velocidade e a transparência de cada partícula; a
+    máscara de 8 px; as posições das manchas nas salas sem cena aprovada.
+  - *Fica de fora:* os vaga-lumes do santuário e as rajadas da Arena do Fujin, que o card
+    não pede.
 
 ### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
