@@ -70,6 +70,14 @@ namespace Game.EditorTools
             new BossClip("Raijin", "roar", 0.13f, false),
             new BossClip("Raijin", "hurt", 0.10f, false),
             new BossClip("Raijin", "death", 0.13f, false),
+
+            // O Enma de 130 a 140 ms (LEIA.txt de Bosses): o parado respira devagar, e o gesto do shaku é mais vivo.
+            new BossClip("Enma", "idle", 0.14f, true),
+            new BossClip("Enma", "talk", 0.13f, true),
+            // A abertura (NI-05): a folha não tem quadro de olhos fechados; o piscar do parado tem, do 01 ao 03. O 03
+            // é o último fechado, e o 04 e o 05 levam o corpo de volta ao idle_00: o idle começa dali sem pulo.
+            new BossClip("Enma", "eyes_closed", 0.14f, true, "idle", 3),
+            new BossClip("Enma", "eyes_open", 0.14f, false, "idle", 3, 4, 5),
         };
 
         // As folhas dos objetos (LEIA.txt de Bosses): o mesmo corte do Flam do Ninja Adventure.
@@ -260,6 +268,14 @@ namespace Game.EditorTools
             string character = Path.GetFileName(folder);
             var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
                 .ToDictionary(g => g.Key, g => g.ToList());
+            // O retrato do Enma vai para a UI, como o do ninja: sem clipe e com o pivô no centro. Na tabela dos clipes,
+            // ele seria uma animação sem linha, e o importador pararia com erro.
+            foreach (var still in groups.Keys.Where(Stills.Contains).ToList())
+            {
+                foreach (var path in groups[still])
+                    ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                groups.Remove(still);
+            }
 
             if (!groups.TryGetValue("idle", out var idle))
             {
