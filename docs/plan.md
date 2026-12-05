@@ -153,6 +153,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
 | 10 | SA-09 | Anel do boneco inteiro (abaixo da linha de corte) | Enzo | SA-01 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
+| 11 | IN-07 | Atirador perto do ninja | Miguel | IN-02 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
@@ -1335,6 +1336,26 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
   - as falas ficam num asset editável, fora do código.
 - **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### IN-07 · Atirador perto do ninja
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02
+- **Referências:** design, seções 5 e 6 ("Atirador").
+- **Branch:** `bloco-11-npcs`
+- **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
+  recuar.
+- **Por que** (achado jogando, em 2026-12-04): o `RangedTactic` manda recuar sempre que o
+  ninja está a menos do `retreatRange` (2,5), e o `ShooterBrain` recua em linha reta, e a
+  parede o segura. A katana alcança 1,4, então para bater na lanterna é preciso estar
+  dentro dos 2,5, e aí ela nunca começa o aviso: encostada numa parede, só leva golpe.
+  Jogando, a lanterna pareceu demorar para atacar e fácil demais.
+- **Critérios de aceite:**
+  - com o ninja a menos do `retreatRange` e o recuo travado pela parede, o atirador volta
+    a atirar;
+  - com espaço atrás, ele continua recuando antes de atirar, como na seção 6;
+  - o caso novo entra no `RangedTacticTests`.
+- **Fora do escopo:** os números da seção 5, que se ajustam jogando depois do card.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
