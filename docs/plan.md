@@ -1534,7 +1534,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seção 8 (a marca no chão); Resultado do SA-01.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** o anel de corda do boneco de palha do santuário (`SafeRoom/Props/ring`,
@@ -1572,6 +1572,16 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Efeito a conferir:* onde cruza as linhas do ancinho (as duas na ordem −9 hoje), o anel
     passa a ficar por cima delas.
   - *Fica de fora:* o boneco de palha (SA-08) e o desenho do pátio.
+- **Resultado:** provado em 2026-12-05. A troca só da palavra não chegou ao prefab na
+  primeira montagem: o md5 ficou igual e o anel continuou na ordem −9, porque a conferência
+  dos adereços não olhava a ordem; daí o passo do montador. Com o montador novo e a linha
+  antiga, o md5 dos 18 prefabs ficou igual; com a linha nova, só o `SafeRoom.prefab` mudou,
+  e, nos 17 adereços comparados pelo conteúdo, só a ordem do anel, de −9 para −4, na mesma
+  posição (5,25; −4,875). A segunda montagem não gravou nada. Na captura do pátio sem tom e
+  sem luz, a 320x176, ao lado da metade crua de `courtyard_board.png`, o anel aparece
+  inteiro, por cima da beirada e das linhas do ancinho; na faixa de 64x13 px da beirada
+  debaixo dele, 819 de 832 pixels batem com a referência (eram 624), e a diferença média
+  caiu de 29,9 para 0,4. A suíte inteira passou (190 testes), e o console ficou sem erro.
 
 ## Bloco 11 — NPCs (Miguel)
 
