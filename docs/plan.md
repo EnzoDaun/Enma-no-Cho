@@ -1315,7 +1315,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
 - **Referências:** design, seções 6 (avisos), 7 (item 4, "Cenários") e 12.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** o volume de cor e a luz 2D de cada um dos dois mundos.
@@ -1360,6 +1360,24 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     aviso perdido.
   - *Fica de fora:* a névoa, que clareia o preto da Sala 2 do Mundo 3 na referência (cerca
     de 30 pontos), e a chuva do Mundo 2, que são do MU-06.
+- **Resultado:** provado em 2026-12-05, no Play, com as salas criadas só durante o Play e
+  renderizadas a 320x176. Contra as referências com tom, antes e depois: na Arena do
+  Raijin, 0,4% de pixels iguais, os pixels a até 8 pontos por canal de 1,5% para 27,8% e
+  a diferença média de 26,9 para 16,5; na Sala 2 do Mundo 3, 0,7%, de 5,2% para 37,6% e
+  de 24,5 para 14,0; na Arena do Sanzu, 0,2%, de 1,9% para 29,8% e de 22,9 para 14,2. Os
+  pixels iguais ficam perto de zero porque as referências têm chuva, névoa, personagens,
+  avisos e brilhos desenhados; o que sobra da diferença é isso, e não o tom. As luzes,
+  calculadas em duas rodadas pela razão jogo/cru contra tom/cru no miolo de cada sala:
+  `World2Light`, cor (0,896; 1; 0,641) e intensidade 0,270; `World3Light`, cor (1;
+  0,609; 0,412) e intensidade 0,325. A luz da lanterna azul tem a intensidade e o raio da
+  lanterna da demo e brilha menos que o halo da referência; fica para ajustar jogando. O
+  aviso no chão do Mundo 2: contorno com brilho 138 e chão com 106, então ele continua
+  visível, a borda escura não entrou e a linha da seção 12 saiu. Uma luz 2D
+  criada no mesmo quadro da renderização não aparece nela: a medida cria num quadro e
+  renderiza no seguinte. A importação regravou só o prefab da lanterna azul, e a segunda
+  rodada não gravou nada; o "Enma/Montar salas" duas vezes deu o md5 igual nos 18
+  prefabs, com as luzes preservadas; a suíte inteira passou (189 testes), e o console
+  ficou sem erro. As capturas foram aprovadas pelo Enzo.
 
 ### MU-06 · Vida das salas (abaixo da linha de corte)
 

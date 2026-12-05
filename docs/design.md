@@ -595,8 +595,9 @@ primeiro quadro, mesmo quando repete o golpe anterior.
 Todo aviso mostra no chão exatamente a área que machuca, na mesma cor laranja em todos
 os avisos, que se destaca do tom índigo do Mundo 1 e do violeta do Mundo 3 (prancha da
 Arena do Sanzu, 2026-11-22) e não recebe a luz 2D (o valor exato fica no `GroundMark`).
-No chão do Mundo 2, mais claro, ele se destaca pela cor, mas não pelo brilho (prancha da
-Arena do Raijin, 2026-11-25; seção 12). Aviso maior ou mais apagado que o golpe obriga a
+No chão do Mundo 2, mais claro, ele se destaca também pelo brilho: com a luz do mundo, o
+contorno fica com 138 e o chão com 106, numa escala de 0 a 255 (medido no jogo em
+2026-12-05). Aviso maior ou mais apagado que o golpe obriga a
 decorar o padrão em vez de reagir (nex-3, "Hades II Has a Legibility Problem",
 consultado em 2026-10-05). A área é um contorno fino e opaco, sem mancha parada por
 dentro: a mancha translúcida ficava bege no chão escuro e parecia um rastro (conferência
@@ -842,7 +843,10 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
    reprocessar todos, e o volume de pós-processamento se ajusta com o jogo rodando.
    Nem toda área é escura: este é o visual do Mundo 1; o dos Mundos 2 e 3 está em
    "Cenários", acima, e o da sala segura, um entardecer quente, em "O pátio do
-   santuário".
+   santuário". O volume é um só, nos três mundos e no santuário: a cor dos avisos é
+   calibrada contra ele, e um volume por mundo mudaria o laranja de um mundo para o
+   outro (seção 6). O tom dos Mundos 2 e 3 vem de uma luz 2D do tamanho da sala, uma por
+   mundo, que clareia só os sprites com luz; os números ficam nos prefabs dela.
 5. **Ponto de apoio e colisão nos pés**: um collider pequeno nos pés para bater em
    paredes e outro no corpo para receber dano.
 6. **Ordenação pelo eixo Y**: quem está mais embaixo na tela é desenhado na frente
@@ -1059,10 +1063,5 @@ Fora do projeto, mesmo estando nas pastas do Enzo:
   confirmada, e a paleta dele é outra.
 - A água das salas é parada: o tileset não tem animação. Se ela precisa se mexer,
   decide-se vendo no jogo.
-- O aviso laranja tem quase o mesmo brilho do chão do Mundo 2 (seção 6): na prancha de
-  2026-11-25, o contorno ficou com brilho 99 e o chão com 103, numa escala de 0 a 255. A
-  conta usou o tom da sala de teste, porque o volume de cor do Mundo 2 ainda não existe.
-  Quando ele existir, medir de novo; se o aviso se perder, uma borda escura fina no
-  contorno resolve em todos os mundos.
 - Se o jogo roda no navegador (WebGL) ou vai como download para Windows sai do teste de
   publicação (plano, card EN-00).
