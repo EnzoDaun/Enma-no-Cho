@@ -1556,11 +1556,17 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     cortar os 6 px do PNG (muda a arte aprovada).
   - *Arquivos e commits:*
     1. `card SA-09: plano` — este plano, e o estado muda para EM ANDAMENTO.
-    2. `card SA-09: anel por cima da beirada` — a linha do `SafeRoom.txt` e o
+    2. `card SA-09: montador confere a ordem` — no `RoomBuilder`, a conferência dos
+       adereços (`SameProps`) passa a comparar a ordem de desenho de quem não fica de pé,
+       pela mesma regra que a dá (`OrderOf`). Sem isso, a troca só da palavra não chega ao
+       prefab: a posição e o colisor do anel não mudam, e o montador mantém a ordem antiga.
+    3. `card SA-09: anel por cima da beirada` — a linha do `SafeRoom.txt` e o
        `SafeRoom.prefab` remontado.
-    3. `card SA-09: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
-  - *Prova:* sem lógica nova, sem TDD; o md5 dos 18 prefabs antes e depois, com só o
-    `SafeRoom.prefab` mudando e, nele, só a ordem do anel; "Enma/Montar salas" duas vezes
+    4. `card SA-09: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* sem lógica de jogo nova, sem TDD (o `RoomBuilder` não tem teste); com a
+    linha antiga, o montador novo deixa o md5 dos 18 prefabs igual; com a nova, só o
+    `SafeRoom.prefab` muda e, nele, comparando os adereços pelo conteúdo, só a ordem do
+    anel (o montador recria o contêiner dos adereços inteiro, e os ids mudam); "Enma/Montar salas" duas vezes
     com o md5 igual; a captura do pátio ao lado da cena aprovada; a suíte inteira e o
     console sem erro.
   - *Efeito a conferir:* onde cruza as linhas do ancinho (as duas na ordem −9 hoje), o anel

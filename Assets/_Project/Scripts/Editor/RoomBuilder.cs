@@ -427,11 +427,14 @@ namespace Game.EditorTools
                 // passagem também não: anda-se por cima dela. Nem o 'sobre': quem bloqueia é a água ou a parede.
                 foreach (var collider in prop.GetComponents<Collider2D>())
                     collider.enabled = false;
-                prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder
-                    : w.Layer == PropLayer.Crossing ? CrossingOrder
-                    : w.Layer == PropLayer.Overlay ? OverlayOrder : OverOrder;
+                prop.GetComponent<SpriteRenderer>().sortingOrder = OrderOf(w.Layer);
             }
         }
+
+        // A ordem de quem não fica de pé; o adereço de pé guarda a do próprio prefab.
+        static int OrderOf(PropLayer layer) => layer == PropLayer.Ground ? GroundMarkOrder
+            : layer == PropLayer.Crossing ? CrossingOrder
+            : layer == PropLayer.Overlay ? OverlayOrder : OverOrder;
 
         static bool SameProps(Transform container, List<WantedProp> wanted)
         {
@@ -447,6 +450,9 @@ namespace Game.EditorTools
                     return false;
                 bool solid = w.Layer == PropLayer.Standing;
                 if (child.GetComponents<Collider2D>().Any(c => c.enabled != solid))
+                    return false;
+                // Sem esta conferência, trocar só a palavra (de 'chão' para 'sobre', no SA-09) deixaria a ordem antiga.
+                if (!solid && child.GetComponent<SpriteRenderer>().sortingOrder != OrderOf(w.Layer))
                     return false;
             }
             return true;
