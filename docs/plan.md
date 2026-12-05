@@ -1315,7 +1315,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
 - **Referências:** design, seções 6 (avisos), 7 (item 4, "Cenários") e 12.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** o volume de cor e a luz 2D de cada um dos dois mundos.
@@ -1324,7 +1324,42 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o brilho do aviso laranja medido de novo no chão do Mundo 2; se ele se perder, a
     borda escura fina no contorno, em todos os mundos, e a linha da seção 12 sai.
 - **Fora do escopo:** as partículas (MU-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *O tom vem da luz, e o volume fica um só.* O `SpiritVolume` (filtro azulado,
+    saturação −20 e vinheta) é global e já pega os três mundos, e a cor dos avisos foi
+    calibrada contra ele (`GroundMark.WarningColor`): os avisos não recebem a luz 2D, mas
+    recebem o volume. Com um volume por mundo, o laranja mudaria de mundo para mundo, e a
+    seção 6 pede a mesma cor em todos. Por isso cada mundo ganha uma luz do tamanho da
+    sala, como a `WarmLight` do santuário, que só clareia os sprites com luz. Medido no
+    Play, com as salas criadas só durante o Play: sem ela, o jogo fica de 25 a 30 pontos
+    abaixo da referência com tom em cada canal; com a luz calculada contra
+    `raijin_arena_toned`, `room2_toned` e `sanzu_arena_toned`, a razão jogo/cru por
+    canal cai a até 0,05 da razão tom/cru. Ficou de fora um volume local por mundo, que
+    pede um colisor 3D por sala e mudaria a cor dos avisos.
+  - *Arquivos e commits:*
+    1. `card MU-05: luz da lanterna azul` — no `OwnArtImporter`, a linha `blue_lantern`
+       da tabela de luzes, com a cor da chama (0,47; 0,76; 1) e o centro dela, medido nos 6
+       quadros, em (−0,06; 1,51) do pé; a importação regrava só o prefab da lanterna azul.
+    2. `card MU-05: luz do Mundo 2` — `Prefabs/Lights/World2Light.prefab`, dona da cor e
+       da intensidade, posta nas 5 salas do Mundo 2.
+    3. `card MU-05: luz do Mundo 3` — o mesmo, com o `World3Light.prefab`, nas 5 salas do
+       Mundo 3.
+    4. Se o aviso se perder no chão do Mundo 2: `card MU-05: borda escura do aviso`, no
+       `GroundMark`, para todos os mundos.
+    5. `card MU-05: conclusão` — o Resultado; na seção 7 do design, o item 4 passa a dizer
+       que o volume é o mesmo nos três mundos e que o tom dos Mundos 2 e 3 vem da luz; sai a
+       linha da seção 12 sobre o brilho do aviso; o estado muda para CONCLUÍDO.
+  - *Prova:* as três salas com referência renderizadas a 1:1, com a porcentagem de pixels
+    iguais, a de pixels a até 8 pontos por canal e a diferença média; as outras salas dos
+    dois mundos pela captura. O brilho do contorno do aviso contra o do chão do Mundo 2,
+    na mesma escala de 0 a 255 da seção 12; abaixo de 20 pontos de diferença, o aviso
+    conta como perdido, e entra a borda. "Enma/Montar salas" duas vezes, com o md5
+    igual nos prefabs; a suíte inteira e o console sem erro.
+  - *Números a decidir:* a cor e a intensidade das duas luzes, medidas contra as
+    referências; a cor e o lugar da luz da lanterna azul; o limite de 20 pontos para o
+    aviso perdido.
+  - *Fica de fora:* a névoa, que clareia o preto da Sala 2 do Mundo 3 na referência (cerca
+    de 30 pontos), e a chuva do Mundo 2, que são do MU-06.
 
 ### MU-06 · Vida das salas (abaixo da linha de corte)
 
