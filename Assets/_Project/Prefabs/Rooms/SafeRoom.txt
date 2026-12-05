@@ -25,7 +25,7 @@ E..................S
 
 penhasco SafeRoom/Courtyard
 caminho SafeRoom/Path
-SafeRoom/Props/ring 244 142 chão
+SafeRoom/Props/ring 244 166 sobre
 SafeRoom/Props/platform 118 149 chão
 SafeRoom/Props/jizo_shrine 160 68
 SafeRoom/Props/workshop 62 78
