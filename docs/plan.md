@@ -1381,7 +1381,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-06 · Vida das salas (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
 - **Referências:** design, seção 7 ("Cenários", item 3); `arte-propria/*/Animated` e
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
@@ -1410,12 +1410,17 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     Por isso o montador ganha a palavra `sobre`: desenhada na ordem −4, acima da água e da
     parede e debaixo de tudo que fica de pé, sem colisor e sem mexer na água (a `passagem`
     tira o colisor da água que a tela cobre, e a tela aqui é a sala inteira). O SA-09 usa a
-    mesma palavra no anel. Ficou de fora gerar a faixa e as linhas por regra no montador:
-    mais código, e não bateria com a cena aprovada.
+    mesma palavra no anel. As linhas de ancinho ficam só no cascalho, que é chão, e entram
+    com a palavra `chão` (ordem −9). Ficou de fora gerar a faixa e as linhas por regra no
+    montador: mais código, e não bateria com a cena aprovada.
   - *Manchas do chão:* `ground_spot_s`, `_m` e `_l` com a palavra `chão` (ordem −9). Nas
-    salas com cena aprovada, nos lugares dela, medidos na diferença; nas outras, 3 por sala
-    (uma de cada tamanho), no chão a pelo menos 2 tiles de parede, água, porta e adereço, e a
-    pelo menos 4 tiles uma da outra, escolhidas uma vez e escritas no texto da sala.
+    salas com cena aprovada, nos lugares dela, medidos na diferença; nas outras, até 3 por
+    sala (uma de cada tamanho, a maior primeiro, cada uma no lugar de maior folga), no chão a
+    pelo menos 8 px de parede, água e sprite, a pelo menos 2 tiles da borda da sala, onde
+    ficam as portas, e a pelo menos 2 tiles uma da outra, escolhidas uma vez e escritas no
+    texto da sala. Os 2 tiles de folga e os 4 de distância que o plano pedia não cabem nos
+    corredores, que têm cerca de 64 px de chão livre; nas cenas aprovadas, a folga vai de 0
+    a 32 px e as manchas chegam a se tocar.
   - *Partículas*, da pasta `FX` do Ninja Adventure, que já é a dos efeitos:
     - Mundo 1: folhas (`Particle/Leaf`) caindo devagar na diagonal, nas 5 salas; brasas
       (`Particle/Spark`, branco-azulado) subindo das lanternas de pedra de chama clara.
@@ -1451,6 +1456,34 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     máscara de 8 px; as posições das manchas nas salas sem cena aprovada.
   - *Fica de fora:* os vaga-lumes do santuário e as rajadas da Arena do Fujin, que o card
     não pede.
+- **Resultado:** provado em 2026-12-05, no Play, com as salas criadas só durante o Play e
+  renderizadas a 320x176 na cena `Game`. As pedras molhadas e o ancinho saíram da diferença
+  entre a sala montada sem tom e sem luz e a cena aprovada crua: só entra o pixel da máscara
+  em que a cena é a mesma cor, mais escura (os três canais na mesma proporção, a menos de
+  0,15), com alfa até 0,3 e num trecho de pelo menos 30 px; assim saem os personagens e os
+  avisos desenhados nas referências. A diferença média com a cena aprovada, antes e depois:
+  Sala 2 do Mundo 1, de 16,8 para 16,2; Sala 2 do Mundo 3, de 17,4 para 16,2; Arena do
+  Sanzu, de 21,5 para 19,9. Os pixels iguais quase não mudam (a mistura do alfa raramente
+  acerta o valor exato), e os pixels que a sala montada escureceu batem 100% com os do PNG.
+  No pátio, os 2.753 pixels do ancinho têm alfa entre 0,1 e 0,2. As manchas: 13 nas cenas
+  aprovadas, achadas por casamento com o desenho de cada tamanho (1 na Sala 2 do Mundo 1, 7
+  na Arena do Raijin, 5 na Arena do Sanzu; a Arena do Fujin e a Sala 2 do Mundo 3 não têm),
+  com 98% a 100% dos pixels escurecidos sobre a mancha da referência nas que aparecem
+  inteiras; as que ficam entre 64% e 80% estão em parte debaixo de personagens desenhados.
+  Pela regra, 20 manchas em 9 salas; a Sala 1 do Mundo 1 fica sem, porque nenhuma cabe entre
+  os pilares. As partículas, com o tamanho de cada sprite em unidades (pixels / 16), o
+  material dos adereços e os três eixos da velocidade no mesmo modo (com modos diferentes, o
+  Unity ignora a velocidade): folhas, 1,2 por segundo e 10 s de vida; brasas, 1,2 por
+  segundo da chama da lanterna; chuva, 70 por segundo, com respingos no chão; névoa
+  violeta, uma a cada 20 s, com alfa 0,2 e na ordem −7, só no chão; vapor, 0,5 por segundo;
+  chamas espirituais, 0,06 por segundo por tile de água, com alfa 0,6. Os quadros por
+  segundo: a Arena do Raijin, a sala com mais partículas (84), rodou a 312 quadros por
+  segundo no editor, sem os inimigos, que só nascem com o ninja na sala; no cronômetro, a
+  renderização foi de 0,781 para 0,796 ms por quadro com as partículas, e a simulação gastou
+  0,005 ms; na Sala 2 do Mundo 3, a de mais sistemas, de 0,970 para 1,167 ms e 0,021 ms. A
+  segunda importação não gravou nada; o "Enma/Montar salas" duas vezes deu o md5 igual nos
+  18 prefabs, com as partículas preservadas; a suíte inteira passou (190 testes), e o
+  console ficou sem erro. As capturas foram aprovadas pelo Enzo.
 
 ### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
