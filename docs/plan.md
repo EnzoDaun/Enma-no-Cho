@@ -1252,7 +1252,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-05 · Enma vivo no tribunal (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 1 ("Abertura"), 3 ("Tribunal", "Game Over") e 7 (item
   3); `arte-propria/Bosses/Enma`.
 - **Branch:** `bloco-10-acabamento`
@@ -1262,7 +1262,38 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o falando toca enquanto o texto do Enma entra, e o parado nas outras horas;
   - o retrato novo aparece em toda fala do Enma e no Game Over.
 - **Fora do escopo:** mudar as falas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Os olhos:* a folha não tem um quadro só de olhos fechados, mas o piscar do parado
+    tem três: idle_01, idle_02 e idle_03 estão de olhos fechados, e idle_00, idle_04 e
+    idle_05, abertos (medido recortando os olhos a 12×). Dois clipes saem do parado, sem
+    PNG novo: `eyes_closed`, o idle_03 segurado, e `eyes_open`, idle_03, idle_04 e
+    idle_05, sem laço. O idle_03 é o último quadro fechado, e o 04 e o 05 levam o corpo
+    de volta ao idle_00: o `idle` em laço começa dali sem pulo. Ficou de fora segurar o
+    idle_01 e tocar do 01 ao 05: os 0,7 s passam da espera de 0,6 s que vem depois do
+    passo dos olhos na abertura.
+  - *Arquivos e commits:*
+    1. `card NI-05: arte do Enma` — os 13 PNGs em `Art/Bosses/Enma` e, no
+       `OwnArtImporter`, as linhas do Enma na tabela dos chefes (`idle` a 140 ms em laço,
+       `talk` a 130 ms em laço, `eyes_closed` e `eyes_open` a 140 ms) e o retrato tratado
+       como imagem solta, com o pivô no centro, como o do ninja; sem isso, o importador
+       dá erro no `portrait`, que não tem linha na tabela.
+    2. `card NI-05: fala do Enma` — `Core/EnmaPose.cs` e `EnmaPoseTests`: o falando só
+       enquanto a fala do Enma ainda está entrando, com TDD.
+    3. `card NI-05: Enma no tribunal` — no `Tribunal.prefab`, o Enma no lugar da
+       `Statue`, na mesma posição, com um colisor na mesa; e `Runtime/EnmaPresence.cs`,
+       que lê a caixa de diálogo e troca o clipe só quando o falando liga ou desliga, para
+       não apagar os olhos fechados da abertura. A luz `EnmaEyes` vai para a altura dos
+       olhos novos.
+    4. `card NI-05: retrato e abertura` — na `Game.unity`, o retrato novo no `DialogBox` e
+       no Game Over e o alvo `enma` na lista do `CutscenePlayer`; no `Opening.asset`, o
+       `eyes_closed` ao chegar ao tribunal, o `eyes_open` junto do passo dos olhos e o
+       `idle` depois da espera de 0,6 s.
+    5. `card NI-05: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* a suíte inteira, com a barreira do NI-02; a importação rodada duas vezes,
+    sem gravar nada na segunda; no Play, as capturas da abertura de olhos fechados e
+    abertos, do Enma falando no meio de uma fala dele e parado depois dela, e do Game
+    Over com o retrato; o console sem erro e o `git diff` depois de cada Play.
+  - *Fica de fora:* mudar as falas; o Enma no menu.
 
 ### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
 
