@@ -341,10 +341,12 @@ namespace Game.EditorTools
 
         // Marca no chão: acima do tilemap do chão (-10) e debaixo de quem anda (0, ordenado pelo pé). Por cima de
         // outro adereço: à frente dele, que tem o mesmo pé. Passagem: acima da água (-6) e da parede (-5), e
-        // debaixo de todo adereço de pé e de quem anda por cima dela.
+        // debaixo de todo adereço de pé e de quem anda por cima dela. O desenho 'sobre' (a margem molhada) fica na
+        // mesma altura da passagem, mas a água debaixo dele continua bloqueando.
         const int GroundMarkOrder = -9;
         const int OverOrder = 1;
         const int CrossingOrder = -4;
+        const int OverlayOrder = -4;
 
         // Os tiles que a tela de cada passagem cobre (MU-04): a largura vem da arte, e não do texto.
         static HashSet<(int, int)> CrossedTiles(RoomLayout layout)
@@ -422,11 +424,12 @@ namespace Game.EditorTools
                     continue;
                 // A marca no chão e o que vai por cima de outro adereço não têm colisor (aprovado no MU-02): no
                 // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia. A
-                // passagem também não: anda-se por cima dela.
+                // passagem também não: anda-se por cima dela. Nem o 'sobre': quem bloqueia é a água ou a parede.
                 foreach (var collider in prop.GetComponents<Collider2D>())
                     collider.enabled = false;
                 prop.GetComponent<SpriteRenderer>().sortingOrder = w.Layer == PropLayer.Ground ? GroundMarkOrder
-                    : w.Layer == PropLayer.Crossing ? CrossingOrder : OverOrder;
+                    : w.Layer == PropLayer.Crossing ? CrossingOrder
+                    : w.Layer == PropLayer.Overlay ? OverlayOrder : OverOrder;
             }
         }
 
