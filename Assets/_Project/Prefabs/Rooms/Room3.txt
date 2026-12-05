@@ -39,3 +39,5 @@ World2/Props/grass 140 64
 World2/Props/grass 184 64 espelhado
 World2/Props/stones 120 140
 World2/Props/grass 280 128
+Shared/ground_spot_m 58 81 chão
+Shared/ground_spot_s 224 81 chão

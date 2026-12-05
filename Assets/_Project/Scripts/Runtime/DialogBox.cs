@@ -44,6 +44,11 @@ namespace Game.Runtime
         IList<DialogLine> lines;
         int lineIndex;
 
+        // Lidos pelo Enma do tribunal (EnmaPresence), que gesticula só enquanto a fala dele entra.
+        public bool IsOpen => typewriter != null;
+        public bool EnmaSpeaks => IsOpen && lines[lineIndex].speaker == Speaker.Enma;
+        public bool TextFinished => !IsOpen || typewriter.IsFinished;
+
         public void Begin(IList<DialogLine> lines)
         {
             this.lines = lines;

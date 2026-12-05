@@ -788,6 +788,8 @@ MonoBehaviour:
     target: {fileID: 1817848867955043566}
   - id: hud
     target: {fileID: 1785132677}
+  - id: enma
+    target: {fileID: 1817848867955043568}
 --- !u!4 &204876874
 Transform:
   m_ObjectHideFlags: 0
@@ -4571,7 +4573,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7eb8fd546e8237b4b8fe0a04c8019757, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6cc53b58e5f44144fb44d544c5b145a3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7988,7 +7990,7 @@ MonoBehaviour:
   portrait: {fileID: 238769121}
   moreArrow: {fileID: 501036393}
   enmaName: Enma
-  enmaPortrait: {fileID: 21300000, guid: 7eb8fd546e8237b4b8fe0a04c8019757, type: 3}
+  enmaPortrait: {fileID: 21300000, guid: 6cc53b58e5f44144fb44d544c5b145a3, type: 3}
   shinobiPortrait: {fileID: 21300000, guid: 0f35818264b50d44789d328befa9b0ad, type: 3}
   charactersPerSecond: 30
   arrowBlinkInterval: 0.4
@@ -11926,6 +11928,11 @@ GameObject:
 --- !u!1 &1817848867955043567 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6991861136677056270, guid: b2ff1e556b1ad294ebf48702268c84a4, type: 3}
+  m_PrefabInstance: {fileID: 1817848867955043563}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1817848867955043568 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4116950063566659299, guid: b2ff1e556b1ad294ebf48702268c84a4, type: 3}
   m_PrefabInstance: {fileID: 1817848867955043563}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3725741318859015623

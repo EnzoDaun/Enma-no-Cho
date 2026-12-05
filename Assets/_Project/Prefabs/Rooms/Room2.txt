@@ -31,3 +31,5 @@ World2/Props/stones 50 112 espelhado
 World2/Props/grass 210 76
 World2/Props/grass 76 138 espelhado
 World2/Props/grass 252 112
+World1/Overlays/room2_wet_stones 160 144 sobre
+Shared/ground_spot_m 268 146 chão

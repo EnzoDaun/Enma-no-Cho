@@ -36,3 +36,10 @@ World2/RaijinArena/scorch_0 132 84 chão
 World2/RaijinArena/scorch_1 236 128 chão
 World2/RaijinArena/scorch_2 196 150 chão
 World2/RaijinArena/scorch_3 148 140 chão
+Shared/ground_spot_l 244 144 chão
+Shared/ground_spot_l 67 102 chão
+Shared/ground_spot_l 261 85 chão
+Shared/ground_spot_m 200 88 chão
+Shared/ground_spot_m 103 56 chão
+Shared/ground_spot_m 254 115 chão
+Shared/ground_spot_s 277 123 chão

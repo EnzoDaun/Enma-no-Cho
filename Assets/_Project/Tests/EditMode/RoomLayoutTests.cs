@@ -329,6 +329,16 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(PropLayer.Crossing, room.Props[1].Layer, "'passagem' depois de 'espelhado' também vale");
         }
 
+        // A margem molhada (MU-06): por cima da água e da parede, sem colisor, e sem abrir a água como a passagem.
+        [Test]
+        public void OverlayWord_MakesAnOverlay()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners, "World2/Overlays/wet_stones 0 0 sobre", "World3/Overlays/wet_stones 0 0 espelhado sobre"));
+            Assert.AreEqual(PropLayer.Overlay, room.Props[0].Layer, "'sobre' é desenho por cima da água e da parede");
+            Assert.IsTrue(room.Props[1].Mirrored, "'sobre' combina com 'espelhado'");
+            Assert.AreEqual(PropLayer.Overlay, room.Props[1].Layer, "'sobre' depois de 'espelhado' também vale");
+        }
+
         [Test]
         public void PropOutsideTheRoom_IsRefused()
         {

@@ -41,3 +41,4 @@ World3/Animated/blue_lantern 270 85
 World3/Animated/blue_lantern 50 142
 World3/Props/volcanic_rock 104 168
 World3/Animated/fumarole 262 167
+World3/Overlays/room2_wet_stones 160 145 sobre

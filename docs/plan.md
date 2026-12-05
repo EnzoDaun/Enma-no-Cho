@@ -153,10 +153,12 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
 | 10 | SA-09 | Anel do boneco inteiro (abaixo da linha de corte) | Enzo | SA-01 |
 | 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
+| 11 | IN-07 | Atirador perto do ninja | Miguel | IN-02 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
 | 12 | SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
+| 12 | IN-08 | Ataque dos três ninjas na abertura | Enzo | IN-06 |
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
@@ -1251,7 +1253,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-05 · Enma vivo no tribunal (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-02
 - **Referências:** design, seções 1 ("Abertura"), 3 ("Tribunal", "Game Over") e 7 (item
   3); `arte-propria/Bosses/Enma`.
 - **Branch:** `bloco-10-acabamento`
@@ -1261,11 +1263,60 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o falando toca enquanto o texto do Enma entra, e o parado nas outras horas;
   - o retrato novo aparece em toda fala do Enma e no Game Over.
 - **Fora do escopo:** mudar as falas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Os olhos:* a folha não tem um quadro só de olhos fechados, mas o piscar do parado
+    tem três: idle_01, idle_02 e idle_03 estão de olhos fechados, e idle_00, idle_04 e
+    idle_05, abertos (medido recortando os olhos a 12×). Dois clipes saem do parado, sem
+    PNG novo: `eyes_closed`, o idle_03 segurado, e `eyes_open`, idle_03, idle_04 e
+    idle_05, sem laço. O idle_03 é o último quadro fechado, e o 04 e o 05 levam o corpo
+    de volta ao idle_00: o `idle` em laço começa dali sem pulo. Ficou de fora segurar o
+    idle_01 e tocar do 01 ao 05: os 0,7 s passam da espera de 0,6 s que vem depois do
+    passo dos olhos na abertura.
+  - *Arquivos e commits:*
+    1. `card NI-05: arte do Enma` — os 13 PNGs em `Art/Bosses/Enma` e, no
+       `OwnArtImporter`, as linhas do Enma na tabela dos chefes (`idle` a 140 ms em laço,
+       `talk` a 130 ms em laço, `eyes_closed` e `eyes_open` a 140 ms) e o retrato tratado
+       como imagem solta, com o pivô no centro, como o do ninja; sem isso, o importador
+       dá erro no `portrait`, que não tem linha na tabela.
+    2. `card NI-05: fala do Enma` — `Core/EnmaPose.cs` e `EnmaPoseTests`: o falando só
+       enquanto a fala do Enma ainda está entrando, com TDD.
+    3. `card NI-05: Enma no tribunal` — no `Tribunal.prefab`, o Enma no lugar da
+       `Statue`, na mesma posição, com um colisor na mesa; e `Runtime/EnmaPresence.cs`,
+       que lê a caixa de diálogo e troca o clipe só quando o falando liga ou desliga, para
+       não apagar os olhos fechados da abertura. A luz `EnmaEyes` vai para a altura dos
+       olhos novos.
+    4. `card NI-05: retrato e abertura` — na `Game.unity`, o retrato novo no `DialogBox` e
+       no Game Over e o alvo `enma` na lista do `CutscenePlayer`; no `Opening.asset`, o
+       `eyes_closed` ao chegar ao tribunal, o `eyes_open` junto do passo dos olhos e o
+       `idle` depois da espera de 0,6 s.
+    5. `card NI-05: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* a suíte inteira, com a barreira do NI-02; a importação rodada duas vezes,
+    sem gravar nada na segunda; no Play, as capturas da abertura de olhos fechados e
+    abertos, do Enma falando no meio de uma fala dele e parado depois dela, e do Game
+    Over com o retrato; o console sem erro e o `git diff` depois de cada Play.
+  - *Fica de fora:* mudar as falas; o Enma no menu.
+- **Resultado:** provado em 2026-12-05, no Play, com a abertura de verdade. O plano mudou
+  num ponto, aprovado pelo Enzo: o Enma não coube no lugar da `Statue`. O desenho tem
+  84 px de altura (5,25 un), contra 48 px da estátua, e com os pés em y = 2,5 a coroa
+  passaria da tela; com os pés em y = 0,25, a coroa fica onde ficava a da estátua (5,5),
+  mas a mesa esconde o torii do meio da sala (0,5 a 2,5). O torii saiu do tribunal, e a
+  seção 3 do design passou a dizer o que a sala é. A luz `EnmaEyes` foi para (−0,09;
+  3,97), o centro dos olhos no idle_00; o colisor da mesa cobre as 4 linhas de baixo do
+  desenho, de x 11 a 82. A importação gravou 13 imagens, 4 clipes e 1 controlador, e a
+  segunda e a terceira rodadas não gravaram nada; os 13 PNGs batem com o
+  `MANIFESTO.csv`. O `EnmaPoseTests` tem 4 casos; no RED, com o esqueleto devolvendo
+  sempre o parado, só `EnmaLineTyping_Talks` falhou. No Play: na fala do ninja, antes
+  dos olhos, o Enma fica em `eyes_closed`; depois do clique, em `eyes_open`; com a fala
+  dele entrando, em `talk` (quadro talk_01 na captura); com a fala inteira na tela,
+  em `idle`. O retrato novo aparece na caixa de diálogo e no Game Over. As capturas
+  renderizam a câmera a 320x180 vezes 2, porque a janela Game do editor é menor que a
+  resolução de referência, e o Game Over foi aberto pelo mesmo painel que o `GameFlow`
+  liga na morte. A suíte inteira, com a barreira do NI-02, passou (189 testes), e o
+  console ficou sem erro.
 
 ### MU-05 · Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-03, MU-04
 - **Referências:** design, seções 6 (avisos), 7 (item 4, "Cenários") e 12.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** o volume de cor e a luz 2D de cada um dos dois mundos.
@@ -1274,11 +1325,64 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o brilho do aviso laranja medido de novo no chão do Mundo 2; se ele se perder, a
     borda escura fina no contorno, em todos os mundos, e a linha da seção 12 sai.
 - **Fora do escopo:** as partículas (MU-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *O tom vem da luz, e o volume fica um só.* O `SpiritVolume` (filtro azulado,
+    saturação −20 e vinheta) é global e já pega os três mundos, e a cor dos avisos foi
+    calibrada contra ele (`GroundMark.WarningColor`): os avisos não recebem a luz 2D, mas
+    recebem o volume. Com um volume por mundo, o laranja mudaria de mundo para mundo, e a
+    seção 6 pede a mesma cor em todos. Por isso cada mundo ganha uma luz do tamanho da
+    sala, como a `WarmLight` do santuário, que só clareia os sprites com luz. Medido no
+    Play, com as salas criadas só durante o Play: sem ela, o jogo fica de 25 a 30 pontos
+    abaixo da referência com tom em cada canal; com a luz calculada contra
+    `raijin_arena_toned`, `room2_toned` e `sanzu_arena_toned`, a razão jogo/cru por
+    canal cai a até 0,05 da razão tom/cru. Ficou de fora um volume local por mundo, que
+    pede um colisor 3D por sala e mudaria a cor dos avisos.
+  - *Arquivos e commits:*
+    1. `card MU-05: luz da lanterna azul` — no `OwnArtImporter`, a linha `blue_lantern`
+       da tabela de luzes, com a cor da chama (0,47; 0,76; 1) e o centro dela, medido nos 6
+       quadros, em (−0,06; 1,51) do pé; a importação regrava só o prefab da lanterna azul.
+    2. `card MU-05: luz do Mundo 2` — `Prefabs/Lights/World2Light.prefab`, dona da cor e
+       da intensidade, posta nas 5 salas do Mundo 2.
+    3. `card MU-05: luz do Mundo 3` — o mesmo, com o `World3Light.prefab`, nas 5 salas do
+       Mundo 3.
+    4. Se o aviso se perder no chão do Mundo 2: `card MU-05: borda escura do aviso`, no
+       `GroundMark`, para todos os mundos.
+    5. `card MU-05: conclusão` — o Resultado; na seção 7 do design, o item 4 passa a dizer
+       que o volume é o mesmo nos três mundos e que o tom dos Mundos 2 e 3 vem da luz; sai a
+       linha da seção 12 sobre o brilho do aviso; o estado muda para CONCLUÍDO.
+  - *Prova:* as três salas com referência renderizadas a 1:1, com a porcentagem de pixels
+    iguais, a de pixels a até 8 pontos por canal e a diferença média; as outras salas dos
+    dois mundos pela captura. O brilho do contorno do aviso contra o do chão do Mundo 2,
+    na mesma escala de 0 a 255 da seção 12; abaixo de 20 pontos de diferença, o aviso
+    conta como perdido, e entra a borda. "Enma/Montar salas" duas vezes, com o md5
+    igual nos prefabs; a suíte inteira e o console sem erro.
+  - *Números a decidir:* a cor e a intensidade das duas luzes, medidas contra as
+    referências; a cor e o lugar da luz da lanterna azul; o limite de 20 pontos para o
+    aviso perdido.
+  - *Fica de fora:* a névoa, que clareia o preto da Sala 2 do Mundo 3 na referência (cerca
+    de 30 pontos), e a chuva do Mundo 2, que são do MU-06.
+- **Resultado:** provado em 2026-12-05, no Play, com as salas criadas só durante o Play e
+  renderizadas a 320x176. Contra as referências com tom, antes e depois: na Arena do
+  Raijin, 0,4% de pixels iguais, os pixels a até 8 pontos por canal de 1,5% para 27,8% e
+  a diferença média de 26,9 para 16,5; na Sala 2 do Mundo 3, 0,7%, de 5,2% para 37,6% e
+  de 24,5 para 14,0; na Arena do Sanzu, 0,2%, de 1,9% para 29,8% e de 22,9 para 14,2. Os
+  pixels iguais ficam perto de zero porque as referências têm chuva, névoa, personagens,
+  avisos e brilhos desenhados; o que sobra da diferença é isso, e não o tom. As luzes,
+  calculadas em duas rodadas pela razão jogo/cru contra tom/cru no miolo de cada sala:
+  `World2Light`, cor (0,896; 1; 0,641) e intensidade 0,270; `World3Light`, cor (1;
+  0,609; 0,412) e intensidade 0,325. A luz da lanterna azul tem a intensidade e o raio da
+  lanterna da demo e brilha menos que o halo da referência; fica para ajustar jogando. O
+  aviso no chão do Mundo 2: contorno com brilho 138 e chão com 106, então ele continua
+  visível, a borda escura não entrou e a linha da seção 12 saiu. Uma luz 2D
+  criada no mesmo quadro da renderização não aparece nela: a medida cria num quadro e
+  renderiza no seguinte. A importação regravou só o prefab da lanterna azul, e a segunda
+  rodada não gravou nada; o "Enma/Montar salas" duas vezes deu o md5 igual nos 18
+  prefabs, com as luzes preservadas; a suíte inteira passou (189 testes), e o console
+  ficou sem erro. As capturas foram aprovadas pelo Enzo.
 
 ### MU-06 · Vida das salas (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** MU-02, MU-03, MU-04
 - **Referências:** design, seção 7 ("Cenários", item 3); `arte-propria/*/Animated` e
   `arte-propria/Shared`.
 - **Branch:** `bloco-10-acabamento`
@@ -1289,11 +1393,102 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - nenhuma partícula se confunde com um aviso nem com um projétil;
   - o jogo não perde quadros na sala mais cheia (medido no relatório).
 - **Fora do escopo:** mudar o desenho das salas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Os adereços animados* (lanternas, salgueiro, cata-ventos, fumarola, lanterna azul) já
+    estão nas salas desde o MU-02 e o MU-04; o Mundo 2 não tem arte animada.
+  - *Pedras molhadas e linhas de ancinho:* não têm arquivo, mas aparecem na diferença entre
+    a cena aprovada crua e a sala montada, renderizada sem tom e sem luz: na Sala 2 dos
+    Mundos 1 e 3 e na Arena do Sanzu, uma faixa mais escura acompanhando a margem da água;
+    no pátio, linhas horizontais mais escuras no cascalho. Toda sala com água ou cascalho
+    tem cena aprovada, então elas saem dali: para cada uma dessas quatro salas, um PNG da
+    sala inteira (320x176), preto com a transparência que escurece a sala montada até a cena
+    aprovada, como as manchas e as marcas de raio. Só entram os pixels de uma máscara: na
+    água, os tiles de margem e o chão a até 8 px dela; no pátio, os tiles de cascalho fora
+    dos adereços. Assim o personagem, a mancha e o quadro diferente de um adereço animado,
+    que também aparecem na diferença, ficam de fora. Os PNGs vão para
+    `Art/<mundo>/Overlays` e entram na lista da sala como um adereço. A faixa fica em cima
+    do tile de margem, que é da água (ordem −6), e a marca no chão (−9) ficaria debaixo dela.
+    Por isso o montador ganha a palavra `sobre`: desenhada na ordem −4, acima da água e da
+    parede e debaixo de tudo que fica de pé, sem colisor e sem mexer na água (a `passagem`
+    tira o colisor da água que a tela cobre, e a tela aqui é a sala inteira). O SA-09 usa a
+    mesma palavra no anel. As linhas de ancinho ficam só no cascalho, que é chão, e entram
+    com a palavra `chão` (ordem −9). Ficou de fora gerar a faixa e as linhas por regra no
+    montador: mais código, e não bateria com a cena aprovada.
+  - *Manchas do chão:* `ground_spot_s`, `_m` e `_l` com a palavra `chão` (ordem −9). Nas
+    salas com cena aprovada, nos lugares dela, medidos na diferença; nas outras, até 3 por
+    sala (uma de cada tamanho, a maior primeiro, cada uma no lugar de maior folga), no chão a
+    pelo menos 8 px de parede, água e sprite, a pelo menos 2 tiles da borda da sala, onde
+    ficam as portas, e a pelo menos 2 tiles uma da outra, escolhidas uma vez e escritas no
+    texto da sala. Os 2 tiles de folga e os 4 de distância que o plano pedia não cabem nos
+    corredores, que têm cerca de 64 px de chão livre; nas cenas aprovadas, a folga vai de 0
+    a 32 px e as manchas chegam a se tocar.
+  - *Partículas*, da pasta `FX` do Ninja Adventure, que já é a dos efeitos:
+    - Mundo 1: folhas (`Particle/Leaf`) caindo devagar na diagonal, nas 5 salas; brasas
+      (`Particle/Spark`, branco-azulado) subindo das lanternas de pedra de chama clara.
+    - Mundo 2: chuva (`Particle/Rain`) na diagonal e os respingos no chão
+      (`Particle/RainOnFloor`), nas 5 salas.
+    - Mundo 3: névoa baixa (`Environment/Fog`, em violeta) andando devagar, nas 5 salas;
+      chamas espirituais (a `SpiritFlame` do menu) subindo do rio, só na Sala 2 e na Arena do
+      Sanzu, as salas com rio; vapor da fumarola (`Smoke`, claro e transparente).
+    - A chuva, as folhas e a névoa são um prefab por mundo, como as luzes do MU-05, posto nas
+      5 salas; as brasas e o vapor saem do importador, como a luz da lanterna; as chamas do
+      rio ficam no prefab de cada sala, com a forma do rio.
+    - Nenhuma tem a cor dos avisos: a `Particle/Fire` (laranja) ficou de fora das brasas.
+      Nenhuma tem a forma de um projétil: a bola de fogo é laranja e redonda, a lâmina de
+      vento é uma meia-lua de 32 px voando reto, e o shuriken é uma estrela cinza; a chuva é
+      um traço de 1 px, e as chamas sobem devagar e somem. As partículas ficam abaixo da
+      ordem 20, a dos avisos; a névoa fica na ordem −3, debaixo dos personagens.
+  - *Arquivos e commits:*
+    1. `card MU-06: palavra sobre` — `RoomBuilder` e a seção 8 do design; nenhum prefab muda
+       (md5 igual nos 18).
+    2. `card MU-06: pedras molhadas` — os 3 PNGs das salas com água e a linha `sobre` em
+       `Room2.txt`, `World3Room2.txt` e `SanzuArena.txt`, com as salas remontadas.
+    3. `card MU-06: linhas de ancinho` — o PNG do pátio e a linha em `SafeRoom.txt`.
+    4. `card MU-06: manchas do chão` — os 3 PNGs de `Shared` e as linhas `chão` nos textos
+       das salas dos mundos.
+    5. `card MU-06: partículas do Mundo 1`, `do Mundo 2` e `do Mundo 3` — um commit por
+       mundo, com os prefabs, as texturas copiadas do Ninja Adventure e as salas.
+    6. `card MU-06: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* as salas com cena aprovada a 1:1, sem tom, com a porcentagem de pixels iguais
+    antes e depois; as capturas de cada mundo antes do commit; os quadros por segundo da
+    sala mais cheia, medidos no Play; "Enma/Montar salas" duas vezes com o md5 igual; a
+    suíte inteira e o console sem erro.
+  - *Números a decidir:* a quantidade, a velocidade e a transparência de cada partícula; a
+    máscara de 8 px; as posições das manchas nas salas sem cena aprovada.
+  - *Fica de fora:* os vaga-lumes do santuário e as rajadas da Arena do Fujin, que o card
+    não pede.
+- **Resultado:** provado em 2026-12-05, no Play, com as salas criadas só durante o Play e
+  renderizadas a 320x176 na cena `Game`. As pedras molhadas e o ancinho saíram da diferença
+  entre a sala montada sem tom e sem luz e a cena aprovada crua: só entra o pixel da máscara
+  em que a cena é a mesma cor, mais escura (os três canais na mesma proporção, a menos de
+  0,15), com alfa até 0,3 e num trecho de pelo menos 30 px; assim saem os personagens e os
+  avisos desenhados nas referências. A diferença média com a cena aprovada, antes e depois:
+  Sala 2 do Mundo 1, de 16,8 para 16,2; Sala 2 do Mundo 3, de 17,4 para 16,2; Arena do
+  Sanzu, de 21,5 para 19,9. Os pixels iguais quase não mudam (a mistura do alfa raramente
+  acerta o valor exato), e os pixels que a sala montada escureceu batem 100% com os do PNG.
+  No pátio, os 2.753 pixels do ancinho têm alfa entre 0,1 e 0,2. As manchas: 13 nas cenas
+  aprovadas, achadas por casamento com o desenho de cada tamanho (1 na Sala 2 do Mundo 1, 7
+  na Arena do Raijin, 5 na Arena do Sanzu; a Arena do Fujin e a Sala 2 do Mundo 3 não têm),
+  com 98% a 100% dos pixels escurecidos sobre a mancha da referência nas que aparecem
+  inteiras; as que ficam entre 64% e 80% estão em parte debaixo de personagens desenhados.
+  Pela regra, 20 manchas em 9 salas; a Sala 1 do Mundo 1 fica sem, porque nenhuma cabe entre
+  os pilares. As partículas, com o tamanho de cada sprite em unidades (pixels / 16), o
+  material dos adereços e os três eixos da velocidade no mesmo modo (com modos diferentes, o
+  Unity ignora a velocidade): folhas, 1,2 por segundo e 10 s de vida; brasas, 1,2 por
+  segundo da chama da lanterna; chuva, 70 por segundo, com respingos no chão; névoa
+  violeta, uma a cada 20 s, com alfa 0,2 e na ordem −7, só no chão; vapor, 0,5 por segundo;
+  chamas espirituais, 0,06 por segundo por tile de água, com alfa 0,6. Os quadros por
+  segundo: a Arena do Raijin, a sala com mais partículas (84), rodou a 312 quadros por
+  segundo no editor, sem os inimigos, que só nascem com o ninja na sala; no cronômetro, a
+  renderização foi de 0,781 para 0,796 ms por quadro com as partículas, e a simulação gastou
+  0,005 ms; na Sala 2 do Mundo 3, a de mais sistemas, de 0,970 para 1,167 ms e 0,021 ms. A
+  segunda importação não gravou nada; o "Enma/Montar salas" duas vezes deu o md5 igual nos
+  18 prefabs, com as partículas preservadas; a suíte inteira passou (190 testes), e o
+  console ficou sem erro. As capturas foram aprovadas pelo Enzo.
 
 ### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado
   do NI-04.
 - **Branch:** `bloco-10-acabamento`
@@ -1305,11 +1500,41 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `attack_up`), e o console fica sem erro;
   - nenhum personagem de 16 px aparece ao lado do ninja na abertura.
 - **Fora do escopo:** mudar a história ou os passos da abertura.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *A arte:* o ninja de 32 px da arte própria, com outro tom, sem PNG novo. O
+    `Ninja.controller` tem os estados que a abertura toca (`attack_right`, `attack_left` e
+    `attack_up`, de 1 s e uma vez só, como os do NinjaRed), então o `Opening.asset` não
+    muda. O tom vem do `SpriteRenderer.color`, que multiplica as cores do desenho.
+    Descartados: um inimigo de 32 px da `arte-propria/Enemies` (nenhum é ninja, e a
+    história é uma emboscada de ninjas) e um shader de troca de cor (código novo para três
+    personagens que aparecem por um segundo).
+  - *Arquivos e commits:*
+    1. `card IN-06: plano` — este plano, e o estado muda para EM ANDAMENTO.
+    2. `card IN-06: ninjas da abertura` — no `Prologue.prefab`, os três inimigos passam ao
+       `Ninja.controller`, ao primeiro quadro virado para o ninja (`idle_right`,
+       `idle_left` e `idle_up`) e à cor do tom.
+    3. `card IN-06: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* sem lógica nova, sem TDD; a abertura no Play, com a captura no quadro do
+    ataque dos três ao lado da de hoje; o console sem erro; a suíte inteira.
+  - *Número a decidir:* o tom, escolhido pela captura com a luz da abertura; começa no azul
+    (0,55; 0,65; 1), porque a sombra pode sumir no fundo escuro.
+  - *Risco:* os inimigos ficam a 1,3 unidade do ninja; com 32 px (40 px no ataque), podem
+    cobri-lo. Se a captura mostrar isso, a mudança das posições do `Opening.asset` é
+    perguntada antes.
+  - *Fica de fora:* apagar o NinjaRed, que fica sem uso.
+- **Resultado:** provado em 2026-12-05, no Play, no fluxo real da abertura na cena `Game`.
+  Os três inimigos são o ninja da arte própria com o tom azul (0,55; 0,65; 1), que ficou
+  como começou: a sombra se lê no chão da abertura. A captura confirmou o risco: a 1,3, o
+  ataque de 40 px cobria o ninja; com a aprovação do Enzo, os passos do `Opening.asset`
+  levam os inimigos a 1,9 do ninja, em (−1,9; 0,2), (1,9; 0,2) e (0; −1,9), e a história
+  e os passos não mudam. Nenhum personagem de 16 px fica na abertura. No quadro do ataque,
+  só o de baixo está em `attack_up`: os dois dos lados chegam depois e o parado apaga o
+  ataque deles, como já acontecia antes do card; isso virou o IN-08. A suíte inteira
+  passou (190 testes), e o console ficou sem erro. As capturas foram aprovadas pelo Enzo.
 
 ### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seção 8 (a marca no chão); Resultado do SA-01.
 - **Branch:** `bloco-10-acabamento`
 - **Entrega:** o anel de corda do boneco de palha do santuário (`SafeRoom/Props/ring`,
@@ -1320,7 +1545,43 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - as marcas no chão das outras salas continuam abaixo dos personagens, e os prefabs
     que o card não precisa mudar ficam com o mesmo md5.
 - **Fora do escopo:** mudar a posição aprovada do anel ou o desenho do pátio.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *A mudança:* a linha do anel no `SafeRoom.txt` passa de `ring 244 142 chão` para
+    `ring 244 166 sobre`, sem código novo. O `sobre` desenha na ordem −4, acima da parede
+    (−5) e abaixo de quem anda (0), e sem colisor, como a marca no chão. O `chão` posiciona
+    pelo centro do desenho, e o `sobre`, pelo pivô no pé: o y desce metade da altura do anel
+    (24 px de 48), e a posição na sala fica a mesma, (5,25; −4,875). O pátio não tem
+    passagem, que empataria na mesma ordem. Descartados: subir a ordem de toda marca no
+    chão (muda as outras salas), uma palavra nova (código para o que o `sobre` já faz) e
+    cortar os 6 px do PNG (muda a arte aprovada).
+  - *Arquivos e commits:*
+    1. `card SA-09: plano` — este plano, e o estado muda para EM ANDAMENTO.
+    2. `card SA-09: montador confere a ordem` — no `RoomBuilder`, a conferência dos
+       adereços (`SameProps`) passa a comparar a ordem de desenho de quem não fica de pé,
+       pela mesma regra que a dá (`OrderOf`). Sem isso, a troca só da palavra não chega ao
+       prefab: a posição e o colisor do anel não mudam, e o montador mantém a ordem antiga.
+    3. `card SA-09: anel por cima da beirada` — a linha do `SafeRoom.txt` e o
+       `SafeRoom.prefab` remontado.
+    4. `card SA-09: conclusão` — o Resultado, e o estado muda para CONCLUÍDO.
+  - *Prova:* sem lógica de jogo nova, sem TDD (o `RoomBuilder` não tem teste); com a
+    linha antiga, o montador novo deixa o md5 dos 18 prefabs igual; com a nova, só o
+    `SafeRoom.prefab` muda e, nele, comparando os adereços pelo conteúdo, só a ordem do
+    anel (o montador recria o contêiner dos adereços inteiro, e os ids mudam); "Enma/Montar salas" duas vezes
+    com o md5 igual; a captura do pátio ao lado da cena aprovada; a suíte inteira e o
+    console sem erro.
+  - *Efeito a conferir:* onde cruza as linhas do ancinho (as duas na ordem −9 hoje), o anel
+    passa a ficar por cima delas.
+  - *Fica de fora:* o boneco de palha (SA-08) e o desenho do pátio.
+- **Resultado:** provado em 2026-12-05. A troca só da palavra não chegou ao prefab na
+  primeira montagem: o md5 ficou igual e o anel continuou na ordem −9, porque a conferência
+  dos adereços não olhava a ordem; daí o passo do montador. Com o montador novo e a linha
+  antiga, o md5 dos 18 prefabs ficou igual; com a linha nova, só o `SafeRoom.prefab` mudou,
+  e, nos 17 adereços comparados pelo conteúdo, só a ordem do anel, de −9 para −4, na mesma
+  posição (5,25; −4,875). A segunda montagem não gravou nada. Na captura do pátio sem tom e
+  sem luz, a 320x176, ao lado da metade crua de `courtyard_board.png`, o anel aparece
+  inteiro, por cima da beirada e das linhas do ancinho; na faixa de 64x13 px da beirada
+  debaixo dele, 819 de 832 pixels batem com a referência (eram 624), e a diferença média
+  caiu de 29,9 para 0,4. A suíte inteira passou (190 testes), e o console ficou sem erro.
 
 ## Bloco 11 — NPCs (Miguel)
 
@@ -1335,6 +1596,26 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
   - as falas ficam num asset editável, fora do código.
 - **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### IN-07 · Atirador perto do ninja
+
+- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02
+- **Referências:** design, seções 5 e 6 ("Atirador").
+- **Branch:** `bloco-11-npcs`
+- **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
+  recuar.
+- **Por que** (achado jogando, em 2026-12-04): o `RangedTactic` manda recuar sempre que o
+  ninja está a menos do `retreatRange` (2,5), e o `ShooterBrain` recua em linha reta, e a
+  parede o segura. A katana alcança 1,4, então para bater na lanterna é preciso estar
+  dentro dos 2,5, e aí ela nunca começa o aviso: encostada numa parede, só leva golpe.
+  Jogando, a lanterna pareceu demorar para atacar e fácil demais.
+- **Critérios de aceite:**
+  - com o ninja a menos do `retreatRange` e o recuo travado pela parede, o atirador volta
+    a atirar;
+  - com espaço atrás, ele continua recuando antes de atirar, como na seção 6;
+  - o caso novo entra no `RangedTacticTests`.
+- **Fora do escopo:** os números da seção 5, que se ajustam jogando depois do card.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
@@ -1396,6 +1677,24 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o Raiton cai no ponto do cursor, com o círculo e o raio do Raijin;
   - os dois gastam Ki, e a troca só acontece no santuário.
 - **Fora do escopo:** salvar o poder escolhido (SF-01).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### IN-08 · Ataque dos três ninjas na abertura
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** IN-06
+- **Referências:** design, seção 7 (itens 1 e 2); `Settings/Opening.asset`; Resultado do
+  IN-06.
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** na emboscada da abertura, os três ninjas aparecem atacando ao mesmo tempo.
+- **Por que** (achado no IN-06, em 2026-12-05): os passos de ataque começam quando o
+  ninja de baixo chega (0,84 s); os dois dos lados, mais longe, ainda andam, e chegam em
+  1,79 s. Ao chegar, o `MoveActor` do `CutscenePlayer` toca o parado, que apaga o ataque
+  deles. Na captura do quadro do ataque, só o de baixo ataca. Já era assim antes do
+  IN-06.
+- **Critérios de aceite:**
+  - no quadro do ataque, os três estão na pose de ataque virada para o ninja;
+  - o console fica sem erro.
+- **Fora do escopo:** mudar a história da abertura.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 13 — Fluxo e save (Miguel)

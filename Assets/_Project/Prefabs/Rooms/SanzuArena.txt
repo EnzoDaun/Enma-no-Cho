@@ -27,3 +27,9 @@ World3/Animated/blue_lantern 18 150
 World3/Animated/blue_lantern 302 150
 World3/Props/higanbana 38 38
 World3/Props/higanbana 282 38 espelhado
+World3/Overlays/sanzu_wet_stones 160 144 sobre
+Shared/ground_spot_l 81 87 chão
+Shared/ground_spot_l 108 114 chão
+Shared/ground_spot_l 169 120 chão
+Shared/ground_spot_l 230 100 chão
+Shared/ground_spot_s 65 117 chão

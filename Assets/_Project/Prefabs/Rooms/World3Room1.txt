@@ -36,3 +36,6 @@ World3/Props/stone_pile_a 148 152 espelhado
 World3/Props/volcanic_rock 232 170
 World3/Props/stone_pile_a 268 152
 World3/Props/stone_pile_b 286 148 espelhado
+Shared/ground_spot_l 184 93 chão
+Shared/ground_spot_m 252 95 chão
+Shared/ground_spot_s 96 89 chão

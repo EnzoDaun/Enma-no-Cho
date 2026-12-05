@@ -70,6 +70,14 @@ namespace Game.EditorTools
             new BossClip("Raijin", "roar", 0.13f, false),
             new BossClip("Raijin", "hurt", 0.10f, false),
             new BossClip("Raijin", "death", 0.13f, false),
+
+            // O Enma de 130 a 140 ms (LEIA.txt de Bosses): o parado respira devagar, e o gesto do shaku é mais vivo.
+            new BossClip("Enma", "idle", 0.14f, true),
+            new BossClip("Enma", "talk", 0.13f, true),
+            // A abertura (NI-05): a folha não tem quadro de olhos fechados; o piscar do parado tem, do 01 ao 03. O 03
+            // é o último fechado, e o 04 e o 05 levam o corpo de volta ao idle_00: o idle começa dali sem pulo.
+            new BossClip("Enma", "eyes_closed", 0.14f, true, "idle", 3),
+            new BossClip("Enma", "eyes_open", 0.14f, false, "idle", 3, 4, 5),
         };
 
         // As folhas dos objetos (LEIA.txt de Bosses): o mesmo corte do Flam do Ninja Adventure.
@@ -139,7 +147,10 @@ namespace Game.EditorTools
         // da arte (Art/World1/Animated/willow_00..07 -> Prefabs/Props/World1/Animated/willow), que a lista da sala
         // cita pelo mesmo caminho (design, seção 8).
         const string PropPrefabRoot = "Assets/_Project/Prefabs/Props";
-        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena" };
+        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena", OverlayFolder };
+        // As pedras molhadas e o ancinho (MU-06): um desenho da sala inteira, posto com 'sobre', que o montador deixa
+        // sem colisor. Sem caixas no prefab: as do pé seriam dezenas de trechos da margem, todas desligadas.
+        const string OverlayFolder = "Overlays";
 
         // O colisor olha as 4 linhas de baixo do desenho e tem meio tile de altura, como o pilar da demo: segura o
         // ninja pelos pés, que é o colisor dele que bate em parede (design, seção 7, item 5).
@@ -172,6 +183,9 @@ namespace Game.EditorTools
         static readonly Dictionary<string, PropLight> PropLights = new Dictionary<string, PropLight>
         {
             { "lantern", new PropLight(new Color(1f, 0.95f, 0.85f), null) },
+            // A chama azul do Mundo 3 (MU-05): a cor média da chama (0,44; 0,71; 0,93), com o azul em 1, e o centro dela,
+            // igual nos 6 quadros; com o lugar da lanterna da demo, a luz sairia 0,1 un abaixo da chama.
+            { "blue_lantern", new PropLight(new Color(0.47f, 0.76f, 1f), new Vector2(-0.06f, 1.51f)) },
             { "SafeRoom/Props/lantern", new PropLight(null, new Vector2(0f, 1.69f)) },
             { "SafeRoom/Props/workshop", new PropLight(null, new Vector2(-0.66f, 1.35f)) },
             { "SafeRoom/Props/jizo_shrine", new PropLight(null, new Vector2(0f, 1.49f)) },
@@ -186,6 +200,29 @@ namespace Game.EditorTools
             public PropLight(Color? color, Vector2? position)
             {
                 Color = color;
+                Position = position;
+            }
+        }
+
+        // As partículas que saem de um adereço (MU-06): as brasas da lanterna de pedra e o vapor da fumarola. Filho
+        // do prefab, como a luz, para irem junto a toda sala que cita a arte; sem elas na tabela, cada sala teria de
+        // pôr o sistema à mão em cima de cada lanterna.
+        static readonly Dictionary<string, PropParticle> PropParticles = new Dictionary<string, PropParticle>
+        {
+            { "World1/Animated/lantern", new PropParticle("Embers", new Vector2(0f, 1.5f)) },
+            { "World3/Animated/fumarole", new PropParticle("Steam", new Vector2(0f, 0.8f)) },
+        };
+
+        const string ParticleRoot = "Assets/_Project/Prefabs/Particles";
+
+        struct PropParticle
+        {
+            public string Prefab;
+            public Vector2 Position;
+
+            public PropParticle(string prefab, Vector2 position)
+            {
+                Prefab = $"{ParticleRoot}/{prefab}.prefab";
                 Position = position;
             }
         }
@@ -260,6 +297,14 @@ namespace Game.EditorTools
             string character = Path.GetFileName(folder);
             var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
                 .ToDictionary(g => g.Key, g => g.ToList());
+            // O retrato do Enma vai para a UI, como o do ninja: sem clipe e com o pivô no centro. Na tabela dos clipes,
+            // ele seria uma animação sem linha, e o importador pararia com erro.
+            foreach (var still in groups.Keys.Where(Stills.Contains).ToList())
+            {
+                foreach (var path in groups[still])
+                    ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                groups.Remove(still);
+            }
 
             if (!groups.TryGetValue("idle", out var idle))
             {
@@ -341,6 +386,8 @@ namespace Game.EditorTools
             // Os adereços do santuário (SA-01) seguem a regra dos mundos: a lista da sala cita SafeRoom/Props/<arte>.
             if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Props"))
                 yield return SafeRoomArt + "/Props";
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/" + OverlayFolder))
+                yield return SafeRoomArt + "/" + OverlayFolder;
         }
 
         const string SafeRoomArt = ArtRoot + "/SafeRoom";
@@ -360,6 +407,19 @@ namespace Game.EditorTools
                     ? new Vector4(DoorRopeEnd, 0f, DoorRopeEnd, 0f)
                     : new Vector4(0f, DoorRopeEnd, 0f, DoorRopeEnd);
                 ApplyImport(path, new Vector2(0.5f, 0.5f), border, report);
+            }
+            // As manchas do chão (MU-06): adereço como os dos mundos, citado na lista como Shared/ground_spot_<tamanho>
+            // com a palavra 'chão'. Sem caixas: a marca no chão não segura ninguém, e o montador desliga o colisor.
+            foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("ground_spot_")))
+            {
+                int? feet = LowestRow(new List<string> { path }, out int height);
+                if (feet == null)
+                    continue;
+                ApplyImport(path, new Vector2(0.5f, (float)feet.Value / height), report);
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                string prefabPath = $"{PropPrefabRoot}/Shared/{Path.GetFileNameWithoutExtension(path)}.prefab";
+                if (WritePropPrefab(prefabPath, sprite, null, new List<Rect>(), null))
+                    report.Prefabs++;
             }
         }
 
@@ -463,12 +523,13 @@ namespace Game.EditorTools
                     controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{folder}/{name}.controller");
                 }
 
-                var boxes = FootBoxes(frames[0], feet.Value);
+                var boxes = Path.GetFileName(folder) == OverlayFolder ? new List<Rect>() : FootBoxes(frames[0], feet.Value);
                 string art = $"{folder.Substring(ArtRoot.Length + 1)}/{name}";
                 string prefabPath = $"{PropPrefabRoot}/{art}.prefab";
                 PropLight? light = PropLights.TryGetValue(art, out var byArt) ? byArt
                     : PropLights.TryGetValue(name, out var byName) ? byName : (PropLight?)null;
-                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, light))
+                PropParticle? particle = PropParticles.TryGetValue(art, out var byArtParticle) ? byArtParticle : (PropParticle?)null;
+                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, light, particle))
                     report.Prefabs++;
             }
         }
@@ -490,11 +551,11 @@ namespace Game.EditorTools
         }
 
         // Grava o prefab só se mudou: refazer sempre trocaria os ids internos e sujaria o git diff a cada rodada.
-        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light)
+        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light, PropParticle? particle = null)
         {
             var material = AssetDatabase.LoadAssetAtPath<GameObject>(DemoPillar).GetComponent<SpriteRenderer>().sharedMaterial;
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (existing != null && SameProp(existing, sprite, material, controller, boxes, light))
+            if (existing != null && SameProp(existing, sprite, material, controller, boxes, light, particle))
                 return false;
 
             string dir = Path.GetDirectoryName(path).Replace('\\', '/');
@@ -527,6 +588,12 @@ namespace Game.EditorTools
                     lightSo.FindProperty("m_Color").colorValue = LightColor(light.Value);
                     lightSo.ApplyModifiedPropertiesWithoutUndo();
                 }
+                if (particle.HasValue)
+                {
+                    var system = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(particle.Value.Prefab), go.transform);
+                    system.name = "Particles";
+                    system.transform.localPosition = particle.Value.Position;
+                }
                 PrefabUtility.SaveAsPrefabAsset(go, path);
             }
             finally
@@ -544,7 +611,7 @@ namespace Game.EditorTools
         static Color LightColor(PropLight light) =>
             light.Color ?? new SerializedObject(DemoLight().GetComponents<Component>().First(c => c.GetType().Name == "Light2D")).FindProperty("m_Color").colorValue;
 
-        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light)
+        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light, PropParticle? particle)
         {
             var renderer = prop.GetComponent<SpriteRenderer>();
             if (renderer == null || renderer.sprite != sprite || renderer.sharedMaterial != material || prop.layer != LayerMask.NameToLayer("Wall"))
@@ -567,6 +634,12 @@ namespace Game.EditorTools
                 if (so.FindProperty("m_Color").colorValue != LightColor(light.Value) || lightChild.localPosition != LightPosition(light.Value))
                     return false;
             }
+            var particleChild = prop.transform.Find("Particles");
+            if ((particleChild != null) != particle.HasValue)
+                return false;
+            if (particle.HasValue && (AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(particleChild.gameObject)) != particle.Value.Prefab
+                || (Vector2)particleChild.localPosition != particle.Value.Position))
+                return false;
             return true;
         }
 

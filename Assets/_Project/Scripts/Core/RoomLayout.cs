@@ -26,8 +26,9 @@ namespace Game.Core
     }
 
     // Standing: de pé, com colisor; Ground: marca no chão, debaixo dos personagens; Over: por cima de outro adereço;
-    // Crossing: a ponte ou as pedras sobre a água, sem colisor, e a água coberta por ela deixa passar.
-    public enum PropLayer { Standing, Ground, Over, Crossing }
+    // Crossing: a ponte ou as pedras sobre a água, sem colisor, e a água coberta por ela deixa passar; Overlay: desenho
+    // por cima da água e da parede (a margem molhada), sem colisor, e a água continua bloqueando.
+    public enum PropLayer { Standing, Ground, Over, Crossing, Overlay }
 
     // Um adereço da lista da sala, na posição em pixel da cena aprovada (320x176, (0, 0) no canto de cima à
     // esquerda): x é o centro da tela da arte, e y, o pé (o centro, na marca no chão).
@@ -246,8 +247,10 @@ namespace Game.Core
                         prop.Layer = PropLayer.Over;
                     else if (words[w] == "passagem")
                         prop.Layer = PropLayer.Crossing;
+                    else if (words[w] == "sobre")
+                        prop.Layer = PropLayer.Overlay;
                     else
-                        throw new FormatException($"a palavra \"{words[w]}\" na linha {number} da lista não é espelhado, chão, acima nem passagem");
+                        throw new FormatException($"a palavra \"{words[w]}\" na linha {number} da lista não é espelhado, chão, acima, passagem nem sobre");
                 }
                 props.Add(prop);
             }
