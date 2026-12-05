@@ -1488,7 +1488,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-06 · Ninjas da abertura em 32 px (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-04
 - **Referências:** design, seções 1 e 7 (itens 1 e 2); `Settings/Opening.asset`; achado
   do NI-04.
 - **Branch:** `bloco-10-acabamento`
@@ -1522,6 +1522,15 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     cobri-lo. Se a captura mostrar isso, a mudança das posições do `Opening.asset` é
     perguntada antes.
   - *Fica de fora:* apagar o NinjaRed, que fica sem uso.
+- **Resultado:** provado em 2026-12-05, no Play, no fluxo real da abertura na cena `Game`.
+  Os três inimigos são o ninja da arte própria com o tom azul (0,55; 0,65; 1), que ficou
+  como começou: a sombra se lê no chão da abertura. A captura confirmou o risco: a 1,3, o
+  ataque de 40 px cobria o ninja; com a aprovação do Enzo, os passos do `Opening.asset`
+  levam os inimigos a 1,9 do ninja, em (−1,9; 0,2), (1,9; 0,2) e (0; −1,9), e a história
+  e os passos não mudam. Nenhum personagem de 16 px fica na abertura. No quadro do ataque,
+  só o de baixo está em `attack_up`: os dois dos lados chegam depois e o parado apaga o
+  ataque deles, como já acontecia antes do card; isso virou o IN-08. A suíte inteira
+  passou (190 testes), e o console ficou sem erro. As capturas foram aprovadas pelo Enzo.
 
 ### SA-09 · Anel do boneco inteiro (abaixo da linha de corte)
 
