@@ -363,6 +363,8 @@ namespace Game.EditorTools
             // Os adereços do santuário (SA-01) seguem a regra dos mundos: a lista da sala cita SafeRoom/Props/<arte>.
             if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Props"))
                 yield return SafeRoomArt + "/Props";
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/" + OverlayFolder))
+                yield return SafeRoomArt + "/" + OverlayFolder;
         }
 
         const string SafeRoomArt = ArtRoot + "/SafeRoom";

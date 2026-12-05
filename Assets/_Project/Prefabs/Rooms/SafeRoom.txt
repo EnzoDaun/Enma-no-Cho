@@ -41,3 +41,4 @@ SafeRoom/Npcs/Merchant 228 94
 SafeRoom/Npcs/Master 118 150
 SafeRoom/Npcs/Frog 152 164
 SafeRoom/Npcs/Dummy 244 154
+SafeRoom/Overlays/rake_lines 160 88 chão
