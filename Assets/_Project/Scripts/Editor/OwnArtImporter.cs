@@ -204,6 +204,28 @@ namespace Game.EditorTools
             }
         }
 
+        // As partículas que saem de um adereço (MU-06): as brasas da lanterna de pedra e o vapor da fumarola. Filho
+        // do prefab, como a luz, para irem junto a toda sala que cita a arte; sem elas na tabela, cada sala teria de
+        // pôr o sistema à mão em cima de cada lanterna.
+        static readonly Dictionary<string, PropParticle> PropParticles = new Dictionary<string, PropParticle>
+        {
+            { "World1/Animated/lantern", new PropParticle("Embers", new Vector2(0f, 1.5f)) },
+        };
+
+        const string ParticleRoot = "Assets/_Project/Prefabs/Particles";
+
+        struct PropParticle
+        {
+            public string Prefab;
+            public Vector2 Position;
+
+            public PropParticle(string prefab, Vector2 position)
+            {
+                Prefab = $"{ParticleRoot}/{prefab}.prefab";
+                Position = position;
+            }
+        }
+
         const string DemoLantern = "Assets/_Project/Prefabs/Props/Lantern.prefab";
         // O material dos adereços da demo, que a luz 2D ilumina.
         const string DemoPillar = "Assets/_Project/Prefabs/Props/Pillar.prefab";
@@ -505,7 +527,8 @@ namespace Game.EditorTools
                 string prefabPath = $"{PropPrefabRoot}/{art}.prefab";
                 PropLight? light = PropLights.TryGetValue(art, out var byArt) ? byArt
                     : PropLights.TryGetValue(name, out var byName) ? byName : (PropLight?)null;
-                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, light))
+                PropParticle? particle = PropParticles.TryGetValue(art, out var byArtParticle) ? byArtParticle : (PropParticle?)null;
+                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, light, particle))
                     report.Prefabs++;
             }
         }
@@ -527,11 +550,11 @@ namespace Game.EditorTools
         }
 
         // Grava o prefab só se mudou: refazer sempre trocaria os ids internos e sujaria o git diff a cada rodada.
-        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light)
+        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light, PropParticle? particle = null)
         {
             var material = AssetDatabase.LoadAssetAtPath<GameObject>(DemoPillar).GetComponent<SpriteRenderer>().sharedMaterial;
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (existing != null && SameProp(existing, sprite, material, controller, boxes, light))
+            if (existing != null && SameProp(existing, sprite, material, controller, boxes, light, particle))
                 return false;
 
             string dir = Path.GetDirectoryName(path).Replace('\\', '/');
@@ -564,6 +587,12 @@ namespace Game.EditorTools
                     lightSo.FindProperty("m_Color").colorValue = LightColor(light.Value);
                     lightSo.ApplyModifiedPropertiesWithoutUndo();
                 }
+                if (particle.HasValue)
+                {
+                    var system = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(particle.Value.Prefab), go.transform);
+                    system.name = "Particles";
+                    system.transform.localPosition = particle.Value.Position;
+                }
                 PrefabUtility.SaveAsPrefabAsset(go, path);
             }
             finally
@@ -581,7 +610,7 @@ namespace Game.EditorTools
         static Color LightColor(PropLight light) =>
             light.Color ?? new SerializedObject(DemoLight().GetComponents<Component>().First(c => c.GetType().Name == "Light2D")).FindProperty("m_Color").colorValue;
 
-        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light)
+        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light, PropParticle? particle)
         {
             var renderer = prop.GetComponent<SpriteRenderer>();
             if (renderer == null || renderer.sprite != sprite || renderer.sharedMaterial != material || prop.layer != LayerMask.NameToLayer("Wall"))
@@ -604,6 +633,12 @@ namespace Game.EditorTools
                 if (so.FindProperty("m_Color").colorValue != LightColor(light.Value) || lightChild.localPosition != LightPosition(light.Value))
                     return false;
             }
+            var particleChild = prop.transform.Find("Particles");
+            if ((particleChild != null) != particle.HasValue)
+                return false;
+            if (particle.HasValue && (AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(particleChild.gameObject)) != particle.Value.Prefab
+                || (Vector2)particleChild.localPosition != particle.Value.Position))
+                return false;
             return true;
         }
 
