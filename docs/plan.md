@@ -837,7 +837,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-07 · Ōdachi e kusarigama
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** design, seções 4 ("Armas", tabela) e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** as duas armas novas, com os combos, os efeitos e as notas.
@@ -847,7 +847,34 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     perto;
   - a arma na mão gira para a direção do golpe, como as do conjunto.
 - **Fora do escopo:** os baús onde elas aparecem (SA-08).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - `WeaponStats.cs` e `PlayerController.cs`: o giro da lança vira o caso geral do último golpe
+    próprio, com alcance, abertura, dano, empurrão e tamanho do desenho dele, sem o 1,5× e sem o
+    passo à frente; a lança fica com abertura de 360°, e a foice da kusarigama, com 140°. Os
+    campos mudam de nome com `FormerlySerializedAs`, para a `Lance.asset` continuar valendo sem
+    ser regravada. A arma ganha o tamanho do desenho do golpe normal (a ōdachi corta "maior") e
+    a marca de golpe normal em corrente.
+  - `SlashArc.cs` e o `SlashArc` do ninja na `Game.unity`: a corrente é um traço de 1 px, de um
+    `LineRenderer`, que sai do ninja em linha reta até o alcance e volta; a área é a faixa que a
+    estocada da lança já usa.
+  - Arte: a `BigSword` do conjunto (`Sprite` e `SpriteInHand`) em `Art/NinjaAdventure/Items/
+    Weapons`, com as configurações da katana; a `kusarigama.png` e a `kusarigama_hand.png` em
+    `Art/Items`, pelo importador. Sons do conjunto, escolhidos pelo nome: `Slash3` na ōdachi e
+    `Launch` na kusarigama.
+  - Assets `Odachi.asset` e `Kusarigama.asset` em `Settings/Weapons`, com os números da seção 5.
+    Números decididos aqui: o desenho da ōdachi a 1,3 vez o da katana (1,8 ÷ 1,4), afastado
+    0,4; o golpe final dela a 1,5×, com alcance 2,7 e empurrão 2,7×; a foice sem o 1,5×, com o
+    `SlashCurved` no tamanho do conjunto (1,0), sem reduzir para não borrar o pixel, e afastado
+    0,3, como o da katana; o empurrão da corrente e da foice a 1 vez o normal, que a seção 5 não
+    dá; a kusarigama inteira a 0% da velocidade de andar.
+  - Notas (aprovadas pelo Enzo em 2026-12-06, seção 4 do design): ōdachi 3/4/1/5 e kusarigama
+    1/5/1/1, da corrente, pela mesma regra que tira o giro da lança.
+  - Sem TDD: as notas saem do `WeaponRating`, que já tem teste, e o resto é golpe e desenho no
+    `Game.Runtime`. A prova é no Play, com as duas armas no chão por objeto temporário numa
+    sala, sem gravar nada na cena, e o console sem erro.
+  - Commits: `card SA-07: plano`, `card SA-07: último golpe próprio e corrente`, `card SA-07:
+    ōdachi e kusarigama` e `card SA-07: conclusão`.
+  - Fora: os baús onde elas aparecem (SA-08).
 
 ### SA-04 · Equipáveis e amuletos
 

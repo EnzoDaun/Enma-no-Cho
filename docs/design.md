@@ -418,7 +418,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   calculadas dos números da arma pelas faixas da seção 5, e não gravadas à parte: uma
   nota escrita no asset ficaria errada no primeiro ajuste. Nota se lê de relance na
   fonte de 9 px; descartamos mostrar os números reais (alcance 2,2, recarga 0,5 s), que
-  ninguém compara no meio da luta (escolha do Miguel em 2026-10-07).
+  ninguém compara no meio da luta (escolha do Miguel em 2026-10-07). As notas são do golpe
+  normal, o que não é o último do combo: o giro da lança fica fora delas, e na kusarigama
+  conta a corrente, e não a foice (escolha do Enzo em 2026-12-06). Contando a foice, a arma
+  que ataca de longe mostraria Alcance 2, e a nota desmentiria o papel dela.
   - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
     onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
     quadradinhos).
