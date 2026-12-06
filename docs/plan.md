@@ -891,7 +891,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-04 · Equipáveis e amuletos
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-03, NI-06
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-03, NI-06
 - **Referências:** design, seções 4 ("Equipáveis e amuletos", "Como se ganha cada
   coisa") e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
@@ -901,7 +901,40 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - um amuleto soma 1 para sempre e aparece nos corações ou nas cargas de Ki;
   - a Máscara de Oni usa o próprio ícone, e as outras, os do Ninja Adventure.
 - **Fora do escopo:** onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - `Game.Core/EquipmentSlots.cs`, em TDD (`EquipmentSlotsTests.cs`): os dois espaços e a troca
+    (seção 4 do design: sai o mais antigo, e o novo entra no lugar dele). A regra do máximo já
+    está no Core e testada desde o NI-03: `HealthTests` (`SetMax_Raising_DoesNotFill`,
+    `SetMax_Lowering_CutsWhatIsOver`, `AddToMax_FillsWhatItAdds`) e `KiMeterTests` (os casos
+    do `SetMax`); o `PlayerController` só a chama, tirando o que saiu antes de pôr o novo.
+  - Casos, e por quê; o esqueleto devolve null e não guarda nada:
+    1. o primeiro item vai para o primeiro espaço: é o quadrinho em que o HUD o mostra (falha
+       no RED);
+    2. com espaço livre, nada fica no chão: devolve null (passa no RED, porque null é o valor
+       neutro do esqueleto; é o caso que mostra que o RED discrimina);
+    3. o segundo item vai para o segundo espaço, sem tirar o primeiro (falha no RED);
+    4. com os dois cheios, o terceiro entra no lugar do mais antigo e o devolve, para ficar
+       no chão (falha no RED);
+    5. o quarto entra no lugar do que agora é o mais antigo, o do segundo espaço: a idade
+       conta de quando o item entrou, e não da posição (falha no RED).
+  - `Game.Runtime`: `ItemStats` (um asset por item, com o que soma, o ícone do HUD, o desenho
+    no chão e a marca de amuleto), `ItemPickup` (o item no chão; o E põe o equipável e deixa o
+    que saiu no lugar, ou soma o amuleto e some) e o prefab `ItemPickup`, no molde do
+    `WeaponPickup`; o `Hud` mostra nos dois espaços o que o ninja tem.
+  - Arte: `Boot`, `Ring` e `Amulet` de 24 px do conjunto ao lado do `Helmet`, em
+    `Art/NinjaAdventure/Ui/Equipment`; ao lado deles, os recortes do chão (`HelmetGround`,
+    `BootGround`, `RingGround`, `AmuletGround`), pelo contorno escuro (`131B1B`), sem o fundo e
+    sem os brilhos, cortados até o desenho e na mesma escala; a `oni_mask.png` em `Art/Items`.
+    Os dois amuletos usam o mesmo ícone, como diz a seção 4.
+  - Assets em `Settings/Items`: `Bandana`, `Tabi`, `PrayerBeads`, `OniMask`, `LifeAmulet` e
+    `KiAmulet`, com os números da seção 5.
+  - Prova: os seis itens no chão por objeto temporário numa sala, sem gravar nada na cena;
+    pegar um terceiro com os dois cheios, a vida e o Ki pela regra do máximo, e o amuleto nos
+    corações e no Ki. Captura antes do commit de conclusão, para o Enzo aprovar os recortes.
+  - Commits: `card SA-04: plano`, `card SA-04: dois espaços e a troca` (RED e GREEN no mesmo
+    commit, com o RED registrado aqui), `card SA-04: itens no chão e no HUD` e `card SA-04:
+    conclusão`.
+  - Fora: onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
 
 ### SF-01 · O que o santuário salva
 
