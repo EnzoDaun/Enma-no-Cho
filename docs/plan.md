@@ -68,8 +68,9 @@ atirador faz o papel dela.
   compressão; o pivô nos pés, porque a tela muda de um arquivo para outro (32 px no
   parado, 40 a 48 px nas animações); o ataque é a pose única de cada direção. A exceção são
   os itens (`Art/Items`): item é um quadro só, como as armas do conjunto, e por isso o pivô
-  fica no centro, onde o baú e a troca põem o item, e o da arma na mão (`_hand`) no meio da
-  borda de cima, onde fica o cabo. Antes de importar, a barreira do NI-02 tem de existir.
+  fica no centro, onde o baú e a troca põem o item, e o da arma na mão (`_hand`) na borda de
+  cima, no meio dos pixels da linha de cima, que é o cabo: na foice da kusarigama o cabo fica no
+  canto, e no meio da borda ela giraria em volta do vazio. Antes de importar, a barreira do NI-02 tem de existir.
 - **Achado fora do escopo** vira card novo, PENDENTE, num bloco do dono do assunto, e
   quem achou avisa o outro. Produção quebrada (a `master`) é exceção: vai numa branch
   própria antes de qualquer bloco.
@@ -837,7 +838,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-07 · Ōdachi e kusarigama
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** design, seções 4 ("Armas", tabela) e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** as duas armas novas, com os combos, os efeitos e as notas.
@@ -875,6 +876,18 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - Commits: `card SA-07: plano`, `card SA-07: último golpe próprio e corrente`, `card SA-07:
     ōdachi e kusarigama` e `card SA-07: conclusão`.
   - Fora: os baús onde elas aparecem (SA-08).
+- **Resultado:** notas medidas no Play pelo `WeaponStats.Scores`: ōdachi 3/4/1/5 e kusarigama
+  1/5/1/1. Com as duas no chão por objeto temporário na Sala 1, o E trocou a katana pela ōdachi
+  (a katana ficou no chão), e a comparação mostrou "Dano +2 Alc +2 Área +2 / Vel -2" na ōdachi e
+  "Vel +2 Área +2 / Alc -3" na katana contra a kusarigama. Os golpes foram disparados pelo
+  `SlashArc.Swing`, com o golpe montado como o `PlayerController` monta, porque o clique
+  simulado no Input System não chegou à ação com o editor sem foco: a corrente saiu em linha
+  reta até 3,2, a foice fechou em arco de 140° a 1,2, o arco da ōdachi saiu a 1,3×, e as armas
+  na mão giraram para o golpe. O cabo da `kusarigama_hand` fica no canto de cima, e por isso o
+  pivô da arma na mão passou a ser o meio dos pixels da linha de cima (1,5; 14), e não o meio
+  da borda. O `FormerlySerializedAs` manteve o giro da lança (alcance 1,7, dano 1, empurrão 2)
+  sem regravar a `Lance.asset`. Sem RED: não houve teste novo. Falta conferir jogando: o combo
+  pelo botão, o ritmo e os sons, escolhidos pelo nome.
 
 ### SA-04 · Equipáveis e amuletos
 
