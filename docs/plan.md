@@ -88,7 +88,7 @@ atirador faz o papel dela.
 | 4 | Enzo | Arte dos personagens | 1 |
 | 5 | Miguel | Inimigos | 4 |
 | 6 | Enzo | Mundos 1 e 2 | 3 |
-| 7 | Miguel | Pausa, armas, equipáveis e save | 3 |
+| 7 | Enzo | Pausa, armas, equipáveis e save | 3 |
 | 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
 | 9 | Miguel | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
@@ -136,10 +136,10 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 5 | IN-05 | Inimigos por mundo | Miguel | IN-02, IN-03, IN-04 |
 | 6 | MU-02 | Mundo 1 e Arena do Fujin | Enzo | MU-01 |
 | 6 | MU-03 | Mundo 2 e Arena do Raijin | Enzo | MU-01 |
-| 7 | NI-06 | Pausa com os atributos e HUD com os equipáveis | Miguel | NI-03 |
-| 7 | SA-07 | Ōdachi e kusarigama | Miguel | — |
-| 7 | SA-04 | Equipáveis e amuletos | Miguel | NI-03, NI-06 |
-| 7 | SF-01 | O que o santuário salva | Miguel | NI-03, SA-04 |
+| 7 | NI-06 | Pausa com os atributos e HUD com os equipáveis | Enzo | NI-03 |
+| 7 | SA-07 | Ōdachi e kusarigama | Enzo | — |
+| 7 | SA-04 | Equipáveis e amuletos | Enzo | NI-03, NI-06 |
+| 7 | SF-01 | O que o santuário salva | Enzo | NI-03, SA-04 |
 | 8 | MU-04 | Mundo 3 e Arena do Sanzu | Enzo | MU-01 |
 | 8 | SA-01 | O pátio do santuário | Enzo | MU-01 |
 | 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
@@ -786,11 +786,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Fica de fora:* os inimigos (MU-07); os baús e o que eles dão (SA-08); a trilha
     (`World2/Ground`); as poças e a chuva da sala de teste (MU-06); o tom (MU-05).
 
-## Bloco 7 — Pausa, armas, equipáveis e save (Miguel)
+## Bloco 7 — Pausa, armas, equipáveis e save (Enzo)
 
 ### NI-06 · Pausa com os atributos e HUD com os equipáveis
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-03
 - **Referências:** design, seção 4 ("Stats das armas", "Atributos", "Equipáveis e
   amuletos", "HUD").
 - **Branch:** `bloco-7-equipamento`
@@ -806,7 +806,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-07 · Ōdachi e kusarigama
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** design, seções 4 ("Armas", tabela) e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** as duas armas novas, com os combos, os efeitos e as notas.
@@ -820,7 +820,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-04 · Equipáveis e amuletos
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, NI-06
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-03, NI-06
 - **Referências:** design, seções 4 ("Equipáveis e amuletos", "Como se ganha cada
   coisa") e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
@@ -834,7 +834,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-01 · O que o santuário salva
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, SA-04
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-03, SA-04
 - **Referências:** design, seções 3 ("Salvar") e 8 ("Salvar").
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** a classe `SaveData` e a gravação em JSON no `persistentDataPath`.
