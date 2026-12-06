@@ -302,9 +302,11 @@ arena: o foco é o Oni.
   Descartamos voltar ao Mundo 1 zerando tudo: uma morte no Oni jogaria fora a partida
   inteira, e o santuário perderia a função. Renascer na porta da arena de quem morre na
   luta do chefe fica como candidata, se a volta até a arena cansar jogando.
-- **Salvar:** o santuário guarda o nome, a arma, o nível dela no ferreiro, as moedas, a
-  vida máxima, os equipáveis, os amuletos, os poderes aprendidos, o poder de ataque
-  escolhido e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com
+- **Salvar:** o santuário guarda o nome, a arma, o nível dela no ferreiro, as moedas,
+  os equipáveis, os amuletos, os poderes aprendidos, o poder de ataque escolhido e em que
+  mundo o ninja está. A vida máxima vem dos amuletos (seção 4) e por isso não é guardada
+  à parte (escolha do Enzo em 2026-12-06): guardar as duas e corrigir a vida pela faixa só
+  esconderia qual das duas vale quando discordam. "Continuar", no menu, começa na sala segura com
   o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O

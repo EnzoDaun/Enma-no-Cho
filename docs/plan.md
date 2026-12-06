@@ -947,7 +947,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-01 · O que o santuário salva
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-03, SA-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-03, SA-04
 - **Referências:** design, seções 3 ("Salvar") e 8 ("Salvar").
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** a classe `SaveData` e a gravação em JSON no `persistentDataPath`.
@@ -959,7 +959,42 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   IndexedDB do navegador; no teste de 2026-12-02 (EN-00), um JSON gravado ali não
   sobreviveu ao F5.
 - **Fora do escopo:** o altar e o menu (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - `Game.Core/SaveData.cs`, em TDD (`SaveDataTests.cs`): uma classe C# comum com campos
+    públicos (seção 8 do design), um por item da seção 3 ("Salvar"): `name`, `weapon`,
+    `weaponLevel`, `coins`, `equipment`, `amulets`, `powers`, `attackPower` e `world`; arma,
+    itens e poderes pelo nome do asset. A vida máxima não entra: vem dos amuletos pelo
+    `Attributes` (seção 3 do design). O Core não enxerga o Unity, e por isso
+    `SaveData.Load(json, parse, drawable, known)` recebe o leitor de JSON, a fonte e os nomes
+    conhecidos por parâmetro, no molde do `PlayerName.Clean`; o jogo passa o `JsonUtility`.
+    Descartado escrever o JSON à mão no Core: código a mais só para fugir do `JsonUtility`.
+  - Correções ao carregar: nível no ferreiro de 0 a 2 (seção 5), moedas negativas viram 0,
+    mundo de 1 a 3, arma desconhecida vira katana, item ou poder desconhecido ou repetido sai,
+    no máximo 2 equipáveis, poder de ataque não aprendido volta ao shuriken, e o nome passa
+    pelo `PlayerName.Clean`.
+  - Casos, e por quê; o esqueleto devolve null:
+    1. o que é salvo volta igual, campo a campo: é o que o santuário promete (falha no RED);
+    2. texto quebrado ou vazio vira "sem save", sem exceção: um save estragado não pode
+       travar o menu (passa no RED, porque null é o valor neutro do esqueleto; é o caso que
+       mostra que o RED discrimina);
+    3. nível no ferreiro fora de 0 a 2 volta à ponta mais perto (falha no RED);
+    4. moedas negativas viram 0 (falha no RED);
+    5. mundo fora de 1 a 3 volta à ponta mais perto (falha no RED);
+    6. arma desconhecida vira katana: sem isso o ninja renasceria sem arma (falha no RED);
+    7. equipável e amuleto desconhecidos ou repetidos saem, e sobram no máximo 2 equipáveis
+       (falha no RED);
+    8. poder desconhecido sai, e o poder de ataque não aprendido volta ao shuriken (falha no
+       RED);
+    9. o nome passa pelo mesmo filtro do campo do nome (falha no RED).
+  - `Game.Runtime/SaveFile.cs`: grava e lê o JSON em `persistentDataPath`. No WebGL, depois
+    de gravar, chama `Plugins/WebGL/SaveSync.jslib`, com `FS.syncfs(false, …)`, só sob
+    `#if UNITY_WEBGL && !UNITY_EDITOR`, para o arquivo chegar ao IndexedDB do navegador
+    (o Aviso acima). A prova no editor é gravar e ler um save num Play, com o console sem
+    erro; a do navegador é do EN-00.
+  - Commits: `card SF-01: plano`, `card SF-01: SaveData` (RED e GREEN no mesmo commit, com o
+    RED registrado aqui), `card SF-01: gravação no arquivo` e `card SF-01: conclusão`.
+  - Fora: o altar e o "Continuar" (SF-02), aplicar o save no ninja, e o teste no navegador
+    (EN-00).
 
 ## Bloco 8 — Mundo 3, santuário e Oni (Enzo)
 
