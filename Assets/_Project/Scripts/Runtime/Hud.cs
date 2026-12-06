@@ -13,6 +13,9 @@ namespace Game.Runtime
     {
         [SerializeField] PlayerController player;
         [SerializeField] OniBrain oni;
+        // Some na pausa: os espaços de equipável ficam no alto da tela, embaixo do título "Pausa", e a pausa já repete
+        // vida, Ki, moedas e arma, com os atributos mostrando o efeito dos equipáveis.
+        [SerializeField] CanvasGroup group;
         [SerializeField] RectTransform heartRow;
         [SerializeField] Sprite heartFull;
         [SerializeField] Sprite heartEmpty;
@@ -95,6 +98,10 @@ namespace Game.Runtime
 
         void LateUpdate()
         {
+            group.alpha = PauseMenu.IsPaused ? 0f : 1f;
+            if (PauseMenu.IsPaused)
+                return;
+
             // A vida máxima muda com o atributo Vida (os equipáveis e os amuletos): os corações acompanham.
             int max = player.MaxHealth;
             while (hearts.Count < max)

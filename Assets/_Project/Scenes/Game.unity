@@ -10190,6 +10190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1785132678}
   - component: {fileID: 1785132679}
+  - component: {fileID: 1785132680}
   m_Layer: 5
   m_Name: Hud
   m_TagString: Untagged
@@ -10239,6 +10240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.Hud
   player: {fileID: 894971233}
   oni: {fileID: 9206114405061185003}
+  group: {fileID: 1785132680}
   heartRow: {fileID: 1756373980}
   heartFull: {fileID: 615023859997206797, guid: e6acb41b23e103e479d343c3a575a99f, type: 3}
   heartEmpty: {fileID: 4606908045521496030, guid: e6acb41b23e103e479d343c3a575a99f, type: 3}
@@ -10283,6 +10285,18 @@ MonoBehaviour:
   phaseMark: {fileID: 950412082}
   slideDuration: 0.4
   flow: {fileID: 1317644274}
+--- !u!225 &1785132680
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785132677}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1787468878
 GameObject:
   m_ObjectHideFlags: 0
