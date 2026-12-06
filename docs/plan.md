@@ -66,8 +66,10 @@ atirador faz o papel dela.
   `Assets/_Project/Art/...` só o que o card usa, nunca um conjunto inteiro.
 - **Importação da arte própria** (seção 7 do design, item 7): PPU 16, filtro Point, sem
   compressão; o pivô nos pés, porque a tela muda de um arquivo para outro (32 px no
-  parado, 40 a 48 px nas animações); o ataque é a pose única de cada direção. Antes de
-  importar, a barreira do NI-02 tem de existir.
+  parado, 40 a 48 px nas animações); o ataque é a pose única de cada direção. A exceção são
+  os itens (`Art/Items`): item é um quadro só, como as armas do conjunto, e por isso o pivô
+  fica no centro, onde o baú e a troca põem o item, e o da arma na mão (`_hand`) no meio da
+  borda de cima, onde fica o cabo. Antes de importar, a barreira do NI-02 tem de existir.
 - **Achado fora do escopo** vira card novo, PENDENTE, num bloco do dono do assunto, e
   quem achou avisa o outro. Produção quebrada (a `master`) é exceção: vai numa branch
   própria antes de qualquer bloco.
@@ -790,7 +792,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-06 · Pausa com os atributos e HUD com os equipáveis
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-03
 - **Referências:** design, seção 4 ("Stats das armas", "Atributos", "Equipáveis e
   amuletos", "HUD").
 - **Branch:** `bloco-7-equipamento`
@@ -821,6 +823,17 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - Commits: `card NI-06: plano`, `card NI-06: atributos na pausa`, `card NI-06: espaços de equipável
     no HUD` e `card NI-06: conclusão`.
   - Fora: pegar e trocar (SA-04) e o nível no ferreiro na pausa (SA-03).
+- **Resultado:** a pausa mostra "Vida 5/5 · Ki 3/3 / Força 0 · Velocidade 0 / Onigiris 2 ·
+  Moedas 0", lidos do `Attributes`; no Play, com a Máscara de Oni e um amuleto de vida postos
+  pelo `EquipItem` e pelo `AddAmulet`, ela mostrou Vida 6/6, Força 2 e Velocidade -1. No HUD,
+  o `Helmet` de 24 ficou em (4, 4) dentro do espaço de 32, sem esticar, e a `oni_mask_icon` em
+  (0, 0), ocupando o espaço todo. Os espaços ficam no alto da tela, embaixo do título "Pausa",
+  e por isso o HUD some enquanto o jogo está pausado (`PauseMenu.IsPaused`): a pausa já repete
+  vida, Ki, moedas e arma, e os atributos mostram o efeito dos equipáveis. Descartamos um fundo
+  escuro atrás da pausa, com o título sobre a máscara apagada, e mover o título, porque os
+  corações e a arma ocupam a faixa de cima. Sem RED: não houve teste novo. Capturas em
+  1280×720 e 1920×1080 da pausa e do HUD, com os espaços vazios e com os dois ícones; o Enzo
+  aprovou o HUD e o esconder na pausa em 2026-12-06, e as da pausa foram refeitas depois disso.
 
 ### SA-07 · Ōdachi e kusarigama
 
