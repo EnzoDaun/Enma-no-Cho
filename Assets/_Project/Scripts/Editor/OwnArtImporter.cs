@@ -427,8 +427,9 @@ namespace Game.EditorTools
         }
 
         // Os itens seguem as armas do conjunto, e não o pivô nos pés dos personagens: no chão e no HUD o pivô vai no
-        // centro, porque o baú e a troca põem o item no meio da célula; na mão (_hand), no meio da borda de cima, onde
-        // fica o cabo com a lâmina para baixo, para a arma girar em volta da mão como a KatanaInHand.
+        // centro, porque o baú e a troca põem o item no meio da célula; na mão (_hand), na borda de cima, no meio dos
+        // pixels da linha de cima, que é o cabo com a lâmina para baixo, para a arma girar em volta da mão como a
+        // KatanaInHand. No meio da borda, a foice da kusarigama, com o cabo no canto, giraria em volta do vazio.
         static void ImportItems(Report report)
         {
             if (!AssetDatabase.IsValidFolder(ItemsArt))
@@ -436,7 +437,7 @@ namespace Game.EditorTools
             foreach (var path in Pngs(ItemsArt))
             {
                 bool inHand = Path.GetFileNameWithoutExtension(path).EndsWith("_hand");
-                ApplyImport(path, inHand ? new Vector2(0.5f, 1f) : new Vector2(0.5f, 0.5f), report);
+                ApplyImport(path, inHand ? new Vector2(TopRowCenter(path), 1f) : new Vector2(0.5f, 0.5f), report);
             }
         }
 
@@ -692,6 +693,31 @@ namespace Game.EditorTools
                 bottom = Mathf.Min(bottom, alphaBottom);
             }
             return bottom;
+        }
+
+        // O meio dos pixels desenhados da linha mais alta, em fração da largura; lido do arquivo, como o Measure.
+        static float TopRowCenter(string path)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            float center = 0.5f;
+            for (int y = texture.height - 1; y >= 0; y--)
+            {
+                int first = -1, last = -1;
+                for (int x = 0; x < texture.width; x++)
+                    if (texture.GetPixel(x, y).a > 0f)
+                    {
+                        if (first < 0)
+                            first = x;
+                        last = x;
+                    }
+                if (first < 0)
+                    continue;
+                center = (first + last + 1) / 2f / texture.width;
+                break;
+            }
+            Object.DestroyImmediate(texture);
+            return center;
         }
 
         // Lê do arquivo, e não da textura importada, para não depender do "Read/Write" nem da compressão.
