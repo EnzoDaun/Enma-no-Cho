@@ -65,6 +65,8 @@ namespace Game.Runtime
         [SerializeField] GameFlow flow;
 
         readonly List<Image> hearts = new List<Image>();
+        // O que cada espaço mostra agora: o ícone só é trocado quando o equipável muda.
+        ItemStats[] shownItems;
         readonly List<Image> onigiris = new List<Image>();
         readonly List<Image> kiIcons = new List<Image>();
         float kiRefusedUntil = float.NegativeInfinity;
@@ -119,6 +121,7 @@ namespace Game.Runtime
 
             UpdateKi();
             UpdateWeapon(max);
+            UpdateEquipment();
 
             if (player.Wallet.Coins != shownCoins)
             {
@@ -194,6 +197,20 @@ namespace Game.Runtime
             local.x = KeepClearOfHud(local, compareText.preferredWidth, compareText.preferredHeight);
             // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra.
             ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y));
+        }
+
+        void UpdateEquipment()
+        {
+            if (shownItems == null)
+                shownItems = new ItemStats[equipSlots.Length];
+            for (int i = 0; i < equipSlots.Length; i++)
+            {
+                var item = player.Equipment[i];
+                if (item == shownItems[i])
+                    continue;
+                shownItems[i] = item;
+                ShowEquipped(i, item != null ? item.icon : null);
+            }
         }
 
         // O ícone no tamanho dele, centralizado no espaço em pixel inteiro: o de 24 do conjunto não estica, e o de 32 da

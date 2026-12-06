@@ -26,6 +26,8 @@ namespace Game.Runtime
         public float InteractRange => stats.interactRange;
         // A Força e a Velocidade valem a cada golpe e a cada passo; a Vida e o Ki mudam pelos três métodos abaixo.
         public Attributes Attributes { get; private set; }
+        // Os dois espaços de equipável (design, seção 4); o HUD mostra o que está em cada um.
+        public EquipmentSlots<ItemStats> Equipment { get; } = new EquipmentSlots<ItemStats>(2);
 
         [SerializeField] PlayerStats stats;
         // A katana: toda partida e todo renascimento começam com ela (design, seção 3).
@@ -309,6 +311,17 @@ namespace Game.Runtime
             Attributes.Unequip(item);
             health.SetMax(Attributes.Health);
             ki.SetMax(Attributes.Ki);
+        }
+
+        // Põe o equipável num espaço e devolve o que saiu, para ficar no chão. Tira o que saiu antes de pôr o novo:
+        // assim a troca corta o máximo e não enche, e trocar a Contas de Oração no chão não enche o Ki (design, seção 4).
+        public ItemStats PickUp(ItemStats item)
+        {
+            var left = Equipment.Put(item);
+            if (left != null)
+                UnequipItem(left.Bonus);
+            EquipItem(item.Bonus);
+            return left;
         }
 
         public void AddAmulet(AttributeBonus amulet)
