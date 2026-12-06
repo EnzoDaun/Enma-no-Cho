@@ -790,7 +790,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-06 · Pausa com os atributos e HUD com os equipáveis
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-03
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-03
 - **Referências:** design, seção 4 ("Stats das armas", "Atributos", "Equipáveis e
   amuletos", "HUD").
 - **Branch:** `bloco-7-equipamento`
@@ -802,7 +802,25 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     espaço todo;
   - capturas em 1280×720 e 1920×1080 no relatório.
 - **Fora do escopo:** pegar e trocar equipáveis (SA-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - Pausa (`PauseStats.cs` e o `StatsPanel` da `Game.unity`): a parte do ninja vira duas colunas de
+    três linhas, "Vida 5/5", "Força 0" e "Onigiris 2" à esquerda e "Ki 3/3", "Velocidade 0" e
+    "Moedas 0" na coluna dos quadradinhos, para a pausa não passar da altura da tela; os máximos e a
+    Força e a Velocidade vêm do `Attributes`. O ícone da arma desce para o lado das notas, porque a
+    kusarigama tem 32 px e cobriria a segunda coluna. O painel passa a crescer só para a direita e
+    para baixo (pivô no canto de cima à esquerda): crescendo para os dois lados, ele entrava no painel
+    de controles.
+  - HUD (`Hud.cs` e o `Hud` da `Game.unity`): dois espaços de 32 px, com a moldura do quadro da arma,
+    logo depois dele e andando junto; `ShowEquipped(espaço, ícone)` põe o ícone no tamanho dele,
+    centralizado em pixel inteiro, e null deixa o espaço vazio. Os dois entram na lista do que a
+    comparação da arma no chão não cobre. Para a prova, o `Helmet` de 24 px do conjunto e o
+    `oni_mask_icon` de 32 px da arte própria entram no projeto agora; os outros ícones, no SA-04.
+  - Sem TDD: não há regra nova no `Game.Core`, só texto e posição de UI. A prova é o console sem erro
+    e as capturas em 1280×720 e 1920×1080, da pausa e do HUD com um espaço de 24 e outro de 32,
+    postos por `ShowEquipped` no Play, sem gravar nada na cena.
+  - Commits: `card NI-06: plano`, `card NI-06: atributos na pausa`, `card NI-06: espaços de equipável
+    no HUD` e `card NI-06: conclusão`.
+  - Fora: pegar e trocar (SA-04) e o nível no ferreiro na pausa (SA-03).
 
 ### SA-07 · Ōdachi e kusarigama
 
