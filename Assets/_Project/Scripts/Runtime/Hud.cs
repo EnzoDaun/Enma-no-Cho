@@ -35,6 +35,10 @@ namespace Game.Runtime
         [SerializeField] RectTransform weaponFrame;
         [SerializeField] Image weaponIcon;
         [SerializeField] float weaponFrameGap = 2f;
+        // Os dois equipáveis, em quadrinhos de 32 logo depois do quadro da arma, andando junto com ele (design, seção 4).
+        [SerializeField] RectTransform[] equipSlots;
+        [SerializeField] Image[] equipIcons;
+        [SerializeField] float equipSlotGap = 2f;
         // Em cima da arma no chão, quando ela é o objeto do E: o nome e só as notas que mudam.
         [SerializeField] Text compareText;
         [SerializeField] float compareHeight = 1.5f;
@@ -159,6 +163,13 @@ namespace Game.Runtime
                 weaponIcon.rectTransform.anchoredPosition = new Vector2(8f, -8f);
                 weaponFrame.sizeDelta = shownWeapon.groundSprite.rect.size + new Vector2(15f, 15f);
             }
+            float x = weaponFrame.anchoredPosition.x + weaponFrame.sizeDelta.x;
+            foreach (var slot in equipSlots)
+            {
+                x += equipSlotGap;
+                slot.anchoredPosition = new Vector2(x, slot.anchoredPosition.y);
+                x += slot.sizeDelta.x;
+            }
 
             var pickup = Interactable.FocusedNow as WeaponPickup;
             bool comparing = pickup != null && pickup.Weapon != null;
@@ -176,6 +187,21 @@ namespace Game.Runtime
             local.x = KeepClearOfHud(local, compareText.preferredWidth, compareText.preferredHeight);
             // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra.
             ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y));
+        }
+
+        // O ícone no tamanho dele, centralizado no espaço em pixel inteiro: o de 24 do conjunto não estica, e o de 32 da
+        // Máscara de Oni ocupa o espaço todo (design, seção 4). Null deixa o espaço vazio, só com a moldura.
+        public void ShowEquipped(int slot, Sprite icon)
+        {
+            var image = equipIcons[slot];
+            image.enabled = icon != null;
+            if (icon == null)
+                return;
+            image.sprite = icon;
+            var size = icon.rect.size;
+            var room = equipSlots[slot].sizeDelta;
+            image.rectTransform.sizeDelta = size;
+            image.rectTransform.anchoredPosition = new Vector2(Mathf.Floor((room.x - size.x) / 2f), -Mathf.Floor((room.y - size.y) / 2f));
         }
 
         // O texto nasce centrado em cima da arma; se encostar no HUD (na sala do baú, "Dano +1" caía embaixo do
