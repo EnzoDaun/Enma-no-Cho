@@ -947,7 +947,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-01 · O que o santuário salva
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-03, SA-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-03, SA-04
 - **Referências:** design, seções 3 ("Salvar") e 8 ("Salvar").
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** a classe `SaveData` e a gravação em JSON no `persistentDataPath`.
@@ -995,6 +995,14 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     RED registrado aqui), `card SF-01: gravação no arquivo` e `card SF-01: conclusão`.
   - Fora: o altar e o "Continuar" (SF-02), aplicar o save no ninja, e o teste no navegador
     (EN-00).
+- **Resultado:** no RED do `SaveDataTests`, os casos 1 e 3 a 9 falharam com "um save válido
+  deveria carregar", e o caso 2 passou, como previsto; no GREEN, a suíte deu 204 de 204.
+  Provado em 2026-12-06, no Play: o `SaveFile` gravou um save com a kusarigama no nível 2, 23
+  moedas, Tabi e Máscara de Oni, o amuleto de vida, o Fūton e o Mundo 3, e o leu de volta
+  igual, com o catálogo montado dos assets de `Settings/Weapons` e `Settings/Items`; o mesmo
+  arquivo cortado no meio foi lido como "sem save", sem exceção e com o console sem erro. O
+  `SaveSync.jslib` ficou marcado só para o WebGL. Não conferido: a compilação do trecho sob
+  `UNITY_WEBGL`, que só entra num build para o navegador, e o save sobrevivendo ao F5 (EN-00).
 
 ## Bloco 8 — Mundo 3, santuário e Oni (Enzo)
 
