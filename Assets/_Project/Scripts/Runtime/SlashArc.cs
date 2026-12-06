@@ -26,6 +26,8 @@ namespace Game.Runtime
         // Só o desenho, sem mudar a área: o giro da lança alcança 1,5 e o CircularSlash desenha ~0,94 de raio.
         // Zero vale 1.
         public float EffectScale;
+        // A corrente da kusarigama: em vez dos quadros, um traço do ninja até o alcance, que sai e volta.
+        public bool Chain;
     }
 
     // Arco de corte: gira para a mira e acerta tudo dentro do setor (raio + ângulo) ou, na estocada, da faixa.
@@ -39,6 +41,10 @@ namespace Game.Runtime
         [SerializeField] SpriteRenderer effect;
         [SerializeField] Sprite[] effectFrames;
         [SerializeField] float effectFrameTime = 0.05f;
+        // A corrente: um traço de 1 px, porque o conjunto de arte não tem corrente; só o golpe do ninja usa.
+        [SerializeField] LineRenderer chain;
+        [SerializeField] float chainOutTime = 0.08f;
+        [SerializeField] float chainHoldTime = 0.06f;
 
         readonly Collider2D[] results = new Collider2D[16];
         readonly List<IDamageable> alreadyHit = new List<IDamageable>();
@@ -47,6 +53,8 @@ namespace Game.Runtime
         void Awake()
         {
             effect.enabled = false;
+            if (chain != null)
+                chain.enabled = false;
             filter = ContactFilter2D.noFilter;
             filter.SetLayerMask(targets);
         }
@@ -66,10 +74,12 @@ namespace Game.Runtime
         {
             transform.right = direction;
             StopAllCoroutines();
-            StartCoroutine(PlayEffect(strike, mirrored, scale));
-
+            if (chain != null)
+                chain.enabled = false;
             Vector2 origin = transform.position;
             float reach = strike.Reach * scale;
+            StartCoroutine(strike.Chain ? PlayChain(origin, direction, reach) : PlayEffect(strike, mirrored, scale));
+
             int count;
             if (strike.StripWidth > 0f)
             {
@@ -99,6 +109,24 @@ namespace Game.Runtime
                 target.TakeDamage(strike.Damage, direction, strike.Knockback);
             }
             return alreadyHit.Count;
+        }
+
+        // Sai até o alcance, segura um instante e volta; o dano já entrou no Swing, como nos outros golpes.
+        IEnumerator PlayChain(Vector2 origin, Vector2 direction, float reach)
+        {
+            chain.positionCount = 2;
+            chain.SetPosition(0, origin);
+            chain.enabled = true;
+            float total = chainOutTime * 2f + chainHoldTime;
+            for (float t = 0f; t < total; t += Time.deltaTime)
+            {
+                float length = t < chainOutTime ? t / chainOutTime
+                    : t < chainOutTime + chainHoldTime ? 1f
+                    : 1f - (t - chainOutTime - chainHoldTime) / chainOutTime;
+                chain.SetPosition(1, origin + direction * (reach * length));
+                yield return null;
+            }
+            chain.enabled = false;
         }
 
         IEnumerator PlayEffect(Strike strike, bool mirrored, float scale)
