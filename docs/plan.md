@@ -891,7 +891,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-04 · Equipáveis e amuletos
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-03, NI-06
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-03, NI-06
 - **Referências:** design, seções 4 ("Equipáveis e amuletos", "Como se ganha cada
   coisa") e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
@@ -935,6 +935,15 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     commit, com o RED registrado aqui), `card SA-04: itens no chão e no HUD` e `card SA-04:
     conclusão`.
   - Fora: onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
+- **Resultado:** no RED do `EquipmentSlotsTests`, os casos 1, 3, 4 e 5 falharam com "esperado o
+  item, veio null", e o caso 2 passou, como previsto; no GREEN, a suíte deu 195 de 195. Provado
+  em 2026-12-06, no Play, com os seis itens no chão por objeto temporário na Sala 1, pegos pelo
+  `Interact`: as Contas de Oração levaram o Ki a 3/4 sem encher; com Contas e Bandana nos
+  espaços, a Tabi entrou no lugar das Contas, que ficaram no chão, e o Ki voltou a 3/3; o
+  amuleto de vida levou a vida a 6/6 e o de Ki o Ki a 4/4, nos corações e nas cargas; a Máscara
+  de Oni entrou no lugar da Bandana, a mais antiga, e deixou Força 2 e Velocidade 1. Os
+  recortes do chão e os ícones do HUD foram aprovados pelo Enzo na captura. Falta conferir
+  jogando: o E de verdade em cada item e a troca andando pela sala.
 
 ### SF-01 · O que o santuário salva
 
