@@ -1,5 +1,6 @@
 using Game.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Game.Runtime
 {
@@ -30,21 +31,30 @@ namespace Game.Runtime
         // Fração da velocidade de andar enquanto o golpe dura: 0 para, 1 anda normal.
         public float moveWhileAttacking = 0.6f;
 
-        [Header("Giro (o 3º golpe da lança)")]
-        // Ligado, o último golpe do combo é um giro em volta toda, em vez do golpe 1,5 vez maior (design, seção 4).
-        public bool finisherSpin;
-        public float spinRadius = 1.5f;
-        public int spinDamage = 1;
+        [Header("Último golpe próprio (o giro da lança, a foice da kusarigama)")]
+        // Ligado, o último golpe do combo tem área e dano próprios, em vez do golpe 1,5 vez maior, e é parado, sem o
+        // passo à frente (design, seções 4 e 5). Os nomes antigos são do giro, que foi o primeiro: sem eles a
+        // Lance.asset perderia o giro sem aviso.
+        [FormerlySerializedAs("finisherSpin")] public bool ownFinisher;
+        [FormerlySerializedAs("spinRadius")] public float finisherReach = 1.5f;
+        // 360 é o giro em volta toda; menos, um arco para a mira, desenhado afastado como o golpe normal.
+        public float finisherAngle = 360f;
+        [FormerlySerializedAs("spinDamage")] public int finisherDamage = 1;
         // Vezes o empurrão normal: o giro joga quem chegou perto para a distância da estocada.
-        public float spinKnockback = 2f;
+        [FormerlySerializedAs("spinKnockback")] public float finisherKnockback = 2f;
         // O CircularSlash desenha ~0,94 de raio; este fator faz o desenho cobrir o alcance do giro.
-        public float spinEffectScale = 1.5f;
+        [FormerlySerializedAs("spinEffectScale")] public float finisherEffectScale = 1.5f;
 
         [Header("Efeito e som")]
         public Sprite[] effectFrames;
         public Sprite[] finisherFrames;
         // Giro do desenho em graus, para ele apontar para a mira (o Cut é diagonal na folha).
         public float effectAngle;
+        // Tamanho do desenho do golpe normal: a ōdachi corta "maior" com o mesmo SlashCurved da katana.
+        public float effectScale = 1f;
+        // Ligado, o golpe normal é a corrente da kusarigama: um traço desenhado pelo jogo até o alcance, na faixa da
+        // estocada, sem quadros de efeito (design, seção 4).
+        public bool chain;
         // Distância do efeito à frente do ninja, para a estocada aparecer onde acerta.
         public float effectForward;
         // Os cortes em arco alternam o lado a cada passo; a estocada, espelhada, sairia torta.

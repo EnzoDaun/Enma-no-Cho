@@ -26,6 +26,8 @@ namespace Game.Runtime
         public float InteractRange => stats.interactRange;
         // A Força e a Velocidade valem a cada golpe e a cada passo; a Vida e o Ki mudam pelos três métodos abaixo.
         public Attributes Attributes { get; private set; }
+        // Os dois espaços de equipável (design, seção 4); o HUD mostra o que está em cada um.
+        public EquipmentSlots<ItemStats> Equipment { get; } = new EquipmentSlots<ItemStats>(2);
 
         [SerializeField] PlayerStats stats;
         // A katana: toda partida e todo renascimento começam com ela (design, seção 3).
@@ -166,11 +168,12 @@ namespace Game.Runtime
             {
                 int step = combo.Advance(now);
                 bool finisher = step == weapon.comboSteps;
-                bool spin = finisher && weapon.finisherSpin;
-                // O giro não segue a regra do 1,5 vez maior: tem alcance e empurrão próprios (design, seção 5).
-                float scale = finisher && !spin ? stats.finisherScale : 1f;
+                bool own = finisher && weapon.ownFinisher;
+                // O giro da lança e a foice da kusarigama não seguem a regra do 1,5 vez maior: têm alcance e empurrão
+                // próprios (design, seção 5).
+                float scale = finisher && !own ? stats.finisherScale : 1f;
                 attackDirection = SnapTo8(aimDirection);
-                var strike = spin ? SpinStrike() : new Strike
+                var strike = own ? OwnFinisherStrike() : new Strike
                 {
                     Reach = weapon.slashRadius,
                     Angle = weapon.slashAngle,
@@ -182,12 +185,14 @@ namespace Game.Runtime
                     Frames = finisher && weapon.finisherFrames.Length > 0 ? weapon.finisherFrames : weapon.effectFrames,
                     EffectAngle = weapon.effectAngle,
                     EffectForward = weapon.effectForward,
+                    EffectScale = weapon.effectScale,
+                    Chain = weapon.chain,
                 };
                 // Os cortes em arco alternam o lado a cada passo, para o combo ser legível (design, seção 4).
                 int hits = slash.Swing(attackDirection, strike, weapon.alternateSides && step % 2 == 0, scale);
                 attackEndsAt = now + weapon.attackCooldown;
-                // O giro é parado, sem o passo da estocada.
-                if (weapon.stepForward > 0f && !spin)
+                // O último golpe próprio é parado, sem o passo da estocada.
+                if (weapon.stepForward > 0f && !own)
                 {
                     stepVelocity = attackDirection * (weapon.stepForward / stats.stepDuration);
                     stepEndsAt = now + stats.stepDuration;
@@ -266,15 +271,18 @@ namespace Game.Runtime
                 feedback.PlayClip(shurikenSound);
         }
 
-        // Em volta toda, centrado no ninja; o desenho cresce para cobrir o alcance sem mudar a área.
-        Strike SpinStrike() => new Strike
+        // O giro fica centrado no ninja; o arco (a foice) vai afastado para a mira, como o golpe normal da arma. O
+        // desenho cresce para cobrir o alcance sem mudar a área.
+        Strike OwnFinisherStrike() => new Strike
         {
-            Reach = weapon.spinRadius,
-            Angle = 360f,
-            Damage = weapon.spinDamage + Attributes.Strength,
-            Knockback = weapon.spinKnockback,
+            Reach = weapon.finisherReach,
+            Angle = weapon.finisherAngle,
+            Damage = weapon.finisherDamage + Attributes.Strength,
+            Knockback = weapon.finisherKnockback,
             Frames = weapon.finisherFrames,
-            EffectScale = weapon.spinEffectScale,
+            EffectAngle = weapon.finisherAngle < 360f ? weapon.effectAngle : 0f,
+            EffectForward = weapon.finisherAngle < 360f ? weapon.effectForward : 0f,
+            EffectScale = weapon.finisherEffectScale,
         };
 
         // Troca a arma e devolve a que estava na mão, para ficar no chão (design, seção 4). O combo e a
@@ -303,6 +311,17 @@ namespace Game.Runtime
             Attributes.Unequip(item);
             health.SetMax(Attributes.Health);
             ki.SetMax(Attributes.Ki);
+        }
+
+        // Põe o equipável num espaço e devolve o que saiu, para ficar no chão. Tira o que saiu antes de pôr o novo:
+        // assim a troca corta o máximo e não enche, e trocar a Contas de Oração no chão não enche o Ki (design, seção 4).
+        public ItemStats PickUp(ItemStats item)
+        {
+            var left = Equipment.Put(item);
+            if (left != null)
+                UnequipItem(left.Bonus);
+            EquipItem(item.Bonus);
+            return left;
         }
 
         public void AddAmulet(AttributeBonus amulet)

@@ -302,9 +302,11 @@ arena: o foco é o Oni.
   Descartamos voltar ao Mundo 1 zerando tudo: uma morte no Oni jogaria fora a partida
   inteira, e o santuário perderia a função. Renascer na porta da arena de quem morre na
   luta do chefe fica como candidata, se a volta até a arena cansar jogando.
-- **Salvar:** o santuário guarda o nome, a arma, o nível dela no ferreiro, as moedas, a
-  vida máxima, os equipáveis, os amuletos, os poderes aprendidos, o poder de ataque
-  escolhido e em que mundo o ninja está. "Continuar", no menu, começa na sala segura com
+- **Salvar:** o santuário guarda o nome, a arma, o nível dela no ferreiro, as moedas,
+  os equipáveis, os amuletos, os poderes aprendidos, o poder de ataque escolhido e em que
+  mundo o ninja está. A vida máxima vem dos amuletos (seção 4) e por isso não é guardada
+  à parte (escolha do Enzo em 2026-12-06): guardar as duas e corrigir a vida pela faixa só
+  esconderia qual das duas vale quando discordam. "Continuar", no menu, começa na sala segura com
   o que foi salvo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
@@ -418,7 +420,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   calculadas dos números da arma pelas faixas da seção 5, e não gravadas à parte: uma
   nota escrita no asset ficaria errada no primeiro ajuste. Nota se lê de relance na
   fonte de 9 px; descartamos mostrar os números reais (alcance 2,2, recarga 0,5 s), que
-  ninguém compara no meio da luta (escolha do Miguel em 2026-10-07).
+  ninguém compara no meio da luta (escolha do Miguel em 2026-10-07). As notas são do golpe
+  normal, o que não é o último do combo: o giro da lança fica fora delas, e na kusarigama
+  conta a corrente, e não a foice (escolha do Enzo em 2026-12-06). Contando a foice, a arma
+  que ataca de longe mostraria Alcance 2, e a nota desmentiria o papel dela.
   - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
     onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
     quadradinhos).
@@ -437,7 +442,10 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
 - **Equipáveis e amuletos** (aprovado em 2026-11-18): o ninja tem 2 espaços de
   equipável, e qualquer equipável cabe em qualquer um. Achar um terceiro com os dois
   cheios funciona como a troca de arma: com o E, o novo vai para o espaço e o antigo fica
-  no chão. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço.
+  no chão. Sai o mais antigo, e o novo entra no lugar dele, para os quadrinhos do HUD não
+  trocarem de posição; quem quiser tirar o outro pega o antigo de volta, com mais um E
+  (escolha do Enzo em 2026-12-06). Descartamos o jogador escolher o espaço: pediria a tela
+  de inventário que esta seção descarta logo abaixo. Cada amuleto achado soma 1 ao atributo dele para sempre, sem ocupar espaço.
   O equipável muda só o máximo da vida e do Ki: pôr não enche, e tirar corta o que passar
   do novo máximo, para que trocar a Contas de Oração no chão não encha o Ki. O amuleto
   soma ao máximo e enche o que somou. Os equipáveis são a escolha de montagem; os amuletos, o

@@ -66,8 +66,11 @@ atirador faz o papel dela.
   `Assets/_Project/Art/...` só o que o card usa, nunca um conjunto inteiro.
 - **Importação da arte própria** (seção 7 do design, item 7): PPU 16, filtro Point, sem
   compressão; o pivô nos pés, porque a tela muda de um arquivo para outro (32 px no
-  parado, 40 a 48 px nas animações); o ataque é a pose única de cada direção. Antes de
-  importar, a barreira do NI-02 tem de existir.
+  parado, 40 a 48 px nas animações); o ataque é a pose única de cada direção. A exceção são
+  os itens (`Art/Items`): item é um quadro só, como as armas do conjunto, e por isso o pivô
+  fica no centro, onde o baú e a troca põem o item, e o da arma na mão (`_hand`) na borda de
+  cima, no meio dos pixels da linha de cima, que é o cabo: na foice da kusarigama o cabo fica no
+  canto, e no meio da borda ela giraria em volta do vazio. Antes de importar, a barreira do NI-02 tem de existir.
 - **Achado fora do escopo** vira card novo, PENDENTE, num bloco do dono do assunto, e
   quem achou avisa o outro. Produção quebrada (a `master`) é exceção: vai numa branch
   própria antes de qualquer bloco.
@@ -88,7 +91,7 @@ atirador faz o papel dela.
 | 4 | Enzo | Arte dos personagens | 1 |
 | 5 | Miguel | Inimigos | 4 |
 | 6 | Enzo | Mundos 1 e 2 | 3 |
-| 7 | Miguel | Pausa, armas, equipáveis e save | 3 |
+| 7 | Enzo | Pausa, armas, equipáveis e save | 3 |
 | 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
 | 9 | Miguel | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
@@ -136,10 +139,10 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 5 | IN-05 | Inimigos por mundo | Miguel | IN-02, IN-03, IN-04 |
 | 6 | MU-02 | Mundo 1 e Arena do Fujin | Enzo | MU-01 |
 | 6 | MU-03 | Mundo 2 e Arena do Raijin | Enzo | MU-01 |
-| 7 | NI-06 | Pausa com os atributos e HUD com os equipáveis | Miguel | NI-03 |
-| 7 | SA-07 | Ōdachi e kusarigama | Miguel | — |
-| 7 | SA-04 | Equipáveis e amuletos | Miguel | NI-03, NI-06 |
-| 7 | SF-01 | O que o santuário salva | Miguel | NI-03, SA-04 |
+| 7 | NI-06 | Pausa com os atributos e HUD com os equipáveis | Enzo | NI-03 |
+| 7 | SA-07 | Ōdachi e kusarigama | Enzo | — |
+| 7 | SA-04 | Equipáveis e amuletos | Enzo | NI-03, NI-06 |
+| 7 | SF-01 | O que o santuário salva | Enzo | NI-03, SA-04 |
 | 8 | MU-04 | Mundo 3 e Arena do Sanzu | Enzo | MU-01 |
 | 8 | SA-01 | O pátio do santuário | Enzo | MU-01 |
 | 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
@@ -786,11 +789,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Fica de fora:* os inimigos (MU-07); os baús e o que eles dão (SA-08); a trilha
     (`World2/Ground`); as poças e a chuva da sala de teste (MU-06); o tom (MU-05).
 
-## Bloco 7 — Pausa, armas, equipáveis e save (Miguel)
+## Bloco 7 — Pausa, armas, equipáveis e save (Enzo)
 
 ### NI-06 · Pausa com os atributos e HUD com os equipáveis
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-03
 - **Referências:** design, seção 4 ("Stats das armas", "Atributos", "Equipáveis e
   amuletos", "HUD").
 - **Branch:** `bloco-7-equipamento`
@@ -802,11 +805,40 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     espaço todo;
   - capturas em 1280×720 e 1920×1080 no relatório.
 - **Fora do escopo:** pegar e trocar equipáveis (SA-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - Pausa (`PauseStats.cs` e o `StatsPanel` da `Game.unity`): a parte do ninja vira duas colunas de
+    três linhas, "Vida 5/5", "Força 0" e "Onigiris 2" à esquerda e "Ki 3/3", "Velocidade 0" e
+    "Moedas 0" na coluna dos quadradinhos, para a pausa não passar da altura da tela; os máximos e a
+    Força e a Velocidade vêm do `Attributes`. O ícone da arma desce para o lado das notas, porque a
+    kusarigama tem 32 px e cobriria a segunda coluna. O painel passa a crescer só para a direita e
+    para baixo (pivô no canto de cima à esquerda): crescendo para os dois lados, ele entrava no painel
+    de controles.
+  - HUD (`Hud.cs` e o `Hud` da `Game.unity`): dois espaços de 32 px, com a moldura do quadro da arma,
+    logo depois dele e andando junto; `ShowEquipped(espaço, ícone)` põe o ícone no tamanho dele,
+    centralizado em pixel inteiro, e null deixa o espaço vazio. Os dois entram na lista do que a
+    comparação da arma no chão não cobre. Para a prova, o `Helmet` de 24 px do conjunto e o
+    `oni_mask_icon` de 32 px da arte própria entram no projeto agora; os outros ícones, no SA-04.
+  - Sem TDD: não há regra nova no `Game.Core`, só texto e posição de UI. A prova é o console sem erro
+    e as capturas em 1280×720 e 1920×1080, da pausa e do HUD com um espaço de 24 e outro de 32,
+    postos por `ShowEquipped` no Play, sem gravar nada na cena.
+  - Commits: `card NI-06: plano`, `card NI-06: atributos na pausa`, `card NI-06: espaços de equipável
+    no HUD` e `card NI-06: conclusão`.
+  - Fora: pegar e trocar (SA-04) e o nível no ferreiro na pausa (SA-03).
+- **Resultado:** a pausa mostra "Vida 5/5 · Ki 3/3 / Força 0 · Velocidade 0 / Onigiris 2 ·
+  Moedas 0", lidos do `Attributes`; no Play, com a Máscara de Oni e um amuleto de vida postos
+  pelo `EquipItem` e pelo `AddAmulet`, ela mostrou Vida 6/6, Força 2 e Velocidade -1. No HUD,
+  o `Helmet` de 24 ficou em (4, 4) dentro do espaço de 32, sem esticar, e a `oni_mask_icon` em
+  (0, 0), ocupando o espaço todo. Os espaços ficam no alto da tela, embaixo do título "Pausa",
+  e por isso o HUD some enquanto o jogo está pausado (`PauseMenu.IsPaused`): a pausa já repete
+  vida, Ki, moedas e arma, e os atributos mostram o efeito dos equipáveis. Descartamos um fundo
+  escuro atrás da pausa, com o título sobre a máscara apagada, e mover o título, porque os
+  corações e a arma ocupam a faixa de cima. Sem RED: não houve teste novo. Capturas em
+  1280×720 e 1920×1080 da pausa e do HUD, com os espaços vazios e com os dois ícones; o Enzo
+  aprovou o HUD e o esconder na pausa em 2026-12-06, e as da pausa foram refeitas depois disso.
 
 ### SA-07 · Ōdachi e kusarigama
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** —
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** —
 - **Referências:** design, seções 4 ("Armas", tabela) e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** as duas armas novas, com os combos, os efeitos e as notas.
@@ -816,11 +848,50 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     perto;
   - a arma na mão gira para a direção do golpe, como as do conjunto.
 - **Fora do escopo:** os baús onde elas aparecem (SA-08).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - `WeaponStats.cs` e `PlayerController.cs`: o giro da lança vira o caso geral do último golpe
+    próprio, com alcance, abertura, dano, empurrão e tamanho do desenho dele, sem o 1,5× e sem o
+    passo à frente; a lança fica com abertura de 360°, e a foice da kusarigama, com 140°. Os
+    campos mudam de nome com `FormerlySerializedAs`, para a `Lance.asset` continuar valendo sem
+    ser regravada. A arma ganha o tamanho do desenho do golpe normal (a ōdachi corta "maior") e
+    a marca de golpe normal em corrente.
+  - `SlashArc.cs` e o `SlashArc` do ninja na `Game.unity`: a corrente é um traço de 1 px, de um
+    `LineRenderer`, que sai do ninja em linha reta até o alcance e volta; a área é a faixa que a
+    estocada da lança já usa.
+  - Arte: a `BigSword` do conjunto (`Sprite` e `SpriteInHand`) em `Art/NinjaAdventure/Items/
+    Weapons`, com as configurações da katana; a `kusarigama.png` e a `kusarigama_hand.png` em
+    `Art/Items`, pelo importador. Sons do conjunto, escolhidos pelo nome: `Slash3` na ōdachi e
+    `Launch` na kusarigama.
+  - Assets `Odachi.asset` e `Kusarigama.asset` em `Settings/Weapons`, com os números da seção 5.
+    Números decididos aqui: o desenho da ōdachi a 1,3 vez o da katana (1,8 ÷ 1,4), afastado
+    0,4; o golpe final dela a 1,5×, com alcance 2,7 e empurrão 2,7×; a foice sem o 1,5×, com o
+    `SlashCurved` no tamanho do conjunto (1,0), sem reduzir para não borrar o pixel, e afastado
+    0,3, como o da katana; o empurrão da corrente e da foice a 1 vez o normal, que a seção 5 não
+    dá; a kusarigama inteira a 0% da velocidade de andar.
+  - Notas (aprovadas pelo Enzo em 2026-12-06, seção 4 do design): ōdachi 3/4/1/5 e kusarigama
+    1/5/1/1, da corrente, pela mesma regra que tira o giro da lança.
+  - Sem TDD: as notas saem do `WeaponRating`, que já tem teste, e o resto é golpe e desenho no
+    `Game.Runtime`. A prova é no Play, com as duas armas no chão por objeto temporário numa
+    sala, sem gravar nada na cena, e o console sem erro.
+  - Commits: `card SA-07: plano`, `card SA-07: último golpe próprio e corrente`, `card SA-07:
+    ōdachi e kusarigama` e `card SA-07: conclusão`.
+  - Fora: os baús onde elas aparecem (SA-08).
+- **Resultado:** notas medidas no Play pelo `WeaponStats.Scores`: ōdachi 3/4/1/5 e kusarigama
+  1/5/1/1. Com as duas no chão por objeto temporário na Sala 1, o E trocou a katana pela ōdachi
+  (a katana ficou no chão), e a comparação mostrou "Dano +2 Alc +2 Área +2 / Vel -2" na ōdachi e
+  "Vel +2 Área +2 / Alc -3" na katana contra a kusarigama. Os golpes foram disparados pelo
+  `SlashArc.Swing`, com o golpe montado como o `PlayerController` monta, porque o clique
+  simulado no Input System não chegou à ação com o editor sem foco: a corrente saiu em linha
+  reta até 3,2, a foice fechou em arco de 140° a 1,2, o arco da ōdachi saiu a 1,3×, e as armas
+  na mão giraram para o golpe. O cabo da `kusarigama_hand` fica no canto de cima, e por isso o
+  pivô da arma na mão passou a ser o meio dos pixels da linha de cima (1,5; 14), e não o meio
+  da borda. O `FormerlySerializedAs` manteve o giro da lança (alcance 1,7, dano 1, empurrão 2)
+  sem regravar a `Lance.asset`. Sem RED: não houve teste novo. Falta conferir jogando: o combo
+  pelo botão, o ritmo e os sons, escolhidos pelo nome.
 
 ### SA-04 · Equipáveis e amuletos
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, NI-06
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-03, NI-06
 - **Referências:** design, seções 4 ("Equipáveis e amuletos", "Como se ganha cada
   coisa") e 5; `arte-propria/Items`.
 - **Branch:** `bloco-7-equipamento`
@@ -830,11 +901,53 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - um amuleto soma 1 para sempre e aparece nos corações ou nas cargas de Ki;
   - a Máscara de Oni usa o próprio ícone, e as outras, os do Ninja Adventure.
 - **Fora do escopo:** onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - `Game.Core/EquipmentSlots.cs`, em TDD (`EquipmentSlotsTests.cs`): os dois espaços e a troca
+    (seção 4 do design: sai o mais antigo, e o novo entra no lugar dele). A regra do máximo já
+    está no Core e testada desde o NI-03: `HealthTests` (`SetMax_Raising_DoesNotFill`,
+    `SetMax_Lowering_CutsWhatIsOver`, `AddToMax_FillsWhatItAdds`) e `KiMeterTests` (os casos
+    do `SetMax`); o `PlayerController` só a chama, tirando o que saiu antes de pôr o novo.
+  - Casos, e por quê; o esqueleto devolve null e não guarda nada:
+    1. o primeiro item vai para o primeiro espaço: é o quadrinho em que o HUD o mostra (falha
+       no RED);
+    2. com espaço livre, nada fica no chão: devolve null (passa no RED, porque null é o valor
+       neutro do esqueleto; é o caso que mostra que o RED discrimina);
+    3. o segundo item vai para o segundo espaço, sem tirar o primeiro (falha no RED);
+    4. com os dois cheios, o terceiro entra no lugar do mais antigo e o devolve, para ficar
+       no chão (falha no RED);
+    5. o quarto entra no lugar do que agora é o mais antigo, o do segundo espaço: a idade
+       conta de quando o item entrou, e não da posição (falha no RED).
+  - `Game.Runtime`: `ItemStats` (um asset por item, com o que soma, o ícone do HUD, o desenho
+    no chão e a marca de amuleto), `ItemPickup` (o item no chão; o E põe o equipável e deixa o
+    que saiu no lugar, ou soma o amuleto e some) e o prefab `ItemPickup`, no molde do
+    `WeaponPickup`; o `Hud` mostra nos dois espaços o que o ninja tem.
+  - Arte: `Boot`, `Ring` e `Amulet` de 24 px do conjunto ao lado do `Helmet`, em
+    `Art/NinjaAdventure/Ui/Equipment`; ao lado deles, os recortes do chão (`HelmetGround`,
+    `BootGround`, `RingGround`, `AmuletGround`), pelo contorno escuro (`131B1B`), sem o fundo e
+    sem os brilhos, cortados até o desenho e na mesma escala; a `oni_mask.png` em `Art/Items`.
+    Os dois amuletos usam o mesmo ícone, como diz a seção 4.
+  - Assets em `Settings/Items`: `Bandana`, `Tabi`, `PrayerBeads`, `OniMask`, `LifeAmulet` e
+    `KiAmulet`, com os números da seção 5.
+  - Prova: os seis itens no chão por objeto temporário numa sala, sem gravar nada na cena;
+    pegar um terceiro com os dois cheios, a vida e o Ki pela regra do máximo, e o amuleto nos
+    corações e no Ki. Captura antes do commit de conclusão, para o Enzo aprovar os recortes.
+  - Commits: `card SA-04: plano`, `card SA-04: dois espaços e a troca` (RED e GREEN no mesmo
+    commit, com o RED registrado aqui), `card SA-04: itens no chão e no HUD` e `card SA-04:
+    conclusão`.
+  - Fora: onde cada item aparece (SA-08 e CH-05) e a loja (SA-05).
+- **Resultado:** no RED do `EquipmentSlotsTests`, os casos 1, 3, 4 e 5 falharam com "esperado o
+  item, veio null", e o caso 2 passou, como previsto; no GREEN, a suíte deu 195 de 195. Provado
+  em 2026-12-06, no Play, com os seis itens no chão por objeto temporário na Sala 1, pegos pelo
+  `Interact`: as Contas de Oração levaram o Ki a 3/4 sem encher; com Contas e Bandana nos
+  espaços, a Tabi entrou no lugar das Contas, que ficaram no chão, e o Ki voltou a 3/3; o
+  amuleto de vida levou a vida a 6/6 e o de Ki o Ki a 4/4, nos corações e nas cargas; a Máscara
+  de Oni entrou no lugar da Bandana, a mais antiga, e deixou Força 2 e Velocidade 1. Os
+  recortes do chão e os ícones do HUD foram aprovados pelo Enzo na captura. Falta conferir
+  jogando: o E de verdade em cada item e a troca andando pela sala.
 
 ### SF-01 · O que o santuário salva
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** NI-03, SA-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-03, SA-04
 - **Referências:** design, seções 3 ("Salvar") e 8 ("Salvar").
 - **Branch:** `bloco-7-equipamento`
 - **Entrega:** a classe `SaveData` e a gravação em JSON no `persistentDataPath`.
@@ -846,7 +959,50 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   IndexedDB do navegador; no teste de 2026-12-02 (EN-00), um JSON gravado ali não
   sobreviveu ao F5.
 - **Fora do escopo:** o altar e o menu (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - `Game.Core/SaveData.cs`, em TDD (`SaveDataTests.cs`): uma classe C# comum com campos
+    públicos (seção 8 do design), um por item da seção 3 ("Salvar"): `name`, `weapon`,
+    `weaponLevel`, `coins`, `equipment`, `amulets`, `powers`, `attackPower` e `world`; arma,
+    itens e poderes pelo nome do asset. A vida máxima não entra: vem dos amuletos pelo
+    `Attributes` (seção 3 do design). O Core não enxerga o Unity, e por isso
+    `SaveData.Load(json, parse, drawable, known)` recebe o leitor de JSON, a fonte e os nomes
+    conhecidos por parâmetro, no molde do `PlayerName.Clean`; o jogo passa o `JsonUtility`.
+    Descartado escrever o JSON à mão no Core: código a mais só para fugir do `JsonUtility`.
+  - Correções ao carregar: nível no ferreiro de 0 a 2 (seção 5), moedas negativas viram 0,
+    mundo de 1 a 3, arma desconhecida vira katana, item ou poder desconhecido ou repetido sai,
+    no máximo 2 equipáveis, poder de ataque não aprendido volta ao shuriken, e o nome passa
+    pelo `PlayerName.Clean`.
+  - Casos, e por quê; o esqueleto devolve null:
+    1. o que é salvo volta igual, campo a campo: é o que o santuário promete (falha no RED);
+    2. texto quebrado ou vazio vira "sem save", sem exceção: um save estragado não pode
+       travar o menu (passa no RED, porque null é o valor neutro do esqueleto; é o caso que
+       mostra que o RED discrimina);
+    3. nível no ferreiro fora de 0 a 2 volta à ponta mais perto (falha no RED);
+    4. moedas negativas viram 0 (falha no RED);
+    5. mundo fora de 1 a 3 volta à ponta mais perto (falha no RED);
+    6. arma desconhecida vira katana: sem isso o ninja renasceria sem arma (falha no RED);
+    7. equipável e amuleto desconhecidos ou repetidos saem, e sobram no máximo 2 equipáveis
+       (falha no RED);
+    8. poder desconhecido sai, e o poder de ataque não aprendido volta ao shuriken (falha no
+       RED);
+    9. o nome passa pelo mesmo filtro do campo do nome (falha no RED).
+  - `Game.Runtime/SaveFile.cs`: grava e lê o JSON em `persistentDataPath`. No WebGL, depois
+    de gravar, chama `Plugins/WebGL/SaveSync.jslib`, com `FS.syncfs(false, …)`, só sob
+    `#if UNITY_WEBGL && !UNITY_EDITOR`, para o arquivo chegar ao IndexedDB do navegador
+    (o Aviso acima). A prova no editor é gravar e ler um save num Play, com o console sem
+    erro; a do navegador é do EN-00.
+  - Commits: `card SF-01: plano`, `card SF-01: SaveData` (RED e GREEN no mesmo commit, com o
+    RED registrado aqui), `card SF-01: gravação no arquivo` e `card SF-01: conclusão`.
+  - Fora: o altar e o "Continuar" (SF-02), aplicar o save no ninja, e o teste no navegador
+    (EN-00).
+- **Resultado:** no RED do `SaveDataTests`, os casos 1 e 3 a 9 falharam com "um save válido
+  deveria carregar", e o caso 2 passou, como previsto; no GREEN, a suíte deu 204 de 204.
+  Provado em 2026-12-06, no Play: o `SaveFile` gravou um save com a kusarigama no nível 2, 23
+  moedas, Tabi e Máscara de Oni, o amuleto de vida, o Fūton e o Mundo 3, e o leu de volta
+  igual, com o catálogo montado dos assets de `Settings/Weapons` e `Settings/Items`; o mesmo
+  arquivo cortado no meio foi lido como "sem save", sem exceção e com o console sem erro. O
+  `SaveSync.jslib` ficou marcado só para o WebGL. Não conferido: a compilação do trecho sob
+  `UNITY_WEBGL`, que só entra num build para o navegador, e o save sobrevivendo ao F5 (EN-00).
 
 ## Bloco 8 — Mundo 3, santuário e Oni (Enzo)
 

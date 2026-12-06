@@ -13,6 +13,9 @@ namespace Game.Runtime
     {
         [SerializeField] PlayerController player;
         [SerializeField] OniBrain oni;
+        // Some na pausa: os espaços de equipável ficam no alto da tela, embaixo do título "Pausa", e a pausa já repete
+        // vida, Ki, moedas e arma, com os atributos mostrando o efeito dos equipáveis.
+        [SerializeField] CanvasGroup group;
         [SerializeField] RectTransform heartRow;
         [SerializeField] Sprite heartFull;
         [SerializeField] Sprite heartEmpty;
@@ -35,6 +38,10 @@ namespace Game.Runtime
         [SerializeField] RectTransform weaponFrame;
         [SerializeField] Image weaponIcon;
         [SerializeField] float weaponFrameGap = 2f;
+        // Os dois equipáveis, em quadrinhos de 32 logo depois do quadro da arma, andando junto com ele (design, seção 4).
+        [SerializeField] RectTransform[] equipSlots;
+        [SerializeField] Image[] equipIcons;
+        [SerializeField] float equipSlotGap = 2f;
         // Em cima da arma no chão, quando ela é o objeto do E: o nome e só as notas que mudam.
         [SerializeField] Text compareText;
         [SerializeField] float compareHeight = 1.5f;
@@ -58,6 +65,8 @@ namespace Game.Runtime
         [SerializeField] GameFlow flow;
 
         readonly List<Image> hearts = new List<Image>();
+        // O que cada espaço mostra agora: o ícone só é trocado quando o equipável muda.
+        ItemStats[] shownItems;
         readonly List<Image> onigiris = new List<Image>();
         readonly List<Image> kiIcons = new List<Image>();
         float kiRefusedUntil = float.NegativeInfinity;
@@ -91,6 +100,10 @@ namespace Game.Runtime
 
         void LateUpdate()
         {
+            group.alpha = PauseMenu.IsPaused ? 0f : 1f;
+            if (PauseMenu.IsPaused)
+                return;
+
             // A vida máxima muda com o atributo Vida (os equipáveis e os amuletos): os corações acompanham.
             int max = player.MaxHealth;
             while (hearts.Count < max)
@@ -108,6 +121,7 @@ namespace Game.Runtime
 
             UpdateKi();
             UpdateWeapon(max);
+            UpdateEquipment();
 
             if (player.Wallet.Coins != shownCoins)
             {
@@ -159,6 +173,13 @@ namespace Game.Runtime
                 weaponIcon.rectTransform.anchoredPosition = new Vector2(8f, -8f);
                 weaponFrame.sizeDelta = shownWeapon.groundSprite.rect.size + new Vector2(15f, 15f);
             }
+            float x = weaponFrame.anchoredPosition.x + weaponFrame.sizeDelta.x;
+            foreach (var slot in equipSlots)
+            {
+                x += equipSlotGap;
+                slot.anchoredPosition = new Vector2(x, slot.anchoredPosition.y);
+                x += slot.sizeDelta.x;
+            }
 
             var pickup = Interactable.FocusedNow as WeaponPickup;
             bool comparing = pickup != null && pickup.Weapon != null;
@@ -176,6 +197,35 @@ namespace Game.Runtime
             local.x = KeepClearOfHud(local, compareText.preferredWidth, compareText.preferredHeight);
             // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra.
             ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y));
+        }
+
+        void UpdateEquipment()
+        {
+            if (shownItems == null)
+                shownItems = new ItemStats[equipSlots.Length];
+            for (int i = 0; i < equipSlots.Length; i++)
+            {
+                var item = player.Equipment[i];
+                if (item == shownItems[i])
+                    continue;
+                shownItems[i] = item;
+                ShowEquipped(i, item != null ? item.icon : null);
+            }
+        }
+
+        // O ícone no tamanho dele, centralizado no espaço em pixel inteiro: o de 24 do conjunto não estica, e o de 32 da
+        // Máscara de Oni ocupa o espaço todo (design, seção 4). Null deixa o espaço vazio, só com a moldura.
+        public void ShowEquipped(int slot, Sprite icon)
+        {
+            var image = equipIcons[slot];
+            image.enabled = icon != null;
+            if (icon == null)
+                return;
+            image.sprite = icon;
+            var size = icon.rect.size;
+            var room = equipSlots[slot].sizeDelta;
+            image.rectTransform.sizeDelta = size;
+            image.rectTransform.anchoredPosition = new Vector2(Mathf.Floor((room.x - size.x) / 2f), -Mathf.Floor((room.y - size.y) / 2f));
         }
 
         // O texto nasce centrado em cima da arma; se encostar no HUD (na sala do baú, "Dano +1" caía embaixo do
