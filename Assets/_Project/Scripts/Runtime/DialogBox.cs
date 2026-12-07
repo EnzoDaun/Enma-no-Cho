@@ -6,7 +6,8 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    public enum Speaker { Enma, Shinobi }
+    // Npc: o NPC do santuário (SA-02), com o nome e o retrato que o Begin recebe.
+    public enum Speaker { Enma, Shinobi, Npc }
 
     // Uma fala e quem a diz; {nome} é trocado pelo nome do jogador quando a fala começa.
     [Serializable]
@@ -43,14 +44,20 @@ namespace Game.Runtime
         Typewriter typewriter;
         IList<DialogLine> lines;
         int lineIndex;
+        string npcName;
+        Sprite npcPortrait;
 
         // Lidos pelo Enma do tribunal (EnmaPresence), que gesticula só enquanto a fala dele entra.
         public bool IsOpen => typewriter != null;
         public bool EnmaSpeaks => IsOpen && lines[lineIndex].speaker == Speaker.Enma;
         public bool TextFinished => !IsOpen || typewriter.IsFinished;
 
-        public void Begin(IList<DialogLine> lines)
+        public void Begin(IList<DialogLine> lines) => Begin(lines, null, null);
+
+        public void Begin(IList<DialogLine> lines, string npcName, Sprite npcPortrait)
         {
+            this.npcName = npcName;
+            this.npcPortrait = npcPortrait;
             this.lines = lines;
             gameObject.SetActive(true);
             lineIndex = 0;
@@ -101,9 +108,12 @@ namespace Game.Runtime
         void StartLine()
         {
             var line = lines[lineIndex];
-            bool enma = line.speaker == Speaker.Enma;
-            speakerLabel.text = enma ? enmaName : RunProgress.PlayerName;
-            portrait.sprite = enma ? enmaPortrait : shinobiPortrait;
+            speakerLabel.text = line.speaker == Speaker.Enma ? enmaName
+                : line.speaker == Speaker.Npc ? npcName
+                : RunProgress.PlayerName;
+            portrait.sprite = line.speaker == Speaker.Enma ? enmaPortrait
+                : line.speaker == Speaker.Npc ? npcPortrait
+                : shinobiPortrait;
             typewriter = new Typewriter(line.text.Replace(NameToken, RunProgress.PlayerName), charactersPerSecond);
             body.text = "";
             moreArrow.SetActive(false);
