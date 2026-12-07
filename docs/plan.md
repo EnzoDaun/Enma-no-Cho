@@ -2070,7 +2070,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-08 · Baús dos Mundos 2 e 3 e boneco de palha
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
 - **Referências:** design, seções 3 ("O boneco de palha") e 4 ("Como se ganha cada
   coisa").
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2108,6 +2108,18 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `Temp/Captures`; depois de cada Play, `git diff`.
   - **Commits:** `card SA-08: plano`, `card SA-08: boneco de palha leva golpe e mostra o
     dano`, `card SA-08: baús dos Mundos 2 e 3` e `card SA-08: conclusão`.
+- **Resultado:** no RED do boneco, só o caso novo do `NpcPrefabTests` falhou, sem o
+  `TrainingDummy`; no dos baús, só os casos dos Mundos 2 e 3 falharam, com zero baús, e o
+  do Mundo 1 passou com a lança e o sai. No GREEN, a suíte passou inteira (226). Em Play,
+  com o `SafeRoom` por objeto temporário, o boneco mostrou 1 com a katana e o shuriken e 3
+  com a ōdachi, e piscou do `hit_01` ao `hit_06`; sem golpe ainda, o `Update` lançava
+  exceção a cada quadro, corrigido antes do commit. Cada acerto no boneco conta para o Ki,
+  como numa luta. Com as salas do baú por objeto temporário, o E abriu cada baú e o item
+  caiu à direita dele, em chão: no Mundo 2, os pés em y = 116 e x = 112, 160 e 208 (em
+  y = 124 os das pontas ficavam em cima do capim); no Mundo 3, em y = 96 e x = 136 e 184,
+  as colunas do Mundo 1. As posições foram aprovadas pelo Enzo em 2026-12-07, pelas
+  capturas. O `git diff` depois de cada Play só mostrou o ruído conhecido da `Game.unity`,
+  fora dos commits.
 
 ### CH-05 · Recompensa, saída e barra com o nome
 
