@@ -1936,7 +1936,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-02 · Os NPCs que falam
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seções 1 e 3 ("Sala segura").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
@@ -1945,7 +1945,42 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
   - as falas ficam num asset editável, fora do código.
 - **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Caixa de diálogo:** a `DialogBox` só conhece o Enma e o ninja. Ela ganha o
+    `Speaker.Npc` e um `Begin` com o nome e o retrato de quem fala; o tribunal continua
+    no `Begin` de hoje. A fala avança pelo clique na caixa, como no tribunal (design,
+    seção 3).
+  - **Falas:** um asset `NpcLines` por NPC em `Settings/Npcs`, com o nome na caixa
+    ("Ferreiro", "Tanuki", "Mestre": "Amenomahitotsu" não cabe no rótulo feito para
+    "Enma"), o retrato e as falas, a mesma conversa a cada visita.
+  - **NPC:** o `NpcTalk`, um `Interactable`, abre a caixa no E, desliga o ninja e o
+    religa quando a conversa fecha: o clique que avança a fala é o botão do ataque.
+    Desligado, o ninja guarda a última velocidade (o `OnDisable` só desliga a entrada),
+    e o `PlayerController` passa a zerá-la, se o Play confirmar que ele desliza.
+  - **Prefabs:** o `Blacksmith`, o `Merchant` e o `Master` ganham o `NpcTalk` e o
+    ícone do E (o filho `Prompt` do `WeaponPickup`, na ordem 30, acima da cabeça). O
+    sapo fica como está. Os três prefabs são gerados pelo `OwnArtImporter`, que os
+    recria do zero se a arte mudar: um teste de EditMode barra o NPC sem fala (os três
+    falam, com 2 a 4 falas e retrato; o sapo não fala). Descartamos ensinar o
+    importador a pôr o `NpcTalk`, mais código num gerador para o que o teste já pega.
+  - **Retrato:** a `arte-propria` só tem o idle. Um quadrado de 19×19 do `idle_00`, da
+    linha de cima do desenho para baixo e centrado na cabeça, ampliado 2× em Point
+    para 38×38, sobre o fundo (20, 27, 27) do retrato do Enma, em
+    `Art/SafeRoom/Npcs/<NPC>/portrait.png`. O `ImportNpc` passa a importar o
+    `portrait` como os personagens (pivô no centro, PPU 16, Point, sem compressão), e a
+    barreira do NI-02 passa. Descartamos o recorte em 1×: a cabeça tem cerca de 12 px
+    e viraria um ponto no quadro de 38.
+  - **TDD:** sem lógica nova. A regra do mais perto já é do `Interactable`; o resto é
+    caixa de diálogo e asset.
+  - **Prova:** em Play, o `SafeRoom` instanciado por objeto temporário e o ninja posto
+    perto de cada NPC: a captura da caixa com cada um. Nenhum par de NPCs fica a menos
+    de 2 do outro (o mais perto é o ferreiro e o mestre, a 3,6), e o alcance do E é 1:
+    para o mais perto, uma cópia temporária do tanuki a 1,2 do ferreiro. Depois de cada
+    Play, `git diff`. No fim do bloco, o E e a conversa inteira pela entrada de verdade.
+  - **Commits:** `card SA-02: plano`, `card SA-02: caixa de diálogo com o nome e o
+    retrato de quem fala`, `card SA-02: ferreiro, tanuki e mestre falam com o E` e
+    `card SA-02: conclusão`.
+  - **Fora:** o santuário na `Game.unity` e no fluxo (MU-07) e o sapo falando.
 
 ### IN-07 · Atirador perto do ninja
 
