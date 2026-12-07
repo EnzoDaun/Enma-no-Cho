@@ -1491,7 +1491,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-03 · Raijin
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01, MU-03
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-01, MU-03
 - **Referências:** design, seções 3 ("Arena do Raijin") e 6 ("Raijin", "Segunda fase do
   Raijin").
 - **Branch:** `bloco-9-fujin-e-raijin`
@@ -1503,7 +1503,66 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a segunda fase dispara uma vez, com o rugido, os avisos mais curtos e um círculo a
     mais.
 - **Fora do escopo:** a recompensa e a saída (CH-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *`Game.Core/StrikePattern.cs`, em TDD (`StrikePatternTests.cs`):* onde caem os
+    círculos. `Marked(alvo, quantidade, distância, ângulo inicial)`: o primeiro em cima do
+    ninja e os outros em volta dele, à mesma distância e espalhados por igual; com a segunda
+    fase, a quantidade sobe e a mesma conta abre mais um. `Line(de, até, quantidade)`: a
+    fila do Raijin até onde o ninja estava, com o mesmo passo entre os círculos e o último
+    no ponto do ninja. Casos, e por quê; o esqueleto devolve a quantidade certa de pontos,
+    todos em (0, 0):
+    1. os raios marcados devolvem um ponto por círculo: é o número que a segunda fase sobe
+       (passa no RED; mostra que o RED discrimina);
+    2. o primeiro raio marcado cai em cima do ninja: é o que obriga a sair do lugar (falha
+       no RED);
+    3. os outros ficam à distância pedida, espalhados por igual em volta dele: sem buraco
+       de um lado só (falha no RED);
+    4. a linha devolve um ponto por círculo (passa no RED);
+    5. o último círculo da linha cai onde o ninja estava (falha no RED);
+    6. os círculos da linha andam do Raijin até o ninja com o mesmo passo: é a fila que
+       corre pelo chão (falha no RED).
+  - *`Runtime/RaijinBrain.cs`:* flutua como o Fujin, entre 3 e 5 unidades do ninja, e
+    ataca na ordem raios marcados, anel de trovão e linha de raios, com 1 s flutuando
+    entre eles: cada golpe pede uma resposta diferente (sair do círculo, o dash e sair pelo
+    lado). Desenhado de frente, sem espelho; só golpe machuca; a morte toca `death`, a
+    fumaça e o sumiço, e avisa pelo `Died` (CH-05).
+    - *Raios marcados:* `drums`; 3 `CircleStrike`, um em cima do ninja e dois em volta,
+      enchendo em 0,8 s; quando enchem, cada um acerta quem está dentro (camada `Player`) e
+      toca o `lightning_00` a `_03` no centro, que é o pivô do raio (16, 88).
+    - *Anel de trovão:* `slam_windup`, que para no `slam_03`, por 0,6 s; depois
+      `slam_release` e 3 `ShockwaveRing` com as chamas da `thunder_ring_sheet`, 0,8 s um
+      depois do outro, a partir dele.
+    - *Linha de raios:* `point`; 6 círculos de onde ele está até onde o ninja estava, um a
+      cada 0,15 s, cada um com o aviso de 0,8 s; parado 1,5 s depois do último.
+    - *Segunda fase:* pelo `BossPhaseTracker`, com vida ≤ 50%, uma vez: os círculos
+      ainda no chão somem, ele toca `roar` e fica 1,2 s parado sem levar golpe; depois os
+      avisos (o enchimento dos círculos e o `slam_03`) duram 80%, e os raios marcados
+      ganham um círculo. Os 0,8 s entre os anéis não encurtam: é a folga que a seção 6 dá
+      para o dash recarregar.
+  - *Números no `RaijinStats` (`Settings/RaijinStats.asset`):* vida 35 (seção 5); segunda
+    fase com 50%, 1,2 s, avisos a 80% e +1 círculo (seção 6); círculos de raio 1, o do
+    Raiton (seção 5), que usa o mesmo círculo e o mesmo raio; os dois em volta a 2,2 do
+    ninja (o vão entre as bordas é de 0,2, e a saída é para longe, a 5 u/s em 0,8 s; com 3
+    em volta, na segunda fase, sobram 1,8 entre eles); parado 0,8 s depois dos raios
+    marcados; anel com a velocidade, o alcance e a largura do anel do Oni (5 u/s, 10 e 0,5),
+    porque a seção 6 diz "como o anel da pancada do Oni", e parado 0,8 s depois do 3º;
+    linha com 6 círculos, 0,15 s e 1,5 s parado (seção 6); dano 1 em tudo; flutuar a 1,2
+    u/s.
+  - *Prefab:* `Prefabs/Raijin.prefab`, no molde do Fujin, com 6 `CircleStrike` filhos
+    (reaproveitados entre os raios marcados e a linha, que nunca estão no chão juntos) e 3
+    `ShockwaveRing`, montado por script que recusa rodar em Play Mode.
+  - *Prova:* o RED discriminante e o GREEN do `StrikePattern`; no editor, com a
+    `RaijinArena` (o Mundo 2 não está na cena) e o Raijin criados só durante o Play: o aviso
+    e o golpe de cada ataque, o raio no centro do círculo, o ninja fora do círculo sem
+    perder vida, a segunda fase uma vez só, com o rugido, sem levar golpe, os avisos mais
+    curtos e o 4º círculo, e a morte; o `git diff` depois de cada Play; a suíte inteira e o
+    console sem erro antes de cada commit. No fim do bloco, os dois chefes pela entrada de
+    verdade, com o resultado aqui.
+  - *Commits:* `card CH-03: plano`; `card CH-03: pontos dos raios`;
+    `card CH-03: Raijin com os três golpes`; `card CH-03: segunda fase`;
+    `card CH-03: conclusão`.
+  - *Fica de fora:* a recompensa e a saída (CH-05); a barra de vida (CH-05); o Raijin no
+    fluxo do Mundo 2 (MU-07); juntar os chefes numa classe base.
 
 ## Bloco 10 — Acabamento, abaixo da linha de corte (Enzo)
 
