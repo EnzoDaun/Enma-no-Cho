@@ -1936,7 +1936,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-02 · Os NPCs que falam
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-01
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** SA-01
 - **Referências:** design, seções 1 e 3 ("Sala segura").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
@@ -1945,7 +1945,25 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
   - as falas ficam num asset editável, fora do código.
 - **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Runtime/NpcLines.cs`, o asset das falas de um NPC (o nome na caixa, o
+    retrato e as falas), um por NPC em `Settings/Npcs`: `Blacksmith` (Amenomahitotsu),
+    `Merchant` (Tanuki) e `Master` (Gama Sennin), com as falas da seção 1. O retrato é o
+    primeiro quadro do parado de cada um. `Runtime/NpcTalk.cs`, um `Interactable`: o E
+    abre a caixa com as falas do asset, o ninja fica parado enquanto ela está aberta e
+    volta quando a última fala acaba. A regra do mais perto e o ícone do E são os do
+    `Interactable`, que o baú e a arma no chão já usam. `Runtime/DialogBox.cs`: o
+    `Speaker` ganha o `Npc`, e o `Begin` recebe o nome e o retrato de quem fala. Os
+    prefabs `Blacksmith`, `Merchant` e `Master` de `Prefabs/Props/SafeRoom/Npcs` ganham
+    o `NpcTalk` e o ícone do E (o mesmo do `ItemPickup`), acima da cabeça. O sapo já está
+    no chão ao lado do mestre (SA-01) e não fala. Sem lógica nova no Core: a escolha do
+    mais perto já é do `Interactable`.
+  - *Prova:* com o santuário posto por objeto temporário durante o Play (nada gravado na
+    `Game.unity`): o ícone do E só no NPC mais perto, o E abrindo a fala dele com o nome e
+    o retrato, o ninja parado durante a fala e solto no fim; as capturas do ícone e da
+    caixa aberta.
+  - *Commits:* `card SA-02: plano`; `card SA-02: caixa de diálogo com o NPC`;
+    `card SA-02: NPCs do santuário falam`, que muda o estado para CONCLUÍDO.
 
 ### IN-07 · Atirador perto do ninja
 
