@@ -77,6 +77,9 @@ namespace Game.Runtime
         // O empurrão sem dano (a explosão da virada do Oni): a física move o corpo, e a parede segura.
         float shoveEndsAt = float.NegativeInfinity;
         Vector2 shoveVelocity;
+        // O vento da rajada do Fujin (design, seção 6): soma ao andar e ao dash, em vez de tomar o lugar deles como o
+        // empurrão; sem isso o ninja não sairia da faixa pelo lado nem a atravessaria com o dash. Vale um passo da física.
+        Vector2 windVelocity;
         Vector2 stepVelocity;
         Vector2 attackDirection;
         float hideAt = float.PositiveInfinity;
@@ -227,22 +230,24 @@ namespace Game.Runtime
 
         void FixedUpdate()
         {
+            Vector2 wind = windVelocity;
+            windVelocity = Vector2.zero;
             if (health.IsDead)
                 rb.linearVelocity = Vector2.zero;
             else if (Time.time < shoveEndsAt)
                 rb.linearVelocity = shoveVelocity;
             else if (eating)
-                rb.linearVelocity = Vector2.zero;
+                rb.linearVelocity = wind;
             else if (IsDashing)
-                rb.linearVelocity = dashDirection * stats.dashSpeed;
+                rb.linearVelocity = dashDirection * stats.dashSpeed + wind;
             else if (Time.time < stepEndsAt)
-                rb.linearVelocity = stepVelocity;
+                rb.linearVelocity = stepVelocity + wind;
             else
             {
                 float walk = stats.moveSpeed * (1f + stats.speedPerPoint * Attributes.Speed);
                 // Atacando, o ninja anda na fração da arma: a katana mais devagar, a lança parada, o sai solto.
                 float speed = Time.time < attackEndsAt ? walk * weapon.moveWhileAttacking : walk;
-                rb.linearVelocity = move.ReadValue<Vector2>() * speed;
+                rb.linearVelocity = move.ReadValue<Vector2>() * speed + wind;
             }
         }
 
@@ -339,6 +344,10 @@ namespace Game.Runtime
             shoveVelocity = direction.normalized * (distance / stats.shoveDuration);
             shoveEndsAt = Time.time + stats.shoveDuration;
         }
+
+        // Quem sopra chama a cada passo da física enquanto o vento pega o ninja: parou de chamar, parou o vento. Na ordem
+        // dos FixedUpdate, o vento pode entrar um passo depois, o que não se nota.
+        public void Wind(Vector2 velocity) => windVelocity = velocity;
 
         public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
         {
