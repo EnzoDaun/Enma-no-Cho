@@ -2271,7 +2271,7 @@ dos blocos (pedido do Enzo em 2026-12-07).
 
 ### MU-09 · Borda do penhasco andável
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** MU-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** MU-01
 - **Referências:** design, seções 3 ("Salas") e 8 ("Formato das salas").
 - **Branch:** `correcao-borda-e-ordem`
 - **Entrega:** o colisor do penhasco e da água segue a beirada desenhada nas peças da grade
