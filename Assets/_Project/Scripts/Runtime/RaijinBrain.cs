@@ -11,7 +11,7 @@ namespace Game.Runtime
     [RequireComponent(typeof(Rigidbody2D))]
     public class RaijinBrain : MonoBehaviour, IDamageable, IHealthView
     {
-        enum State { Float, MarkedWarning, RingWindup, RingFiring, LineRunning, Recover, Dead }
+        enum State { Float, MarkedWarning, RingWindup, RingFiring, LineRunning, Recover, Transition, Dead }
         enum Attack { Marked, Ring, Line }
 
         // A recompensa e a saída (CH-05) esperam a morte.
@@ -43,6 +43,7 @@ namespace Game.Runtime
         Transform target;
         Collider2D playerFeet;
         Health health;
+        BossPhaseTracker phase;
         HitFeedback feedback;
         int playerMask;
         PendingStrike[] pending;
@@ -75,6 +76,8 @@ namespace Game.Runtime
             // Sem invulnerabilidade: cada golpe do combo do ninja conta, como no Oni.
             health = new Health(stats.maxHealth, 0f);
             health.Died += OnHealthDied;
+            phase = new BossPhaseTracker(stats.maxHealth, stats.phaseTwoThreshold);
+            phase.EnteredPhaseTwo += StartTransition;
             playerMask = LayerMask.GetMask("Player");
             pending = new PendingStrike[strikes.Length];
             ringAt = new float[rings.Length];
@@ -136,6 +139,11 @@ namespace Game.Runtime
                         Enter(State.Recover, stats.lineRecover);
                     break;
 
+                case State.Transition:
+                    if (now >= stateEndsAt)
+                        Enter(State.Float, stats.betweenAttacks);
+                    break;
+
                 case State.RingFiring:
                 case State.Recover:
                     // Os golpes não estão em laço: quando a animação acaba, ele volta ao parado.
@@ -191,8 +199,11 @@ namespace Game.Runtime
         // Anel de trovão: a batida forte (slam_03, as baquetas no alto) é o aviso; o anel é o próprio golpe, sem marca.
         void StartRing()
         {
+            float windup = Warning(stats.ringWindup);
             Restart("slam_windup");
-            Enter(State.RingWindup, Warning(stats.ringWindup));
+            // Na segunda fase a batida inteira acelera junto, para o slam_03 continuar no fim da preparação mais curta.
+            animator.speed = stats.ringWindup / windup;
+            Enter(State.RingWindup, windup);
         }
 
         // Linha de raios: aponta a baqueta; a fila corre do Raijin até onde o ninja estava, um círculo por vez.
@@ -209,9 +220,18 @@ namespace Game.Runtime
             Enter(State.LineRunning, (count - 1) * stats.lineInterval + warning);
         }
 
-        int MarkedCount() => stats.markedCount;
+        int MarkedCount() => stats.markedCount + (phase.Phase == 2 ? stats.phaseTwoExtraCircles : 0);
 
-        float Warning(float duration) => duration;
+        float Warning(float duration) => phase.Phase == 2 ? duration * stats.phaseTwoWarningScale : duration;
+
+        // Segunda fase (design, seção 6): o golpe em curso para, e o que ainda não caiu some, para o rugido não virar
+        // armadilha; os anéis já no ar seguem, porque já estavam à vista.
+        void StartTransition()
+        {
+            CancelPending();
+            Restart("roar");
+            Enter(State.Transition, stats.transitionDuration);
+        }
 
         Vector2 NinjaFeet() => playerFeet != null ? (Vector2)playerFeet.bounds.center : (Vector2)target.position;
 
@@ -274,9 +294,12 @@ namespace Game.Runtime
         public void TakeDamage(int amount, Vector2 direction, float knockback = 1f)
         {
             // Desligado no Awake, ele não tem Health; o arco do ninja ainda pode acertá-lo.
-            if (!enabled || state == State.Dead)
+            // No rugido ele não leva golpe: sem o flash, o ninja vê que o golpe não entrou.
+            if (!enabled || state == State.Dead || state == State.Transition)
                 return;
             health.TakeDamage(amount, Time.time);
+            if (state != State.Dead)
+                phase.ReportHealth(health.Current);
             // Chefe não é empurrado: só o flash mostra que o golpe entrou.
             if (state != State.Dead && feedback != null)
                 feedback.Flash(body);
@@ -331,6 +354,7 @@ namespace Game.Runtime
         // Todo golpe recomeça a animação do quadro 0 (design, seção 6); o Play pula o estado que já está tocando.
         void Restart(string animState)
         {
+            animator.speed = 1f;
             playingState = animState;
             animator.Play(animState, 0, 0f);
         }
@@ -339,6 +363,7 @@ namespace Game.Runtime
         {
             if (animState == playingState)
                 return;
+            animator.speed = 1f;
             playingState = animState;
             animator.Play(animState, 0, 0f);
         }

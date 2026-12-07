@@ -34,3 +34,7 @@ MonoBehaviour:
   lineInterval: 0.15
   lineWarning: 0.8
   lineRecover: 1.5
+  phaseTwoThreshold: 0.5
+  transitionDuration: 1.2
+  phaseTwoWarningScale: 0.8
+  phaseTwoExtraCircles: 1

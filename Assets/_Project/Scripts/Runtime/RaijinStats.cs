@@ -41,5 +41,13 @@ namespace Game.Runtime
         public float lineInterval = 0.15f;
         public float lineWarning = 0.8f;
         public float lineRecover = 1.5f;
+
+        [Header("Segunda fase")]
+        [Range(0f, 1f)] public float phaseTwoThreshold = 0.5f;
+        // O rugido: parado e sem levar golpe, o aviso de que o ritmo vai mudar.
+        public float transitionDuration = 1.2f;
+        // O enchimento dos círculos e a preparação do anel; o intervalo entre os anéis não muda, é a folga do dash.
+        [Range(0.1f, 1f)] public float phaseTwoWarningScale = 0.8f;
+        public int phaseTwoExtraCircles = 1;
     }
 }
