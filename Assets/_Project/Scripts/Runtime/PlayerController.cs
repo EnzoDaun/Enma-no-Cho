@@ -54,16 +54,24 @@ namespace Game.Runtime
         [Header("Poder: shuriken (design, seção 4)")]
         [SerializeField] Sprite[] shurikenFrames;
         [SerializeField] AudioClip shurikenSound;
+        [Header("Poderes do mestre (SA-06)")]
+        // O círculo e o raio do Raijin, na camada Enemy; cada Raiton é uma cópia, para dois seguidos não dividirem o círculo.
+        [SerializeField] CircleStrike raitonStrike;
+        // O redemoinho do Fujin nos pés do ninja.
+        [SerializeField] Sprite[] futonFrames;
+        [SerializeField] float futonFrameTime = 0.06f;
 
         Rigidbody2D rb;
         Camera cam;
         InputActionMap map;
-        InputAction move, aim, attack, dash, heal, interact, power;
+        InputAction move, aim, attack, dash, heal, interact, power, dodge;
 
         Health health;
         Provisions provisions;
         KiMeter ki;
-        int enemyMask;
+        int enemyMask, playerMask;
+        readonly Collider2D[] futonHits = new Collider2D[16];
+        readonly System.Collections.Generic.List<EnemyBrain> pushed = new System.Collections.Generic.List<EnemyBrain>();
         float eatEndsAt = float.NegativeInfinity;
         float eatStartedAt;
         bool eating;
@@ -104,6 +112,7 @@ namespace Game.Runtime
             heal = map.FindAction("Heal", true);
             interact = map.FindAction("Interact", true);
             power = map.FindAction("Power", true);
+            dodge = map.FindAction("Dodge", true);
 
             Attributes = new Attributes(stats.maxHealth, stats.kiCharges, stats.strength, stats.speed);
             health = new Health(Attributes.Health, stats.hurtInvulnerability);
@@ -111,6 +120,7 @@ namespace Game.Runtime
             provisions = new Provisions(stats.onigiriCount, stats.onigiriHeal);
             ki = new KiMeter(Attributes.Ki, stats.kiHitsPerCharge);
             enemyMask = LayerMask.GetMask("Enemy");
+            playerMask = LayerMask.GetMask("Player");
             if (eatEffect != null)
                 eatEffect.enabled = false;
             health.Died += () => Died?.Invoke();
@@ -233,7 +243,15 @@ namespace Game.Runtime
             }
 
             else if (power.WasPressedThisFrame() && !IsDashing)
-                ThrowShuriken(aimDirection);
+            {
+                if (RunProgress.Powers.Attack == AttackPower.Raiton)
+                    CastRaiton();
+                else
+                    ThrowShuriken(aimDirection);
+            }
+            // Antes de o mestre ensinar, o espaço da esquiva está vazio e o Shift não faz nada (design, seção 4).
+            else if (dodge.WasPressedThisFrame() && !IsDashing && RunProgress.Powers.FutonKnown)
+                CastFuton();
 
             if (dashTrail != null)
                 dashTrail.emitting = IsDashing;
@@ -294,6 +312,58 @@ namespace Game.Runtime
             Projectile.Fire(shot, slash.transform.position, aimDirection);
             if (feedback != null)
                 feedback.PlayClip(shurikenSound);
+        }
+
+        // Cai no ponto do cursor: o círculo avisa e, depois do atraso, o raio acerta quem estiver dentro.
+        void CastRaiton()
+        {
+            if (!ki.TrySpend(stats.raitonCost))
+            {
+                KiRefused?.Invoke();
+                return;
+            }
+            Vector2 at = cam.ScreenToWorldPoint(aim.ReadValue<Vector2>());
+            var strike = Instantiate(raitonStrike);
+            strike.gameObject.SetActive(true);
+            strike.Show(at, stats.raitonRadius, stats.raitonDelay);
+            StartCoroutine(StrikeLater(strike));
+        }
+
+        System.Collections.IEnumerator StrikeLater(CircleStrike strike)
+        {
+            yield return new WaitForSeconds(stats.raitonDelay);
+            if (strike == null)
+                yield break;
+            strike.Strike(stats.raitonDamage);
+            Destroy(strike.gameObject);
+        }
+
+        // A lufada: empurra os inimigos comuns em volta e apaga os tiros que miram o ninja; sem dano.
+        void CastFuton()
+        {
+            if (!ki.TrySpend(stats.futonCost))
+            {
+                KiRefused?.Invoke();
+                return;
+            }
+            Vector2 center = transform.position;
+            if (futonFrames != null && futonFrames.Length > 0)
+                FxSprite.Play(futonFrames, futonFrameTime, center);
+            var filter = ContactFilter2D.noFilter;
+            filter.SetLayerMask(enemyMask);
+            filter.useTriggers = true;
+            int count = Physics2D.OverlapCircle(center, stats.futonRadius, filter, futonHits);
+            // O mesmo inimigo pode ter dois colliders: cada um é empurrado uma vez.
+            pushed.Clear();
+            for (int i = 0; i < count; i++)
+            {
+                var enemy = futonHits[i].GetComponentInParent<EnemyBrain>();
+                if (enemy == null || pushed.Contains(enemy))
+                    continue;
+                pushed.Add(enemy);
+                enemy.Push((Vector2)enemy.transform.position - center, stats.futonKnockback);
+            }
+            Projectile.Erase(center, stats.futonRadius, playerMask);
         }
 
         // O giro fica centrado no ninja; o arco (a foice) vai afastado para a mira, como o golpe normal da arma. O

@@ -39,6 +39,13 @@ MonoBehaviour:
   shurikenSpeed: 10
   shurikenRadius: 0.25
   shurikenSpin: 900
+  raitonCost: 2
+  raitonDelay: 0.3
+  raitonDamage: 3
+  raitonRadius: 1
+  futonCost: 1
+  futonRadius: 3
+  futonKnockback: 3
   hitstopDuration: 0.02
   shakeDuration: 0.1
   shakeStrength: 0.125

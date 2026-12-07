@@ -120,12 +120,20 @@ namespace Game.Runtime
                 return;
             }
 
-            // O tanque tem o empurrão zerado no asset: leva o dano, mas não sai do lugar (design, seção 6).
-            knockback = direction.normalized * stats.knockbackSpeed * knockbackScale;
-            knockbackEndsAt = Time.time + stats.knockbackDuration;
+            Push(direction, knockbackScale);
             if (feedback != null)
                 feedback.Flash(body);
             OnHurt();
+        }
+
+        // O empurrão do golpe, sem o dano: o Fūton usa este (design, seção 4). O tanque tem o empurrão zerado no asset:
+        // leva o dano, mas não sai do lugar (design, seção 6).
+        public void Push(Vector2 direction, float knockbackScale = 1f)
+        {
+            if (!enabled || Dead)
+                return;
+            knockback = direction.normalized * stats.knockbackSpeed * knockbackScale;
+            knockbackEndsAt = Time.time + stats.knockbackDuration;
         }
 
         void Die()

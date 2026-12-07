@@ -28,6 +28,8 @@ namespace Game.Runtime
         // Ligar e desligar ficam fora do pool: o Renascer destrói o que estava guardado, e ligar um objeto
         // destruído dentro do Get daria exceção antes de dar para descartá-lo.
         static readonly ObjectPool<Projectile> pool = new ObjectPool<Projectile>(Create, null, null, null, false);
+        // Os que voam agora: o Fūton apaga os que miram o ninja perto dele.
+        static readonly System.Collections.Generic.List<Projectile> flying = new System.Collections.Generic.List<Projectile>();
         static Material unlit;
         static int wallMask;
 
@@ -84,6 +86,7 @@ namespace Game.Runtime
             startedAt = Time.time;
             diesAt = Time.time + Lifetime;
             live = true;
+            flying.Add(this);
         }
 
         void Update()
@@ -123,11 +126,33 @@ namespace Game.Runtime
             }
         }
 
+        // Apaga os tiros que acertam targets num raio de center; devolve quantos. O shuriken do ninja não mira o
+        // ninja e fica no ar.
+        public static int Erase(Vector2 center, float radius, LayerMask targets)
+        {
+            int erased = 0;
+            for (int i = flying.Count - 1; i >= 0; i--)
+            {
+                var p = flying[i];
+                if (p == null)
+                {
+                    flying.RemoveAt(i);
+                    continue;
+                }
+                if ((p.shot.Targets & targets) == 0 || ((Vector2)p.transform.position - center).sqrMagnitude > radius * radius)
+                    continue;
+                p.Release();
+                erased++;
+            }
+            return erased;
+        }
+
         void Release()
         {
             if (!live)
                 return;
             live = false;
+            flying.Remove(this);
             gameObject.SetActive(false);
             pool.Release(this);
         }

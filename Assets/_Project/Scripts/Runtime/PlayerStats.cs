@@ -63,6 +63,19 @@ namespace Game.Runtime
         public float shurikenRadius = 0.25f;
         public float shurikenSpin = 900f;
 
+        [Header("Poder: Raiton (design, seções 4 e 5)")]
+        public int raitonCost = 2;
+        // Do círculo ao raio: o aviso que o Raijin dá ao ninja, agora a favor dele.
+        public float raitonDelay = 0.3f;
+        public int raitonDamage = 3;
+        public float raitonRadius = 1f;
+
+        [Header("Poder: Fūton (design, seções 4 e 5)")]
+        public int futonCost = 1;
+        public float futonRadius = 3f;
+        // Vezes o empurrão do golpe: com 1, o inimigo anda 0,6 e a lufada não abriria espaço.
+        public float futonKnockback = 3f;
+
         [Header("Impacto (design, seção 5)")]
         public float hitstopDuration = 0.02f;
         public float shakeDuration = 0.1f;
