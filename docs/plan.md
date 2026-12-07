@@ -2263,3 +2263,47 @@ o estado dos cards.
 ## Fora deste plano
 
 O que a seção 10 do design põe em "Fora, por enquanto" e nos opcionais.
+
+## Correções achadas jogando (Miguel)
+
+Branch `correcao-borda-e-ordem`, saindo da `camada-2`, com o próprio pull request, separado
+dos blocos (pedido do Enzo em 2026-12-07).
+
+### MU-09 · Borda do penhasco andável
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** MU-01
+- **Referências:** design, seções 3 ("Salas") e 8 ("Formato das salas").
+- **Branch:** `correcao-borda-e-ordem`
+- **Entrega:** o colisor do penhasco e da água segue a beirada desenhada nas peças da grade
+  dos cantos.
+- **Por que** (achado jogando pelo Miguel, em 2026-12-07): com a grade dos cantos, todo
+  tile com algum canto de penhasco ou de água ganhava colisor no tile inteiro. Na borda de
+  baixo das salas, a peça de borda (a `t02` de cada conjunto) desenha o chão nas 12 a 13
+  linhas de cima e o penhasco só nas 3 ou 4 de baixo: andando para baixo, o ninja parava
+  0,75 de tile antes da beirada desenhada (medido na sala do baú), em todas as salas. As
+  peças de água e de nuvem desenham a margem no meio do tile.
+- **Critérios de aceite:**
+  - andando para baixo, o ninja chega à beirada desenhada; as outras bordas continuam
+    segurando;
+  - o caminho dos inimigos (`RoomLayout.Blocks`) não muda.
+- **Fora do escopo:** —
+- **Plano:**
+  - *Arquivos:* `Core/RoomLayout.cs` ganha o `RockParts` e o `WaterParts`: as partes do
+    tile cujo canto é penhasco ou água. A divisa fica no meio, na horizontal; na vertical,
+    a 1/4 do tile de baixo no penhasco e no meio na água (medido nas peças de borda dos três
+    mundos e do santuário). Casos novos em `RoomLayoutTests.cs`. `Editor/RoomBuilder.cs`:
+    nas salas com a grade dos cantos, os tilemaps `Walls` e `Water` desligam o colisor dos
+    tiles e ganham caixas com essas partes, juntadas pela linha e unidas pelo
+    `CompositeCollider2D` do tilemap; regravadas só se mudarem, como a `Border`. Sem
+    nenhuma parte, o composite sai, porque guardava a forma antiga e não aceita ser
+    desligado.
+  - *Salas remontadas:* todas, menos as que o Bloco 12 do Enzo está mexendo (as três arenas
+    e as salas do baú dos Mundos 2 e 3). Elas ganham a borda nova quando forem remontadas
+    pelo "Enma/Montar salas" depois do merge.
+  - *Prova:* o RED com o esqueleto que devolve a lista vazia (só os casos com penhasco ou
+    água falham; o do tile de chão passa) e o GREEN; no jogo, até onde os pés do ninja
+    descem na sala do baú, antes e depois; remontar duas vezes dá o mesmo arquivo.
+  - *Commits:* `card MU-09: plano`; `card MU-09: partes do tile com penhasco`;
+    `card MU-09: partes do tile com água`; `card MU-09: borda do penhasco andável`, que
+    muda o estado para CONCLUÍDO.
+
