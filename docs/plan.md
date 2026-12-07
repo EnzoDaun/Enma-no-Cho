@@ -2307,3 +2307,27 @@ dos blocos (pedido do Enzo em 2026-12-07).
     `card MU-09: partes do tile com água`; `card MU-09: borda do penhasco andável`, que
     muda o estado para CONCLUÍDO.
 
+### IN-09 · Inimigos comuns ordenados pelo pé
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-05
+- **Referências:** design, seção 7 (item 6, ordenar pelo pé); CH-06, que faz o mesmo no
+  Fujin e no Oni.
+- **Branch:** `correcao-borda-e-ordem`
+- **Entrega:** os inimigos comuns dos três mundos ordenados pelo pé, como os adereços.
+- **Por que** (achado jogando pelo Miguel, em 2026-12-07): os inimigos pareciam atravessar
+  os adereços. A física segura: nos pilares da Sala 1, o pé do monge, do kappa e da lanterna
+  não entrou em colisor nenhum em 6 s de perseguição. O que falha é o desenho: os adereços
+  se ordenam pelo pé (Pivot) e os inimigos pelo centro do sprite, uma unidade acima do pé;
+  um inimigo até uma unidade à frente de um pilar era desenhado atrás dele. É o "outro card"
+  que o CH-06 deixa para os inimigos comuns.
+- **Critérios de aceite:** um inimigo na frente de um adereço é desenhado na frente dele, e
+  atrás, atrás.
+- **Fora do escopo:** o Fujin e o Oni (CH-06) e o ninja, que fica na `Game.unity`, aberta no
+  Bloco 12 do Enzo.
+- **Plano:**
+  - *Arquivos:* o `Sprite Sort Point` vai para `Pivot` no corpo do `Monk`, `Lantern`,
+    `Kappa` e `FlameOrange`; as variantes dos Mundos 2 e 3 herdam.
+  - *Prova:* a captura de um monge logo à frente de um pilar da Sala 1, antes e depois.
+  - *Commits:* `card IN-09: plano`; `card IN-09: inimigos ordenados pelo pé`, que muda o
+    estado para CONCLUÍDO.
+
