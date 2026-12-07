@@ -41,7 +41,7 @@ namespace Game.Runtime
                 Fire();
             else if (alert && !cycle.InWindup(now))
             {
-                switch (RangedTactic.Decide(toTarget.magnitude, CanSee(toTarget), stats.retreatRange, stats.attackRange))
+                switch (RangedTactic.Decide(toTarget.magnitude, CanSee(toTarget), stats.retreatRange, stats.attackRange, true))
                 {
                     case RangedMove.Approach:
                         velocity = ChaseDirection(now) * stats.moveSpeed;

@@ -8,7 +8,8 @@ namespace Game.Tests.EditMode
         // Recua com o ninja a menos de 2 unidades e atira até 5: a distância média do design, seção 6.
         const float RetreatBelow = 2f, ShootWithin = 5f;
 
-        static RangedMove Decide(float distance, bool inSight) => RangedTactic.Decide(distance, inSight, RetreatBelow, ShootWithin);
+        static RangedMove Decide(float distance, bool inSight, bool canRetreat = true) =>
+            RangedTactic.Decide(distance, inSight, RetreatBelow, ShootWithin, canRetreat);
 
         [Test]
         public void FarOrOutOfSight_Approaches()
@@ -30,6 +31,14 @@ namespace Game.Tests.EditMode
         public void TooClose_Retreats_EvenInSight()
         {
             Assert.AreEqual(RangedMove.Retreat, Decide(1.5f, true), "perto demais, mesmo vendo o ninja, ele recua");
+        }
+
+        // IN-07: encostado na parede ele recuava para sempre e nunca começava o aviso; só levava golpe.
+        [Test]
+        public void TooClose_WithTheRetreatBlocked_Shoots()
+        {
+            Assert.AreEqual(RangedMove.Shoot, Decide(1.5f, true, canRetreat: false), "sem para onde recuar, ele atira");
+            Assert.AreEqual(RangedMove.Approach, Decide(1.5f, false, canRetreat: false), "sem vista, o tiro bateria na parede: ele não atira");
         }
     }
 }
