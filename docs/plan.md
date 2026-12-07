@@ -2274,7 +2274,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-06 · Fūton e Raiton
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
 - **Referências:** design, seção 4 ("Poderes") e 5.
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o mestre ensinando o Fūton depois do Fujin e o Raiton depois do Raijin, e
@@ -2342,6 +2342,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - **Commits:** `card SA-06: plano`, `card SA-06: regras do Ki e do mestre`, `card SA-06:
     Raiton e Fūton no ninja`, `card SA-06: o mestre ensina e troca` e `card SA-06:
     conclusão`.
+- **Resultado:** RED com o esqueleto que recusa todo gasto, não ensina nada e recusa toda
+  escolha: falharam o 1, o 4, o 5, o 6 e o 8, e passaram o 2, o 3 e o 7, como previsto;
+  GREEN com a suíte inteira em 254. A barreira do mestre no `NpcPrefabTests` falhou antes
+  de o `MasterTeaching` entrar no prefab, com a mensagem dela, e a suíte fechou em 255.
+  Em Play, com a `SafeRoom` temporária: o Fūton gastou 1 Ki (de 3 para 2), apagou a bola
+  de fogo a menos de 3 e deixou a de longe, e levou a chama laranja de 1,50 para 3,11 do
+  ninja em 0,2 s; o kappa, que é o tanque, não saiu do lugar, como manda o empurrão do
+  golpe (`SA-06_futon`). O Raiton gastou 2 Ki (de 3 para 1); aos 0,15 s o boneco ainda
+  não tinha levado nada, e o raio o acertou aos 0,30 s, com o 3 por cima
+  (`SA-06_raiton_circulo`, `SA-06_raiton_dano`). Sem chefe vencido, o mestre só fala;
+  com o Fujin morto pelo `TakeDamage`, ensina o Fūton e não pergunta
+  (`SA-06_mestre_futon`); com o Raijin, ensina o Raiton e pergunta (`SA-06_mestre_troca`,
+  `SA-06_mestre_pergunta`); "Raiton" pôs o Raiton no botão direito, e, na conversa
+  seguinte, sem repetir a lição, "Shuriken" o trouxe de volta. As capturas estão em
+  `Temp/Captures`. O `git diff` depois de cada Play só mostrou o ruído conhecido da
+  `Game.unity`, fora dos commits.
+  No editor, o teclado e o botão do mouse enfileirados pelo Input System mudam o estado
+  da tecla, mas não disparam as ações do jogo, nem com a entrada mandada sempre para a
+  Game view; por isso o Fūton e o Raiton foram chamados por reflexão, e o Shift e o botão
+  direito de verdade ficam no teste com entrada real do fim do bloco. Pelo mesmo motivo,
+  a mira ficou no canto da tela, e o raio caiu ali, com o boneco posto embaixo dele.
 
 ### IN-08 · Ataque dos três ninjas na abertura
 
