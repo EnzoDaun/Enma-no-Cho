@@ -1993,7 +1993,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   (12 px) é mais alta que o rótulo `Box/Speaker` (11 px) com o corte vertical; o rótulo
   passou a transbordar (aprovado pelo Enzo em 2026-12-07). No retrato do tanuki, o
   chapéu é mais largo que o recorte e sai cortado dos lados. O `git diff` depois de cada
-  Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits.
+  Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits. Pela entrada de
+  verdade, no fim do bloco: o E abriu a conversa com cada um dos três; com a cópia do
+  tanuki a 1,2 do ferreiro, só o mais perto acendeu o ícone e respondeu, dos dois lados.
+  A conversa inteira pelo clique do mouse, até fechar e devolver o ninja, foi conferida
+  pelo Enzo em 2026-12-07: o clique simulado não chega à interface, como no SA-07.
 
 ### IN-07 · Atirador perto do ninja
 
