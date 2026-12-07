@@ -168,7 +168,12 @@ namespace Game.Runtime
             // O mais perto dentro do alcance ganha o ícone do E; comendo, o ícone não aparece.
             var target = Interactable.Focus(transform.position, stats.interactRange);
             if (target != null && interact.WasPressedThisFrame() && !IsDashing)
+            {
                 target.Interact(this);
+                // A conversa com o NPC desliga o ninja: o resto do quadro tocaria o andar por cima do parado do OnDisable.
+                if (!enabled)
+                    return;
+            }
 
             if (dash.WasPressedThisFrame() && !IsDashing && dashCooldown.TryUse(now))
             {

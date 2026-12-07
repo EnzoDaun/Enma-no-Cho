@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68ce66ebcbba48947af9f5d61e20df1b, type: 3}
+  m_Name: MasterLines
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.NpcLines
+  displayName: Mestre
+  portrait: {fileID: 21300000, guid: 68eb820e86c860a43ad9cc3950979cac, type: 3}
+  lines:
+  - "Sente-se, {nome}. A pedra n\xE3o tem pressa; o rio tamb\xE9m n\xE3o."
+  - "O vento n\xE3o se v\xEA, e ainda assim dobra o bambu."
+  - "Quem venceu um guardi\xE3o carrega um pouco dele. Volte quando souber o que
+    carrega."

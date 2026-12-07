@@ -473,6 +473,13 @@ namespace Game.EditorTools
             string name = Path.GetFileName(folder);
             var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
                 .ToDictionary(g => g.Key, g => g.ToList());
+            // O retrato da caixa de diálogo (SA-02) vai para a UI, como o do Enma: pivô no centro, fora do parado.
+            foreach (var portrait in groups.Keys.Where(Stills.Contains).ToList())
+            {
+                foreach (var path in groups[portrait])
+                    ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                groups.Remove(portrait);
+            }
             if (groups.Count == 0)
                 return;
             var still = groups.TryGetValue("idle", out var idle) ? idle : groups.OrderBy(g => g.Key).First().Value;

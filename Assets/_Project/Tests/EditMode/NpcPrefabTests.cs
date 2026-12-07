@@ -1,0 +1,47 @@
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace Game.Tests.EditMode
+{
+    // Os NPCs do santuário são prefabs gerados pelo OwnArtImporter, que os recria do zero quando a arte muda; a fala
+    // (SA-02) foi posta depois, à mão. Sem esta barreira, uma reimportação apagaria as falas sem aviso. O componente é
+    // lido pelo nome: o assembly dos testes não referencia o Game.Runtime.
+    public class NpcPrefabTests
+    {
+        const string Folder = "Assets/_Project/Prefabs/Props/SafeRoom/Npcs/";
+
+        static Component Talk(string npc)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + npc + ".prefab");
+            Assert.IsNotNull(prefab, $"sem o prefab {npc}");
+            return prefab.GetComponent("NpcTalk");
+        }
+
+        [TestCase("Blacksmith")]
+        [TestCase("Merchant")]
+        [TestCase("Master")]
+        public void TalkingNpc_HasLinesPortraitAndPrompt(string npc)
+        {
+            var talk = Talk(npc);
+            Assert.IsNotNull(talk, $"o {npc} perdeu o NpcTalk: a reimportação da arte recriou o prefab");
+            var so = new SerializedObject(talk);
+            Assert.IsNotNull(so.FindProperty("prompt").objectReferenceValue, $"o {npc} fala sem o ícone do E");
+            var lines = so.FindProperty("lines").objectReferenceValue;
+            Assert.IsNotNull(lines, $"o {npc} não tem o asset das falas");
+
+            var linesSo = new SerializedObject(lines);
+            int count = linesSo.FindProperty("lines").arraySize;
+            Assert.That(count, Is.InRange(2, 4), $"o {npc} tem {count} falas; o card pede de duas a quatro");
+            Assert.IsNotNull(linesSo.FindProperty("portrait").objectReferenceValue, $"o {npc} fala sem retrato");
+            Assert.IsNotEmpty(linesSo.FindProperty("displayName").stringValue, $"o {npc} fala sem nome na caixa");
+        }
+
+        // O sapo fica no chão ao lado do mestre e não fala (SA-02).
+        [Test]
+        public void Frog_DoesNotTalk()
+        {
+            Assert.IsNull(Talk("Frog"), "o sapo não fala");
+        }
+    }
+}
