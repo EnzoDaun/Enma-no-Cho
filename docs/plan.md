@@ -1379,7 +1379,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-02 · Fujin
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01, MU-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-01, MU-02
 - **Referências:** design, seções 3 ("Arena do Fujin") e 6 ("Fujin").
 - **Branch:** `bloco-9-fujin-e-raijin`
 - **Entrega:** o `FujinBrain`, com a rajada, os redemoinhos e as lâminas de vento.
@@ -1388,7 +1388,78 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - atrás de um pilar, a rajada não empurra o ninja;
   - a rajada volta ao parado pelos quadros 02, 01 e 00.
 - **Fora do escopo:** a recompensa e a saída (CH-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Vento, e não o `Shove` (decidido com o Enzo em 2026-12-06):* o `Shove` empurra 3
+    unidades em 0,25 s e passa na frente do andar e do dash; repetido por 1,5 s, levaria o
+    ninja por ~18 unidades, sem sair pelo lado nem atravessar com o dash, as duas esquivas
+    da seção 6. O `PlayerController` ganha `Wind(velocidade)`, que soma ao andar, ao dash e
+    ao parado daquele passo da física; a parede e o pilar seguram o corpo como hoje.
+  - *Pilar:* a física só seguraria o ninja encostado na frente do pilar; atrás dele, o
+    empurrão o afasta do pilar. Por isso, a cada passo do vento, o Fujin lança contra o
+    vento, do pé do ninja até o começo da faixa, um círculo do tamanho do pé, na layer
+    `Wall`, sem contar paredes e nuvens; se ele bate num adereço (filho de `Props`), o
+    vento não empurra.
+  - *`Game.Core/WindBand.cs`, em TDD (`WindBandTests.cs`):* a faixa da rajada, do Fujin na
+    direção do vento, com comprimento e largura; diz se um ponto está dentro e devolve os
+    4 cantos. O aviso no `GroundMark` e o empurrão usam a mesma conta, para o aviso
+    mostrar exatamente a área que empurra. Casos, e por quê; o esqueleto devolve `false`
+    e cantos zerados:
+    1. o ponto no meio da faixa, com a direção sem normalizar, está dentro: é o
+       empurrão acontecendo (falha no RED);
+    2. o ponto ao lado da faixa está fora: é a esquiva pelo lado (passa no RED; mostra
+       que o RED discrimina);
+    3. o ponto atrás do Fujin, contra o vento, está fora: o vento não puxa (passa no
+       RED);
+    4. o ponto depois do fim da faixa está fora: a faixa para na parede (passa no RED);
+    5. com a faixa na diagonal, o ponto no meio está dentro: o Fujin mira em qualquer
+       direção (falha no RED);
+    6. os cantos ficam a meia largura de cada lado, no começo e no fim: é o contorno do
+       aviso (falha no RED).
+  - *`Runtime/FujinBrain.cs`:* flutua devagar para ficar entre 3 e 5 unidades do ninja
+    (`float` andando, `idle` parado) e ataca na ordem redemoinhos, rajada, lâminas,
+    rajada, com 1 s flutuando entre os golpes; enquanto houver redemoinho vivo, as
+    lâminas tomam o lugar dos redemoinhos (a seção 6 diz que o desafio é a rajada empurrar
+    o ninja para eles). Ele é desenhado de frente, sem espelho. Só golpe machuca; o golpe
+    do ninja só pisca o corpo; a morte toca `death`, depois a fumaça e o sumiço, e avisa
+    pelo `Died` (CH-05).
+    - *Rajada:* `gust_windup`, que para no `gust_03`, e a faixa com as setas da investida
+      por 0,8 s, travada na direção do ninja, até a parede ou a nuvem (adereço não corta a
+      faixa); depois `gust_release` segurado no `gust_08` enquanto o vento sopra 1,5 s;
+      quando para, a soltura segue pelos 02, 01 e 00, e o `idle`; parado 1,5 s.
+    - *Redemoinhos:* `whirlwind_cast`; 2 ou 3 círculos no chão, cada um onde um vai surgir,
+      no chão livre da arena e longe do ninja; quando enchem, cada redemoinho
+      (`Runtime/Whirlwind.cs`, `whirlwind_00` a `_05` em laço de 100 ms) anda devagar numa
+      direção qualquer, ricocheteia na parede, na nuvem e no pilar, e some no fim da vida;
+      encostar tira 1 (a invulnerabilidade do ninja evita dois golpes seguidos; o dash
+      atravessa).
+    - *Lâminas:* como o leque do Oni: pisca e marca as 3 linhas pelo `FanLines`, até a
+      parede; depois `blade_cast`, o corte da `wind_blade_slash_sheet` na boca e 3
+      `wind_blade` pelo `Projectile`, com o pool.
+  - *Números no `FujinStats` (`Settings/FujinStats.asset`):* vida 30 (seção 5); aviso da
+    rajada 0,8 s, vento 1,5 s e parado 1,5 s (seção 6); faixa de 3 de largura (duas vezes
+    o corpo do ninja, para sair pelo lado pedir um passo de verdade); vento a 4 u/s (abaixo
+    do andar, 5: parado, o ninja anda ~6 unidades; andando contra, avança devagar);
+    redemoinhos 2 a 3, aviso 0,8 s (o mesmo dos outros círculos), raio 0,45 (o funil de 32
+    px), 1,5 u/s (devagar perto do andar, 5), 8 s de vida, a pelo menos 3 unidades do
+    ninja, dano 1, parado 0,8 s depois; lâminas com 3 linhas a 30°, aviso 0,6 s, 6 u/s e
+    raio 0,3, os mesmos do leque do Oni pelo motivo medido no CH-04, dano 1, parado 0,8 s;
+    flutuar a 1,2 u/s.
+  - *Prefab:* `Prefabs/Fujin.prefab`, no molde do `Oni.prefab` (layer `Enemy`, corpo com
+    `Rigidbody2D` dinâmico sem gravidade, pés sólidos, corpo que leva golpe em polígono do
+    `idle_00`, `GroundMark` do aviso, 3 redemoinhos filhos reaproveitados), montado por
+    script no editor, que recusa rodar em Play Mode.
+  - *Prova:* o RED discriminante e o GREEN do `WindBand`; no editor, na Arena do Fujin do
+    Mundo 1, com o Oni desligado e o Fujin criado só durante o Play: o aviso e o golpe de
+    cada ataque, o ninja empurrado pela faixa, o ninja atrás do pilar sem andar, o
+    redemoinho ricocheteando, as lâminas passando entre as linhas e a morte; o `git diff`
+    depois de cada Play; a suíte inteira e o console sem erro antes de cada commit. O
+    teste pela entrada de verdade fica no fim do bloco.
+  - *Commits:* `card CH-02: plano`; `card CH-02: faixa da rajada`;
+    `card CH-02: vento no ninja`; `card CH-02: Fujin com os três golpes`;
+    `card CH-02: conclusão`, que corrige as seções 3 (o pilar) e 6 (a lâmina é arte
+    própria, a `wind_blade`) do design.
+  - *Fica de fora:* a recompensa e a saída (CH-05); a barra de vida, que só lê o Oni
+    (CH-05); o Fujin no fluxo do Mundo 1 (MU-07); juntar os chefes numa classe base.
 
 ### CH-03 · Raijin
 
