@@ -40,6 +40,7 @@ namespace Game.Runtime
         float repathAt;
         ContactFilter2D wallFilter;
         readonly RaycastHit2D[] sightHits = new RaycastHit2D[1];
+        readonly RaycastHit2D[] castHits = new RaycastHit2D[4];
         Vector2 knockback;
         float knockbackEndsAt = float.NegativeInfinity;
         float vanishAt = float.PositiveInfinity;
@@ -200,6 +201,21 @@ namespace Game.Runtime
             Vector2 origin = (Vector2)transform.position + feet.offset;
             float radius = feet.size.x / 2f;
             return Physics2D.CircleCast(origin, radius, toTarget.normalized, wallFilter, sightHits, toTarget.magnitude) == 0;
+        }
+
+        // Andando nesta direção, os pés bateriam numa parede de frente antes desta distância (IN-07, o recuo do atirador)?
+        // Lança o próprio colisor dos pés, como o corpo andaria. Só conta a parede com a face contra a direção: a parede
+        // ao lado, em que ele raspa, deixa deslizar, e contada travaria o recuo de quem ainda tem para onde ir.
+        protected bool BlockedToward(Vector2 direction, float distance)
+        {
+            if (feet == null)
+                return false;
+            var dir = direction.normalized;
+            int count = feet.Cast(dir, wallFilter, castHits, distance, true);
+            for (int i = 0; i < count; i++)
+                if (Vector2.Dot(castHits[i].normal, dir) < -0.5f)
+                    return true;
+            return false;
         }
 
         protected void Play(string animState)

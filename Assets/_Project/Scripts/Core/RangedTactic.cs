@@ -6,10 +6,12 @@ namespace Game.Core
     // perto, recua antes de atirar de novo.
     public static class RangedTactic
     {
-        // Recuar vem primeiro: perto demais, nem a vista importa. Sem vista, o tiro bateria na parede.
-        public static RangedMove Decide(float distance, bool inSight, float retreatBelow, float shootWithin)
+        // Recuar vem primeiro: perto demais, nem a vista importa. Sem vista, o tiro bateria na parede. Com o recuo
+        // travado pela parede (IN-07), a regra de perto não vale: encostado, recuar não o tira do alcance da katana, e
+        // ele só levaria golpe.
+        public static RangedMove Decide(float distance, bool inSight, float retreatBelow, float shootWithin, bool retreatBlocked)
         {
-            if (distance < retreatBelow)
+            if (distance < retreatBelow && !retreatBlocked)
                 return RangedMove.Retreat;
             return inSight && distance <= shootWithin ? RangedMove.Shoot : RangedMove.Approach;
         }
