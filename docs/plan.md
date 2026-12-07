@@ -2070,7 +2070,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-08 · Baús dos Mundos 2 e 3 e boneco de palha
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
 - **Referências:** design, seções 3 ("O boneco de palha") e 4 ("Como se ganha cada
   coisa").
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2081,7 +2081,33 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o boneco leva golpe, pisca, mostra o número do dano por cima e nunca morre; o número
     de dano só aparece nele.
 - **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Baú:** o `Chest` só conhece arma. Ele passa a guardar uma arma ou um equipável, e
+    abrir põe no chão o `WeaponPickup` ou o `ItemPickup`, no mesmo lugar de hoje (a
+    célula à direita). Os cinco baús novos são variantes do `LanceChest.prefab` em
+    `Prefabs/Props` (`BandanaChest`, `TabiChest`, `OdachiChest`, `KusarigamaChest` e
+    `OniMaskChest`), e entram pela lista de adereços do `World2ChestRoom.txt` e do
+    `World3ChestRoom.txt`, que já aceita qualquer prefab de `Prefabs/Props`: o
+    `RoomBuilder` e as marcas `1` e `2` não mudam. A posição de cada um é proposta minha,
+    no meio livre da sala, com a captura das duas salas aprovada pelo Enzo antes do
+    commit.
+  - **Boneco:** o `TrainingDummy`, um `IDamageable`, no `Dummy.prefab`: ao levar golpe,
+    toca o `hit_01` a `hit_06` e volta ao `hit_00`, e pede ao `Hud` o número do dano por
+    cima dele, que sobe e some. Não tem vida, e por isso não morre. Leva golpe por um
+    filho `Hurtbox` na camada `Enemy`, que é o que o arco, o shuriken e o círculo do
+    Raiton procuram; o colisor do pé continua sólido. O número é um texto do `Hud`, que
+    só o boneco chama.
+  - **Barreira:** o `Dummy.prefab` é gerado pelo `OwnArtImporter`, como os NPCs: o
+    `NpcPrefabTests` ganha o caso do boneco com o `TrainingDummy` e os quadros do golpe;
+    e um caso por sala do baú confere o conteúdo da tabela da seção 4.
+  - **TDD:** sem lógica nova; os casos acima são barreira de prefab e falham antes do
+    prefab mudar.
+  - **Prova:** em Play, a sala do baú de cada mundo e o `SafeRoom` por objeto
+    temporário: o E abre cada baú e o item cai à direita dele, em chão; o boneco leva
+    golpe da katana, do shuriken e da ōdachi e mostra 1, 1 e 3. Capturas em
+    `Temp/Captures`; depois de cada Play, `git diff`.
+  - **Commits:** `card SA-08: plano`, `card SA-08: boneco de palha leva golpe e mostra o
+    dano`, `card SA-08: baús dos Mundos 2 e 3` e `card SA-08: conclusão`.
 
 ### CH-05 · Recompensa, saída e barra com o nome
 
