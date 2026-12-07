@@ -1491,7 +1491,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-03 · Raijin
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-01, MU-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-01, MU-03
 - **Referências:** design, seções 3 ("Arena do Raijin") e 6 ("Raijin", "Segunda fase do
   Raijin").
 - **Branch:** `bloco-9-fujin-e-raijin`
@@ -1563,6 +1563,39 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `card CH-03: conclusão`.
   - *Fica de fora:* a recompensa e a saída (CH-05); a barra de vida (CH-05); o Raijin no
     fluxo do Mundo 2 (MU-07); juntar os chefes numa classe base.
+- **Resultado:** no RED do `StrikePatternTests`, com todos os pontos em (0, 0), falharam
+  os casos 2, 3, 5 e 6 e passaram os casos 1 e 4, como previsto; no GREEN, a suíte deu 216
+  de 216. Provado em 2026-12-06, no editor, com a `RaijinArena` e o Raijin criados só
+  durante o Play e a ordem dos golpes congelada numa cópia do `RaijinStats`:
+  - *raios marcados:* `drums` e 3 círculos, um nos pés do ninja e dois a 2,2; o raio caiu
+    no centro de cada um e tirou 1 de vida (5 para 4); com o ninja levado 4 para o lado
+    durante o aviso, a vida não mudou;
+  - *anel de trovão:* o `slam_windup` para no `slam_03`; os anéis saem dele e o primeiro
+    acertou o ninja parado a 3,5 (4 para 3);
+  - *linha de raios:* `point` e um círculo a cada 0,15 s, do Raijin até onde o ninja
+    estava; o último acertou (2 para 1), e ele ficou 1,5 s parado. Com o ninja a ~4, os
+    6 círculos de raio 1 se sobrepõem numa faixa só;
+  - *segunda fase:* aos 18 de 35 ainda era a fase 1; aos 17 entrou, com o evento uma vez
+    só; os 3 círculos no chão sumiram, tocou o `roar` e um golpe no meio dele não tirou
+    vida; depois ele voltou a levar golpe. Na fase 2, os raios marcados têm 4 círculos, o
+    enchimento dura 0,64 s, a preparação do anel 0,48 s (a batida inteira a 1,25×, e o
+    `slam_03` fica na tela de 0,30 a 0,48 s) e a linha mantém os 0,15 s entre círculos.
+    Os anéis já no ar seguem durante o rugido: não são círculos no chão;
+  - *ordem e morte:* raios marcados, anel e linha, e de novo os raios; a morte toca
+    `death`, a fumaça e some em 1,65 s, com o `Died`.
+  Mudança achada no teste: pelo centro do sprite, os quadros altos do slam (96×80 px)
+  punham o Raijin atrás da escada do santuário, que ordena pelo pivô; o prefab ordena pelo
+  pivô (os pés). Pela entrada de verdade (eventos de teclado no Input System, com o foco
+  trocado para outra janela do editor e de volta à Game view antes de cada tecla), com
+  os dois chefes: o dash na faixa da rajada tirou o ninja dela, e o vento não o moveu
+  (0,00 em 1,5 s); andar com W até a sombra do pilar o deixou parado no vento (0,00);
+  andar contra o vento segurando D avançou 1,02 em 1 s; andar 1,1 para o lado durante a
+  preparação das lâminas deixou o ninja entre as linhas, sem perder vida; o dash com a
+  borda de cada anel a ~0,14 atravessou os 3 anéis sem perder vida; e sair do círculo
+  andando na diagonal livre durante o aviso manteve a vida em 5. O console ficou sem erro
+  e o `git diff` depois de cada Play não mostrou nada além dos arquivos do card. Para o
+  MU-07: o Raijin começa em (0; −0,5) da sala, o pixel (160, 96) da lista, na pedra livre
+  logo abaixo da escada do santuário.
 
 ## Bloco 10 — Acabamento, abaixo da linha de corte (Enzo)
 

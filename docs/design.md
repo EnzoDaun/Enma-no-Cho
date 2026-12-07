@@ -689,8 +689,9 @@ com avisos que o jogo já tem:
 | Linha de raios | aponta a baqueta; uma fila de 6 círculos corre pelo chão até onde o ninja estava, um a cada 0,15 s | sair da linha pelo lado | parado 1,5 s depois da linha |
 
 O raio é arte própria: alto, branco no meio e azul-claro na borda, com o clarão no ponto
-do impacto, que é o centro do círculo. O anel de trovão usa as chamas do anel do Oni
-(`FX/Elemental/Flam`) em azul e branco, na mesma divisão de quadros. Descartamos o raio
+do impacto, que é o centro do círculo. O anel de trovão também é arte própria, a
+`thunder_ring_sheet`: chamas azuis e brancas em 8 quadros, espalhadas pelo anel como as
+do Oni. Descartamos o raio
 do Ninja Adventure (`FX/Elemental/Thunder`): tem 28 px de altura e é amarelo-laranja,
 perto da cor dos avisos, e se misturaria ao círculo.
 
