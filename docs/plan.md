@@ -1997,7 +1997,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-07 · Atirador perto do ninja
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** IN-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** IN-02
 - **Referências:** design, seções 5 e 6 ("Atirador").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
@@ -2046,6 +2046,21 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - **Commits:** `card IN-07: plano`, `card IN-07: atirador atira com o recuo travado`
     (Core, teste, `EnemyBrain`, `ShooterBrain`, `EnemyStats` e os três assets) e
     `card IN-07: conclusão`.
+- **Resultado:** no RED, só os dois casos novos falharam, com Retreat no lugar de Shoot
+  e de Approach; os três de antes passaram. No GREEN, a suíte passou inteira (222). Em
+  Play, na Sala 1 com a lanterna temporária: encostada na parede de cima, com o ninja
+  embaixo a 1,5, ela ficou em y = 1,10 e começou o aviso, mas a bola sumia no quadro em
+  que nascia, porque o meio do corpo fica 0,54 dentro do colisor da parede. Achado
+  jogando: a bola passou a sair dos pés, um raio à frente na mira, quando o meio do corpo
+  está dentro da parede (aprovado pelo Enzo em 2026-12-07). Depois disso, o ninja parado
+  foi de 5 para 3 corações em 3,6 s e morreu. Longe da parede, ela recuou de 1,50 para
+  2,54 antes de atirar. Na parede ao lado, com o ninja embaixo, ela deslizou para cima
+  até 2,51: a parede de lado não trava o recuo (o lançamento acha essa parede a 0,00,
+  com a face perpendicular, e o filtro da face a descarta). Na parede ao lado, com o
+  ninja do lado, ela atirou e levou o ninja de 5 a 2 corações em 4,5 s. Pela entrada de
+  verdade, no fim do bloco, a lanterna encostada na parede de cima matou o ninja parado
+  a 1,52 dela, sem sair da parede. O `git diff` depois de cada Play só mostrou o ruído
+  conhecido da `Game.unity`, fora dos commits.
 
 ## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
 
