@@ -1936,7 +1936,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-02 · Os NPCs que falam
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seções 1 e 3 ("Sala segura").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
@@ -1981,6 +1981,19 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     retrato de quem fala`, `card SA-02: ferreiro, tanuki e mestre falam com o E` e
     `card SA-02: conclusão`.
   - **Fora:** o santuário na `Game.unity` e no fluxo (MU-07) e o sapo falando.
+- **Resultado:** sem TDD, como no Plano. O `NpcPrefabTests` tem 4 casos (os três NPCs
+  com fala, retrato, nome e ícone; o sapo sem fala), e a suíte passou inteira (220). O
+  importador gravou os 3 retratos com PPU 16, Point, sem compressão e pivô no centro, e
+  a segunda rodada gravou 0, sem regravar nenhum prefab. Em Play, com o `SafeRoom` por
+  objeto temporário: o ícone do E fica a 2 px da cabeça de cada NPC (y = 1,97, 2,16 e
+  2,28), só no focado; cada conversa vai até o fim pelo clique e devolve o ninja
+  ligado; o `{nome}` e o "ō" aparecem; a fala mais longa (83 letras) cabe em 2 linhas.
+  Desligado, o ninja deslizava 1,24 até a parede; na conversa, a velocidade dele é 0. Achado
+  jogando: o nome de quem fala nunca aparecia, nem o do Enma, porque a linha da fonte
+  (12 px) é mais alta que o rótulo `Box/Speaker` (11 px) com o corte vertical; o rótulo
+  passou a transbordar (aprovado pelo Enzo em 2026-12-07). No retrato do tanuki, o
+  chapéu é mais largo que o recorte e sai cortado dos lados. O `git diff` depois de cada
+  Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### IN-07 · Atirador perto do ninja
 
