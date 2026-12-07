@@ -163,6 +163,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 12 | SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
 | 12 | IN-08 | Ataque dos três ninjas na abertura | Enzo | IN-06 |
 | 12 | NI-08 | HUD com tudo cheio e a arma no canto | Enzo | NI-06, SA-04 |
+| 12 | CH-06 | Fujin e Oni ordenados pelo pivô | Enzo | CH-02, CH-04 |
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
@@ -2063,6 +2064,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - captura com a arma no canto de cima à esquerda, a comparação ao lado dela e as moedas
     à vista.
 - **Fora do escopo:** o nível do ferreiro no quadro da arma (SA-03).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### CH-06 · Fujin e Oni ordenados pelo pivô
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
+- **Referências:** Resultado do CH-03; `Prefabs/Fujin.prefab`, `Prefabs/Oni.prefab` e
+  `Prefabs/Raijin.prefab`.
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** o Fujin e o Oni ficam na frente dos objetos da arena que estão atrás deles,
+  em todos os quadros, como o Raijin.
+- **Por que** (achado no CH-03, em 2026-12-06): os objetos das arenas ordenam pelo pivô, e
+  os chefes pelo centro do sprite. Nos quadros altos do slam (96×80 px), o centro do Raijin
+  subia acima do pivô do santuário, e ele sumia atrás da escada; o prefab do Raijin passou
+  a ordenar pelo pivô (os pés). O Fujin e o Oni ainda ordenam pelo centro; não se conferiu
+  se algum quadro deles some atrás do torii, dos pilares ou das bandeiras.
+- **Critérios de aceite:**
+  - captura do Fujin e do Oni no quadro mais alto de cada golpe, encostados no objeto mais
+    próximo da arena, na frente dele;
+  - o console fica sem erro.
+- **Fora do escopo:** os inimigos comuns; se algum deles sumir atrás de um objeto, é
+  outro card.
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 13 — Fluxo e save (Miguel)
