@@ -2123,7 +2123,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-05 · Recompensa, saída e barra com o nome
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
 - **Referências:** design, seções 3 ("Recompensa do chefe", arenas) e 4 ("Barra do
   chefe").
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2178,6 +2178,29 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - **Commits:** `card CH-05: plano`, `card CH-05: chefes com nome e registro`,
     `card CH-05: barra do chefe com o nome de cada um`, `card CH-05: recompensa dos
     chefes`, `card CH-05: selo do torii queima e a saída abre` e `card CH-05: conclusão`.
+- **Resultado:** no RED do `PassageRunTests`, falharam o 1, o 2 e o 4, com a lista vazia
+  do esqueleto, e o 3 passou; no GREEN, a suíte passou inteira (230). As caixas da borda
+  de cima, medidas nos prefabs: na `Arena`, -1,5 a 1,5 (o recuo do altar) e 6,5 (a
+  passagem); na `RaijinArena`, o mesmo recuo e 5,5 a 7,5; o selo fica em 6,5 nas duas. Em
+  Play, com cada arena por objeto temporário e o chefe dentro, o ninja empurrado para
+  cima parou no vão do torii com o chefe vivo (y = 62,30 no Raijin e 62,24 no Fujin; o
+  colisor do vão começa em 62,56) e, depois da queima, passou da borda de cima (y = 67,14
+  nas duas; a borda acaba em 65,75). A queima desligou só as caixas da passagem: 3 de 7
+  no Raijin e 1 de 5 no Fujin. A recompensa cai no começo da fumaça: no Fujin, com o
+  clipe de morte de 1,04 s, o amuleto apareceu em +1,12 s e o chefe sumiu em +1,52 s. O E
+  nas seis moedas abriu a Vitória. A barra mostrou os três nomes, a marca da fase em
+  0,5 no Raijin e no Oni e nenhuma no Fujin. No `GameFlow` saíram quatro linhas e nada
+  mais: o comentário e o campo `oni` (linhas 27 e 28 de `d1317cb`) e a assinatura
+  `if (oni != null) oni.Died += ShowVictory;` (linhas 58 e 59); na `Game.unity`, saiu o
+  campo `oni` do `GameFlow` e a referência ao `OniBrain` que só ele usava. O `Oni.prefab`,
+  regravado com o `BossReward`, ganhou os campos da corrente do `SlashArc` (SA-07) com o
+  valor padrão; o Oni não usa corrente. O "Enma/Montar salas" rodou duas vezes: o
+  `ArenaSeal` continuou nas duas arenas, e nenhum md5 das salas nem da cena mudou, nem na
+  primeira rodada. A raiz da `Arena.prefab` já era gravada desligada (antes deste card), e
+  o `ArenaSeal` só começa quando a sala liga. Enquanto o Fujin não entra na arena dele
+  (MU-07), a `Arena` da cena tem o Oni da demo: a morte dele queima o selo dessa arena e
+  solta as moedas. O `git diff` depois de cada Play só mostrou o ruído conhecido da
+  `Game.unity`, fora dos commits.
 
 ### SA-03 · Ferreiro
 
