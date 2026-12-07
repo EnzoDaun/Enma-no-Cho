@@ -41,6 +41,12 @@ namespace Game.Runtime
         // Distância do ninja até o baú, a arma no chão, o ferreiro ou o santuário para o E valer.
         public float interactRange = 1f;
 
+        [Header("Ferreiro (design, seção 5)")]
+        // +1 de dano na arma atual por 10 moedas, até 2 níveis; o nível é de cada arma.
+        public int forgeCost = 10;
+        public int forgeDamagePerLevel = 1;
+        public int forgeMaxLevel = 2;
+
         [Header("Onigiri (design, seção 5)")]
         public int onigiriCount = 2;
         public int onigiriHeal = 2;

@@ -68,6 +68,9 @@ namespace Game.Runtime
         public Sprite inHandSprite;
 
         // As quatro notas saem dos números acima, nunca gravadas à parte (design, seção 4).
-        public WeaponScores Scores => WeaponRating.Rate(damage, slashRadius, attackCooldown, strip, slashAngle);
+        public WeaponScores Scores => ScoresFor(damage);
+
+        // As notas com o dano já forjado: a nota de Dano conta o ferreiro (design, seção 4).
+        public WeaponScores ScoresFor(int forgedDamage) => WeaponRating.Rate(forgedDamage, slashRadius, attackCooldown, strip, slashAngle);
     }
 }

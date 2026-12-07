@@ -23,6 +23,10 @@ namespace Game.Runtime
         // O HUD mostra as moedas; a Coin soma aqui ao ser tocada.
         public Wallet Wallet { get; } = new Wallet();
         public WeaponStats Weapon => weapon;
+        // O nível de cada arma no ferreiro (SA-03): a katana largada volta com o dela.
+        public ForgeLevels<WeaponStats> Forge { get; private set; }
+        // As notas de uma arma com o nível dela: a da mão e a do chão se comparam cada uma com o seu.
+        public WeaponScores ScoresOf(WeaponStats other) => other.ScoresFor(Forge.Damage(other, other.damage));
         public float InteractRange => stats.interactRange;
         // A Força e a Velocidade valem a cada golpe e a cada passo; a Vida e o Ki mudam pelos três métodos abaixo.
         public Attributes Attributes { get; private set; }
@@ -110,6 +114,7 @@ namespace Game.Runtime
             if (eatEffect != null)
                 eatEffect.enabled = false;
             health.Died += () => Died?.Invoke();
+            Forge = new ForgeLevels<WeaponStats>(stats.forgeCost, stats.forgeDamagePerLevel, stats.forgeMaxLevel);
             Equip(weapon);
             dashCooldown = new Cooldown(stats.dashCooldown);
         }
@@ -197,7 +202,7 @@ namespace Game.Runtime
                     Angle = weapon.slashAngle,
                     StripWidth = weapon.strip ? weapon.stripWidth : 0f,
                     // A Força soma a cada golpe de arma; o shuriken é poder de Ki e não soma (design, seção 4).
-                    Damage = weapon.damage + Attributes.Strength,
+                    Damage = Forge.Damage(weapon, weapon.damage) + Attributes.Strength,
                     // O golpe final empurra mais, como sai maior.
                     Knockback = weapon.knockback * scale,
                     Frames = finisher && weapon.finisherFrames.Length > 0 ? weapon.finisherFrames : weapon.effectFrames,
@@ -297,7 +302,7 @@ namespace Game.Runtime
         {
             Reach = weapon.finisherReach,
             Angle = weapon.finisherAngle,
-            Damage = weapon.finisherDamage + Attributes.Strength,
+            Damage = Forge.Damage(weapon, weapon.finisherDamage) + Attributes.Strength,
             Knockback = weapon.finisherKnockback,
             Frames = weapon.finisherFrames,
             EffectAngle = weapon.finisherAngle < 360f ? weapon.effectAngle : 0f,
