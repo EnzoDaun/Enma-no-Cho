@@ -2309,7 +2309,7 @@ dos blocos (pedido do Enzo em 2026-12-07).
 
 ### IN-09 · Inimigos comuns ordenados pelo pé
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-05
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-05
 - **Referências:** design, seção 7 (item 6, ordenar pelo pé); CH-06, que faz o mesmo no
   Fujin e no Oni.
 - **Branch:** `correcao-borda-e-ordem`
