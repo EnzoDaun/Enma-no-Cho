@@ -1936,7 +1936,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-02 · Os NPCs que falam
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** SA-01
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** SA-01
 - **Referências:** design, seções 1 e 3 ("Sala segura").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o

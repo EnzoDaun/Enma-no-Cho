@@ -32,6 +32,9 @@ namespace Game.Runtime
         void OnFinished()
         {
             dialog.Finished -= OnFinished;
+            // Outro ouvinte do mesmo Finished pode ter trocado de sala e desligado o NPC, que já soltou o ninja.
+            if (listener == null)
+                return;
             listener.enabled = true;
             listener = null;
         }
