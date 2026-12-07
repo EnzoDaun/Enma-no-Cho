@@ -488,6 +488,16 @@ namespace Game.Tests.EditMode
             CollectionAssert.AreEqual(new[] { Part(0f, 0f, 0.5f, 0.25f) }, Plateau().RockParts(6, 1), "só o canto de baixo à esquerda é planalto: o quarto dele");
         }
 
+        // A água desenha a margem no meio do tile: com os cantos de baixo na água, só a metade de baixo bloqueia.
+        [Test]
+        public void TileAboveTheWater_BlocksOnlyTheBottomHalf()
+        {
+            var lake = WithCorner(WithCorner(FlatCorners, 5, 2, '~'), 6, 2, '~');
+            var room = RoomLayout.Parse(WithCorners(FloorRoom(), lake));
+            CollectionAssert.AreEqual(new[] { Part(0f, 0f, 1f, 0.5f) }, room.WaterParts(5, 1), "a metade de cima é chão desenhado");
+            CollectionAssert.IsEmpty(room.RockParts(5, 1), "água não é penhasco");
+        }
+
         // Só o chão deixa passar: parede, água, portas e todo adereço (com colisor na layer Wall) bloqueiam.
         [Test]
         public void OnlyFloor_LetsEnemiesThrough()
