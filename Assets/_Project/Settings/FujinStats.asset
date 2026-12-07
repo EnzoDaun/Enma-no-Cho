@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c62ac92258a124aa7467c2f394c464, type: 3}
   m_Name: FujinStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.FujinStats
+  displayName: "Fujin do Port\xE3o"
   maxHealth: 30
   moveSpeed: 1.2
   minDistance: 3

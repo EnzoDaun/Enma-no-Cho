@@ -6,6 +6,9 @@ namespace Game.Runtime
     [CreateAssetMenu(menuName = "Enma/Raijin Stats")]
     public class RaijinStats : ScriptableObject
     {
+        // O nome na barra do chefe (design, seção 4).
+        public string displayName = "Raijin do Cume";
+
         [Header("Vida e movimento")]
         public int maxHealth = 35;
         // Flutua devagar a meia distância do ninja, como o Fujin.

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8465e841f5e4824193690312ee536e9, type: 3}
   m_Name: RaijinStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.RaijinStats
+  displayName: Raijin do Cume
   maxHealth: 35
   moveSpeed: 1.2
   minDistance: 3
