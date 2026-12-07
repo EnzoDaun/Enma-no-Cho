@@ -7464,7 +7464,6 @@ MonoBehaviour:
   - {fileID: 1641818658}
   - {fileID: 1851550082}
   - {fileID: 1277380968}
-  oni: {fileID: 9206114405061185003}
   cam: {fileID: 1435657899}
   music: {fileID: 1645766709}
   gameOverPanel: {fileID: 713942045}
@@ -13014,17 +13013,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0c2bf6ff4dc1d7c48a441dab1de62bb5, type: 3}
---- !u!114 &9206114405061185003 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8285927072137793803, guid: 0c2bf6ff4dc1d7c48a441dab1de62bb5, type: 3}
-  m_PrefabInstance: {fileID: 9206114405061185002}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7295e479601ae3e43ab26d32e40bac2d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.OniBrain
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

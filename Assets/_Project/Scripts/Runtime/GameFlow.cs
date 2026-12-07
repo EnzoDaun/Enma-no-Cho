@@ -24,8 +24,6 @@ namespace Game.Runtime
         [SerializeField] WorldDefinition world;
         // As instâncias das salas do mundo nesta cena, na ordem do asset; o Awake confere as duas.
         [SerializeField] RoomController[] rooms;
-        // A arena não tem saída: quem encerra o jogo é a morte do Oni.
-        [SerializeField] OniBrain oni;
         [SerializeField] Camera cam;
         [SerializeField] MusicPlayer music;
         [SerializeField] GameObject gameOverPanel;
@@ -55,8 +53,6 @@ namespace Game.Runtime
             playerBody = player.GetComponent<Rigidbody2D>();
             player.Died += OnPlayerDied;
             CheckRoomsMatchWorld();
-            if (oni != null)
-                oni.Died += ShowVictory;
             foreach (var room in rooms)
             {
                 room.gameObject.SetActive(false);
