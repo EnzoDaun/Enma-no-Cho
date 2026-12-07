@@ -91,6 +91,45 @@ namespace Game.Core
             HasCorners && !TouchesWater(column, row) && AllGround(column, row)
             && (path[column, row] || path[column + 1, row] || path[column, row + 1] || path[column + 1, row + 1]);
 
+        // A divisa que as peças de borda desenham entre o chão e o penhasco (MU-09): no meio, na horizontal, e a 1/4 do
+        // tile de baixo, na vertical. Medido nas peças de borda dos três mundos e do santuário: na borda de baixo da
+        // sala, o chão ocupa as 12 a 13 linhas de cima das 16 da peça.
+        public const float RockBottomBand = 0.25f;
+
+        // As partes do tile que o penhasco ocupa, para o colisor: a de cada canto que não é chão. Coordenadas do tile,
+        // com a origem embaixo à esquerda e o y para cima.
+        public List<(float X, float Y, float W, float H)> RockParts(int column, int row) =>
+            Parts(terrain[column, row] != Ground, terrain[column + 1, row] != Ground,
+                terrain[column, row + 1] != Ground, terrain[column + 1, row + 1] != Ground, RockBottomBand);
+
+        // A margem da água e das nuvens fica no meio do tile, nas peças de água de cada conjunto.
+        public List<(float X, float Y, float W, float H)> WaterParts(int column, int row) =>
+            Parts(water[column, row], water[column + 1, row], water[column, row + 1], water[column + 1, row + 1], 0.5f);
+
+        // O tile se divide no meio, na horizontal, e na altura da faixa de baixo; cada parte é do canto dela.
+        static List<(float X, float Y, float W, float H)> Parts(bool topLeft, bool topRight, bool bottomLeft, bool bottomRight, float bottomBand)
+        {
+            var parts = new List<(float X, float Y, float W, float H)>();
+            if (topLeft && topRight && bottomLeft && bottomRight)
+            {
+                parts.Add((0f, 0f, 1f, 1f));
+                return parts;
+            }
+            AddBand(parts, topLeft, topRight, bottomBand, 1f - bottomBand);
+            AddBand(parts, bottomLeft, bottomRight, 0f, bottomBand);
+            return parts;
+        }
+
+        static void AddBand(List<(float X, float Y, float W, float H)> parts, bool left, bool right, float y, float height)
+        {
+            if (left && right)
+                parts.Add((0f, y, 1f, height));
+            else if (left)
+                parts.Add((0f, y, 0.5f, height));
+            else if (right)
+                parts.Add((0.5f, y, 0.5f, height));
+        }
+
         // Com a grade dos cantos, um tile bloqueia (colisor e caminho dos inimigos) se algum canto dele não é chão.
         public bool Blocks(int column, int row)
         {
