@@ -379,7 +379,8 @@ arena: o foco é o Oni.
   uma arma só (conferência da Tarefa 25 em 2026-10-07).
 - **Interagir (E):** abre o baú, troca a arma no chão e, depois, fala com o ferreiro,
   o NPC e o santuário. Vale o objeto mais perto dentro do alcance (seção 5), que mostra
-  o ícone do E em cima. Abrir o baú só põe a arma no chão, ao lado dele, onde o ícone do
+  o ícone do E em cima; se ali o ícone ficar embaixo do HUD, que é desenhado por cima
+  do mundo, ele vai para o lado direito do objeto (NI-08). Abrir o baú só põe a arma no chão, ao lado dele, onde o ícone do
   E da arma não cobre o baú; equipar é outro E, para o jogador ver a arma antes de
   trocar.
 - **Moedas:** caem sempre, na quantidade da seção 5, e se pegam encostando, sem o E.
@@ -432,8 +433,11 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
     guardado por arma (SA-03).
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
     mudam em relação à arma da mão, cada uma com o nível dela no ferreiro, verde para
-    mais e vermelho para menos ("Dano +1 Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
-    `NormalFontCharset.txt` em 2026-10-07).
+    mais e vermelho para menos ("Dano +1 Vel -2"); sem diferença, "igual". A fonte tem
+    o "+" e o "-" (conferido no `NormalFontCharset.txt` em 2026-10-07). Se em cima ela
+    encostar no HUD, vai para o lado direito da arma, depois do ícone do E, e desce até
+    sair de baixo dele (NI-08): empurrada só para a direita, com a arma no canto de cima
+    à esquerda, ela ia parar a 10 tiles da arma.
 - **Atributos** (aprovado em 2026-11-17): Vida, Ki, Força e Velocidade, cada um um
   número inteiro pequeno, que os itens equipados somam aos valores de partida (seção 5).
   A Força soma ao dano de cada golpe de arma, e não ao shuriken, que é poder de Ki. A
@@ -483,10 +487,11 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   dá 20×11 tiles de 16 px visíveis e escala inteira para 1280×720 (4×) e
   1920×1080 (6×).
 - **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
-  moedas abaixo deles, a arma equipada num quadro ao lado dos corações (com o nível do
-  ferreiro, +1 ou +2, no canto do quadro), os dois equipáveis em quadrinhos ao lado da
-  arma, barra do chefe embaixo e uma barrinha leve sobre cada inimigo, que só aparece
-  depois do primeiro dano para não poluir a tela. Os amuletos aparecem nos próprios
+  moedas abaixo deles, a arma equipada num quadro depois do último coração ou da última
+  carga de Ki, o que acabar mais à direita, porque o quadro desce até a linha das cargas
+  (com o nível do ferreiro, +1 ou +2, no canto do quadro), os dois equipáveis em
+  quadrinhos ao lado da arma, barra do chefe embaixo e uma barrinha leve sobre cada
+  inimigo, que só aparece depois do primeiro dano para não poluir a tela. Os amuletos aparecem nos próprios
   corações e cargas de Ki. Corações, onigiris e moedas são do Ninja Adventure.
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
   "Oni do Sanzu". Fica embaixo, centralizada, sobre a fileira de parede de baixo da

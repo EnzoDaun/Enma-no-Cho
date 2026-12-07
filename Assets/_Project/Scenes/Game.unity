@@ -10722,6 +10722,7 @@ MonoBehaviour:
   weaponFrame: {fileID: 1208108204}
   weaponIcon: {fileID: 510049544}
   weaponFrameGap: 2
+  promptSide: 10
   weaponLevel: {fileID: 1245403765}
   equipSlots:
   - {fileID: 962171160}
@@ -10741,6 +10742,7 @@ MonoBehaviour:
   - {fileID: 1208108204}
   - {fileID: 962171160}
   - {fileID: 1133340681}
+  - {fileID: 156617205}
   compareMargin: 4
   damageNumber: {fileID: 197260813}
   damageDuration: 0.6
