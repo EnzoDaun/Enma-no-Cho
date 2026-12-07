@@ -1883,7 +1883,13 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Critérios de aceite:**
   - "Continuar" começa no santuário com o que foi salvo, e fica desligado sem save;
   - morrer zera as moedas e volta à katana: só passa o que o altar salvou;
-  - salvar, fechar o jogo, abrir e continuar com tudo igual.
+  - salvar, fechar o jogo, abrir e continuar com tudo igual;
+  - a gravação é atômica: grava num arquivo temporário e só troca pelo save depois de
+    completo, para uma queda no meio não apagar o progresso (achado no SF-01, em
+    2026-12-06);
+  - ao aplicar o save, os equipáveis entram na ordem salva, que é a ordem dos espaços, e
+    na troca seguinte sai o do primeiro espaço: o save não guarda qual entrou primeiro
+    (achado no SF-01, em 2026-12-06).
 - **Fora do escopo:** —
 - **Plano:** a escrever quando o card entrar em andamento.
 
