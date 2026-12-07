@@ -2307,7 +2307,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-08 · HUD com tudo cheio e a arma no canto
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
 - **Referências:** design, seção 4 ("HUD" e "Arma no chão").
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** com 6 corações e 5 cargas de Ki, as cargas aparecem inteiras; com a arma no
@@ -2361,6 +2361,20 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `NI-08_antes_arma`). Depois do Play, `git diff`.
   - **Commits:** `card NI-08: plano`, `card NI-08: regra do lugar livre do HUD`, `card
     NI-08: HUD com tudo cheio e a arma no canto` e `card NI-08: conclusão`.
+- **Resultado:** RED com o esqueleto que devolve sempre o lugar de cima: falharam o 2, o
+  3 e o 4, os três recebendo o lugar de cima, e o 1 passou, como previsto; GREEN com a
+  suíte inteira em 246. A linha das cargas passou a ter a largura das cargas, porque no
+  `keepClear` os 120 px fixos dela iriam até x 162 e tirariam a comparação de lugares
+  livres.
+  Em Play, com a `Room1` temporária, 6 corações e 5 cargas cheias: as cargas vão de x 42
+  a 127, e o quadro foi para x 129, com a 5ª inteira à vista (`NI-08_cheio`). Com a ōdachi
+  no chão de cima à esquerda e o ninja ao lado dela, o ícone do E foi para o lado direito
+  da arma (tela de 1280×720: x 85 a 121, y 453 a 497, abaixo da linha das moedas), as
+  moedas ficaram à vista, e a comparação começou 4 px depois do E e desceu até sair de
+  baixo da linha das moedas (`NI-08_arma_no_canto`). Com a arma no meio da sala, o E e a
+  comparação continuaram em cima dela, como antes (`NI-08_arma_no_meio`). As capturas de
+  antes são `NI-08_antes` e `NI-08_antes_arma`, todas em `Temp/Captures`. O `git diff`
+  depois do Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### CH-06 · Fujin e Oni ordenados pelo pivô
 
