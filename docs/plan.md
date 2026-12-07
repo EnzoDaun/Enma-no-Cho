@@ -162,6 +162,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
 | 12 | SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
 | 12 | IN-08 | Ataque dos três ninjas na abertura | Enzo | IN-06 |
+| 12 | NI-08 | HUD com tudo cheio e a arma no canto | Enzo | NI-06, SA-04 |
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
@@ -1851,6 +1852,26 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - no quadro do ataque, os três estão na pose de ataque virada para o ninja;
   - o console fica sem erro.
 - **Fora do escopo:** mudar a história da abertura.
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### NI-08 · HUD com tudo cheio e a arma no canto
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
+- **Referências:** design, seção 4 ("HUD" e "Arma no chão").
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** com 6 corações e 5 cargas de Ki, as cargas aparecem inteiras; com a arma no
+  chão no canto de cima à esquerda, a comparação fica ao lado dela, e o ícone do E não
+  cobre as moedas.
+- **Por que** (achado jogando o Bloco 7, em 2026-12-06): com os dois amuletos, o quadro
+  da arma anda para a direita com os corações, e a metade de cima da 5ª carga de Ki fica
+  embaixo dele; com a ōdachi no canto de cima à esquerda da Sala 1, a comparação foge do
+  HUD e aparece a uns 10 tiles da arma, sobre o portão, e o ícone do E cobre a contagem
+  de moedas.
+- **Critérios de aceite:**
+  - captura com 6 corações e 5 cargas de Ki, todas à vista;
+  - captura com a arma no canto de cima à esquerda, a comparação ao lado dela e as moedas
+    à vista.
+- **Fora do escopo:** o nível do ferreiro no quadro da arma (SA-03).
 - **Plano:** a escrever quando o card entrar em andamento.
 
 ## Bloco 13 — Fluxo e save (Miguel)
