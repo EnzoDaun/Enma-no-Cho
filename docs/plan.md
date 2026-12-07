@@ -95,7 +95,7 @@ atirador faz o papel dela.
 | 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
 | 9 | Enzo | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
-| 11 | Miguel | NPCs | 8 |
+| 11 | Enzo | NPCs | 8 |
 | 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
 | 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 |
 | 14 | Enzo | Final e build | todos os anteriores |
@@ -155,8 +155,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
 | 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
 | 10 | SA-09 | Anel do boneco inteiro (abaixo da linha de corte) | Enzo | SA-01 |
-| 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
-| 11 | IN-07 | Atirador perto do ninja | Miguel | IN-02 |
+| 11 | SA-02 | Os NPCs que falam | Enzo | SA-01 |
+| 11 | IN-07 | Atirador perto do ninja | Enzo | IN-02 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
@@ -1932,11 +1932,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   debaixo dele, 819 de 832 pixels batem com a referência (eram 624), e a diferença média
   caiu de 29,9 para 0,4. A suíte inteira passou (190 testes), e o console ficou sem erro.
 
-## Bloco 11 — NPCs (Miguel)
+## Bloco 11 — NPCs (Enzo)
 
 ### SA-02 · Os NPCs que falam
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-01
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seções 1 e 3 ("Sala segura").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
@@ -1949,7 +1949,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-07 · Atirador perto do ninja
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** IN-02
 - **Referências:** design, seções 5 e 6 ("Atirador").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
