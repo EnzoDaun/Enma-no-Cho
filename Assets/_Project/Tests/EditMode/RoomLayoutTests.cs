@@ -457,6 +457,47 @@ namespace Game.Tests.EditMode
             Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(FlatCorners, 10, 5, ':'))), "':' sem lista nenhuma");
         }
 
+        // MU-09: o colisor do penhasco segue a beirada desenhada. Com o PlateauCorners, o planalto ocupa os cantos das
+        // colunas 4 a 6 nas linhas 2 e 3, e a linha 4 debaixo dele vira penhasco.
+        static RoomLayout Plateau() => RoomLayout.Parse(WithCorners(FloorRoom(), PlateauCorners));
+        static (float, float, float, float) Part(float x, float y, float w, float h) => (x, y, w, h);
+
+        [Test]
+        public void GroundTile_HasNoRock()
+        {
+            CollectionAssert.IsEmpty(Plateau().RockParts(10, 6), "longe do planalto, o tile é todo chão");
+        }
+
+        // O achado do card: descendo até o planalto, a peça desenha o chão nas 12 a 13 linhas de cima.
+        [Test]
+        public void TileAboveThePlateau_BlocksOnlyTheBottomBand()
+        {
+            CollectionAssert.AreEqual(new[] { Part(0f, 0f, 1f, 0.25f) }, Plateau().RockParts(5, 1), "só a faixa de baixo é penhasco");
+        }
+
+        [Test]
+        public void TileBelowTheCliff_BlocksAllButTheBottomBand()
+        {
+            CollectionAssert.AreEqual(new[] { Part(0f, 0.25f, 1f, 0.75f) }, Plateau().RockParts(5, 4), "o pé do penhasco deixa a faixa de baixo livre");
+        }
+
+        [Test]
+        public void RockTile_BlocksWhole_AndOneCorner_BlocksItsQuarter()
+        {
+            CollectionAssert.AreEqual(new[] { Part(0f, 0f, 1f, 1f) }, Plateau().RockParts(5, 2), "todo de planalto, o tile inteiro");
+            CollectionAssert.AreEqual(new[] { Part(0f, 0f, 0.5f, 0.25f) }, Plateau().RockParts(6, 1), "só o canto de baixo à esquerda é planalto: o quarto dele");
+        }
+
+        // A água desenha a margem no meio do tile: com os cantos de baixo na água, só a metade de baixo bloqueia.
+        [Test]
+        public void TileAboveTheWater_BlocksOnlyTheBottomHalf()
+        {
+            var lake = WithCorner(WithCorner(FlatCorners, 5, 2, '~'), 6, 2, '~');
+            var room = RoomLayout.Parse(WithCorners(FloorRoom(), lake));
+            CollectionAssert.AreEqual(new[] { Part(0f, 0f, 1f, 0.5f) }, room.WaterParts(5, 1), "a metade de cima é chão desenhado");
+            CollectionAssert.IsEmpty(room.RockParts(5, 1), "água não é penhasco");
+        }
+
         // Só o chão deixa passar: parede, água, portas e todo adereço (com colisor na layer Wall) bloqueiam.
         [Test]
         public void OnlyFloor_LetsEnemiesThrough()

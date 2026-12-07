@@ -142,6 +142,11 @@ namespace Game.EditorTools
                     }
                 }
 
+                if (cornerTiles != null)
+                {
+                    SolidParts(walls, (c, r) => OnRock(layout, c, r) && !TouchesWater(layout, c, r), layout.RockParts);
+                    SolidParts(water, (c, r) => TouchesWater(layout, c, r) && !crossed.Contains((c, r)), layout.WaterParts);
+                }
                 BuildProps(root.transform, layout);
                 BuildBorder(root.transform, layout);
                 var controller = root.GetComponent<RoomController>();
@@ -456,6 +461,59 @@ namespace Game.EditorTools
                     return false;
             }
             return true;
+        }
+
+        // O colisor segue a beirada desenhada (MU-09): o tile inteiro travava o chão das peças de borda, quase um tile
+        // inteiro na borda de baixo das salas. O colisor dos tiles se desliga, e as partes de cada tile viram caixas,
+        // juntadas pela linha e unidas pelo CompositeCollider2D do tilemap; regravadas só se mudarem, como a Border.
+        static void SolidParts(Tilemap map, System.Func<int, int, bool> takes, System.Func<int, int, List<(float X, float Y, float W, float H)>> partsOf)
+        {
+            map.GetComponent<TilemapCollider2D>().enabled = false;
+            var parts = new List<Rect>();
+            for (int row = 0; row < RoomLayout.Height; row++)
+                for (int column = 0; column < RoomLayout.Width; column++)
+                    if (takes(column, row))
+                        foreach (var p in partsOf(column, row))
+                            parts.Add(new Rect(column - RoomLayout.Width / 2 + p.X, RoomLayout.Height / 2 - row + p.Y, p.W, p.H));
+
+            var wanted = new List<Rect>();
+            foreach (var part in parts.OrderBy(p => p.y).ThenBy(p => p.height).ThenBy(p => p.x))
+            {
+                int last = wanted.Count - 1;
+                if (last >= 0 && wanted[last].y == part.y && wanted[last].height == part.height && wanted[last].xMax == part.x)
+                    wanted[last] = new Rect(wanted[last].x, part.y, wanted[last].width + part.width, part.height);
+                else
+                    wanted.Add(part);
+            }
+
+            var current = map.GetComponents<BoxCollider2D>();
+            bool same = current.Length == wanted.Count
+                && current.Zip(wanted, (c, w) => c.offset == w.center && c.size == w.size).All(s => s);
+            if (!same)
+            {
+                foreach (var box in current)
+                    Object.DestroyImmediate(box);
+                foreach (var w in wanted)
+                {
+                    var box = map.gameObject.AddComponent<BoxCollider2D>();
+                    box.offset = w.center;
+                    box.size = w.size;
+                    box.compositeOperation = Collider2D.CompositeOperation.Merge;
+                }
+            }
+            // Sem nenhuma parte, o composite guardava a forma antiga dos tiles e ainda travava (a Arena, sem penhasco), e
+            // ele não aceita ser desligado: sai quando não há o que juntar, e volta, refeito, quando há.
+            var composite = map.GetComponent<CompositeCollider2D>();
+            if (wanted.Count == 0)
+            {
+                if (composite != null)
+                    Object.DestroyImmediate(composite);
+                return;
+            }
+            if (composite == null)
+                composite = map.gameObject.AddComponent<CompositeCollider2D>();
+            composite.geometryType = CompositeCollider2D.GeometryType.Polygons;
+            composite.GenerateGeometry();
         }
 
         // A parede invisível na borda (aprovada no MU-02): todo tile de chão da borda fora da porta ganha, do lado de
