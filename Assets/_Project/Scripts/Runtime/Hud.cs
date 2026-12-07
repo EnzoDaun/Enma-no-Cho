@@ -12,7 +12,6 @@ namespace Game.Runtime
     public class Hud : MonoBehaviour
     {
         [SerializeField] PlayerController player;
-        [SerializeField] OniBrain oni;
         // Some na pausa: os espaços de equipável ficam no alto da tela, embaixo do título "Pausa", e a pausa já repete
         // vida, Ki, moedas e arma, com os atributos mostrando o efeito dos equipáveis.
         [SerializeField] CanvasGroup group;
@@ -57,9 +56,12 @@ namespace Game.Runtime
         [SerializeField] float damageRise = 8f;
         [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
+        // O nome de cada chefe vem do asset dele (design, seção 4): "Oni do Sanzu".
+        [SerializeField] Text bossName;
         [SerializeField] RectTransform bossFill;
-        // Largura do vão de dentro da moldura, onde corre o recheio.
-        [SerializeField] float bossBarWidth = 88f;
+        // Largura do vão de dentro da moldura, onde corre o recheio: 72, para o nome mais longo ("Fujin do Portão",
+        // 78 px) caber à esquerda sem a barra passar dos 160 px.
+        [SerializeField] float bossBarWidth = 72f;
         // A parte perdida fica clara um instante e desce até a vida nova: o jogador vê quanto tirou.
         [SerializeField] RectTransform bossTrail;
         [SerializeField] float trailHold = 0.4f;
@@ -81,6 +83,8 @@ namespace Game.Runtime
         float shownAt = float.NegativeInfinity;
         Vector2 barRestPosition;
         bool barWasVisible;
+        // O chefe que a barra mostrou por último: trocar de chefe refaz o nome e a marca da fase.
+        IBoss shownBoss;
         // O texto só é refeito quando o saldo muda: montar a string a cada quadro geraria lixo à toa.
         int shownCoins = -1;
         WeaponStats shownWeapon;
@@ -136,12 +140,13 @@ namespace Game.Runtime
                 coinCount.text = shownCoins.ToString();
             }
 
-            // Só na arena, com o Oni vivo; desligado ou fora da sala atual ele não tem vida para ler.
-            bool bossVisible = oni != null && oni.isActiveAndEnabled && oni.CurrentHealth > 0
+            // Só na arena, com o chefe vivo; desligado ou fora da sala atual ele não tem vida para ler.
+            var boss = Bosses.Current;
+            bool bossVisible = boss != null && ((Behaviour)boss).isActiveAndEnabled && boss.CurrentHealth > 0
                 && (flow == null || !flow.InPassage);
             bossBar.SetActive(bossVisible);
             if (bossVisible)
-                UpdateBossBar();
+                UpdateBossBar(boss);
             barWasVisible = bossVisible;
         }
 
@@ -321,19 +326,23 @@ namespace Game.Runtime
         static string ShortName(WeaponStat stat) =>
             stat == WeaponStat.Damage ? "Dano" : stat == WeaponStat.Reach ? "Alc" : stat == WeaponStat.Speed ? "Vel" : "Área";
 
-        void UpdateBossBar()
+        void UpdateBossBar(IBoss boss)
         {
             // Largura inteira: o Canvas está em escala inteira e meio pixel borraria a borda.
-            float width = Mathf.Round(bossBarWidth * oni.CurrentHealth / oni.MaxHealth);
+            float width = Mathf.Round(bossBarWidth * boss.CurrentHealth / boss.MaxHealth);
             bossFill.sizeDelta = new Vector2(width, bossFill.sizeDelta.y);
 
-            if (!barWasVisible)
+            if (!barWasVisible || boss != shownBoss)
             {
+                shownBoss = boss;
                 shownAt = Time.time;
                 trailWidth = width;
                 lastWidth = width;
+                bossName.text = boss.DisplayName;
+                // O Fujin não tem segunda fase: sem a marca, ela prometeria uma virada que não vem.
+                phaseMark.gameObject.SetActive(boss.PhaseTwoThreshold > 0f);
                 phaseMark.anchoredPosition = new Vector2(
-                    bossFill.anchoredPosition.x + Mathf.Round(bossBarWidth * oni.PhaseTwoThreshold), phaseMark.anchoredPosition.y);
+                    bossFill.anchoredPosition.x + Mathf.Round(bossBarWidth * boss.PhaseTwoThreshold), phaseMark.anchoredPosition.y);
             }
 
             // O rastro guarda só a própria largura; a vida continua vindo do Oni a cada quadro.
