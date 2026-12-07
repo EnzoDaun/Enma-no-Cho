@@ -31,3 +31,6 @@ World2/Props/pine 290 100 espelhado
 World2/Props/stones 40 150
 Shared/ground_spot_l 160 105 chão
 Shared/ground_spot_s 43 96 chão
+BandanaChest 112 116
+TabiChest 160 116
+OdachiChest 208 116
