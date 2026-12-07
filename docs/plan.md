@@ -2270,7 +2270,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-06 · Fujin e Oni ordenados pelo pivô
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
 - **Referências:** Resultado do CH-03; `Prefabs/Fujin.prefab`, `Prefabs/Oni.prefab` e
   `Prefabs/Raijin.prefab`.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2287,7 +2287,24 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o console fica sem erro.
 - **Fora do escopo:** os inimigos comuns; se algum deles sumir atrás de um objeto, é
   outro card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Mudança:** o `SpriteRenderer` do corpo do Fujin e o do Oni, na raiz de cada
+    prefab, passam a ordenar pelo pivô (os pés), como o do Raijin. Os redemoinhos do
+    Fujin e o efeito do golpe do Oni ficam como estão: o card é do corpo dos chefes.
+    Sem lógica nova, sem TDD; a prova são as capturas.
+  - **Quadros:** o mais alto de cada golpe, medido pela linha opaca mais alta do PNG
+    acima do pivô: no Fujin, o `gust_02` (4,31), o `whirlwind_cast_00` (3,88) e o
+    `blade_cast_00` (3,88); no Oni, o `club_raise_03` (4,56) e o `sweep_00` (3,25).
+  - **Prova:** em Play, a `Arena` com o Fujin e a `SanzuArena` com o Oni por objeto
+    temporário, com o cérebro e o Animator desligados e o quadro posto à mão. O objeto
+    mais alto perto da luta: um pilar da `Arena` e uma lanterna azul da `SanzuArena`.
+    Os pés do chefe ficam meio tile à frente do pivô do objeto, por cima dele na
+    horizontal: pelo centro do sprite (1,75 a 2,25 acima dos pés), o chefe ficaria
+    atrás, e por isso a posição separa o antes do depois. Uma captura por quadro com o
+    pivô, e uma por chefe com o centro posto de volta só no Play, para mostrar o antes.
+    Depois do Play, `git diff`.
+  - **Commits:** `card CH-06: plano`, `card CH-06: Fujin e Oni ordenados pelo pivô` e
+    `card CH-06: conclusão`.
 
 ## Bloco 13 — Fluxo e save (Miguel)
 
