@@ -2366,7 +2366,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-08 · Ataque dos três ninjas na abertura
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** IN-06
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** IN-06
 - **Referências:** design, seção 7 (itens 1 e 2); `Settings/Opening.asset`; Resultado do
   IN-06.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2380,7 +2380,35 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - no quadro do ataque, os três estão na pose de ataque virada para o ninja;
   - o console fica sem erro.
 - **Fora do escopo:** mudar a história da abertura.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Medido** (2026-12-07, no `CutscenePlayer` da cena, `walkSpeed` 2,5): o enemy1 e o
+    enemy2 andam 4,478 cada, em 1,791 s, e o enemy3 anda 2,100, em 0,840 s.
+  - **O roteiro espera o último:** no `Opening.asset`, o enemy3 e o enemy1 andam sem
+    esperar, e o passo que espera é o do enemy2, o mais longe junto com o enemy1. O
+    ataque sai quando os três já chegaram, 0,95 s depois de antes; a história não muda.
+  - **O parado não apaga a pose:** o enemy1 e o enemy2 chegam no mesmo quadro, e a ordem
+    das corrotinas nesse quadro não é garantida; o parado do enemy1 ainda apagaria o
+    ataque pedido no mesmo quadro. O `CutscenePlayer` passa a anotar quem está andando e
+    quem ganhou uma pose do roteiro no caminho (`CutsceneWalks`, no `Game.Core`): ao
+    chegar, o parado só toca se o roteiro não pediu outra animação para o ator. Pelo
+    estado do Animator não dá: o `Play` só troca o estado no quadro seguinte.
+  - **Descartado:** só a regra do parado, porque os dois dos lados atacariam deslizando
+    por 0,95 s; e só o roteiro, com uma espera de um quadro depois do último passo, porque
+    funcionaria pela coincidência das distâncias e quebraria calado se um ninja mudasse
+    de lugar.
+  - **Arquivos:** `Game.Core/CutsceneWalks.cs` e `CutsceneWalksTests`; `CutscenePlayer`;
+    `Settings/Opening.asset`. O `GameFlow`, o `RoomBuilder` e o `RoomController` não
+    mudam.
+  - **TDD:** (1) andou e chegou sem pose no caminho: toca o parado; (2) com uma pose
+    pedida no caminho, chegar não toca o parado; (3) a pose pedida antes de começar a
+    andar não vale para a caminhada nova; (4) a pose de um ator não segura o parado do
+    outro. O esqueleto devolve sempre "toca o parado", como hoje: falha só o 2.
+  - **Prova:** em Play, a abertura do começo; no quadro em que o ataque começa e 0,1 s
+    depois, os três Animators no estado de ataque virado para o ninja
+    (`attack_right`, `attack_left`, `attack_up`), com a captura `IN-08_ataque`; console
+    sem erro; `git diff` depois do Play.
+  - **Commits:** `card IN-08: plano`, `card IN-08: regra do parado na chegada`, `card
+    IN-08: os três atacam juntos` e `card IN-08: conclusão`.
 
 ### NI-08 · HUD com tudo cheio e a arma no canto
 
