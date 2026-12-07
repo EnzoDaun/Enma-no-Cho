@@ -1949,7 +1949,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-07 · Atirador perto do ninja
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-02
 - **Referências:** design, seções 5 e 6 ("Atirador").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
@@ -1965,7 +1965,21 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - com espaço atrás, ele continua recuando antes de atirar, como na seção 6;
   - o caso novo entra no `RangedTacticTests`.
 - **Fora do escopo:** os números da seção 5, que se ajustam jogando depois do card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Arquivos:* `Core/RangedTactic.cs`: o `Decide` ganha o `canRetreat`. Perto demais e
+    com espaço atrás, recua, como hoje; perto demais com o recuo travado, atira se vê o
+    ninja (sem vista, o tiro bateria na parede, e ele se aproxima pelo caminho). Caso novo
+    em `RangedTacticTests.cs`. `Runtime/EnemyBrain.cs` ganha o `CanStep`: os pés do
+    inimigo lançados na direção do passo, contra o que segura o corpo dele (a matriz de
+    colisão da layer dele, sem triggers: parede, água e adereços). O `ShooterBrain`
+    pergunta se cabe um passo de 0,3 para trás antes de decidir; o `shortcut` do recuo em
+    linha reta sai, porque o recuo travado agora atira.
+  - *Prova:* o RED com o esqueleto que ignora o `canRetreat` (o comportamento de hoje):
+    só o caso novo falha; o GREEN; no jogo, com objeto temporário numa sala, a lanterna
+    encostada na parede e o ninja a 1,2 começa o aviso e atira, e no meio da sala recua
+    como antes.
+  - *Commits:* `card IN-07: plano`; `card IN-07: recuo travado no Core`;
+    `card IN-07: atirador encurralado atira`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
 
