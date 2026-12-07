@@ -16,6 +16,7 @@ namespace Game.Runtime
 
         WindupCycle cycle;
         int playerMask;
+        int wallMask;
         bool alert;
         Vector2 velocity;
         Vector2 aim;
@@ -30,6 +31,7 @@ namespace Game.Runtime
             cycle = new WindupCycle(stats.windupDuration, stats.recoverDuration);
             // A camada que o tiro acerta é de quem atira: a bola de fogo não acerta os outros inimigos.
             playerMask = LayerMask.GetMask("Player");
+            wallMask = LayerMask.GetMask("Wall");
         }
 
         protected override void Think(float now, Vector2 toTarget)
@@ -41,7 +43,10 @@ namespace Game.Runtime
                 Fire();
             else if (alert && !cycle.InWindup(now))
             {
-                switch (RangedTactic.Decide(toTarget.magnitude, CanSee(toTarget), stats.retreatRange, stats.attackRange))
+                // O lançamento só sai quando o recuo está em jogo: longe do ninja, a parede atrás não importa.
+                float distance = toTarget.magnitude;
+                bool blocked = distance < stats.retreatRange && BlockedToward(-toTarget, stats.retreatClearance);
+                switch (RangedTactic.Decide(distance, CanSee(toTarget), stats.retreatRange, stats.attackRange, blocked))
                 {
                     case RangedMove.Approach:
                         velocity = ChaseDirection(now) * stats.moveSpeed;
@@ -87,8 +92,13 @@ namespace Game.Runtime
                 Targets = playerMask,
                 Radius = fireballRadius,
             };
-            // Do meio do corpo, e não dos pés.
-            Projectile.Fire(shot, body.bounds.center, aim);
+            // Do meio do corpo, e não dos pés. Encostado na parede, o meio do corpo fica dentro dela, e a bola sumiria no
+            // quadro em que nasce (medido no IN-07: na parede de cima, o centro fica 0,54 dentro do colisor); aí ela sai
+            // dos pés, um raio à frente na mira.
+            Vector2 from = body.bounds.center;
+            if (Physics2D.OverlapCircle(from, fireballRadius, wallMask) != null)
+                from = (Vector2)transform.position + aim * fireballRadius;
+            Projectile.Fire(shot, from, aim);
             if (feedback != null)
                 feedback.Play(Sfx.Swing);
         }

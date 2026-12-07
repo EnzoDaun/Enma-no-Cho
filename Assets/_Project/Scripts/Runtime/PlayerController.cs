@@ -115,7 +115,17 @@ namespace Game.Runtime
         }
 
         void OnEnable() => map.Enable();
-        void OnDisable() => map.Disable();
+        // Desligado, o FixedUpdate para e o corpo guarda a última velocidade: na conversa com um NPC o ninja
+        // deslizava até a parede (1,24 unidade, medido em 2026-12-07). E o Update para: sem o parado, ele
+        // falaria andando no lugar. Morto, fica a animação de morte.
+        void OnDisable()
+        {
+            map.Disable();
+            if (rb != null)
+                rb.linearVelocity = Vector2.zero;
+            if (animator != null && animator.isActiveAndEnabled && health != null && !health.IsDead)
+                Play(CharacterAnimation.State(CharacterAction.Idle, facing.Current));
+        }
 
         void Update()
         {
@@ -158,7 +168,12 @@ namespace Game.Runtime
             // O mais perto dentro do alcance ganha o ícone do E; comendo, o ícone não aparece.
             var target = Interactable.Focus(transform.position, stats.interactRange);
             if (target != null && interact.WasPressedThisFrame() && !IsDashing)
+            {
                 target.Interact(this);
+                // A conversa com o NPC desliga o ninja: o resto do quadro tocaria o andar por cima do parado do OnDisable.
+                if (!enabled)
+                    return;
+            }
 
             if (dash.WasPressedThisFrame() && !IsDashing && dashCooldown.TryUse(now))
             {

@@ -24,6 +24,7 @@ MonoBehaviour:
   slashAngle: 120
   coins: 2
   retreatRange: 2.5
+  retreatClearance: 0.5
   projectileSpeed: 6
   knockbackDuration: 0.1
   knockbackSpeed: 6

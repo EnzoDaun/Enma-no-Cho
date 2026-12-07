@@ -95,7 +95,7 @@ atirador faz o papel dela.
 | 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
 | 9 | Enzo | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
-| 11 | Miguel | NPCs | 8 |
+| 11 | Enzo | NPCs | 8 |
 | 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
 | 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 |
 | 14 | Enzo | Final e build | todos os anteriores |
@@ -155,8 +155,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
 | 10 | IN-06 | Ninjas da abertura em 32 px (abaixo da linha de corte) | Enzo | NI-04 |
 | 10 | SA-09 | Anel do boneco inteiro (abaixo da linha de corte) | Enzo | SA-01 |
-| 11 | SA-02 | Os NPCs que falam | Miguel | SA-01 |
-| 11 | IN-07 | Atirador perto do ninja | Miguel | IN-02 |
+| 11 | SA-02 | Os NPCs que falam | Enzo | SA-01 |
+| 11 | IN-07 | Atirador perto do ninja | Enzo | IN-02 |
 | 12 | SA-08 | Baús dos Mundos 2 e 3 e boneco de palha | Enzo | SA-04, SA-07 |
 | 12 | CH-05 | Recompensa, saída e barra com o nome | Enzo | CH-02, CH-03, CH-04 |
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
@@ -1932,11 +1932,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   debaixo dele, 819 de 832 pixels batem com a referência (eram 624), e a diferença média
   caiu de 29,9 para 0,4. A suíte inteira passou (190 testes), e o console ficou sem erro.
 
-## Bloco 11 — NPCs (Miguel)
+## Bloco 11 — NPCs (Enzo)
 
 ### SA-02 · Os NPCs que falam
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-01
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-01
 - **Referências:** design, seções 1 e 3 ("Sala segura").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o ferreiro, o tanuki e o mestre falando pela caixa de diálogo, com o E; o
@@ -1945,11 +1945,63 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o objeto mais perto dentro do alcance mostra o ícone do E e é o que responde;
   - as falas ficam num asset editável, fora do código.
 - **Fora do escopo:** a forja (SA-03), a loja (SA-05) e os poderes (SA-06).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Caixa de diálogo:** a `DialogBox` só conhece o Enma e o ninja. Ela ganha o
+    `Speaker.Npc` e um `Begin` com o nome e o retrato de quem fala; o tribunal continua
+    no `Begin` de hoje. A fala avança pelo clique na caixa, como no tribunal (design,
+    seção 3).
+  - **Falas:** um asset `NpcLines` por NPC em `Settings/Npcs`, com o nome na caixa
+    ("Ferreiro", "Tanuki", "Mestre": "Amenomahitotsu" não cabe no rótulo feito para
+    "Enma"), o retrato e as falas, a mesma conversa a cada visita.
+  - **NPC:** o `NpcTalk`, um `Interactable`, abre a caixa no E, desliga o ninja e o
+    religa quando a conversa fecha: o clique que avança a fala é o botão do ataque.
+    Desligado, o ninja guarda a última velocidade (o `OnDisable` só desliga a entrada),
+    e o `PlayerController` passa a zerá-la, se o Play confirmar que ele desliza.
+  - **Prefabs:** o `Blacksmith`, o `Merchant` e o `Master` ganham o `NpcTalk` e o
+    ícone do E (o filho `Prompt` do `WeaponPickup`, na ordem 30, acima da cabeça). O
+    sapo fica como está. Os três prefabs são gerados pelo `OwnArtImporter`, que os
+    recria do zero se a arte mudar: um teste de EditMode barra o NPC sem fala (os três
+    falam, com 2 a 4 falas e retrato; o sapo não fala). Descartamos ensinar o
+    importador a pôr o `NpcTalk`, mais código num gerador para o que o teste já pega.
+  - **Retrato:** a `arte-propria` só tem o idle. Um quadrado de 19×19 do `idle_00`, da
+    linha de cima do desenho para baixo e centrado na cabeça, ampliado 2× em Point
+    para 38×38, sobre o fundo (20, 27, 27) do retrato do Enma, em
+    `Art/SafeRoom/Npcs/<NPC>/portrait.png`. O `ImportNpc` passa a importar o
+    `portrait` como os personagens (pivô no centro, PPU 16, Point, sem compressão), e a
+    barreira do NI-02 passa. Descartamos o recorte em 1×: a cabeça tem cerca de 12 px
+    e viraria um ponto no quadro de 38.
+  - **TDD:** sem lógica nova. A regra do mais perto já é do `Interactable`; o resto é
+    caixa de diálogo e asset.
+  - **Prova:** em Play, o `SafeRoom` instanciado por objeto temporário e o ninja posto
+    perto de cada NPC: a captura da caixa com cada um. Nenhum par de NPCs fica a menos
+    de 2 do outro (o mais perto é o ferreiro e o mestre, a 3,6), e o alcance do E é 1:
+    para o mais perto, uma cópia temporária do tanuki a 1,2 do ferreiro. Depois de cada
+    Play, `git diff`. No fim do bloco, o E e a conversa inteira pela entrada de verdade.
+  - **Commits:** `card SA-02: plano`, `card SA-02: caixa de diálogo com o nome e o
+    retrato de quem fala`, `card SA-02: ferreiro, tanuki e mestre falam com o E` e
+    `card SA-02: conclusão`.
+  - **Fora:** o santuário na `Game.unity` e no fluxo (MU-07) e o sapo falando.
+- **Resultado:** sem TDD, como no Plano. O `NpcPrefabTests` tem 4 casos (os três NPCs
+  com fala, retrato, nome e ícone; o sapo sem fala), e a suíte passou inteira (220). O
+  importador gravou os 3 retratos com PPU 16, Point, sem compressão e pivô no centro, e
+  a segunda rodada gravou 0, sem regravar nenhum prefab. Em Play, com o `SafeRoom` por
+  objeto temporário: o ícone do E fica a 2 px da cabeça de cada NPC (y = 1,97, 2,16 e
+  2,28), só no focado; cada conversa vai até o fim pelo clique e devolve o ninja
+  ligado; o `{nome}` e o "ō" aparecem; a fala mais longa (83 letras) cabe em 2 linhas.
+  Desligado, o ninja deslizava 1,24 até a parede; na conversa, a velocidade dele é 0. Achado
+  jogando: o nome de quem fala nunca aparecia, nem o do Enma, porque a linha da fonte
+  (12 px) é mais alta que o rótulo `Box/Speaker` (11 px) com o corte vertical; o rótulo
+  passou a transbordar (aprovado pelo Enzo em 2026-12-07). No retrato do tanuki, o
+  chapéu é mais largo que o recorte e sai cortado dos lados. O `git diff` depois de cada
+  Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits. Pela entrada de
+  verdade, no fim do bloco: o E abriu a conversa com cada um dos três; com a cópia do
+  tanuki a 1,2 do ferreiro, só o mais perto acendeu o ícone e respondeu, dos dois lados.
+  A conversa inteira pelo clique do mouse, até fechar e devolver o ninja, foi conferida
+  pelo Enzo em 2026-12-07: o clique simulado não chega à interface, como no SA-07.
 
 ### IN-07 · Atirador perto do ninja
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** IN-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** IN-02
 - **Referências:** design, seções 5 e 6 ("Atirador").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
@@ -1965,7 +2017,54 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - com espaço atrás, ele continua recuando antes de atirar, como na seção 6;
   - o caso novo entra no `RangedTacticTests`.
 - **Fora do escopo:** os números da seção 5, que se ajustam jogando depois do card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Recuo travado:** a cada quadro em que a decisão seria recuar, o atirador lança o
+    colisor dos pés para trás, para longe do ninja, contra a camada `Wall`, a mesma do
+    `CanSee`. Travado é bater a menos do `retreatClearance` numa parede de frente para o
+    recuo: a parede ao lado, em que ele só raspa, não conta. O lançamento é um método
+    protegido do `EnemyBrain`, ao lado do `CanSee`, porque o colisor dos pés e o filtro
+    são dele. Decide no mesmo quadro: quando o ninja dá a volta, o lançamento sai na
+    direção nova. Descartamos medir o deslocamento numa janela de tempo, que pede estado e
+    um jeito de o travado expirar e confunde deslizar na parede com estar preso. Outro
+    inimigo atrás não conta como parede.
+  - **Número:** `retreatClearance` = 0,5 no `EnemyStats` e nos três atiradores
+    (`LanternStats`, `LanternGreenStats` e `SkullBlueStats`): na velocidade 2 da
+    lanterna, 0,25 s de recuo. Com menos espaço que isso, ele chegaria na parede quase
+    sem ganhar distância, e a katana (1,4) ainda o alcançaria.
+  - **Decisão:** o `RangedTactic.Decide` ganha o `retreatBlocked`. Travado, a regra de
+    perto não vale, e vale a de longe: atira se vê o ninja, se aproxima pelo caminho se
+    não vê.
+  - **TDD** (`RangedTacticTests`): os três casos de hoje passam a chamar com o recuo
+    livre; o `TooClose_Retreats_EvenInSight` é a prova de que, com espaço atrás, ele
+    continua recuando. Dois casos novos: `TooClose_RetreatBlocked_ShootsInSight` (a 1,5,
+    vendo o ninja e travado, atira) e `TooClose_RetreatBlocked_OutOfSight_Approaches`
+    (perto, travado e com um pilar no meio, se aproxima, porque o tiro bateria na
+    parede). O esqueleto recebe o `retreatBlocked` e o ignora: só os dois novos falham,
+    com Retreat no lugar do esperado.
+  - **Prova:** nenhuma sala tem atirador ainda (MU-07); na Sala 1 do Mundo 1, uma
+    lanterna por objeto temporário, com os dois tengus desligados. Encostada numa
+    parede, com o ninja a menos de 2,5, ela atira; longe da parede, ela recua antes de
+    atirar. Em Play, também a lanterna encostada numa parede ao lado, para conferir que
+    ela continua recuando. Depois de cada Play, `git diff`. No fim do bloco, pela
+    entrada de verdade.
+  - **Commits:** `card IN-07: plano`, `card IN-07: atirador atira com o recuo travado`
+    (Core, teste, `EnemyBrain`, `ShooterBrain`, `EnemyStats` e os três assets) e
+    `card IN-07: conclusão`.
+- **Resultado:** no RED, só os dois casos novos falharam, com Retreat no lugar de Shoot
+  e de Approach; os três de antes passaram. No GREEN, a suíte passou inteira (222). Em
+  Play, na Sala 1 com a lanterna temporária: encostada na parede de cima, com o ninja
+  embaixo a 1,5, ela ficou em y = 1,10 e começou o aviso, mas a bola sumia no quadro em
+  que nascia, porque o meio do corpo fica 0,54 dentro do colisor da parede. Achado
+  jogando: a bola passou a sair dos pés, um raio à frente na mira, quando o meio do corpo
+  está dentro da parede (aprovado pelo Enzo em 2026-12-07). Depois disso, o ninja parado
+  foi de 5 para 3 corações em 3,6 s e morreu. Longe da parede, ela recuou de 1,50 para
+  2,54 antes de atirar. Na parede ao lado, com o ninja embaixo, ela deslizou para cima
+  até 2,51: a parede de lado não trava o recuo (o lançamento acha essa parede a 0,00,
+  com a face perpendicular, e o filtro da face a descarta). Na parede ao lado, com o
+  ninja do lado, ela atirou e levou o ninja de 5 a 2 corações em 4,5 s. Pela entrada de
+  verdade, no fim do bloco, a lanterna encostada na parede de cima matou o ninja parado
+  a 1,52 dela, sem sair da parede. O `git diff` depois de cada Play só mostrou o ruído
+  conhecido da `Game.unity`, fora dos commits.
 
 ## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
 

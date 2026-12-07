@@ -6,7 +6,8 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    public enum Speaker { Enma, Shinobi }
+    // Npc é quem abriu a conversa pelo E (santuário): o nome e o retrato vêm do asset dele, no Begin.
+    public enum Speaker { Enma, Shinobi, Npc }
 
     // Uma fala e quem a diz; {nome} é trocado pelo nome do jogador quando a fala começa.
     [Serializable]
@@ -43,15 +44,22 @@ namespace Game.Runtime
         Typewriter typewriter;
         IList<DialogLine> lines;
         int lineIndex;
+        string npcName;
+        Sprite npcPortrait;
 
         // Lidos pelo Enma do tribunal (EnmaPresence), que gesticula só enquanto a fala dele entra.
         public bool IsOpen => typewriter != null;
         public bool EnmaSpeaks => IsOpen && lines[lineIndex].speaker == Speaker.Enma;
         public bool TextFinished => !IsOpen || typewriter.IsFinished;
 
-        public void Begin(IList<DialogLine> lines)
+        public void Begin(IList<DialogLine> lines) => Begin(lines, null, null);
+
+        // A conversa com um NPC: as falas Speaker.Npc saem com este nome e este retrato.
+        public void Begin(IList<DialogLine> lines, string npcName, Sprite npcPortrait)
         {
             this.lines = lines;
+            this.npcName = npcName;
+            this.npcPortrait = npcPortrait;
             gameObject.SetActive(true);
             lineIndex = 0;
             StartLine();
@@ -101,9 +109,21 @@ namespace Game.Runtime
         void StartLine()
         {
             var line = lines[lineIndex];
-            bool enma = line.speaker == Speaker.Enma;
-            speakerLabel.text = enma ? enmaName : RunProgress.PlayerName;
-            portrait.sprite = enma ? enmaPortrait : shinobiPortrait;
+            switch (line.speaker)
+            {
+                case Speaker.Enma:
+                    speakerLabel.text = enmaName;
+                    portrait.sprite = enmaPortrait;
+                    break;
+                case Speaker.Npc:
+                    speakerLabel.text = npcName;
+                    portrait.sprite = npcPortrait;
+                    break;
+                default:
+                    speakerLabel.text = RunProgress.PlayerName;
+                    portrait.sprite = shinobiPortrait;
+                    break;
+            }
             typewriter = new Typewriter(line.text.Replace(NameToken, RunProgress.PlayerName), charactersPerSecond);
             body.text = "";
             moreArrow.SetActive(false);
