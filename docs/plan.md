@@ -1997,7 +1997,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-07 · Atirador perto do ninja
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** IN-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** IN-02
 - **Referências:** design, seções 5 e 6 ("Atirador").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue
@@ -2013,7 +2013,39 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - com espaço atrás, ele continua recuando antes de atirar, como na seção 6;
   - o caso novo entra no `RangedTacticTests`.
 - **Fora do escopo:** os números da seção 5, que se ajustam jogando depois do card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Recuo travado:** a cada quadro em que a decisão seria recuar, o atirador lança o
+    colisor dos pés para trás, para longe do ninja, contra a camada `Wall`, a mesma do
+    `CanSee`. Travado é bater a menos do `retreatClearance` numa parede de frente para o
+    recuo: a parede ao lado, em que ele só raspa, não conta. O lançamento é um método
+    protegido do `EnemyBrain`, ao lado do `CanSee`, porque o colisor dos pés e o filtro
+    são dele. Decide no mesmo quadro: quando o ninja dá a volta, o lançamento sai na
+    direção nova. Descartamos medir o deslocamento numa janela de tempo, que pede estado e
+    um jeito de o travado expirar e confunde deslizar na parede com estar preso. Outro
+    inimigo atrás não conta como parede.
+  - **Número:** `retreatClearance` = 0,5 no `EnemyStats` e nos três atiradores
+    (`LanternStats`, `LanternGreenStats` e `SkullBlueStats`): na velocidade 2 da
+    lanterna, 0,25 s de recuo. Com menos espaço que isso, ele chegaria na parede quase
+    sem ganhar distância, e a katana (1,4) ainda o alcançaria.
+  - **Decisão:** o `RangedTactic.Decide` ganha o `retreatBlocked`. Travado, a regra de
+    perto não vale, e vale a de longe: atira se vê o ninja, se aproxima pelo caminho se
+    não vê.
+  - **TDD** (`RangedTacticTests`): os três casos de hoje passam a chamar com o recuo
+    livre; o `TooClose_Retreats_EvenInSight` é a prova de que, com espaço atrás, ele
+    continua recuando. Dois casos novos: `TooClose_RetreatBlocked_ShootsInSight` (a 1,5,
+    vendo o ninja e travado, atira) e `TooClose_RetreatBlocked_OutOfSight_Approaches`
+    (perto, travado e com um pilar no meio, se aproxima, porque o tiro bateria na
+    parede). O esqueleto recebe o `retreatBlocked` e o ignora: só os dois novos falham,
+    com Retreat no lugar do esperado.
+  - **Prova:** nenhuma sala tem atirador ainda (MU-07); na Sala 1 do Mundo 1, uma
+    lanterna por objeto temporário, com os dois tengus desligados. Encostada numa
+    parede, com o ninja a menos de 2,5, ela atira; longe da parede, ela recua antes de
+    atirar. Em Play, também a lanterna encostada numa parede ao lado, para conferir que
+    ela continua recuando. Depois de cada Play, `git diff`. No fim do bloco, pela
+    entrada de verdade.
+  - **Commits:** `card IN-07: plano`, `card IN-07: atirador atira com o recuo travado`
+    (Core, teste, `EnemyBrain`, `ShooterBrain`, `EnemyStats` e os três assets) e
+    `card IN-07: conclusão`.
 
 ## Bloco 12 — Recompensas, ferreiro, poderes e baús (Enzo)
 
