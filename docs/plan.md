@@ -2204,7 +2204,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-03 · Ferreiro
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-02
 - **Referências:** design, seções 4 ("Stats das armas", "HUD") e 5.
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o ferreiro subindo o nível da arma equipada por moedas.
@@ -2213,7 +2213,43 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     ferreiro;
   - sem moedas suficientes, ou com a arma no nível máximo, nada muda.
 - **Fora do escopo:** salvar o nível (SF-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano** (a escolha e o nível por arma aprovados pelo Enzo em 2026-12-07):
+  - **Pedido:** o E abre a conversa com o ferreiro como hoje; depois das falas, ele
+    oferece a forja, e a caixa mostra duas opções, "Forjar (10 moedas)" e "Agora
+    não". W/S ou as setas trocam a opção, e o E ou o clique nela confirma. Com as
+    moedas, ele forja e entrega com uma fala curta; sem elas, recusa, e nada muda; com
+    a arma no nível máximo, diz que não há mais o que tirar daquele ferro e não
+    oferece. Descartamos forjar só de falar, porque um E distraído gastaria as moedas
+    que disputam com o mercador, e o segundo E para confirmar, que se confunde com o
+    clique que avança a fala. A escolha fica na `DialogBox` (`Ask`), e o mestre do
+    SA-06 a usa para trocar o poder.
+  - **Nível por arma:** o nível fica guardado por arma; a lança pega do chão começa do
+    0, e a katana largada volta com o nível dela. Descartamos o nível do ninja, que
+    contradiz "na arma atual" (seção 5) e "o nível dela no ferreiro" (save), e zerar
+    na troca, que pune quem experimenta a arma do baú. O nível conta no golpe normal e
+    no final, na nota de Dano, e na comparação da arma no chão, cada uma com o dela.
+  - **Arquivos:** `Game.Core/ForgeLevels.cs` (a regra); `PlayerStats` com o custo, o
+    dano por nível e o máximo (10, 1 e 2, no asset); `PlayerController` forja e soma o
+    nível no golpe; `WeaponStats` dá as notas para um dano dado; o `NpcTalk` chama, no
+    fim das falas, a oferta do NPC (`INpcOffer`), e o `BlacksmithForge`, no prefab do
+    ferreiro, ao lado do `NpcTalk`, é a do ferreiro, com as falas dele no prefab; a
+    `DialogBox` ganha a escolha; o `Hud` mostra "+1" ou "+2" no canto do quadro da
+    arma, apagado no 0; a `PauseStats` põe o nível no nome da arma ("Katana +1"); na
+    `Game.unity`, as duas opções na caixa e o número no quadro. O design (seção 4, pausa)
+    passa o nível do ferreiro da coluna do ninja para a da arma.
+  - **TDD** (`ForgeLevelsTests`): (1) com 10 moedas e a arma no 0, a forja sobe para 1
+    e deixa 0 moedas; (2) com 9 moedas, nada muda; (3) com 30 moedas e a arma no 2,
+    nada muda; (4) com 25 moedas e a arma no 1, sobe para 2 e sobram 15; (5) forjar a
+    katana não sobe a lança, e a katana mantém o nível; (6) o dano conta o ferreiro: a
+    katana (dano 1) no nível 2 dá 3. O esqueleto não muda nada e devolve o nível 0 e o
+    dano da arma: falham o 1, o 4, o 5 e o 6; o 2 e o 3 passam.
+  - **Prova:** em Play, o `SafeRoom` por objeto temporário: falar com o ferreiro com
+    25 moedas, forjar duas vezes (moedas 25 → 15 → 5, "+1" e "+2" no quadro, "Katana
+    +2" e Dano 3 na pausa, 3 no boneco), a recusa com 5 moedas e a falta da oferta no
+    nível 2; capturas. A escolha pelas teclas de verdade fica no teste do fim do bloco.
+  - **Commits:** `card SA-03: plano`, `card SA-03: regra do ferreiro`, `card SA-03: o
+    ninja golpeia com o nível da arma`, `card SA-03: o ferreiro oferece a forja` e
+    `card SA-03: conclusão`.
 
 ### SA-06 · Fūton e Raiton
 
