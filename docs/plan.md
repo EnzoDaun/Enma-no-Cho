@@ -2270,7 +2270,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-06 · Fujin e Oni ordenados pelo pivô
 
-- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
 - **Referências:** Resultado do CH-03; `Prefabs/Fujin.prefab`, `Prefabs/Oni.prefab` e
   `Prefabs/Raijin.prefab`.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2305,6 +2305,13 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     Depois do Play, `git diff`.
   - **Commits:** `card CH-06: plano`, `card CH-06: Fujin e Oni ordenados pelo pivô` e
     `card CH-06: conclusão`.
+  - **O ninja** (pedido do Enzo em 2026-12-07, depois da conclusão): ele também ordena
+    pelo centro do sprite, e o campo fica na `Game.unity`. O `SpriteRenderer` do corpo
+    (`Ninja`) passa ao pivô; a arma na mão e o efeito de comer ficam como estão, porque
+    a ordem deles é posta pelo código em relação ao corpo. A prova é a mesma: o quadro
+    mais alto do ninja, medido pelo PNG, meio tile à frente do pilar da `Arena`, com o
+    pivô e com o centro posto de volta só no Play. Commits: `card CH-06: plano com o
+    ninja`, `card CH-06: ninja ordenado pelo pivô` e `card CH-06: conclusão com o ninja`.
 - **Resultado:** a mudança é uma linha em cada prefab (`m_SpriteSortPoint` de 0 para 1),
   e nenhuma instância a sobrescreve. Em Play, o Fujin com os pés meio tile à frente do
   pivô de um pilar da `Arena`, e o Oni meio tile à frente de uma lanterna azul da
