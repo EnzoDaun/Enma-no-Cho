@@ -50,6 +50,11 @@ namespace Game.Runtime
         // O que a comparação nunca cobre: corações, onigiris, moedas e o quadro da arma.
         [SerializeField] RectTransform[] keepClear;
         [SerializeField] float compareMargin = 4f;
+        [Header("Número do dano (só o boneco de palha, design, seção 3)")]
+        // Modelo desligado na cena; cada golpe no boneco ganha uma cópia, que sobe e some.
+        [SerializeField] Text damageNumber;
+        [SerializeField] float damageDuration = 0.6f;
+        [SerializeField] float damageRise = 8f;
         [Header("Barra do chefe (design, seção 4)")]
         [SerializeField] GameObject bossBar;
         [SerializeField] RectTransform bossFill;
@@ -84,6 +89,7 @@ namespace Game.Runtime
         RectTransform rect;
         readonly StringBuilder compare = new StringBuilder();
         readonly Vector3[] corners = new Vector3[4];
+        readonly List<(Text text, Vector3 world, float start)> damages = new List<(Text, Vector3, float)>();
 
         void Awake()
         {
@@ -122,6 +128,7 @@ namespace Game.Runtime
             UpdateKi();
             UpdateWeapon(max);
             UpdateEquipment();
+            UpdateDamages();
 
             if (player.Wallet.Coins != shownCoins)
             {
@@ -210,6 +217,38 @@ namespace Game.Runtime
                     continue;
                 shownItems[i] = item;
                 ShowEquipped(i, item != null ? item.icon : null);
+            }
+        }
+
+        // O número nasce sobre o ponto do mundo e sobe enquanto apaga. Pelo mundo, e não pela tela: a câmera fica
+        // parada na sala, mas o tremor do acerto a mexe, e o número treme junto com o boneco.
+        public void ShowDamage(Vector3 world, int amount)
+        {
+            var text = Instantiate(damageNumber, damageNumber.transform.parent);
+            text.text = amount.ToString();
+            text.gameObject.SetActive(true);
+            damages.Add((text, world, Time.time));
+            UpdateDamages();
+        }
+
+        void UpdateDamages()
+        {
+            for (int i = damages.Count - 1; i >= 0; i--)
+            {
+                var (text, world, start) = damages[i];
+                float t = (Time.time - start) / damageDuration;
+                if (t >= 1f)
+                {
+                    Destroy(text.gameObject);
+                    damages.RemoveAt(i);
+                    continue;
+                }
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, cam.WorldToScreenPoint(world), null, out var local);
+                // Pixel inteiro, como a comparação: meio pixel borraria a letra.
+                ((RectTransform)text.transform).anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y + damageRise * t));
+                var color = text.color;
+                color.a = 1f - t;
+                text.color = color;
             }
         }
 

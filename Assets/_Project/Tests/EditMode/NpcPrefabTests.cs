@@ -37,6 +37,21 @@ namespace Game.Tests.EditMode
             Assert.IsNotEmpty(linesSo.FindProperty("displayName").stringValue, $"o {npc} fala sem nome na caixa");
         }
 
+        // O boneco de palha (SA-08) leva golpe pelo filho Hurtbox, na camada que o arco, o shuriken e o Raiton procuram, e
+        // pisca com os quadros do golpe; o hit_00 é o parado. A reimportação da arte o deixaria um adereço que não apanha.
+        [Test]
+        public void Dummy_TakesHitsAndShowsTheBlink()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "Dummy.prefab");
+            Assert.IsNotNull(prefab, "sem o prefab Dummy");
+            var dummy = prefab.GetComponent("TrainingDummy");
+            Assert.IsNotNull(dummy, "o boneco perdeu o TrainingDummy: a reimportação da arte recriou o prefab");
+            Assert.AreEqual(7, new SerializedObject(dummy).FindProperty("hitFrames").arraySize, "o boneco pisca com o hit_00 a hit_06");
+            var hurtbox = prefab.transform.Find("Hurtbox");
+            Assert.IsNotNull(hurtbox, "o boneco não tem o Hurtbox");
+            Assert.AreEqual(LayerMask.NameToLayer("Enemy"), hurtbox.gameObject.layer, "o Hurtbox fica na camada Enemy");
+        }
+
         // O sapo fica no chão ao lado do mestre e não fala (SA-02).
         [Test]
         public void Frog_DoesNotTalk()
