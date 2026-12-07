@@ -2123,7 +2123,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-05 · Recompensa, saída e barra com o nome
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
 - **Referências:** design, seções 3 ("Recompensa do chefe", arenas) e 4 ("Barra do
   chefe").
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2135,7 +2135,49 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a arena do Oni não leva ao santuário: as moedas abrem o final (ou a Vitória, se o
     SF-03 for cortado).
 - **Fora do escopo:** o efeito do amuleto no ninja (SA-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano** (o `ArenaSeal` e as suposições aprovados pelo Enzo em 2026-12-07):
+  - **Chefe:** o `IBoss` (vida, nome, marca da segunda fase e o `Died` que os três já
+    têm), implementado pelo `FujinBrain`, pelo `RaijinBrain` e pelo `OniBrain`, que se
+    registram ao ligar e saem ao desligar. O nome fica no asset de cada chefe
+    (`displayName`): "Fujin do Portão", "Raijin do Cume" e "Oni do Sanzu". O molde é o
+    chefe e o lugar dele: o Fujin guarda o Mundo 1, "O Portão", e nos templos é guardião
+    de portão (seção 3); o Raijin luta no cume da montanha. Descartamos "Raijin da
+    Montanha", com 95 px na fonte de 9, que não cabe na barra de meia tela com a moldura,
+    e "Fujin do Vento", que repete o que o nome já diz.
+  - **Barra:** o `Hud` deixa de ler o `OniBrain` e lê o chefe registrado, com o nome e a
+    marca da fase dele. O nome mais longo, "Fujin do Portão", mede 78 px, e o rótulo de
+    hoje tem 62: o rótulo passa a 78, alinhado à direita, junto da moldura, e o vão do
+    recheio cai de 88 para 72 px, para a barra continuar com 160 px, a metade da tela.
+  - **Recompensa:** o `BossReward`, em cada prefab de chefe, põe a recompensa no chão,
+    nos pés dele, quando a fumaça da morte começa (pela duração do clipe de morte, o dono
+    dela): o `LifeAmuletPickup` no Fujin e o `KiAmuletPickup` no Raijin, variantes do
+    `ItemPickup.prefab`, e o `SixCoins` no Oni. As seis moedas se pegam com o E, como os
+    itens, porque fecham a história; o E abre a Vitória pelo `ShowVictory` do `GameFlow`.
+    O `GameFlow` perde a ligação com a morte do Oni (o campo `oni` e a assinatura do
+    `Died`) e nada mais. A arte `six_coins.png` entra em `Art/Items`, como item (pivô no
+    centro, PPU 16, Point, sem compressão), e a barreira do NI-02 tem de passar.
+  - **Selo:** o `ArenaSeal`, num filho da `Arena` e da `RaijinArena` que o
+    `RoomBuilder` não recria. Ao começar, ele acha o chefe entre os filhos da sala, o
+    `torii_seal` nos adereços e as caixas da borda de cima (`Border`) na passagem do
+    torii: a sequência de caixas vizinhas que contém a coluna do selo, pela regra pura
+    `PassageRun` (`Game.Core`). Com o chefe vivo, um colisor na camada `Wall` fecha o vão
+    do torii. Quando o chefe morre, o selo queima: o fogo do conjunto de arte
+    (`FX/Flam`, 8 quadros) toca sobre a corda enquanto ela escurece e some (0,6 s); só
+    então o colisor do vão e as caixas da borda da passagem desligam. Sem chefe na sala,
+    o selo fica fechado. O torii até o santuário é do MU-07.
+  - **TDD** (`PassageRunTests`): (1) a passagem de um tile do Fujin sai sozinha, sem o
+    recuo do altar ao lado; (2) a de três tiles do Raijin sai inteira; (3) o selo fora de
+    qualquer caixa dá vazio; (4) a ordem das caixas não muda a resposta. O esqueleto
+    devolve vazio: falham o 1, o 2 e o 4; o 3 passa.
+  - **Prova:** em Play, a `RaijinArena` com o Raijin e a `Arena` com o Fujin por objeto
+    temporário: o ninja empurrado contra o torii para no vão com o chefe vivo e passa da
+    borda depois da queima; a captura do selo queimando, de cada recompensa no chão e da
+    barra com cada nome; o E nas seis moedas abre a Vitória. O "Enma/Montar salas" duas
+    vezes, com o `ArenaSeal` ainda nas duas arenas e o md5 dos prefabs igual na segunda
+    rodada. Depois de cada Play, `git diff`.
+  - **Commits:** `card CH-05: plano`, `card CH-05: chefes com nome e registro`,
+    `card CH-05: barra do chefe com o nome de cada um`, `card CH-05: recompensa dos
+    chefes`, `card CH-05: selo do torii queima e a saída abre` e `card CH-05: conclusão`.
 
 ### SA-03 · Ferreiro
 
