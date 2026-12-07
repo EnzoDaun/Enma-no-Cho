@@ -2274,7 +2274,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-06 · Fūton e Raiton
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
 - **Referências:** design, seção 4 ("Poderes") e 5.
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o mestre ensinando o Fūton depois do Fujin e o Raiton depois do Raijin, e
@@ -2285,7 +2285,63 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o Raiton cai no ponto do cursor, com o círculo e o raio do Raijin;
   - os dois gastam Ki, e a troca só acontece no santuário.
 - **Fora do escopo:** salvar o poder escolhido (SF-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Como o mestre sabe:** a `BossReward`, que já escuta a morte de cada chefe para
+    soltar a recompensa, grava no `RunProgress` qual guardião caiu (um campo novo no
+    prefab: Fujin, Raijin ou Oni). O `RunProgress` guarda também os poderes, porque o
+    Renascer recarrega a cena e o que o mestre ensinou vale a partida inteira; o menu
+    zera os dois, como zera o resto. Descartamos o mestre perguntar à cena se o chefe
+    está morto, porque a arena do Fujin e a do Raijin só entram na cena com o MU-07, e
+    perguntar ao `GameFlow`, que é do Miguel e mudaria além do mínimo. O `GameFlow`, o
+    `RoomBuilder` e o `RoomController` não mudam.
+  - **O mestre:** depois das falas dele, ensina um poder por conversa: o Fūton, se o
+    Fujin caiu e ele ainda não o ensinou; senão, o Raiton, se o Raijin caiu. Com o
+    Raiton aprendido, ele pergunta, com a escolha da `DialogBox` (SA-03), qual poder vai
+    no botão direito: "Raiton" ou "Shuriken". Ensinar não troca o poder do botão direito:
+    a troca é sempre uma escolha. As falas não escrevem "Fūton", porque a fonte não tem
+    o "ū" (conferido no `NormalFontCharset.txt` em 2026-12-07).
+  - **Raiton, no botão direito:** gasta 2 Ki; o círculo do Raijin aparece no ponto do
+    cursor, e 0,3 s depois cai o raio dele, com dano 3 em quem estiver no círculo de raio
+    1, na camada Enemy. Cada raio é uma cópia do `CircleStrike` do ninja, para dois raios
+    seguidos não dividirem o mesmo círculo.
+  - **Fūton, no Shift esquerdo:** gasta 1 Ki; empurra os inimigos comuns num raio de 3
+    com o empurrão do golpe (o do `EnemyBrain`, agora num método `Push`, sem o piscar
+    branco do dano) e apaga os projéteis que miram o ninja nesse raio; sem dano. O
+    redemoinho do Fujin toca nos pés do ninja. Os chefes e o boneco não saem do lugar,
+    como o tanque. Antes de aprendido, o Shift não faz nada.
+  - **Sem Ki:** os dois são recusados como o shuriken, com o Ki piscando no HUD.
+  - **Controles:** a ação `Dodge` no `GameInput`, no Shift esquerdo; no `ControlsPanel`
+    (o prefab da pausa e do painel da Sala 1), a linha "Esquiva" com a tecla Shift,
+    depois do Dash, com o recorte novo do Shift na folha das teclas. "Esquiva" é o nome
+    do espaço no design, como "Poder" é o do botão direito.
+  - **Números** (design, seção 5, no `PlayerStats`): Raiton 2 Ki, 0,3 s, dano 3, raio 1;
+    Fūton 1 Ki, raio 3, e o empurrão 3 vezes o do golpe (escolha minha: com 1 vez, o
+    inimigo anda 0,6, e a lufada não abriria espaço).
+  - **Arquivos:** `Game.Core/KiMeter.cs` (`TrySpend(int)`) e `Game.Core/PowerBook.cs`
+    (o que o mestre ensina e o que vai no botão direito), com `KiMeterTests` e
+    `PowerBookTests`; `RunProgress`, `BossReward` e os prefabs dos três chefes;
+    `PlayerController` e `PlayerStats`; `EnemyBrain` (`Push`); `Projectile` (apagar
+    perto); `MasterTeaching` no prefab do mestre, com a barreira no `NpcPrefabTests`;
+    `GameInput`, `ControlsPanel.prefab`, a folha das teclas e, na `Game.unity`, o
+    `CircleStrike` do Raiton no ninja. O design (seções 4 e 5) ganha a tecla e a regra do
+    mestre.
+  - **TDD:** no `KiMeterTests`, (1) com 2 cargas, gastar 2 deixa 0; (2) com 1 carga,
+    gastar 2 é recusado e deixa 1. No `PowerBookTests`, (3) sem chefe vencido, nada a
+    ensinar; (4) com o Fujin vencido, o Fūton; (5) com os dois vencidos e nada
+    aprendido, o Fūton primeiro; (6) com o Fūton aprendido e o Raijin vencido, o Raiton;
+    (7) sem o Raiton, escolher o Raiton é recusado e fica o shuriken; (8) com o Raiton,
+    escolher o Raiton e depois o shuriken troca as duas vezes. O esqueleto recusa todo
+    gasto, não ensina nada e recusa toda escolha: falham o 1, o 4, o 5, o 6 e o 8, e
+    passam o 2, o 3 e o 7.
+  - **Prova:** em Play, a `SafeRoom` e as arenas por objeto temporário: o Fujin morto
+    pelo `TakeDamage`, e o mestre ensina o Fūton; o Shift com inimigos e uma bola de fogo
+    em volta (Ki de 3 para 2, os inimigos a mais de 3 do ninja, a bola apagada); o Raijin
+    morto, e o mestre ensina o Raiton e troca; o botão direito no boneco (Ki 2 a menos,
+    círculo, raio e o 3 no boneco); a troca de volta para o shuriken; capturas. As teclas
+    de verdade ficam no teste do fim do bloco. Depois do Play, `git diff`.
+  - **Commits:** `card SA-06: plano`, `card SA-06: regras do Ki e do mestre`, `card SA-06:
+    Raiton e Fūton no ninja`, `card SA-06: o mestre ensina e troca` e `card SA-06:
+    conclusão`.
 
 ### IN-08 · Ataque dos três ninjas na abertura
 
