@@ -2307,7 +2307,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-08 · HUD com tudo cheio e a arma no canto
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
 - **Referências:** design, seção 4 ("HUD" e "Arma no chão").
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** com 6 corações e 5 cargas de Ki, as cargas aparecem inteiras; com a arma no
@@ -2323,7 +2323,44 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - captura com a arma no canto de cima à esquerda, a comparação ao lado dela e as moedas
     à vista.
 - **Fora do escopo:** o nível do ferreiro no quadro da arma (SA-03).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Medição** (2026-12-07, em Play, com a `Room1` por objeto temporário, o amuleto de
+    vida, o de Ki e as Contas de Oração): no Canvas de 320×180, os corações começam em x 4
+    e andam 17 px cada; o quadro da arma vai para x 108 com 6 corações e desce de y 2 a
+    31 (katana). As cargas de Ki ficam na linha dos onigiris (y 22 a 38), depois dos 2
+    onigiris, e com 5 vão de x 42 a 127: a 5ª (x 110 a 126) fica embaixo do quadro. Com a
+    ōdachi no chão de cima à esquerda, o texto da comparação encosta nos corações, e a
+    regra de hoje o empurra para a direita de cada parte do HUD, uma depois da outra, até
+    x 185, em cima do portão. O ícone do E (tela de 1280×720: x 27 a 63, y 517 a 561)
+    cai sobre a linha das moedas (x 16 a 256, y 520 a 560), e a moeda do HUD, que é
+    desenhada por cima do mundo, o corta.
+  - **Quadro da arma:** fica depois do que acabar mais à direita entre os corações e as
+    cargas de Ki, porque ele desce até a linha delas. Com 5 corações e 3 cargas, ele anda
+    4 px para a direita (de 91 para 95): a 3ª carga já encostava 1 px na borda dele.
+    Descartamos levar as cargas para outra linha, porque embaixo dos onigiris ficam as
+    moedas e a linha nova cobriria mais tela.
+  - **Comparação e ícone do E:** cada um tenta o lugar de hoje, em cima do objeto; se
+    encostar no HUD, vai para o lado direito do objeto, na altura dele, e desce até sair
+    de baixo das partes do HUD que ainda tocar. O E vai primeiro, e a comparação começa
+    depois dele quando ele também foi para o lado. Descartamos continuar empurrando para
+    a direita, que é o defeito, e mandar para baixo do objeto, onde cobriria o ninja, que
+    quase sempre chega pela frente da arma; do lado, ele pode cobrir o ninja só quando o
+    ninja está à direita, e por um instante.
+  - **Arquivos:** `Game.Core/HudPlacement.cs` (a regra, com um retângulo próprio, porque
+    o `Game.Core` não usa o Unity) e `HudPlacementTests`; o `Hud` usa a regra para a
+    comparação e para o E e põe o quadro depois das cargas; o `Interactable` expõe o
+    ícone e guarda o lugar dele em cima; a linha das cargas entra no `keepClear` da
+    `Game.unity`. O design (seção 7, HUD; seção 4, arma no chão) ganha as duas regras.
+  - **TDD** (`HudPlacementTests`): (1) com o lugar de cima livre, fica em cima; (2) se o
+    lugar de cima encosta no HUD e o do lado está livre, vai para o lado; (3) se o do lado
+    encosta numa parte, desce até ficar a margem abaixo dela; (4) com duas partes
+    empilhadas, dadas da de baixo para a de cima, desce até sair das duas. O esqueleto
+    devolve sempre o lugar de cima: falham o 2, o 3 e o 4, e o 1 passa.
+  - **Prova:** as duas capturas do card em Play, com a `Room1` temporária e a ōdachi no
+    canto de cima à esquerda, mais a captura de antes, já feita (`NI-08_antes` e
+    `NI-08_antes_arma`). Depois do Play, `git diff`.
+  - **Commits:** `card NI-08: plano`, `card NI-08: regra do lugar livre do HUD`, `card
+    NI-08: HUD com tudo cheio e a arma no canto` e `card NI-08: conclusão`.
 
 ### CH-06 · Fujin e Oni ordenados pelo pivô
 
