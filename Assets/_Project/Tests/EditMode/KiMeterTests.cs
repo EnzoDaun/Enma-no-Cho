@@ -80,6 +80,26 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(3, ki.Charges, "com o Ki cheio, tirar as Contas corta a carga que sobra");
         }
 
+        // O Raiton gasta 2 de uma vez (design, seção 5).
+        [Test]
+        public void SpendingTwo_WithTwoCharges_LeavesNone()
+        {
+            var ki = NewMeter();
+            ki.TrySpend();
+            Assert.IsTrue(ki.TrySpend(2), "com 2 cargas o Raiton deveria sair");
+            Assert.AreEqual(0, ki.Charges);
+        }
+
+        [Test]
+        public void SpendingTwo_WithOneCharge_RefusesAndKeepsIt()
+        {
+            var ki = NewMeter();
+            ki.TrySpend();
+            ki.TrySpend();
+            Assert.IsFalse(ki.TrySpend(2), "com 1 carga o Raiton deveria ser recusado");
+            Assert.AreEqual(1, ki.Charges, "a recusa não gasta a carga que sobrou");
+        }
+
         [Test]
         public void AddToMax_FillsWhatItAdds()
         {

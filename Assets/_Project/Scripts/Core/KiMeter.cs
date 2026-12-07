@@ -1,6 +1,6 @@
 namespace Game.Core
 {
-    // As cargas de Ki do shuriken (design, seções 4 e 5). Encher com acertos de espada premia lutar de perto
+    // As cargas de Ki dos poderes: o shuriken e o Fūton gastam 1, o Raiton gasta 2 (design, seções 4 e 5). Encher com acertos de espada premia lutar de perto
     // em vez de só atirar.
     public class KiMeter
     {
@@ -33,11 +33,14 @@ namespace Game.Core
         }
 
         // Recusado sem carga, para quem chama avisar o jogador; a conta não muda.
-        public bool TrySpend()
+        public bool TrySpend() => TrySpend(1);
+
+        // Tudo ou nada: o Raiton com 1 carga não sai pela metade.
+        public bool TrySpend(int amount)
         {
-            if (Charges <= 0)
+            if (Charges < amount)
                 return false;
-            Charges--;
+            Charges -= amount;
             return true;
         }
 
