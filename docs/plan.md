@@ -2270,7 +2270,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-06 · Fujin e Oni ordenados pelo pivô
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
 - **Referências:** Resultado do CH-03; `Prefabs/Fujin.prefab`, `Prefabs/Oni.prefab` e
   `Prefabs/Raijin.prefab`.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2305,6 +2305,16 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     Depois do Play, `git diff`.
   - **Commits:** `card CH-06: plano`, `card CH-06: Fujin e Oni ordenados pelo pivô` e
     `card CH-06: conclusão`.
+- **Resultado:** a mudança é uma linha em cada prefab (`m_SpriteSortPoint` de 0 para 1),
+  e nenhuma instância a sobrescreve. Em Play, o Fujin com os pés meio tile à frente do
+  pivô de um pilar da `Arena`, e o Oni meio tile à frente de uma lanterna azul da
+  `SanzuArena`, os dois na mesma camada e ordem do objeto: com o pivô, o `gust_02`, o
+  `whirlwind_cast_00` e o `blade_cast_00` do Fujin e o `club_raise_03` e o `sweep_00` do
+  Oni ficaram na frente do objeto; com o centro posto de volta só no Play, o pilar e a
+  bandeira passaram na frente do `gust_02`, e a lanterna, na frente do `club_raise_03`.
+  A fita das pilastras, marcada `acima` no texto da arena, continua por cima do chefe,
+  como foi desenhada. O `git diff` depois do Play só mostrou o ruído conhecido da
+  `Game.unity`, fora dos commits.
 
 ## Bloco 13 — Fluxo e save (Miguel)
 
