@@ -37,6 +37,8 @@ namespace Game.Runtime
         [SerializeField] RectTransform weaponFrame;
         [SerializeField] Image weaponIcon;
         [SerializeField] float weaponFrameGap = 2f;
+        // O nível do ferreiro no canto do quadro ("+1"); apagado no 0, que é a arma como veio.
+        [SerializeField] Text weaponLevel;
         // Os dois equipáveis, em quadrinhos de 32 logo depois do quadro da arma, andando junto com ele (design, seção 4).
         [SerializeField] RectTransform[] equipSlots;
         [SerializeField] Image[] equipIcons;
@@ -89,6 +91,7 @@ namespace Game.Runtime
         int shownCoins = -1;
         WeaponStats shownWeapon;
         WeaponStats comparedHeld, comparedOther;
+        int shownLevel = -1, comparedLevel = -1;
         Camera cam;
         RectTransform rect;
         readonly StringBuilder compare = new StringBuilder();
@@ -184,6 +187,14 @@ namespace Game.Runtime
                 // moldura de dentro do nine_path_panel (borda de 6 em cima e à esquerda, 5 embaixo e à direita).
                 weaponIcon.rectTransform.anchoredPosition = new Vector2(8f, -8f);
                 weaponFrame.sizeDelta = shownWeapon.groundSprite.rect.size + new Vector2(15f, 15f);
+                shownLevel = -1;
+            }
+            int level = player.Forge.Level(shownWeapon);
+            if (level != shownLevel)
+            {
+                shownLevel = level;
+                weaponLevel.gameObject.SetActive(level > 0);
+                weaponLevel.text = "+" + level;
             }
             float x = weaponFrame.anchoredPosition.x + weaponFrame.sizeDelta.x;
             foreach (var slot in equipSlots)
@@ -198,9 +209,10 @@ namespace Game.Runtime
             compareText.gameObject.SetActive(comparing);
             if (!comparing)
                 return;
-            if (pickup.Weapon != comparedOther || player.Weapon != comparedHeld)
+            if (pickup.Weapon != comparedOther || player.Weapon != comparedHeld || level != comparedLevel)
             {
                 comparedHeld = player.Weapon;
+                comparedLevel = level;
                 comparedOther = pickup.Weapon;
                 compareText.text = Comparison(comparedHeld, comparedOther);
             }
@@ -302,7 +314,8 @@ namespace Game.Runtime
         {
             compare.Clear();
             compare.Append(other.displayName);
-            var changes = WeaponRating.Difference(held.Scores, other.Scores);
+            // Cada arma com o nível dela no ferreiro: a katana forjada contra a lança do chão, que começa do 0.
+            var changes = WeaponRating.Difference(player.ScoresOf(held), player.ScoresOf(other));
             if (changes.Count == 0)
                 compare.Append("\nigual");
             AppendChanges(changes, true);

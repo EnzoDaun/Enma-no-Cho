@@ -52,6 +52,14 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(LayerMask.NameToLayer("Enemy"), hurtbox.gameObject.layer, "o Hurtbox fica na camada Enemy");
         }
 
+        // A forja (SA-03) também foi posta à mão no prefab do ferreiro, ao lado do NpcTalk, que a chama no fim das falas.
+        [Test]
+        public void Blacksmith_OffersTheForge()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "Blacksmith.prefab");
+            Assert.IsNotNull(prefab.GetComponent("BlacksmithForge"), "o ferreiro perdeu a forja: a reimportação da arte recriou o prefab");
+        }
+
         // O sapo fica no chão ao lado do mestre e não fala (SA-02).
         [Test]
         public void Frog_DoesNotTalk()

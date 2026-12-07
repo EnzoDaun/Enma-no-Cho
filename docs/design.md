@@ -427,11 +427,12 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   conta a corrente, e não a foice (escolha do Enzo em 2026-12-06). Contando a foice, a arma
   que ataca de longe mostraria Alcance 2, e a nota desmentiria o papel dela.
   - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
-    onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
-    quadradinhos).
+    onigiris e moedas) e a arma equipada (ícone, nome com o nível no ferreiro, "Katana +1",
+    e as quatro notas em quadradinhos). O nível fica na arma, e não no ninja, porque é
+    guardado por arma (SA-03).
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
-    mudam em relação à arma da mão, verde para mais e vermelho para menos ("Dano +1
-    Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
+    mudam em relação à arma da mão, cada uma com o nível dela no ferreiro, verde para
+    mais e vermelho para menos ("Dano +1 Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
     `NormalFontCharset.txt` em 2026-10-07).
 - **Atributos** (aprovado em 2026-11-17): Vida, Ki, Força e Velocidade, cada um um
   número inteiro pequeno, que os itens equipados somam aos valores de partida (seção 5).
