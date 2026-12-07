@@ -322,8 +322,9 @@ arena: o foco é o Oni.
 | Mover (8 direções) | WASD |
 | Mirar | posição do mouse |
 | Atacar (combo da arma) | botão esquerdo |
-| Poder: shuriken | botão direito |
+| Poder: shuriken ou Raiton | botão direito |
 | Dash | Espaço |
+| Esquiva: Fūton, depois que o mestre ensina | Shift esquerdo |
 | Interagir (baú, ferreiro, NPC, santuário) | E |
 | Comer onigiri (cura) | Q |
 | Pausa, com os controles na tela | Esc |
@@ -358,7 +359,12 @@ arena: o foco é o Oni.
   - **Esquiva, no Shift esquerdo:** começa vazio. Depois do Fujin, o mestre ensina o
     Fūton, a lufada: empurra para longe os inimigos em volta e apaga os projéteis perto,
     sem dano, para abrir espaço quando o ninja fica cercado; usa o mesmo empurrão dos
-    inimigos acertados.
+    inimigos acertados, e por isso o tanque, os chefes e o boneco não saem do lugar.
+  - **O mestre ensina um poder por conversa**, o do guardião que caiu; quem volta
+    depois dos dois aprende o vento antes do trovão. Ensinar não troca o botão direito:
+    com o Raiton aprendido, o mestre pergunta, a cada conversa, qual poder vai nele
+    ("Raiton" ou "Shuriken"). As falas dele não escrevem "Fūton", porque a fonte do
+    jogo não tem o "ū"; o painel de controles chama o espaço de "Esquiva".
   - Cada chefe ensina o poder do próprio elemento, e os ícones são os do Ninja
     Adventure. Descartamos um poder só, trocado a cada novo: ataque e fuga disputariam o
     mesmo espaço. Descartamos três poderes com uma tecla de troca: trocar no meio da luta
@@ -526,7 +532,7 @@ ponto de partida.
 | Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | 1 Ki; dano 1, 10 unidades/s |
 | Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
-| Fūton | 1 Ki; empurra os inimigos num raio de 3 e apaga os projéteis nesse raio; sem dano |
+| Fūton | 1 Ki; empurra os inimigos num raio de 3 com 3 vezes o empurrão do golpe, e apaga os projéteis nesse raio; sem dano |
 | Ōdachi | dano 3; alcance 1,8; arco de 180°; recarga 0,7 s; empurrão 1,8 vez o normal; anda enquanto ataca a 30% da velocidade; 2 golpes |
 | Kusarigama | 1º golpe, a corrente: dano 1 numa faixa de 0,4 de largura até 3,2 de alcance, parado; 2º golpe, a foice: dano 2 num arco de 140° de alcance 1,2; recarga 0,6 s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,4 / 2,2 / 1,1; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |

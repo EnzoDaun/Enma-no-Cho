@@ -952,3 +952,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BossReward
   reward: {fileID: 2691991091425685536, guid: f8ced7a812d70454592355f9d2499ea1, type: 3}
   animator: {fileID: 4979652875223322493}
+  guardian: 2

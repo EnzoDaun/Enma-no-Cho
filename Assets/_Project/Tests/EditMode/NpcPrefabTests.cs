@@ -60,6 +60,14 @@ namespace Game.Tests.EditMode
             Assert.IsNotNull(prefab.GetComponent("BlacksmithForge"), "o ferreiro perdeu a forja: a reimportação da arte recriou o prefab");
         }
 
+        // O ensino dos poderes (SA-06) foi posto à mão no prefab do mestre, como a forja no do ferreiro.
+        [Test]
+        public void Master_TeachesThePowers()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "Master.prefab");
+            Assert.IsNotNull(prefab.GetComponent("MasterTeaching"), "o mestre perdeu o ensino dos poderes: a reimportação da arte recriou o prefab");
+        }
+
         // O sapo fica no chão ao lado do mestre e não fala (SA-02).
         [Test]
         public void Frog_DoesNotTalk()
