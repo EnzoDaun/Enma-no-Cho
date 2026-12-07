@@ -41,6 +41,9 @@ namespace Game.Runtime
         [SerializeField] List<Binding> bindings = new List<Binding>();
 
         readonly Dictionary<string, GameObject> targets = new Dictionary<string, GameObject>();
+        // Na emboscada, o ataque é pedido no quadro em que os ninjas dos lados chegam: sem isto, o parado da chegada
+        // apagava a pose (IN-08).
+        readonly CutsceneWalks walks = new CutsceneWalks();
         Coroutine running;
         bool dialogDone;
         bool nameDone;
@@ -122,13 +125,14 @@ namespace Game.Runtime
                         yield return null;
                     break;
                 case CutsceneStepType.Move:
-                    var walk = MoveActor(targets[step.target].transform, step.position);
+                    var walk = MoveActor(step.target, step.position);
                     if (step.flag)
                         StartCoroutine(walk);
                     else
                         yield return walk;
                     break;
                 case CutsceneStepType.Anim:
+                    walks.Posed(step.target);
                     targets[step.target].GetComponent<Animator>().Play(step.text, 0, 0f);
                     break;
                 case CutsceneStepType.Shake:
@@ -170,8 +174,10 @@ namespace Game.Runtime
         }
 
         // Anda tocando o "walk" na direção do caminho, como fazem o ninja e o monge.
-        IEnumerator MoveActor(Transform actor, Vector2 destination)
+        IEnumerator MoveActor(string id, Vector2 destination)
         {
+            var actor = targets[id].transform;
+            walks.Start(id);
             var animator = actor.GetComponent<Animator>();
             Vector2 start = actor.localPosition;
             Vector2 path = destination - start;
@@ -185,7 +191,7 @@ namespace Game.Runtime
                 yield return null;
             }
             actor.localPosition = destination;
-            if (animator != null)
+            if (walks.Arrive(id) && animator != null)
                 animator.Play(CharacterAnimation.State(CharacterAction.Idle, facing), 0, 0f);
         }
 
