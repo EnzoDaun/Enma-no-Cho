@@ -1379,7 +1379,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-02 · Fujin
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-01, MU-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-01, MU-02
 - **Referências:** design, seções 3 ("Arena do Fujin") e 6 ("Fujin").
 - **Branch:** `bloco-9-fujin-e-raijin`
 - **Entrega:** o `FujinBrain`, com a rajada, os redemoinhos e as lâminas de vento.
@@ -1460,6 +1460,34 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     própria, a `wind_blade`) do design.
   - *Fica de fora:* a recompensa e a saída (CH-05); a barra de vida, que só lê o Oni
     (CH-05); o Fujin no fluxo do Mundo 1 (MU-07); juntar os chefes numa classe base.
+- **Resultado:** no RED do `WindBandTests`, falharam os casos 1, 5 e 6 (o ponto no meio e
+  o da diagonal deram `false`; o 1º canto deu 0) e passaram os casos 2, 3 e 4, como
+  previsto; no GREEN, a suíte deu 210 de 210. Provado em 2026-12-06, no editor, na Arena do
+  Mundo 1, com o Oni desligado e o Fujin criado só durante o Play, com a ordem dos golpes
+  congelada numa cópia do `FujinStats` para disparar um golpe por vez:
+  - *rajada:* o `gust_windup` para no `gust_03` enquanto a faixa e as setas ficam 0,8 s; o
+    vento sopra 1,5 s com o `gust_08` segurado e leva o ninja parado de x 66,0 a 60,3, até
+    a parede da entrada (~3,8 u/s medidos); depois tocam `gust_02`, `gust_01`, `gust_00` e o
+    `idle`, e ele fica 1,5 s parado. Atrás do pilar, com o pé na altura da base dele, o
+    ninja andou 0,08 em 1,2 s de vento; o círculo contra o vento bateu no pilar, e não nas
+    fitas, cujos colisores têm tamanho zero;
+  - *redemoinhos:* 2 círculos no chão livre; depois os funis andam, e o registro mostrou
+    ricochetes no pilar e na borda de cima; encostar tirou 1 de vida (5 para 4);
+  - *lâminas:* as 3 linhas até a parede ou a bandeira, o corte na boca e as 3
+    `wind_blade` pelo `Projectile`. Com o ninja a 5 unidades e a 15° da mira, entre duas
+    linhas, a vida não mudou; com a mira no corpo dele, caiu de 5 para 4. Mudança achada
+    no teste: as linhas saem da boca, 1,5 acima dos pés, e mirando dos pés aos pés
+    passavam por cima do corpo do ninja; agora miram da boca ao corpo. O `FxSprite` ganhou o
+    ângulo, sempre gravado, para o corte apontar para a mira sem o próximo efeito da pilha
+    herdar o giro;
+  - *ordem:* redemoinhos, rajada, lâminas, rajada e redemoinhos de novo, com 1 s flutuando
+    entre eles; chamado com redemoinho vivo, saiu o leque;
+  - *morte:* `death_00` a `death_07`, a fumaça e o sumiço em 1,75 s, com o `Died`.
+  O console ficou sem erro e o `git diff` depois de cada Play não mostrou nada além dos
+  arquivos do card. Para o MU-07: o Fujin começa no meio da arena, em (0; 0,5) da sala, o
+  pixel (160, 80) da lista. O teste pela entrada de verdade, com os dois chefes, fica no
+  Resultado do CH-03: nesta prova o ninja ficou parado, e andar contra o vento, sair pelo
+  lado e o dash na faixa ficam para lá.
 
 ### CH-03 · Raijin
 
