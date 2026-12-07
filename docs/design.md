@@ -193,8 +193,10 @@ Descartamos só pôr mais inimigos, sem subir a vida, porque com o dano triplica
 cairiam num golpe, e inimigos que tiram 2 por golpe, que puniriam sem ensinar (seção 5).
 
 **Arenas do Fujin e do Raijin** (aprovadas em 2026-11-19). Na do Fujin, ficar atrás de
-um pilar segura o empurrão da rajada: o empurrão move o ninja pela física, e todo
-adereço tem colisor sólido (conferido no `PlayerController` em 2026-11-19). É uma
+um pilar segura o empurrão da rajada: o vento só pega o ninja que não tem adereço
+entre ele e o começo da faixa, contra o vento, e todo adereço tem colisor sólido. A
+física sozinha não basta: atrás do pilar, o empurrão afastaria o ninja dele (medido no
+CH-02, em 2026-12-06). É uma
 terceira resposta ao vento, além de sair da faixa ou atravessá-la com o dash, e é de
 posição, que é o que o Fujin ensina; o risco é ficar preso no pilar com um redemoinho
 chegando. Os pilares ficam fora do centro para o Fujin flutuar livre no meio. A do
@@ -656,13 +658,13 @@ com avisos que o jogo já tem:
 
 | Ataque | Aviso | Como se esquiva | Janela para atacar |
 |---|---|---|---|
-| Rajada | abre o saco de vento; uma faixa larga no chão por 0,8 s, com as setas da investida do Oni no sentido do vento; depois o vento empurra o ninja pela faixa por cerca de 1,5 s, sem dano, com o mesmo empurrão da explosão da segunda fase do Oni | sair da faixa pelo lado ou atravessá-la com o dash | parado 1,5 s, recuperando o fôlego |
+| Rajada | abre o saco de vento; uma faixa larga no chão por 0,8 s, com as setas da investida do Oni no sentido do vento; depois o vento empurra o ninja pela faixa por cerca de 1,5 s, sem dano, somado ao andar e ao dash dele e mais devagar que o andar: o empurrão da explosão do Oni toma o lugar do movimento, e por 1,5 s deixaria o ninja sem as duas esquivas (CH-02) | sair da faixa pelo lado ou atravessá-la com o dash | parado 1,5 s, recuperando o fôlego |
 | Redemoinhos | um círculo no chão onde cada um vai surgir; surgem 2 ou 3, pequenos, que andam devagar pela arena e ricocheteiam nas paredes e nos pilares; encostar tira 1 | manter distância; a rajada empurra o ninja na direção deles, e é essa combinação que faz o desafio | enquanto eles andam longe do ninja |
 | Lâminas de vento | o leque de 3 linhas, com o mesmo projétil e o mesmo aviso do leque de fogo do Oni | ficar entre as linhas ou atravessar com o dash | depois do disparo |
 
-A lâmina de vento é o corte `FX/Attack/SlashCurved` do Ninja Adventure em branco e
-azul-claro, e o redemoinho é arte própria: um funil branco que gira em laço de 6
-quadros. Os dois ficam fora do laranja, que é a cor dos avisos (prancha dos objetos,
+A lâmina de vento é arte própria, branca e azul-clara (`wind_blade`), e sai de um corte
+de 4 quadros (`wind_blade_slash_sheet`); o redemoinho também é arte própria: um funil
+branco que gira em laço de 6 quadros. Os dois ficam fora do laranja, que é a cor dos avisos (prancha dos objetos,
 2026-11-25). A rajada volta para o parado pelos quadros 02, 01 e 00 dela, de trás para a
 frente, e o saco sobe de novo sobre a cabeça: indo direto para o parado, ele pulava de
 uma vez.
@@ -687,8 +689,9 @@ com avisos que o jogo já tem:
 | Linha de raios | aponta a baqueta; uma fila de 6 círculos corre pelo chão até onde o ninja estava, um a cada 0,15 s | sair da linha pelo lado | parado 1,5 s depois da linha |
 
 O raio é arte própria: alto, branco no meio e azul-claro na borda, com o clarão no ponto
-do impacto, que é o centro do círculo. O anel de trovão usa as chamas do anel do Oni
-(`FX/Elemental/Flam`) em azul e branco, na mesma divisão de quadros. Descartamos o raio
+do impacto, que é o centro do círculo. O anel de trovão também é arte própria, a
+`thunder_ring_sheet`: chamas azuis e brancas em 8 quadros, espalhadas pelo anel como as
+do Oni. Descartamos o raio
 do Ninja Adventure (`FX/Elemental/Thunder`): tem 28 px de altura e é amarelo-laranja,
 perto da cor dos avisos, e se misturaria ao círculo.
 

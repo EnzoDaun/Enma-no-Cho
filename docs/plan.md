@@ -93,7 +93,7 @@ atirador faz o papel dela.
 | 6 | Enzo | Mundos 1 e 2 | 3 |
 | 7 | Enzo | Pausa, armas, equipáveis e save | 3 |
 | 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
-| 9 | Miguel | Fujin e Raijin | 4 e 6 |
+| 9 | Enzo | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
 | 11 | Miguel | NPCs | 8 |
 | 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
@@ -148,8 +148,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
 | 8 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
 | 8 | MU-08 | Arte própria da porta trancada | Enzo | MU-02 |
-| 9 | CH-02 | Fujin | Miguel | CH-01, MU-02 |
-| 9 | CH-03 | Raijin | Miguel | CH-01, MU-03 |
+| 9 | CH-02 | Fujin | Enzo | CH-01, MU-02 |
+| 9 | CH-03 | Raijin | Enzo | CH-01, MU-03 |
 | 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
@@ -162,6 +162,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 12 | SA-03 | Ferreiro | Enzo | SA-02 |
 | 12 | SA-06 | Fūton e Raiton | Enzo | SA-02, CH-03 |
 | 12 | IN-08 | Ataque dos três ninjas na abertura | Enzo | IN-06 |
+| 12 | NI-08 | HUD com tudo cheio e a arma no canto | Enzo | NI-06, SA-04 |
+| 12 | CH-06 | Fujin e Oni ordenados pelo pivô | Enzo | CH-02, CH-04 |
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
@@ -1374,11 +1376,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `Game.unity`. O santuário também tem a corda na `BackDoor`, ao pé do torii da
   chegada.
 
-## Bloco 9 — Fujin e Raijin (Miguel)
+## Bloco 9 — Fujin e Raijin (Enzo)
 
 ### CH-02 · Fujin
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-01, MU-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-01, MU-02
 - **Referências:** design, seções 3 ("Arena do Fujin") e 6 ("Fujin").
 - **Branch:** `bloco-9-fujin-e-raijin`
 - **Entrega:** o `FujinBrain`, com a rajada, os redemoinhos e as lâminas de vento.
@@ -1387,11 +1389,110 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - atrás de um pilar, a rajada não empurra o ninja;
   - a rajada volta ao parado pelos quadros 02, 01 e 00.
 - **Fora do escopo:** a recompensa e a saída (CH-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Vento, e não o `Shove` (decidido com o Enzo em 2026-12-06):* o `Shove` empurra 3
+    unidades em 0,25 s e passa na frente do andar e do dash; repetido por 1,5 s, levaria o
+    ninja por ~18 unidades, sem sair pelo lado nem atravessar com o dash, as duas esquivas
+    da seção 6. O `PlayerController` ganha `Wind(velocidade)`, que soma ao andar, ao dash e
+    ao parado daquele passo da física; a parede e o pilar seguram o corpo como hoje.
+  - *Pilar:* a física só seguraria o ninja encostado na frente do pilar; atrás dele, o
+    empurrão o afasta do pilar. Por isso, a cada passo do vento, o Fujin lança contra o
+    vento, do pé do ninja até o começo da faixa, um círculo do tamanho do pé, na layer
+    `Wall`, sem contar paredes e nuvens; se ele bate num adereço (filho de `Props`), o
+    vento não empurra.
+  - *`Game.Core/WindBand.cs`, em TDD (`WindBandTests.cs`):* a faixa da rajada, do Fujin na
+    direção do vento, com comprimento e largura; diz se um ponto está dentro e devolve os
+    4 cantos. O aviso no `GroundMark` e o empurrão usam a mesma conta, para o aviso
+    mostrar exatamente a área que empurra. Casos, e por quê; o esqueleto devolve `false`
+    e cantos zerados:
+    1. o ponto no meio da faixa, com a direção sem normalizar, está dentro: é o
+       empurrão acontecendo (falha no RED);
+    2. o ponto ao lado da faixa está fora: é a esquiva pelo lado (passa no RED; mostra
+       que o RED discrimina);
+    3. o ponto atrás do Fujin, contra o vento, está fora: o vento não puxa (passa no
+       RED);
+    4. o ponto depois do fim da faixa está fora: a faixa para na parede (passa no RED);
+    5. com a faixa na diagonal, o ponto no meio está dentro: o Fujin mira em qualquer
+       direção (falha no RED);
+    6. os cantos ficam a meia largura de cada lado, no começo e no fim: é o contorno do
+       aviso (falha no RED).
+  - *`Runtime/FujinBrain.cs`:* flutua devagar para ficar entre 3 e 5 unidades do ninja
+    (`float` andando, `idle` parado) e ataca na ordem redemoinhos, rajada, lâminas,
+    rajada, com 1 s flutuando entre os golpes; enquanto houver redemoinho vivo, as
+    lâminas tomam o lugar dos redemoinhos (a seção 6 diz que o desafio é a rajada empurrar
+    o ninja para eles). Ele é desenhado de frente, sem espelho. Só golpe machuca; o golpe
+    do ninja só pisca o corpo; a morte toca `death`, depois a fumaça e o sumiço, e avisa
+    pelo `Died` (CH-05).
+    - *Rajada:* `gust_windup`, que para no `gust_03`, e a faixa com as setas da investida
+      por 0,8 s, travada na direção do ninja, até a parede ou a nuvem (adereço não corta a
+      faixa); depois `gust_release` segurado no `gust_08` enquanto o vento sopra 1,5 s;
+      quando para, a soltura segue pelos 02, 01 e 00, e o `idle`; parado 1,5 s.
+    - *Redemoinhos:* `whirlwind_cast`; 2 ou 3 círculos no chão, cada um onde um vai surgir,
+      no chão livre da arena e longe do ninja; quando enchem, cada redemoinho
+      (`Runtime/Whirlwind.cs`, `whirlwind_00` a `_05` em laço de 100 ms) anda devagar numa
+      direção qualquer, ricocheteia na parede, na nuvem e no pilar, e some no fim da vida;
+      encostar tira 1 (a invulnerabilidade do ninja evita dois golpes seguidos; o dash
+      atravessa).
+    - *Lâminas:* como o leque do Oni: pisca e marca as 3 linhas pelo `FanLines`, até a
+      parede; depois `blade_cast`, o corte da `wind_blade_slash_sheet` na boca e 3
+      `wind_blade` pelo `Projectile`, com o pool.
+  - *Números no `FujinStats` (`Settings/FujinStats.asset`):* vida 30 (seção 5); aviso da
+    rajada 0,8 s, vento 1,5 s e parado 1,5 s (seção 6); faixa de 3 de largura (duas vezes
+    o corpo do ninja, para sair pelo lado pedir um passo de verdade); vento a 4 u/s (abaixo
+    do andar, 5: parado, o ninja anda ~6 unidades; andando contra, avança devagar);
+    redemoinhos 2 a 3, aviso 0,8 s (o mesmo dos outros círculos), raio 0,45 (o funil de 32
+    px), 1,5 u/s (devagar perto do andar, 5), 8 s de vida, a pelo menos 3 unidades do
+    ninja, dano 1, parado 0,8 s depois; lâminas com 3 linhas a 30°, aviso 0,6 s, 6 u/s e
+    raio 0,3, os mesmos do leque do Oni pelo motivo medido no CH-04, dano 1, parado 0,8 s;
+    flutuar a 1,2 u/s.
+  - *Prefab:* `Prefabs/Fujin.prefab`, no molde do `Oni.prefab` (layer `Enemy`, corpo com
+    `Rigidbody2D` dinâmico sem gravidade, pés sólidos, corpo que leva golpe em polígono do
+    `idle_00`, `GroundMark` do aviso, 3 redemoinhos filhos reaproveitados), montado por
+    script no editor, que recusa rodar em Play Mode.
+  - *Prova:* o RED discriminante e o GREEN do `WindBand`; no editor, na Arena do Fujin do
+    Mundo 1, com o Oni desligado e o Fujin criado só durante o Play: o aviso e o golpe de
+    cada ataque, o ninja empurrado pela faixa, o ninja atrás do pilar sem andar, o
+    redemoinho ricocheteando, as lâminas passando entre as linhas e a morte; o `git diff`
+    depois de cada Play; a suíte inteira e o console sem erro antes de cada commit. O
+    teste pela entrada de verdade fica no fim do bloco.
+  - *Commits:* `card CH-02: plano`; `card CH-02: faixa da rajada`;
+    `card CH-02: vento no ninja`; `card CH-02: Fujin com os três golpes`;
+    `card CH-02: conclusão`, que corrige as seções 3 (o pilar) e 6 (a lâmina é arte
+    própria, a `wind_blade`) do design.
+  - *Fica de fora:* a recompensa e a saída (CH-05); a barra de vida, que só lê o Oni
+    (CH-05); o Fujin no fluxo do Mundo 1 (MU-07); juntar os chefes numa classe base.
+- **Resultado:** no RED do `WindBandTests`, falharam os casos 1, 5 e 6 (o ponto no meio e
+  o da diagonal deram `false`; o 1º canto deu 0) e passaram os casos 2, 3 e 4, como
+  previsto; no GREEN, a suíte deu 210 de 210. Provado em 2026-12-06, no editor, na Arena do
+  Mundo 1, com o Oni desligado e o Fujin criado só durante o Play, com a ordem dos golpes
+  congelada numa cópia do `FujinStats` para disparar um golpe por vez:
+  - *rajada:* o `gust_windup` para no `gust_03` enquanto a faixa e as setas ficam 0,8 s; o
+    vento sopra 1,5 s com o `gust_08` segurado e leva o ninja parado de x 66,0 a 60,3, até
+    a parede da entrada (~3,8 u/s medidos); depois tocam `gust_02`, `gust_01`, `gust_00` e o
+    `idle`, e ele fica 1,5 s parado. Atrás do pilar, com o pé na altura da base dele, o
+    ninja andou 0,08 em 1,2 s de vento; o círculo contra o vento bateu no pilar, e não nas
+    fitas, cujos colisores têm tamanho zero;
+  - *redemoinhos:* 2 círculos no chão livre; depois os funis andam, e o registro mostrou
+    ricochetes no pilar e na borda de cima; encostar tirou 1 de vida (5 para 4);
+  - *lâminas:* as 3 linhas até a parede ou a bandeira, o corte na boca e as 3
+    `wind_blade` pelo `Projectile`. Com o ninja a 5 unidades e a 15° da mira, entre duas
+    linhas, a vida não mudou; com a mira no corpo dele, caiu de 5 para 4. Mudança achada
+    no teste: as linhas saem da boca, 1,5 acima dos pés, e mirando dos pés aos pés
+    passavam por cima do corpo do ninja; agora miram da boca ao corpo. O `FxSprite` ganhou o
+    ângulo, sempre gravado, para o corte apontar para a mira sem o próximo efeito da pilha
+    herdar o giro;
+  - *ordem:* redemoinhos, rajada, lâminas, rajada e redemoinhos de novo, com 1 s flutuando
+    entre eles; chamado com redemoinho vivo, saiu o leque;
+  - *morte:* `death_00` a `death_07`, a fumaça e o sumiço em 1,75 s, com o `Died`.
+  O console ficou sem erro e o `git diff` depois de cada Play não mostrou nada além dos
+  arquivos do card. Para o MU-07: o Fujin começa no meio da arena, em (0; 0,5) da sala, o
+  pixel (160, 80) da lista. O teste pela entrada de verdade, com os dois chefes, fica no
+  Resultado do CH-03: nesta prova o ninja ficou parado, e andar contra o vento, sair pelo
+  lado e o dash na faixa ficam para lá.
 
 ### CH-03 · Raijin
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-01, MU-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-01, MU-03
 - **Referências:** design, seções 3 ("Arena do Raijin") e 6 ("Raijin", "Segunda fase do
   Raijin").
 - **Branch:** `bloco-9-fujin-e-raijin`
@@ -1403,7 +1504,99 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a segunda fase dispara uma vez, com o rugido, os avisos mais curtos e um círculo a
     mais.
 - **Fora do escopo:** a recompensa e a saída (CH-05).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *`Game.Core/StrikePattern.cs`, em TDD (`StrikePatternTests.cs`):* onde caem os
+    círculos. `Marked(alvo, quantidade, distância, ângulo inicial)`: o primeiro em cima do
+    ninja e os outros em volta dele, à mesma distância e espalhados por igual; com a segunda
+    fase, a quantidade sobe e a mesma conta abre mais um. `Line(de, até, quantidade)`: a
+    fila do Raijin até onde o ninja estava, com o mesmo passo entre os círculos e o último
+    no ponto do ninja. Casos, e por quê; o esqueleto devolve a quantidade certa de pontos,
+    todos em (0, 0):
+    1. os raios marcados devolvem um ponto por círculo: é o número que a segunda fase sobe
+       (passa no RED; mostra que o RED discrimina);
+    2. o primeiro raio marcado cai em cima do ninja: é o que obriga a sair do lugar (falha
+       no RED);
+    3. os outros ficam à distância pedida, espalhados por igual em volta dele: sem buraco
+       de um lado só (falha no RED);
+    4. a linha devolve um ponto por círculo (passa no RED);
+    5. o último círculo da linha cai onde o ninja estava (falha no RED);
+    6. os círculos da linha andam do Raijin até o ninja com o mesmo passo: é a fila que
+       corre pelo chão (falha no RED).
+  - *`Runtime/RaijinBrain.cs`:* flutua como o Fujin, entre 3 e 5 unidades do ninja, e
+    ataca na ordem raios marcados, anel de trovão e linha de raios, com 1 s flutuando
+    entre eles: cada golpe pede uma resposta diferente (sair do círculo, o dash e sair pelo
+    lado). Desenhado de frente, sem espelho; só golpe machuca; a morte toca `death`, a
+    fumaça e o sumiço, e avisa pelo `Died` (CH-05).
+    - *Raios marcados:* `drums`; 3 `CircleStrike`, um em cima do ninja e dois em volta,
+      enchendo em 0,8 s; quando enchem, cada um acerta quem está dentro (camada `Player`) e
+      toca o `lightning_00` a `_03` no centro, que é o pivô do raio (16, 88).
+    - *Anel de trovão:* `slam_windup`, que para no `slam_03`, por 0,6 s; depois
+      `slam_release` e 3 `ShockwaveRing` com as chamas da `thunder_ring_sheet`, 0,8 s um
+      depois do outro, a partir dele.
+    - *Linha de raios:* `point`; 6 círculos de onde ele está até onde o ninja estava, um a
+      cada 0,15 s, cada um com o aviso de 0,8 s; parado 1,5 s depois do último.
+    - *Segunda fase:* pelo `BossPhaseTracker`, com vida ≤ 50%, uma vez: os círculos
+      ainda no chão somem, ele toca `roar` e fica 1,2 s parado sem levar golpe; depois os
+      avisos (o enchimento dos círculos e o `slam_03`) duram 80%, e os raios marcados
+      ganham um círculo. Os 0,8 s entre os anéis não encurtam: é a folga que a seção 6 dá
+      para o dash recarregar.
+  - *Números no `RaijinStats` (`Settings/RaijinStats.asset`):* vida 35 (seção 5); segunda
+    fase com 50%, 1,2 s, avisos a 80% e +1 círculo (seção 6); círculos de raio 1, o do
+    Raiton (seção 5), que usa o mesmo círculo e o mesmo raio; os dois em volta a 2,2 do
+    ninja (o vão entre as bordas é de 0,2, e a saída é para longe, a 5 u/s em 0,8 s; com 3
+    em volta, na segunda fase, sobram 1,8 entre eles); parado 0,8 s depois dos raios
+    marcados; anel com a velocidade, o alcance e a largura do anel do Oni (5 u/s, 10 e 0,5),
+    porque a seção 6 diz "como o anel da pancada do Oni", e parado 0,8 s depois do 3º;
+    linha com 6 círculos, 0,15 s e 1,5 s parado (seção 6); dano 1 em tudo; flutuar a 1,2
+    u/s.
+  - *Prefab:* `Prefabs/Raijin.prefab`, no molde do Fujin, com 6 `CircleStrike` filhos
+    (reaproveitados entre os raios marcados e a linha, que nunca estão no chão juntos) e 3
+    `ShockwaveRing`, montado por script que recusa rodar em Play Mode.
+  - *Prova:* o RED discriminante e o GREEN do `StrikePattern`; no editor, com a
+    `RaijinArena` (o Mundo 2 não está na cena) e o Raijin criados só durante o Play: o aviso
+    e o golpe de cada ataque, o raio no centro do círculo, o ninja fora do círculo sem
+    perder vida, a segunda fase uma vez só, com o rugido, sem levar golpe, os avisos mais
+    curtos e o 4º círculo, e a morte; o `git diff` depois de cada Play; a suíte inteira e o
+    console sem erro antes de cada commit. No fim do bloco, os dois chefes pela entrada de
+    verdade, com o resultado aqui.
+  - *Commits:* `card CH-03: plano`; `card CH-03: pontos dos raios`;
+    `card CH-03: Raijin com os três golpes`; `card CH-03: segunda fase`;
+    `card CH-03: conclusão`.
+  - *Fica de fora:* a recompensa e a saída (CH-05); a barra de vida (CH-05); o Raijin no
+    fluxo do Mundo 2 (MU-07); juntar os chefes numa classe base.
+- **Resultado:** no RED do `StrikePatternTests`, com todos os pontos em (0, 0), falharam
+  os casos 2, 3, 5 e 6 e passaram os casos 1 e 4, como previsto; no GREEN, a suíte deu 216
+  de 216. Provado em 2026-12-06, no editor, com a `RaijinArena` e o Raijin criados só
+  durante o Play e a ordem dos golpes congelada numa cópia do `RaijinStats`:
+  - *raios marcados:* `drums` e 3 círculos, um nos pés do ninja e dois a 2,2; o raio caiu
+    no centro de cada um e tirou 1 de vida (5 para 4); com o ninja levado 4 para o lado
+    durante o aviso, a vida não mudou;
+  - *anel de trovão:* o `slam_windup` para no `slam_03`; os anéis saem dele e o primeiro
+    acertou o ninja parado a 3,5 (4 para 3);
+  - *linha de raios:* `point` e um círculo a cada 0,15 s, do Raijin até onde o ninja
+    estava; o último acertou (2 para 1), e ele ficou 1,5 s parado. Com o ninja a ~4, os
+    6 círculos de raio 1 se sobrepõem numa faixa só;
+  - *segunda fase:* aos 18 de 35 ainda era a fase 1; aos 17 entrou, com o evento uma vez
+    só; os 3 círculos no chão sumiram, tocou o `roar` e um golpe no meio dele não tirou
+    vida; depois ele voltou a levar golpe. Na fase 2, os raios marcados têm 4 círculos, o
+    enchimento dura 0,64 s, a preparação do anel 0,48 s (a batida inteira a 1,25×, e o
+    `slam_03` fica na tela de 0,30 a 0,48 s) e a linha mantém os 0,15 s entre círculos.
+    Os anéis já no ar seguem durante o rugido: não são círculos no chão;
+  - *ordem e morte:* raios marcados, anel e linha, e de novo os raios; a morte toca
+    `death`, a fumaça e some em 1,65 s, com o `Died`.
+  Mudança achada no teste: pelo centro do sprite, os quadros altos do slam (96×80 px)
+  punham o Raijin atrás da escada do santuário, que ordena pelo pivô; o prefab ordena pelo
+  pivô (os pés). Pela entrada de verdade (eventos de teclado no Input System, com o foco
+  trocado para outra janela do editor e de volta à Game view antes de cada tecla), com
+  os dois chefes: o dash na faixa da rajada tirou o ninja dela, e o vento não o moveu
+  (0,00 em 1,5 s); andar com W até a sombra do pilar o deixou parado no vento (0,00);
+  andar contra o vento segurando D avançou 1,02 em 1 s; andar 1,1 para o lado durante a
+  preparação das lâminas deixou o ninja entre as linhas, sem perder vida; o dash com a
+  borda de cada anel a ~0,14 atravessou os 3 anéis sem perder vida; e sair do círculo
+  andando na diagonal livre durante o aviso manteve a vida em 5. O console ficou sem erro
+  e o `git diff` depois de cada Play não mostrou nada além dos arquivos do card. Para o
+  MU-07: o Raijin começa em (0; −0,5) da sala, o pixel (160, 96) da lista, na pedra livre
+  logo abaixo da escada do santuário.
 
 ## Bloco 10 — Acabamento, abaixo da linha de corte (Enzo)
 
@@ -1853,6 +2046,47 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Fora do escopo:** mudar a história da abertura.
 - **Plano:** a escrever quando o card entrar em andamento.
 
+### NI-08 · HUD com tudo cheio e a arma no canto
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
+- **Referências:** design, seção 4 ("HUD" e "Arma no chão").
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** com 6 corações e 5 cargas de Ki, as cargas aparecem inteiras; com a arma no
+  chão no canto de cima à esquerda, a comparação fica ao lado dela, e o ícone do E não
+  cobre as moedas.
+- **Por que** (achado jogando o Bloco 7, em 2026-12-06): com os dois amuletos, o quadro
+  da arma anda para a direita com os corações, e a metade de cima da 5ª carga de Ki fica
+  embaixo dele; com a ōdachi no canto de cima à esquerda da Sala 1, a comparação foge do
+  HUD e aparece a uns 10 tiles da arma, sobre o portão, e o ícone do E cobre a contagem
+  de moedas.
+- **Critérios de aceite:**
+  - captura com 6 corações e 5 cargas de Ki, todas à vista;
+  - captura com a arma no canto de cima à esquerda, a comparação ao lado dela e as moedas
+    à vista.
+- **Fora do escopo:** o nível do ferreiro no quadro da arma (SA-03).
+- **Plano:** a escrever quando o card entrar em andamento.
+
+### CH-06 · Fujin e Oni ordenados pelo pivô
+
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
+- **Referências:** Resultado do CH-03; `Prefabs/Fujin.prefab`, `Prefabs/Oni.prefab` e
+  `Prefabs/Raijin.prefab`.
+- **Branch:** `bloco-12-recompensas-e-poderes`
+- **Entrega:** o Fujin e o Oni ficam na frente dos objetos da arena que estão atrás deles,
+  em todos os quadros, como o Raijin.
+- **Por que** (achado no CH-03, em 2026-12-06): os objetos das arenas ordenam pelo pivô, e
+  os chefes pelo centro do sprite. Nos quadros altos do slam (96×80 px), o centro do Raijin
+  subia acima do pivô do santuário, e ele sumia atrás da escada; o prefab do Raijin passou
+  a ordenar pelo pivô (os pés). O Fujin e o Oni ainda ordenam pelo centro; não se conferiu
+  se algum quadro deles some atrás do torii, dos pilares ou das bandeiras.
+- **Critérios de aceite:**
+  - captura do Fujin e do Oni no quadro mais alto de cada golpe, encostados no objeto mais
+    próximo da arena, na frente dele;
+  - o console fica sem erro.
+- **Fora do escopo:** os inimigos comuns; se algum deles sumir atrás de um objeto, é
+  outro card.
+- **Plano:** a escrever quando o card entrar em andamento.
+
 ## Bloco 13 — Fluxo e save (Miguel)
 
 ### MU-07 · Os três mundos no fluxo
@@ -1883,7 +2117,13 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 - **Critérios de aceite:**
   - "Continuar" começa no santuário com o que foi salvo, e fica desligado sem save;
   - morrer zera as moedas e volta à katana: só passa o que o altar salvou;
-  - salvar, fechar o jogo, abrir e continuar com tudo igual.
+  - salvar, fechar o jogo, abrir e continuar com tudo igual;
+  - a gravação é atômica: grava num arquivo temporário e só troca pelo save depois de
+    completo, para uma queda no meio não apagar o progresso (achado no SF-01, em
+    2026-12-06);
+  - ao aplicar o save, os equipáveis entram na ordem salva, que é a ordem dos espaços, e
+    na troca seguinte sai o do primeiro espaço: o save não guarda qual entrou primeiro
+    (achado no SF-01, em 2026-12-06).
 - **Fora do escopo:** —
 - **Plano:** a escrever quando o card entrar em andamento.
 
