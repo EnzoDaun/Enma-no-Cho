@@ -1949,7 +1949,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-07 · Atirador perto do ninja
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** IN-02
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** IN-02
 - **Referências:** design, seções 5 e 6 ("Atirador").
 - **Branch:** `bloco-11-npcs`
 - **Entrega:** o atirador volta a atirar quando o ninja está perto e ele não consegue

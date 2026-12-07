@@ -40,6 +40,8 @@ namespace Game.Runtime
         float repathAt;
         ContactFilter2D wallFilter;
         readonly RaycastHit2D[] sightHits = new RaycastHit2D[1];
+        ContactFilter2D solidFilter;
+        readonly RaycastHit2D[] stepHits = new RaycastHit2D[1];
         Vector2 knockback;
         float knockbackEndsAt = float.NegativeInfinity;
         float vanishAt = float.PositiveInfinity;
@@ -75,6 +77,10 @@ namespace Game.Runtime
             wallFilter = ContactFilter2D.noFilter;
             wallFilter.SetLayerMask(LayerMask.GetMask("Wall"));
             wallFilter.useTriggers = false;
+            // O que segura o corpo dele: a matriz de colisão da layer, sem triggers.
+            solidFilter = ContactFilter2D.noFilter;
+            solidFilter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+            solidFilter.useTriggers = false;
             foreach (var box in GetComponents<BoxCollider2D>())
                 if (!box.isTrigger)
                     feet = box;
@@ -193,6 +199,10 @@ namespace Game.Runtime
 
         // Um círculo da largura dos pés, lançado até o ninja, que não bate em nada da sala (design, seção 5):
         // uma linha fina passaria rente ao pilar onde o corpo do inimigo não passa.
+        // Cabe um passo nesta direção? Os pés lançados contra parede, água, adereço ou outro inimigo.
+        protected bool CanStep(Vector2 direction, float distance) =>
+            feet == null || feet.Cast(direction, solidFilter, stepHits, distance) == 0;
+
         protected bool CanSee(Vector2 toTarget)
         {
             if (feet == null)

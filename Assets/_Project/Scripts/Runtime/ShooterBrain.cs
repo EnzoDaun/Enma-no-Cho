@@ -13,6 +13,8 @@ namespace Game.Runtime
         [SerializeField] float fireballFrameTime = 0.08f;
         // Meio tile: a bola desenhada tem 16 px, e um corpo menor que o desenho passaria raspando sem acertar.
         [SerializeField] float fireballRadius = 0.25f;
+        // O passo testado atrás antes de recuar: sem espaço, ele atira de perto (IN-07).
+        [SerializeField] float retreatProbe = 0.3f;
 
         WindupCycle cycle;
         int playerMask;
@@ -41,14 +43,15 @@ namespace Game.Runtime
                 Fire();
             else if (alert && !cycle.InWindup(now))
             {
-                switch (RangedTactic.Decide(toTarget.magnitude, CanSee(toTarget), stats.retreatRange, stats.attackRange, true))
+                var back = -toTarget.normalized;
+                switch (RangedTactic.Decide(toTarget.magnitude, CanSee(toTarget), stats.retreatRange, stats.attackRange, CanStep(back, retreatProbe)))
                 {
                     case RangedMove.Approach:
                         velocity = ChaseDirection(now) * stats.moveSpeed;
                         break;
-                    // shortcut: recua em linha reta, e a parede o segura; trocar pela grade se ele travar nos cantos das salas do MU-02.
+                    // Recua em linha reta; com a parede atrás, o RangedTactic manda atirar (IN-07).
                     case RangedMove.Retreat:
-                        velocity = -toTarget.normalized * stats.moveSpeed;
+                        velocity = back * stats.moveSpeed;
                         break;
                     case RangedMove.Shoot:
                         // A mira trava no começo do brilho: o ninja que se mexer durante o aviso escapa.
