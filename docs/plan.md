@@ -2204,7 +2204,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-03 · Ferreiro
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-02
 - **Referências:** design, seções 4 ("Stats das armas", "HUD") e 5.
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o ferreiro subindo o nível da arma equipada por moedas.
@@ -2250,6 +2250,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - **Commits:** `card SA-03: plano`, `card SA-03: regra do ferreiro`, `card SA-03: o
     ninja golpeia com o nível da arma`, `card SA-03: o ferreiro oferece a forja` e
     `card SA-03: conclusão`.
+- **Resultado:** RED com o esqueleto que não muda nada e devolve o nível 0 e o dano da
+  arma: falharam o 1, o 4, o 5 e o 6, e passaram o 2 e o 3, como previsto; GREEN com a
+  suíte inteira em 241. O `NpcPrefabTests` ganhou a barreira da forja no prefab do
+  ferreiro, que a reimportação da arte apagaria como apagaria o `NpcTalk` (242).
+  Na tela, duas medidas mudaram o desenho. A fala da oferta encurtou para "Esse ferro é
+  fraco. Me dê 10 moedas.": com o "Como você." do rascunho do design, ela quebrava em
+  duas linhas e cobria a primeira opção. E as opções e o "+N" têm 12 px de altura, a da
+  linha da fonte: com 11, o `Text` não desenhava a linha. A resposta pelo E sai no quadro
+  seguinte, porque no mesmo quadro o ninja religado leria o mesmo E e abriria a conversa
+  de novo.
+  Em Play, a `SafeRoom` por objeto temporário, com a conversa aberta pelo `Interact` e a
+  resposta pelo `Choose`: com 25 moedas, a primeira forja deixou 15 e o "+1" no quadro, e
+  a segunda deixou 5 e o "+2"; no nível 2, o ferreiro disse "Esse ferro já deu tudo o que
+  tinha." sem as opções; a pausa mostrou "Katana +2" com 3 quadradinhos de Dano; o golpe
+  da katana pelo clique do mouse do Input System, com a Game view em foco, pôs 3 em cima
+  do boneco, sem gastar Ki; com a lança, ainda no 0, e as 5 moedas, ele recusou ("Sem
+  moedas, sem ferro."), e nada mudou; o "Agora não" fechou a caixa com as moedas intactas
+  e devolveu o ninja. Capturas em `Temp/Captures`: `SA-03_pergunta`, `SA-03_forja_1`,
+  `SA-03_nivel_maximo`, `SA-03_pausa`, `SA-03_boneco` e `SA-03_recusa`. A escolha pelas
+  teclas de verdade fica no teste do fim do bloco. O `git diff` depois de cada Play só
+  mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### SA-06 · Fūton e Raiton
 
