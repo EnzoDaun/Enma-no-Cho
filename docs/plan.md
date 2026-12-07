@@ -93,7 +93,7 @@ atirador faz o papel dela.
 | 6 | Enzo | Mundos 1 e 2 | 3 |
 | 7 | Enzo | Pausa, armas, equipáveis e save | 3 |
 | 8 | Enzo | Mundo 3, santuário e Oni | 3, 4 e 6 |
-| 9 | Miguel | Fujin e Raijin | 4 e 6 |
+| 9 | Enzo | Fujin e Raijin | 4 e 6 |
 | 10 | Enzo | Acabamento, abaixo da linha de corte | 1, 6 e 8 |
 | 11 | Miguel | NPCs | 8 |
 | 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
@@ -148,8 +148,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 8 | CH-04 | Oni: arte nova e leque de fogo | Enzo | CH-01 |
 | 8 | NI-07 | Uma arma só no ataque para a esquerda | Enzo | NI-04 |
 | 8 | MU-08 | Arte própria da porta trancada | Enzo | MU-02 |
-| 9 | CH-02 | Fujin | Miguel | CH-01, MU-02 |
-| 9 | CH-03 | Raijin | Miguel | CH-01, MU-03 |
+| 9 | CH-02 | Fujin | Enzo | CH-01, MU-02 |
+| 9 | CH-03 | Raijin | Enzo | CH-01, MU-03 |
 | 10 | NI-05 | Enma vivo no tribunal (abaixo da linha de corte) | Enzo | NI-02 |
 | 10 | MU-05 | Tom e luz dos Mundos 2 e 3 (abaixo da linha de corte) | Enzo | MU-03, MU-04 |
 | 10 | MU-06 | Vida das salas (abaixo da linha de corte) | Enzo | MU-02, MU-03, MU-04 |
@@ -1374,11 +1374,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `Game.unity`. O santuário também tem a corda na `BackDoor`, ao pé do torii da
   chegada.
 
-## Bloco 9 — Fujin e Raijin (Miguel)
+## Bloco 9 — Fujin e Raijin (Enzo)
 
 ### CH-02 · Fujin
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-01, MU-02
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01, MU-02
 - **Referências:** design, seções 3 ("Arena do Fujin") e 6 ("Fujin").
 - **Branch:** `bloco-9-fujin-e-raijin`
 - **Entrega:** o `FujinBrain`, com a rajada, os redemoinhos e as lâminas de vento.
@@ -1391,7 +1391,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-03 · Raijin
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** CH-01, MU-03
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-01, MU-03
 - **Referências:** design, seções 3 ("Arena do Raijin") e 6 ("Raijin", "Segunda fase do
   Raijin").
 - **Branch:** `bloco-9-fujin-e-raijin`
