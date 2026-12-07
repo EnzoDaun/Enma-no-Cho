@@ -2366,7 +2366,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### IN-08 · Ataque dos três ninjas na abertura
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** IN-06
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** IN-06
 - **Referências:** design, seção 7 (itens 1 e 2); `Settings/Opening.asset`; Resultado do
   IN-06.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2409,6 +2409,15 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     sem erro; `git diff` depois do Play.
   - **Commits:** `card IN-08: plano`, `card IN-08: regra do parado na chegada`, `card
     IN-08: os três atacam juntos` e `card IN-08: conclusão`.
+- **Resultado:** RED com o esqueleto que devolve sempre "toca o parado": falhou só o 2,
+  e passaram o 1, o 3 e o 4, como previsto; GREEN com a suíte inteira em 259.
+  Em Play, a abertura do começo: 0,1 s e 0,4 s depois do ataque pedido, o enemy1 está em
+  `attack_right` em (-1,9; 0,2), o enemy2 em `attack_left` em (1,9; 0,2) e o enemy3 em
+  `attack_up` em (0; -1,9), os três no ponto de chegada e virados para o ninja
+  (`IN-08_ataque`, em `Temp/Captures`, tirada no clarão vermelho que o roteiro toca no
+  mesmo quadro). No quadro do pedido, só o enemy1 já aparecia no ataque, porque o `Play`
+  do Animator só troca o estado no quadro seguinte. Console sem erro; o `git diff` depois
+  do Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### NI-08 · HUD com tudo cheio e a arma no canto
 
