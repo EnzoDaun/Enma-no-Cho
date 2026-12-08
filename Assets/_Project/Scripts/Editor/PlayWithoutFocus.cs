@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace Game.EditorTools
 {
-    // O Play continua rodando com outra janela na frente (Tarefa 53). Sem isso, o "Run In Background" desligado
-    // congela o jogo quando o Unity perde o foco, e o PauseMenu abre a pausa sozinho (Tarefa 38): quem testa
+    // O Play continua rodando com outra janela na frente. Sem isso, o "Run In Background" desligado
+    // congela o jogo quando o Unity perde o foco, e o PauseMenu abre a pausa sozinho: quem testa
     // não pode usar o computador enquanto o jogo roda. Só no editor: o Player Settings e o build não mudam, e no
     // build a pausa ao perder o foco continua.
     [InitializeOnLoad]

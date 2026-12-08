@@ -18,8 +18,8 @@ namespace Game.EditorTools
         const string ArtRoot = "Assets/_Project/Art";
         const int PixelsPerUnit = 16;
 
-        // O andar fecha o ciclo em 0,5 s, como na demo (8 quadros a 16/s), para o passo casar com a velocidade
-        // de andar; a pose única dura 1 s, também como na demo.
+        // O andar fecha o ciclo em 0,5 s (8 quadros a 16/s), para o passo casar com a velocidade de andar; a pose
+        // única dura 1 s.
         const float WalkFrameRate = 16f;
         const float SingleFrameRate = 1f;
 
@@ -44,7 +44,7 @@ namespace Game.EditorTools
         {
             new BossClip("Oni", "idle", 0.10f, true),
             new BossClip("Oni", "walk", 0.10f, true),
-            // sweep_00 é o aviso: o código segura o primeiro quadro, como no Oni da demo.
+            // sweep_00 é o aviso: o OniBrain segura o primeiro quadro enquanto o golpe não sai.
             new BossClip("Oni", "sweep", 0.10f, false),
             new BossClip("Oni", "club_raise", 0.10f, false),
             new BossClip("Oni", "hurt", 0.10f, false),
@@ -74,7 +74,7 @@ namespace Game.EditorTools
             // O Enma de 130 a 140 ms (LEIA.txt de Bosses): o parado respira devagar, e o gesto do shaku é mais vivo.
             new BossClip("Enma", "idle", 0.14f, true),
             new BossClip("Enma", "talk", 0.13f, true),
-            // A abertura (NI-05): a folha não tem quadro de olhos fechados; o piscar do parado tem, do 01 ao 03. O 03
+            // A abertura: a folha não tem quadro de olhos fechados; o piscar do parado tem, do 01 ao 03. O 03
             // é o último fechado, e o 04 e o 05 levam o corpo de volta ao idle_00: o idle começa dali sem pulo.
             new BossClip("Enma", "eyes_closed", 0.14f, true, "idle", 3),
             new BossClip("Enma", "eyes_open", 0.14f, false, "idle", 3, 4, 5),
@@ -148,13 +148,13 @@ namespace Game.EditorTools
         // da arte (Art/World1/Animated/willow_00..07 -> Prefabs/Props/World1/Animated/willow), que a lista da sala
         // cita pelo mesmo caminho (design, seção 8).
         const string PropPrefabRoot = "Assets/_Project/Prefabs/Props";
-        // Ending é a arte do final (SF-03): a família em silhueta, posta na margem do Sanzu como um adereço.
+        // Ending é a arte do final: a família em silhueta, posta na margem do Sanzu como um adereço.
         static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena", OverlayFolder, "Ending" };
-        // As pedras molhadas e o ancinho (MU-06): um desenho da sala inteira, posto com 'sobre', que o montador deixa
+        // As pedras molhadas e o ancinho: um desenho da sala inteira, posto com 'sobre', que o montador deixa
         // sem colisor. Sem caixas no prefab: as do pé seriam dezenas de trechos da margem, todas desligadas.
         const string OverlayFolder = "Overlays";
 
-        // O colisor olha as 4 linhas de baixo do desenho e tem meio tile de altura, como o pilar da demo: segura o
+        // O colisor olha as 4 linhas de baixo do desenho e tem meio tile de altura, como o pilar base (DemoPillar): segura o
         // ninja pelos pés, que é o colisor dele que bate em parede (design, seção 7, item 5).
         const int FootRows = 4;
         const float ColliderHeight = 0.5f;
@@ -177,23 +177,23 @@ namespace Game.EditorTools
         // pelo desenho próprio, o selo ficaria 13 px acima do vão do torii.
         static readonly Dictionary<string, string> SharedCanvas = new Dictionary<string, string> { { "torii_seal", "torii" } };
 
-        // A luz é a da lanterna da demo, com a cor e o lugar de cada arte; a chave é o caminho da arte, e senão o nome.
+        // A luz é a da lanterna base (DemoLantern), com a cor e o lugar de cada arte; a chave é o caminho da arte, e senão o nome.
         // A lanterna de pedra dos mundos tem chama clara, e não laranja, que é a cor dos avisos (design, seção 7). No
-        // santuário não há aviso: a lanterna, a forja e as velas do altar ficam com a chama quente da demo, no ponto
+        // santuário não há aviso: a lanterna, a forja e as velas do altar ficam com a chama quente da lanterna base, no ponto
         // medido no desenho (o centro dos pixels da chama, em unidades a partir do pé). Pelo nome só, a lanterna do
         // santuário ganharia a chama clara dos mundos.
         static readonly Dictionary<string, PropLight> PropLights = new Dictionary<string, PropLight>
         {
             { "lantern", new PropLight(new Color(1f, 0.95f, 0.85f), null) },
-            // A chama azul do Mundo 3 (MU-05): a cor média da chama (0,44; 0,71; 0,93), com o azul em 1, e o centro dela,
-            // igual nos 6 quadros; com o lugar da lanterna da demo, a luz sairia 0,1 un abaixo da chama.
+            // A chama azul do Mundo 3: a cor média da chama (0,44; 0,71; 0,93), com o azul em 1, e o centro dela,
+            // igual nos 6 quadros; com o lugar da lanterna base, a luz sairia 0,1 un abaixo da chama.
             { "blue_lantern", new PropLight(new Color(0.47f, 0.76f, 1f), new Vector2(-0.06f, 1.51f)) },
             { "SafeRoom/Props/lantern", new PropLight(null, new Vector2(0f, 1.69f)) },
             { "SafeRoom/Props/workshop", new PropLight(null, new Vector2(-0.66f, 1.35f)) },
             { "SafeRoom/Props/jizo_shrine", new PropLight(null, new Vector2(0f, 1.49f)) },
         };
 
-        // Nulo, em cada campo: o da luz da lanterna da demo, que é a dona da chama quente.
+        // Nulo, em cada campo: o da luz da lanterna base, que é a dona da chama quente.
         struct PropLight
         {
             public Color? Color;
@@ -206,7 +206,7 @@ namespace Game.EditorTools
             }
         }
 
-        // As partículas que saem de um adereço (MU-06): as brasas da lanterna de pedra e o vapor da fumarola. Filho
+        // As partículas que saem de um adereço: as brasas da lanterna de pedra e o vapor da fumarola. Filho
         // do prefab, como a luz, para irem junto a toda sala que cita a arte; sem elas na tabela, cada sala teria de
         // pôr o sistema à mão em cima de cada lanterna.
         static readonly Dictionary<string, PropParticle> PropParticles = new Dictionary<string, PropParticle>
@@ -230,7 +230,7 @@ namespace Game.EditorTools
         }
 
         const string DemoLantern = "Assets/_Project/Prefabs/Props/Lantern.prefab";
-        // O material dos adereços da demo, que a luz 2D ilumina.
+        // O material dos adereços base, que a luz 2D ilumina.
         const string DemoPillar = "Assets/_Project/Prefabs/Props/Pillar.prefab";
 
         static IEnumerable<string> CharacterFolders()
@@ -385,7 +385,7 @@ namespace Game.EditorTools
                 foreach (var name in PropFolderNames)
                     if (AssetDatabase.IsValidFolder($"{world}/{name}"))
                         yield return $"{world}/{name}";
-            // Os adereços do santuário (SA-01) seguem a regra dos mundos: a lista da sala cita SafeRoom/Props/<arte>.
+            // Os adereços do santuário seguem a regra dos mundos: a lista da sala cita SafeRoom/Props/<arte>.
             if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Props"))
                 yield return SafeRoomArt + "/Props";
             if (AssetDatabase.IsValidFolder(SafeRoomArt + "/" + OverlayFolder))
@@ -399,7 +399,7 @@ namespace Game.EditorTools
         // As pontas da corda da porta trancada (LEIA.txt de Shared): 8 px em cada ponta do eixo comprido.
         const int DoorRopeEnd = 8;
 
-        // A porta trancada (MU-08): pivô no centro e a borda nas pontas, para o modo Tiled repetir só o meio de 16 px.
+        // A porta trancada: pivô no centro e a borda nas pontas, para o modo Tiled repetir só o meio de 16 px.
         // Sem a borda, o Tiled repetiria a corda inteira, com as pontas no meio da porta.
         static void ImportShared(Report report)
         {
@@ -412,7 +412,7 @@ namespace Game.EditorTools
                     : new Vector4(0f, DoorRopeEnd, 0f, DoorRopeEnd);
                 ApplyImport(path, new Vector2(0.5f, 0.5f), border, report);
             }
-            // As manchas do chão (MU-06): adereço como os dos mundos, citado na lista como Shared/ground_spot_<tamanho>
+            // As manchas do chão: adereço como os dos mundos, citado na lista como Shared/ground_spot_<tamanho>
             // com a palavra 'chão'. Sem caixas: a marca no chão não segura ninguém, e o montador desliga o colisor.
             foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("ground_spot_")))
             {
@@ -452,7 +452,7 @@ namespace Game.EditorTools
             { "Frog", 0.40f },
         };
 
-        // O pátio do santuário (SA-01): os tilesets (Courtyard e Path) com o pivô no centro, como o terreno dos
+        // O pátio do santuário: os tilesets (Courtyard e Path) com o pivô no centro, como o terreno dos
         // mundos, e um prefab por NPC em Prefabs/Props/SafeRoom/Npcs, que a lista da sala cita como um adereço.
         static void ImportSafeRoom(Report report)
         {
@@ -474,7 +474,7 @@ namespace Game.EditorTools
             string name = Path.GetFileName(folder);
             var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
                 .ToDictionary(g => g.Key, g => g.ToList());
-            // O retrato da caixa de diálogo (SA-02) vai para a UI, como o do Enma: pivô no centro, fora do parado.
+            // O retrato da caixa de diálogo vai para a UI, como o do Enma: pivô no centro, fora do parado.
             foreach (var portrait in groups.Keys.Where(Stills.Contains).ToList())
             {
                 foreach (var path in groups[portrait])
@@ -525,7 +525,7 @@ namespace Game.EditorTools
             {
                 string name = group.Key;
                 var frames = group.Value;
-                // Medido nas cenas aprovadas (MU-02): x é o centro da tela, e y, a borda de baixo da linha mais
+                // Medido nas cenas de referência: x é o centro da tela, e y, a borda de baixo da linha mais
                 // baixa do desenho do quadro 00, que é o parado e o que as cenas mostram.
                 var pivotFrames = SharedCanvas.TryGetValue(name, out var owner) && groups.ContainsKey(owner) ? groups[owner] : frames;
                 int? feet = LowestRow(new List<string> { pivotFrames[0] }, out int height);
