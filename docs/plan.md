@@ -2617,7 +2617,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-02 · Salvar no altar e Continuar
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
   SA-06
 - **Referências:** design, seções 3 ("Sala segura", "Game Over", "Onde se renasce",
   "Salvar") e 4 ("Cura").
@@ -2634,7 +2634,34 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     na troca seguinte sai o do primeiro espaço: o save não guarda qual entrou primeiro
     (achado no SF-01, em 2026-12-06).
 - **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Gravar atômico:* `Core/AtomicFile.cs` grava o texto num `.tmp` ao lado do save e só
+    depois troca um pelo outro (`File.Replace`, ou `File.Move` quando ainda não há save);
+    o `SaveFile.Write` passa a usá-lo. TDD em `AtomicFileTests.cs`: grava um save novo;
+    regrava por cima com o texto novo inteiro; não sobra o `.tmp`.
+  - *Do save para o jogo:* o `PowerBook` diz os poderes pelo nome e volta deles; o
+    `ForgeLevels` aceita o nível salvo de uma arma, até o máximo; o `WorldProgress` diz
+    quais guardiões caíram antes de um mundo, o inverso do `Current`. TDD em
+    `SaveRestoreTests.cs`.
+  - *Catálogo:* um asset `SaveCatalog` com as armas e os itens, que o menu e a cena leem
+    para achar o asset pelo nome; o ninja passa a guardar quais amuletos pegou.
+  - *Altar:* o `JizoAltar`, no `jizo_shrine`, grava com o E o nome, a arma e o nível
+    dela, as moedas, os equipáveis na ordem dos espaços, os amuletos, os poderes, o
+    poder de ataque e o mundo seguinte; devolve os onigiris e diz "Jizō guarda o caminho
+    que você já andou.". O save fica também no `RunProgress`, para o renascer.
+  - *Renascer:* a cena aplica no `Start` o save da partida: a arma e o nível, as moedas,
+    os equipáveis na ordem salva (na troca seguinte sai o do primeiro espaço), os
+    amuletos e a vida cheia. Sem save na partida, o ninja volta à katana sem moedas,
+    como hoje.
+  - *Continuar:* um botão no menu, abaixo de "Nova jornada", desligado sem save; lê o
+    arquivo, marca os guardiões vencidos pelo mundo salvo, o nome e os poderes, e abre a
+    `Game` direto no santuário, sem abertura e sem tribunal.
+  - *Prova:* o RED e o GREEN; no jogo, salvar no altar, pegar moedas, morrer e voltar com
+    o que foi salvo e sem as moedas de depois; ir ao menu, "Continuar" ligado e começar
+    no santuário com tudo igual; sem save, "Continuar" desligado.
+  - *Commits:* `card SF-02: plano`; `card SF-02: gravação atômica e o save de volta ao
+    jogo`; `card SF-02: altar salva e devolve os onigiris`; `card SF-02: continuar no
+    menu`, que muda o estado para CONCLUÍDO.
 
 ### SA-05 · Mercador (abaixo da linha de corte)
 
