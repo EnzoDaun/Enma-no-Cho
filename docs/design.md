@@ -78,7 +78,9 @@ link público) e a apresentação.
 | Hospedagem e funcionalidade (3,5) | o jogo acessível pelo link público, com descrição e instruções, sem bugs críticos e com as mecânicas descritas no PDF |
 | Apresentação e defesa (2,0) | a apresentação do jogo e as respostas sobre ele |
 
-O jogo vai para o itch.io. A capa da página e do PDF é `docs/capa.png`, em 630×500, o
+O jogo vai para o itch.io e roda no navegador (WebGL): imagem, som, teclado e mouse, a
+pausa ao trocar de janela e o save entre uma visita e outra passaram no teste de
+publicação, medido em 2026-12-08. A capa da página e do PDF é `docs/capa.png`, em 630×500, o
 tamanho que o itch.io recomenda (consultado em 2026-11-27). Este documento é a fonte do
 PDF, e por isso as mecânicas que o PDF descreve são as que o jogo tem.
 
@@ -997,5 +999,3 @@ redistribuir.
   confirmada, e a paleta dele é outra.
 - A água das salas é parada: o tileset não tem animação. Se ela precisa se mexer,
   decide-se vendo no jogo.
-- Se o jogo roda no navegador (WebGL) ou vai como download para Windows sai do teste de
-  publicação.

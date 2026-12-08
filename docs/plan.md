@@ -2828,7 +2828,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### EN-00 · Teste de publicação no itch.io
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SF-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SF-02
 - **Referências:** design, seções 2 e 12.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
@@ -2851,7 +2851,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Build:* WebGL, com o gzip do projeto, em `Builds/EnmaNoCho-WebGL/`, e o conteúdo da pasta
     num `.zip`, com o `index.html` na raiz, para o itch.io. O build usa o save real (SF-02), que
     grava pelo `SaveFile` e sincroniza com o IndexedDB pelo `SaveSync.jslib`.
-  - *Prova:* o `git diff` da cena só com as 8 linhas; no navegador, numa página do itch.io ainda
+  - *Prova:* o `git diff` da cena só com as 6 linhas; no navegador, numa página do itch.io ainda
     não pública, a lista do card jogada pelo Enzo, com o save salvo no altar e conferido depois
     de recarregar a página.
   - *Commits:* `card EN-00: plano`; `card EN-00: câmera e colisores do ninja como antes`;
@@ -2862,6 +2862,16 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   foi medido: uma sonda gravou um JSON em `persistentDataPath`, o número não subiu com
   F5, e o `/idbfs` não apareceu no DevTools, talvez por ele mostrar o domínio da página
   e não o do iframe do jogo. A compressão gzip ficou no projeto.
+- **Resultado:** num build WebGL com gzip, na página do itch.io ainda não pública
+  (https://enzodaun.itch.io/enma-no-cho), jogado do menu ao final em 2026-12-08: carregou até
+  o menu sem nenhuma linha de erro no console; "Continuar" desligado sem save; pixels nítidos
+  em 1:1; som tocando; teclado e mouse; a pausa abriu sozinha ao trocar de janela; nada
+  impediu de progredir; o save gravou entre uma visita e outra (salvar no altar, recarregar
+  com F5, "Continuar" aceso e o santuário com tudo igual). Todos os itens passaram, e o jogo
+  fica no navegador; a escolha e a data entraram na seção 2 do design, e a linha da seção 12
+  saiu. Achados da jogada, cada um num card: o "Sair" travando a tela (SF-05), o altar sem
+  cura e sem aviso (SF-07) e o "Menu" da pausa sem confirmação (NI-09); os outros seguem
+  nos cards do Bloco 14. O `git diff` da cena teve as 6 linhas da câmera e dos colisores.
 
 ### SF-05 · Sair escondido no navegador
 
