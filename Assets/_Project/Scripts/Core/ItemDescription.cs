@@ -16,11 +16,12 @@ namespace Game.Core
             return string.Join(", ", parts);
         }
 
-        // Zero não entra: a máscara não mexe na Vida, e "Vida máxima +0" seria ruído.
+        // Zero não entra: a máscara não mexe na Vida, e "Vida máxima +0" seria ruído. Entre o nome e o número, o espaço
+        // inseparável: a linha da pausa quebra, e "Velocidade" numa linha com "-1" na outra não se lê.
         static void Add(List<string> parts, string label, int value)
         {
             if (value != 0)
-                parts.Add(label + " " + (value > 0 ? "+" : "") + value);
+                parts.Add(label + "\u00A0" + (value > 0 ? "+" : "") + value);
         }
     }
 }

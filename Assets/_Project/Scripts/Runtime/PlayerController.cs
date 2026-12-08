@@ -293,7 +293,7 @@ namespace Game.Runtime
         // Sem carga o tiro é recusado e o HUD pisca o Ki vazio: sem aviso, o botão parece quebrado.
         void ThrowShuriken(Vector2 aimDirection)
         {
-            if (!ki.TrySpend())
+            if (!ki.TrySpend(stats.shurikenCost))
             {
                 KiRefused?.Invoke();
                 return;

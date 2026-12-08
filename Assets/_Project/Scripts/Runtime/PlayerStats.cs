@@ -57,6 +57,7 @@ namespace Game.Runtime
         public int kiCharges = 3;
         // Acertos de espada para encher 1 carga: o Ki premia lutar de perto.
         public int kiHitsPerCharge = 3;
+        public int shurikenCost = 1;
         public int shurikenDamage = 1;
         public float shurikenSpeed = 10f;
         // Meio tile: o shuriken desenhado tem 16 px, e um corpo menor que o desenho passaria raspando sem acertar.
@@ -69,6 +70,12 @@ namespace Game.Runtime
         public float raitonDelay = 0.3f;
         public int raitonDamage = 3;
         public float raitonRadius = 1f;
+
+        // {0} é o custo em Ki e {1} o dano, lidos dos campos acima; o espaço inseparável segura o número junto da palavra
+        // quando a linha da pausa quebra.
+        [Header("Descrição dos poderes na pausa (design, seção 4)")]
+        public string shurikenDescription = "Shuriken: estrela na mira. {0}\u00A0Ki, dano\u00A0{1}";
+        public string raitonDescription = "Raiton: raio no cursor. {0}\u00A0Ki, dano\u00A0{1}";
 
         [Header("Poder: Fūton (design, seções 4 e 5)")]
         public int futonCost = 1;

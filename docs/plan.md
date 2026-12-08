@@ -3020,7 +3020,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-10 · Descrição dos itens e do poder
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04, SA-06, SF-07
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04, SA-06, SF-07
 - **Referências:** design, seções 4 ("Pausa", "Equipáveis e amuletos", "Poderes") e 5.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** os equipáveis e os amuletos dizem o que fazem na pausa, no chão e ao pegar,
@@ -3057,6 +3057,18 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `git diff` sem ruído.
   - *Commits:* `card NI-10: plano`; `card NI-10: efeito dos itens em texto`;
     `card NI-10: descrições na pausa, no chão e ao pegar`, que muda o estado para CONCLUÍDO.
+- **Resultado:** em Play, com a Bandana, a máscara, os dois amuletos e o Raiton, a pausa
+  mostra os quatro ícones e a linha "Raiton: raio no cursor. 2 Ki, dano 3"; com o mouse
+  em cada ícone, a linha dá o nome e o efeito, e volta ao poder ao sair. Sem o Raiton, a
+  linha é "Shuriken: estrela na mira. 1 Ki, dano 1". A Tabi no chão mostra "Tabi Ninja:
+  Velocidade +2" em cima, e ao pegar o aviso repete o texto. O passar do mouse foi
+  chamado pelo código (o editor não move o mouse do jogo); o mouse de verdade vai para a
+  lista do SF-04. Mudanças em relação ao plano, medidas em Play: o painel de controles
+  cresce até os botões, e a linha embaixo dos ícones passaria por cima dele; os ícones
+  ficaram numa grade de 2 por 2 e o texto ao lado, quebrando linha. Para "Velocidade" não
+  ficar numa linha e "-1" na outra, entre o nome e o número vai o espaço inseparável (o
+  sétimo caso de teste, cujo RED falhou sozinho). Perto da borda da sala, o texto em cima
+  do item saía da tela; agora fica dentro dela, para a arma também. Suíte: 293 de 293.
 
 ### SF-04 · Build final e conferência da rubrica
 

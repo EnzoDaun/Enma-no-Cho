@@ -399,14 +399,22 @@ segundo, mas obriga a ficar colado. Se uma arma dominar jogando, o ajuste é nos
     e as quatro notas em quadradinhos). O nível fica na arma, e não no ninja, porque é
     guardado por arma. O "Menu" da pausa pergunta antes de sair ("Voltar ao menu? O que
     não foi salvo no altar será perdido.", com "Sim" e "Não"): um clique só jogaria fora o
-    que não passou pelo altar. Com a pergunta aberta, o Esc fecha só ela.
+    que não passou pelo altar. Com a pergunta aberta, o Esc fecha só ela. Embaixo do
+    ninja, os ícones dos equipáveis e dos amuletos e, ao lado, uma linha: com o mouse num
+    ícone, o nome e o efeito ("Máscara de Oni: Força +2, Velocidade -1"); fora deles, o
+    poder do botão direito, com o custo em Ki e o dano ("Raiton: raio no cursor. 2 Ki,
+    dano 3"). Uma linha por item não cabe na pausa. O efeito sai dos números do item e o
+    custo e o dano, dos do poder, para o texto nunca desmentir o jogo.
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
     mudam em relação à arma da mão, cada uma com o nível dela no ferreiro, verde para
     mais e vermelho para menos ("Dano +1 Vel -2"); sem diferença, "igual". A fonte tem
     o "+" e o "-" (`NormalFontCharset.txt`). Se em cima ela
     encostar no HUD, vai para o lado direito da arma, depois do ícone do E, e desce até
     sair de baixo dele: empurrada só para a direita, com a arma no canto de cima
-    à esquerda, ela iria parar a 10 tiles da arma.
+    à esquerda, ela iria parar a 10 tiles da arma. Perto da borda, o texto não sai da tela.
+  - **Item no chão:** quando é o objeto do E, mostra em cima o nome e o efeito, no mesmo
+    lugar da arma ("Tabi Ninja: Velocidade +2"). Ao pegar, o aviso da seção 5 repete o
+    texto, porque o item some do chão e o jogador precisa saber o que ganhou.
 - **Atributos**: Vida, Ki, Força e Velocidade, cada um um
   número inteiro pequeno, que os itens equipados somam aos valores de partida (seção 5).
   A Força soma ao dano de cada golpe de arma, e não ao shuriken, que é poder de Ki. A
