@@ -99,7 +99,7 @@ namespace Game.Tests.EditMode
             var room = RoomLayout.Parse(Text(rows));
             Assert.IsTrue(room.Entrance.HasValue, "a entrada deveria ser achada");
             Assert.AreEqual(DoorSide.Bottom, room.Entrance.Value.Side, "a entrada na última linha fica embaixo");
-            Assert.IsFalse(room.Exit.HasValue, "sala sem 'S' não deveria ter saída (a arena só ganha saída na Tarefa 26)");
+            Assert.IsFalse(room.Exit.HasValue, "sala sem 'S' não deveria ter saída");
         }
 
         [Test]
@@ -141,7 +141,7 @@ namespace Game.Tests.EditMode
         {
             var rows = EmptyRoom();
             rows[5][0] = 'E';
-            Assert.AreEqual(1, RoomLayout.Parse(Text(rows)).Entrance.Value.Length, "as portas da demo continuam com um tile");
+            Assert.AreEqual(1, RoomLayout.Parse(Text(rows)).Entrance.Value.Length, "a porta de um tile só tem comprimento 1");
         }
 
         [Test]
@@ -214,7 +214,7 @@ namespace Game.Tests.EditMode
         public void RoomWithoutCorners_IsReadAsToday()
         {
             var room = RoomLayout.Parse(Text(EmptyRoom()));
-            Assert.IsFalse(room.HasCorners, "as salas da demo não têm a grade dos cantos");
+            Assert.IsFalse(room.HasCorners, "a sala sem os caracteres dos cantos não tem a grade dos cantos");
             Assert.IsFalse(room.Blocks(1, 1), "o chão deixa passar, como hoje");
             Assert.IsTrue(room.Blocks(0, 0), "a parede bloqueia, como hoje");
         }

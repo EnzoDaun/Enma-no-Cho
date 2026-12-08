@@ -55,7 +55,7 @@ namespace Game.Runtime
         [Header("Poder: shuriken (design, seção 4)")]
         [SerializeField] Sprite[] shurikenFrames;
         [SerializeField] AudioClip shurikenSound;
-        [Header("Poderes do mestre (SA-06)")]
+        [Header("Poderes do mestre: Raiton e Fūton (design, seção 4)")]
         // O círculo e o raio do Raijin, na camada Enemy; cada Raiton é uma cópia, para dois seguidos não dividirem o círculo.
         [SerializeField] CircleStrike raitonStrike;
         // O redemoinho do Fujin nos pés do ninja.
