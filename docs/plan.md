@@ -2824,7 +2824,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### EN-00 · Teste de publicação no itch.io
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-02
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SF-02
 - **Referências:** design, seções 2 e 12.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** a resposta, medida, para "o jogo roda no navegador?", anotada no design.
@@ -2836,8 +2836,23 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     Windows. A escolha, com a data da medição, entra no design, e a linha da seção 12
     sai.
 - **Fora do escopo:** a página pública (EN-01).
-- **Plano:** a escrever quando o card entrar em andamento. O build pode usar o save real
-  (SF-02) no lugar de uma sonda.
+- **Plano:**
+  - *Câmera e colisores do ninja:* a `Game.unity` volta aos valores de 5fb157d no tamanho da
+    câmera (6,0625 para 5,625), na altura do viewport dela (0,9974293 para 1) e no `pivot` e no
+    `oldSize` do `SpriteTilingProperty` dos dois `BoxCollider2D` do ninja, trocados no texto da
+    cena: salvar pelo editor regravaria outros objetos. Nenhum script do jogo mexe na câmera; quem
+    recalcula o tamanho e o viewport é o `PixelPerfectCamera` (referência 320 × 180, PPU 16), em
+    Play e também no editor, conforme o tamanho da Game view. Por isso a mudança volta a cada vez
+    que a cena é salva com a Game view num tamanho diferente, sem mudar nada no jogo.
+  - *Build:* WebGL, com o gzip do projeto, em `Builds/EnmaNoCho-WebGL/`, e o conteúdo da pasta
+    num `.zip`, com o `index.html` na raiz, para o itch.io. O build usa o save real (SF-02), que
+    grava pelo `SaveFile` e sincroniza com o IndexedDB pelo `SaveSync.jslib`.
+  - *Prova:* o `git diff` da cena só com as 8 linhas; no navegador, numa página do itch.io ainda
+    não pública, a lista do card jogada pelo Enzo, com o save salvo no altar e conferido depois
+    de recarregar a página.
+  - *Commits:* `card EN-00: plano`; `card EN-00: câmera e colisores do ninja como antes`;
+    `card EN-00: conclusão`, com a escolha e a data da medição na seção 2 do design e a linha
+    da seção 12 fora, que muda o estado para CONCLUÍDO.
 - **Resultado parcial (2026-12-02):** um build WebGL com gzip, numa página do itch.io,
   passou na imagem, no som, no teclado, no mouse e na pausa ao perder o foco. O save não
   foi medido: uma sonda gravou um JSON em `persistentDataPath`, o número não subiu com
