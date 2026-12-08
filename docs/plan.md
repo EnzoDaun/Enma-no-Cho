@@ -2555,7 +2555,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-07 · Os três mundos no fluxo
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
   IN-05
 - **Referências:** design, seções 3 ("Mundos", "Entrar num mundo", "Onde se renasce",
   salas e inimigos de cada mundo) e 8 ("Mundos em asset").
@@ -2568,7 +2568,31 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     vencido;
   - jogar do menu ao Oni, passando pelos três mundos.
 - **Fora do escopo:** o save (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Mundo atual:* `Core/WorldProgress.cs` diz em que mundo o ninja está pelos chefes
+    vencidos (o `RunProgress` já guarda): sem o Fujin, o Mundo 1; com o Fujin, o 2; com o
+    Raijin também, o 3. Renascer volta ao começo dele, e o chefe vencido continua vencido
+    sem guardar mais nada. TDD em `WorldProgressTests.cs`.
+  - *Salas em jogo:* o `GameFlow` recebe os três `WorldDefinition` e monta, ao entrar num
+    mundo, as salas do asset, encaixadas pelo `WorldLayout` com o texto de cada uma, como
+    o `PlaceWorld` fazia na cena; renascer recarrega a cena e as salas voltam do zero. A
+    `Game.unity` perde as instâncias do Mundo 1 e o Oni da demo, e o `RoomBuilder` perde o
+    `PlaceWorld`, que encaixava um mundo só na cena.
+  - *Santuário:* passar pela borda de cima da arena, que o selo do Enzo abre quando o chefe
+    morre, leva ao santuário com o fade e "Santuário de Jizō" na tela; a saída dele, o
+    torii da direita, leva ao mundo seguinte com o nome dele. Depois do Oni, a Vitória
+    abre pelas seis moedas (CH-05).
+  - *Chefes e inimigos:* o Fujin entra na `Arena`, em (0; 0,5) da sala; o Raijin na
+    `RaijinArena`, em (0; −0,5); o Oni na `SanzuArena`, em (0; 0,25), o pixel (160, 84)
+    do MU-04. Os inimigos de cada sala seguem as tabelas da seção 3 (a Sala 2 do Mundo 1
+    troca o `Monk2` pela lanterna), em tiles de chão livres, longe da entrada; o
+    `RoomBuilder` confere que cada um está no chão.
+  - *Prova:* o RED e o GREEN do `WorldProgress`; no jogo, entrar em cada mundo com o nome
+    na tela, a passagem da arena ao santuário e dele ao mundo seguinte, e renascer no
+    começo do mundo em que se morreu.
+  - *Commits:* `card MU-07: plano`; `card MU-07: mundo atual pelos chefes vencidos`;
+    `card MU-07: três mundos e o santuário no fluxo`; `card MU-07: chefes e inimigos nas
+    salas`, que muda o estado para CONCLUÍDO.
 
 ### SF-02 · Salvar no altar e Continuar
 
