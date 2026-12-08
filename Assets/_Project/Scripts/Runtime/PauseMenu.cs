@@ -20,6 +20,8 @@ namespace Game.Runtime
         [SerializeField] GameObject[] blockers;
         // Pausar na passagem entre salas devolveria o tempo a 1 no Continuar, com o nome da sala ainda na tela.
         [SerializeField] GameFlow flow;
+        // A pergunta do "Menu": sair da partida perde o que não passou pelo altar (design, seção 4).
+        [SerializeField] GameObject menuConfirm;
 
         // Mapa próprio (design, seção 8): desligar o ninja, no tribunal ou na própria pausa,
         // desliga o mapa dele inteiro; se a pausa morasse lá, o Esc pararia de funcionar.
@@ -32,6 +34,8 @@ namespace Game.Runtime
             pauseMap = actions.FindActionMap("Pause", true);
             pause = pauseMap.FindAction("Pause", true);
             panel.SetActive(false);
+            if (menuConfirm != null)
+                menuConfirm.SetActive(false);
             IsPaused = false;
         }
 
@@ -63,7 +67,11 @@ namespace Game.Runtime
 
         public void Toggle()
         {
-            if (IsPaused)
+            // Com a pergunta aberta, o Esc desiste dela e deixa a pausa: fechar as duas de uma vez voltaria ao jogo
+            // sem o jogador ver a pausa de novo.
+            if (IsPaused && menuConfirm != null && menuConfirm.activeSelf)
+                CancelMenu();
+            else if (IsPaused)
                 Resume();
             else if (!Blocked())
                 Pause();
@@ -76,8 +84,22 @@ namespace Game.Runtime
 
             IsPaused = false;
             Time.timeScale = 1f;
+            CancelMenu();
             panel.SetActive(false);
             player.enabled = playerWasEnabled;
+        }
+
+        // O "Menu" da pausa chama este; o "Sim" da pergunta é que troca de cena.
+        public void AskMenu()
+        {
+            if (IsPaused && menuConfirm != null)
+                menuConfirm.SetActive(true);
+        }
+
+        public void CancelMenu()
+        {
+            if (menuConfirm != null)
+                menuConfirm.SetActive(false);
         }
 
         void Pause()
@@ -87,6 +109,7 @@ namespace Game.Runtime
             playerWasEnabled = player.enabled;
             player.enabled = false;
             Time.timeScale = 0f;
+            CancelMenu();
             panel.SetActive(true);
         }
 

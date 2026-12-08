@@ -2938,7 +2938,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### NI-09 · Voltar ao menu pede confirmação
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-06, SF-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-06, SF-02
 - **Referências:** design, seção 4 ("Pausa").
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o botão "Menu" da pausa pergunta antes de sair: "Voltar ao menu? O que não
@@ -2966,6 +2966,12 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     console sem erro e `git diff` sem ruído.
   - *Commits:* `card NI-09: plano`; `card NI-09: voltar ao menu pede confirmação`, que muda
     o estado para CONCLUÍDO.
+- **Resultado:** em Play, a pausa abriu pelo Esc do teclado real; o "Menu" abriu a
+  pergunta por cima, com o fundo escuro segurando os cliques; "Não" fechou a pergunta e a
+  pausa ficou; com a pergunta aberta de novo, o Esc real fechou só a pergunta; "Sim" levou
+  ao menu, com o tempo a 1 e a pausa fechada. Os botões foram acionados pelo `onClick`,
+  porque a posição do mouse não muda por script no editor. Para gravar a cena sem o ruído
+  dos colisores do ninja, a `Game` foi fechada antes de o texto voltar. Suíte: 286 de 286.
 
 ### SF-04 · Build final e conferência da rubrica
 

@@ -395,7 +395,9 @@ segundo, mas obriga a ficar colado. Se uma arma dominar jogando, o ajuste é nos
   - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
     onigiris e moedas) e a arma equipada (ícone, nome com o nível no ferreiro, "Katana +1",
     e as quatro notas em quadradinhos). O nível fica na arma, e não no ninja, porque é
-    guardado por arma.
+    guardado por arma. O "Menu" da pausa pergunta antes de sair ("Voltar ao menu? O que
+    não foi salvo no altar será perdido.", com "Sim" e "Não"): um clique só jogaria fora o
+    que não passou pelo altar. Com a pergunta aberta, o Esc fecha só ela.
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
     mudam em relação à arma da mão, cada uma com o nível dela no ferreiro, verde para
     mais e vermelho para menos ("Dano +1 Vel -2"); sem diferença, "igual". A fonte tem
