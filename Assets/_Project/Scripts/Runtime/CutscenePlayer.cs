@@ -41,7 +41,12 @@ namespace Game.Runtime
         [SerializeField] List<Binding> bindings = new List<Binding>();
 
         readonly Dictionary<string, GameObject> targets = new Dictionary<string, GameObject>();
+        // Na emboscada, o ataque é pedido no quadro em que os ninjas dos lados chegam: sem isto, o parado da chegada
+        // apagaria a pose.
+        readonly CutsceneWalks walks = new CutsceneWalks();
         Coroutine running;
+        // A sala do último passo Room: o Move conta a posição a partir dela.
+        Transform room;
         bool dialogDone;
         bool nameDone;
         Color gameAmbientColor;
@@ -65,6 +70,14 @@ namespace Game.Runtime
             nameField.characterLimit = PlayerName.MaxLength;
             nameField.onValidateInput = (text, index, c) => Drawable(c) ? c : '\0';
             Hide();
+        }
+
+        // O final usa o mesmo tocador da abertura com outro roteiro: com dois tocadores, os dois ouviriam o
+        // mesmo botão de pular e o mesmo OK do nome.
+        public void Play(CutsceneScript other)
+        {
+            script = other;
+            Play();
         }
 
         public void Play()
@@ -93,18 +106,27 @@ namespace Game.Runtime
             End();
         }
 
+        // Um passo por vez: o que tem duração (fade, espera, texto, fala, andar com espera, nome) só devolve o controle ao
+        // Run quando acaba, e o resto (animação, tremor, som, música) segue no mesmo quadro. Assim o ritmo da cena fica
+        // no asset do roteiro, fora do código (design, seção 8).
         IEnumerator Execute(CutsceneStep step)
         {
             switch (step.type)
             {
                 case CutsceneStepType.Room:
-                    flow.ShowRoom(targets[step.target].GetComponent<RoomController>());
+                    room = targets[step.target].transform;
+                    flow.ShowRoom(room.GetComponent<RoomController>());
                     break;
                 case CutsceneStepType.Fade:
                     yield return fader.FadeTo(step.amount, step.duration);
                     break;
                 case CutsceneStepType.Flash:
-                    yield return fader.Flash(step.color, step.duration);
+                    // Cada passo custa um quadro: para trocar de sala debaixo do branco, o roteiro pisca sem esperar e
+                    // troca no passo seguinte, com a tela ainda quase toda branca.
+                    if (step.flag)
+                        StartCoroutine(fader.Flash(step.color, step.duration));
+                    else
+                        yield return fader.Flash(step.color, step.duration);
                     break;
                 case CutsceneStepType.Wait:
                     yield return new WaitForSeconds(step.duration);
@@ -122,13 +144,14 @@ namespace Game.Runtime
                         yield return null;
                     break;
                 case CutsceneStepType.Move:
-                    var walk = MoveActor(targets[step.target].transform, step.position);
+                    var walk = MoveActor(step.target, step.position);
                     if (step.flag)
                         StartCoroutine(walk);
                     else
                         yield return walk;
                     break;
                 case CutsceneStepType.Anim:
+                    walks.Posed(step.target);
                     targets[step.target].GetComponent<Animator>().Play(step.text, 0, 0f);
                     break;
                 case CutsceneStepType.Shake:
@@ -169,10 +192,16 @@ namespace Game.Runtime
             label.gameObject.SetActive(false);
         }
 
-        // Anda tocando o "walk" na direção do caminho, como fazem o ninja e o monge.
-        IEnumerator MoveActor(Transform actor, Vector2 destination)
+        // Anda tocando o "walk" na direção do caminho, como fazem o ninja e o monge. O destino é local à sala do último
+        // passo Room: o ninja fica na raiz da cena, e o localPosition dele seria coordenada do mundo, presa ao lugar da
+        // sala na cena. Os inimigos da abertura são filhos da sala, e para eles a conta dá o mesmo de antes.
+        IEnumerator MoveActor(string id, Vector2 roomPosition)
         {
+            var actor = targets[id].transform;
+            walks.Start(id);
             var animator = actor.GetComponent<Animator>();
+            Vector3 world = room != null ? room.TransformPoint(roomPosition) : (Vector3)roomPosition;
+            Vector2 destination = actor.parent != null ? (Vector2)actor.parent.InverseTransformPoint(world) : (Vector2)world;
             Vector2 start = actor.localPosition;
             Vector2 path = destination - start;
             var facing = Facing.FromVector(path.x, path.y, Direction.Down);
@@ -185,7 +214,7 @@ namespace Game.Runtime
                 yield return null;
             }
             actor.localPosition = destination;
-            if (animator != null)
+            if (walks.Arrive(id) && animator != null)
                 animator.Play(CharacterAnimation.State(CharacterAction.Idle, facing), 0, 0f);
         }
 

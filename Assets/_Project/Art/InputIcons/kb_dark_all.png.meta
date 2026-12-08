@@ -1365,6 +1365,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Shift
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 323
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fe4d8d4faf78c740a54d696ceec3419
+      internalID: 717613051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1390,6 +1412,7 @@ TextureImporter:
       Q_pressed: 1618951238
       S: -1478638051
       S_pressed: 41632756
+      Shift: 717613051
       Space: -1878036092
       Space_pressed: -1611290583
       W: -1996638615

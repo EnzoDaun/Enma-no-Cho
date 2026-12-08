@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403591f6a82401c4ab72fde5ff7dd2db, type: 3}
+  m_Name: Ending
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.CutsceneScript
+  steps:
+  - type: 12
+    target: hud
+    speaker: 0
+    text: 
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 0
+    target: tribunal
+    speaker: 0
+    text: 
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 8
+    target: ninja
+    speaker: 0
+    text: idle_up
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 8
+    target: enma
+    speaker: 0
+    text: idle
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 3
+    target: 
+    speaker: 0
+    text: 
+    duration: 0.5
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 1
+    target: 
+    speaker: 0
+    text: 
+    duration: 0.8
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 6
+    target: 
+    speaker: 0
+    text: O Oni caiu, {nome}. As almas voltam a atravessar.
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 6
+    target: 
+    speaker: 0
+    text: "Voc\xEA foi julgado digno."
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 2
+    target: 
+    speaker: 0
+    text: 
+    duration: 0.6
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    flag: 1
+    clip: {fileID: 0}
+  - type: 0
+    target: bank
+    speaker: 0
+    text: 
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 8
+    target: ninja
+    speaker: 0
+    text: idle_up
+    duration: 0
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 3
+    target: 
+    speaker: 0
+    text: 
+    duration: 1
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 7
+    target: ninja
+    speaker: 0
+    text: 
+    duration: 0
+    amount: 0
+    position: {x: 0, y: -2.5}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 3
+    target: 
+    speaker: 0
+    text: 
+    duration: 3
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 1
+    target: 
+    speaker: 0
+    text: 
+    duration: 1.5
+    amount: 1
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}
+  - type: 5
+    target: 
+    speaker: 0
+    text: Fim
+    duration: 3
+    amount: 0
+    position: {x: 0, y: 0}
+    color: {r: 0, g: 0, b: 0, a: 1}
+    flag: 0
+    clip: {fileID: 0}

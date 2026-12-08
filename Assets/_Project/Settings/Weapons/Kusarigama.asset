@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e3ec97537641114ead18348aacd04b0, type: 3}
+  m_Name: Kusarigama
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.WeaponStats
+  displayName: Kusarigama
+  damage: 1
+  comboSteps: 2
+  attackCooldown: 0.6
+  slashRadius: 3.2
+  slashAngle: 0
+  strip: 1
+  stripWidth: 0.4
+  knockback: 1
+  stepForward: 0
+  moveWhileAttacking: 0
+  ownFinisher: 1
+  finisherReach: 1.2
+  finisherAngle: 140
+  finisherDamage: 2
+  finisherKnockback: 1
+  finisherEffectScale: 1
+  effectFrames: []
+  finisherFrames:
+  - {fileID: -3524260867818888614, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  - {fileID: -752654896264024628, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  - {fileID: -2961194919966046656, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  - {fileID: 5513974957210779052, guid: 85d964e85a804024592890231bb136b7, type: 3}
+  effectAngle: 0
+  effectScale: 1
+  chain: 1
+  effectForward: 0.3
+  alternateSides: 0
+  swingSound: {fileID: 8300000, guid: be56fa1b2ee435544b241bdcd4f78010, type: 3}
+  groundSprite: {fileID: 21300000, guid: 31d60989e9d001f4c917abb78abb7365, type: 3}
+  inHandSprite: {fileID: 21300000, guid: 60f9771ff5fe7274e9e1a44e6cbebfb5, type: 3}

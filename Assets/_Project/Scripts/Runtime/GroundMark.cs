@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Game.Runtime
 {
     // Marca de aviso no chão (design, seção 6): o contorno fino e opaco exatamente da área que o golpe vai
-    // acertar, sem mancha parada por dentro. A mancha translúcida de antes ficava bege no chão escuro e parecia
-    // um rastro (conferência do Lote 11). Por dentro do contorno vai só o que mostra o tempo: no arco, um
+    // acertar, sem mancha parada por dentro. Uma mancha translúcida ficaria bege no chão escuro e pareceria
+    // um rastro. Por dentro do contorno vai só o que mostra o tempo: no arco, um
     // preenchimento que cresce do corpo até a borda e enche quando o golpe sai; na investida, setas correndo.
     // Malha gerada em coordenadas de mundo, com material sem luz 2D, para o aviso não apagar no tom índigo.
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
@@ -14,7 +14,7 @@ namespace Game.Runtime
         // Uma cor só para todos os avisos: laranja, que se destaca do índigo do volume. Dona única desta cor.
         // Mais avermelhada e saturada do que o laranja que se quer ver: o SpiritVolume multiplica por um filtro
         // azulado e tira 20% da saturação de tudo, e o laranja (1; 0,55; 0,15) chegava à tela bege, como
-        // (158, 129, 105) (medido em 2026-10-07).
+        // (158, 129, 105).
         public static readonly Color WarningColor = new Color(1f, 0.45f, 0.05f, 1f);
 
         [SerializeField] int segments = 32;
@@ -67,12 +67,20 @@ namespace Game.Runtime
             DrawSector();
         }
 
+        // O círculo do explosivo e dos raios (design, seção 6): o mesmo preenchimento que enche, em volta toda.
+        public void ShowCircle(Vector2 center, float radius, float duration) =>
+            ShowSector(center, Vector2.right, radius, 360f, duration);
+
         // Polígono convexo (a faixa da investida): só o contorno; o que corre por dentro são as setas.
-        public void ShowPolygon(IList<Vector2> points)
+        public void ShowPolygon(IList<Vector2> points) => ShowPolygons(new[] { points });
+
+        // Vários polígonos de uma vez (as linhas do leque de fogo): um aviso só, com o contorno de cada um.
+        public void ShowPolygons(IList<IList<Vector2>> polygons)
         {
             sectorActive = false;
             Begin();
-            AddOutline(points, true);
+            foreach (var points in polygons)
+                AddOutline(points, true);
             Finish();
         }
 
@@ -118,8 +126,10 @@ namespace Game.Runtime
                 if (i > 0)
                     AddTriangle(first, first + i, first + i + 1);
             }
-            // O contorno: o centro, o arco inteiro e de volta ao centro.
-            var outline = new List<Vector2> { sectorCenter };
+            // O contorno: o centro, o arco inteiro e de volta ao centro; no círculo, só a volta, sem o traço até o centro.
+            var outline = new List<Vector2>();
+            if (sectorAngle < 360f)
+                outline.Add(sectorCenter);
             for (int i = 0; i <= segments; i++)
             {
                 float a = (baseAngle + Mathf.Lerp(-sectorAngle / 2f, sectorAngle / 2f, (float)i / segments)) * Mathf.Deg2Rad;

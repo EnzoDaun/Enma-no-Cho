@@ -55,6 +55,9 @@ MonoBehaviour:
   - {fileID: -2961194919966046656, guid: 85d964e85a804024592890231bb136b7, type: 3}
   - {fileID: 5513974957210779052, guid: 85d964e85a804024592890231bb136b7, type: 3}
   effectFrameTime: 0.05
+  chain: {fileID: 0}
+  chainOutTime: 0.08
+  chainHoldTime: 0.06
 --- !u!1 &1715600962638481936
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,6 +634,8 @@ GameObject:
   - component: {fileID: 4691501560373850002}
   - component: {fileID: 3393796064473755460}
   - component: {fileID: 8578655828848139716}
+  - component: {fileID: 7969407097829962497}
+  - component: {fileID: 8498206667326058717}
   m_Layer: 7
   m_Name: Oni
   m_TagString: Untagged
@@ -656,6 +661,7 @@ Transform:
   - {fileID: 696194815644509491}
   - {fileID: 4913427855512350601}
   - {fileID: 5518581968456962745}
+  - {fileID: 9079898759501285445}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4979652875223322493
@@ -668,7 +674,7 @@ Animator:
   m_GameObject: {fileID: 7457276662726660612}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d1cacbda5f345ca46953946ca0fd013f, type: 2}
+  m_Controller: {fileID: 9100000, guid: 5a85dae5941b8a2468415728fe1bd199, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -729,7 +735,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8738739212735939048, guid: 46fd43e25fb2a364fa886f5388f5d3c3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5aa9704abdbd33c469b9ab41f734ac13, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -738,7 +744,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!50 &7425355779392772486
 Rigidbody2D:
@@ -804,8 +810,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.083333336}
-    oldSize: {x: 6, y: 3}
+    pivot: {x: 0.5, y: 0.11111111}
+    oldSize: {x: 4.5, y: 4.5}
     newSize: {x: 6, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -871,6 +877,11 @@ MonoBehaviour:
   - {fileID: 4592505451740018765, guid: 5debfd85e3b224848a63e208d5bb4e4c, type: 3}
   fxFrameTime: 0.08
   slashEffectScale: 2.4
+  fireballFrames:
+  - {fileID: -6607481912129624618, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
+  - {fileID: -7250195882505504687, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
+  - {fileID: 4403933487624526528, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
+  - {fileID: 8927358698389672400, guid: ddd663f1faef91d43a25c6763acfe181, type: 3}
   phaseTwoTint: {r: 1, g: 0.6, b: 0.6, a: 1}
   flashInterval: 0.1
   phaseTwoBlinkDuration: 1
@@ -911,8 +922,8 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.083333336}
-    oldSize: {x: 6, y: 3}
+    pivot: {x: 0.5, y: 0.11111111}
+    oldSize: {x: 4.5, y: 4.5}
     newSize: {x: 6, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -920,8 +931,107 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.5, y: 0.25}
-      - {x: 1.5, y: 0.25}
-      - {x: 0.4, y: 2.25}
-      - {x: -0.4, y: 2.25}
+    - - {x: -1.375, y: 0.0625}
+      - {x: 1.375, y: 0.0625}
+      - {x: 1.75, y: 0.75}
+      - {x: 1.625, y: 2.25}
+      - {x: 1.25, y: 3.4375}
+      - {x: -0.75, y: 3.4375}
+      - {x: -1.25, y: 2.5}
+      - {x: -1.25, y: 0.75}
   m_UseDelaunayMesh: 1
+--- !u!114 &7969407097829962497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7457276662726660612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d8f1e9d4554de4a96e131f27c03419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BossReward
+  reward: {fileID: 2691991091425685536, guid: f8ced7a812d70454592355f9d2499ea1, type: 3}
+  animator: {fileID: 4979652875223322493}
+  guardian: 2
+--- !u!114 &8498206667326058717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7457276662726660612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2878d7b4c6437da4d87ad9e72df2280a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.DeathSouls
+  souls: {fileID: 5015908999557490253}
+--- !u!1001 &5190629676178514513
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7109173486918162112}
+    m_Modifications:
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8695012998688875026, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+      propertyPath: m_Name
+      value: OniSouls
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+--- !u!198 &5015908999557490253 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 978623178735059996, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+  m_PrefabInstance: {fileID: 5190629676178514513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9079898759501285445 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3894089617215662612, guid: 77d04e2f55b065142868a5bf0493be80, type: 3}
+  m_PrefabInstance: {fileID: 5190629676178514513}
+  m_PrefabAsset: {fileID: 0}

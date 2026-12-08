@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83b4d10c075c5684b87a5497a999a4c5, type: 3}
   m_Name: OniStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.OniStats
-  maxHealth: 40
+  displayName: Oni do Sanzu
+  maxHealth: 120
   phaseTwoThreshold: 0.5
   phaseTwoSpeedMultiplier: 1.25
   phaseTwoTransition: 1.2
@@ -37,3 +38,11 @@ MonoBehaviour:
   ringSpeed: 5
   ringMaxRadius: 10
   ringThickness: 0.8
+  fanLines: 5
+  fanSpacing: 30
+  fanWindup: 0.6
+  fanSpeed: 6
+  fanDamage: 1
+  fanRadius: 0.3
+  fanRecover: 0.8
+  fanCooldown: 4

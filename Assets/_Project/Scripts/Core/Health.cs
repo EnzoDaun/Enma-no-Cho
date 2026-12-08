@@ -6,7 +6,7 @@ namespace Game.Core
     {
         public event Action Died;
 
-        public int Max { get; }
+        public int Max { get; private set; }
         public int Current { get; private set; }
         public bool IsDead => Current == 0;
 
@@ -37,6 +37,20 @@ namespace Game.Core
         public void Heal(int amount)
         {
             Current = Math.Min(Max, Current + amount);
+        }
+
+        // O equipável muda só o máximo: subir não cura, e tirar corta o que passar (design, seção 4).
+        public void SetMax(int max)
+        {
+            Max = max;
+            Current = Math.Min(Current, Max);
+        }
+
+        // O amuleto soma ao máximo e chega cheio.
+        public void AddToMax(int amount)
+        {
+            Max += amount;
+            Current += amount;
         }
     }
 }

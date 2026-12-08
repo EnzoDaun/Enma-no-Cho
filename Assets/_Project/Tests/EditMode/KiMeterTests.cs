@@ -56,5 +56,60 @@ namespace Game.Tests.EditMode
             ki.RegisterHit();
             Assert.AreEqual(2, ki.Charges, "acertos dados com o Ki cheio não deveriam ficar guardados para a próxima carga");
         }
+
+        // A regra do máximo (design, seção 4): trocar a Contas de Oração no chão não pode encher o Ki.
+        [Test]
+        public void SwappingTheBeadsOnTheFloor_DoesNotRefill()
+        {
+            var ki = new KiMeter(4, 3);
+            ki.TrySpend();
+            ki.TrySpend();
+
+            ki.SetMax(3);
+            Assert.AreEqual(3, ki.Max, "sem as Contas, o máximo volta a 3");
+            Assert.AreEqual(2, ki.Charges, "abaixo do novo máximo, as cargas ficam como estão");
+            ki.SetMax(4);
+            Assert.AreEqual(2, ki.Charges, "pôr as Contas de volta não enche");
+        }
+
+        [Test]
+        public void SetMax_Lowering_CutsWhatIsOver()
+        {
+            var ki = new KiMeter(4, 3);
+            ki.SetMax(3);
+            Assert.AreEqual(3, ki.Charges, "com o Ki cheio, tirar as Contas corta a carga que sobra");
+        }
+
+        // O Raiton gasta 2 de uma vez (design, seção 5).
+        [Test]
+        public void SpendingTwo_WithTwoCharges_LeavesNone()
+        {
+            var ki = NewMeter();
+            ki.TrySpend();
+            Assert.IsTrue(ki.TrySpend(2), "com 2 cargas o Raiton deveria sair");
+            Assert.AreEqual(0, ki.Charges);
+        }
+
+        [Test]
+        public void SpendingTwo_WithOneCharge_RefusesAndKeepsIt()
+        {
+            var ki = NewMeter();
+            ki.TrySpend();
+            ki.TrySpend();
+            Assert.IsFalse(ki.TrySpend(2), "com 1 carga o Raiton deveria ser recusado");
+            Assert.AreEqual(1, ki.Charges, "a recusa não gasta a carga que sobrou");
+        }
+
+        [Test]
+        public void AddToMax_FillsWhatItAdds()
+        {
+            var ki = NewMeter();
+            ki.TrySpend();
+
+            ki.AddToMax(1);
+
+            Assert.AreEqual(4, ki.Max);
+            Assert.AreEqual(3, ki.Charges, "o amuleto de Ki chega com a carga cheia");
+        }
     }
 }

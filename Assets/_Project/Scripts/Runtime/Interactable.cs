@@ -17,6 +17,13 @@ namespace Game.Runtime
         // O ícone só vale no quadro em que o ninja perguntou: comendo, morto ou na passagem ele não pergunta,
         // e um ícone guardado de antes ficaria aceso sobre um baú que o E não abre.
         static int focusedFrame = -1;
+        // O lugar do ícone em cima do objeto, guardado ao ligar: o HUD o leva para o lado quando ali ele ficaria
+        // embaixo do HUD, e precisa saber onde era o de cima para tentar de novo.
+        Vector3 promptHome;
+        bool promptHomeKnown;
+
+        public SpriteRenderer Prompt => prompt;
+        public Vector3 PromptHome => promptHome;
 
         // O que o E acionaria neste quadro; null quando o ninja não perguntou (comendo, morto, na passagem).
         public static Interactable FocusedNow => focusedFrame == Time.frameCount ? Focused : null;
@@ -46,7 +53,15 @@ namespace Game.Runtime
             return nearest;
         }
 
-        protected virtual void OnEnable() => active.Add(this);
+        protected virtual void OnEnable()
+        {
+            active.Add(this);
+            if (prompt != null && !promptHomeKnown)
+            {
+                promptHome = prompt.transform.localPosition;
+                promptHomeKnown = true;
+            }
+        }
 
         protected virtual void OnDisable()
         {

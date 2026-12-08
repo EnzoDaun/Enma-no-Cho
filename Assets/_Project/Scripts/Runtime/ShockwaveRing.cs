@@ -5,7 +5,7 @@ namespace Game.Runtime
 {
     // Onda de choque da pancada no chão (design, seção 6): um anel só de fogo que se expande a partir do Oni,
     // sem marca no chão. As chamas, encostadas umas nas outras e sem buraco em nenhum raio, são a faixa que
-    // machuca: a faixa laranja embaixo delas ficava bege no chão escuro (conferência do Lote 11).
+    // machuca: uma faixa laranja embaixo delas ficaria bege no chão escuro.
     // Acerta uma vez quando o ninja está na faixa do anel; o dash atravessa porque o ninja está invulnerável.
     public class ShockwaveRing : MonoBehaviour
     {

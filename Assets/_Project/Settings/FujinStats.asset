@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c62ac92258a124aa7467c2f394c464, type: 3}
+  m_Name: FujinStats
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.FujinStats
+  displayName: "Fujin do Port\xE3o"
+  maxHealth: 30
+  moveSpeed: 1.2
+  minDistance: 3
+  maxDistance: 5
+  betweenAttacks: 1
+  gustWarning: 0.8
+  gustDuration: 1.5
+  gustRecover: 1.5
+  gustWidth: 3
+  windSpeed: 4
+  whirlwindMin: 2
+  whirlwindMax: 3
+  whirlwindWarning: 0.8
+  whirlwindRadius: 0.45
+  whirlwindSpeed: 1.5
+  whirlwindLifetime: 8
+  whirlwindMinDistance: 3
+  whirlwindDamage: 1
+  whirlwindRecover: 0.8
+  bladeLines: 3
+  bladeSpacing: 30
+  bladeWindup: 0.6
+  bladeSpeed: 6
+  bladeDamage: 1
+  bladeRadius: 0.3
+  bladeRecover: 0.8

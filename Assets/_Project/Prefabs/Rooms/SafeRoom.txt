@@ -1,11 +1,44 @@
-####################
-#..................#
-#.L..............L.#
-#..................#
-#..................#
-E..................#
-#..................#
-#..................#
-#.L..............L.#
-#..................#
-####################
+....................
+....................
+....................
+....................
+....................
+E..................S
+E..................S
+....................
+....................
+....................
+....................
+
+^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+^...................^
+^........:::........^
+.........:::.........
+:::::::::::::::::::::
+:::::::::::::::::::::
+.....................
+^...................^
+^^.................^^
+^^^...............^^^
+^^^^^^^^^^^^^^^^^^^^^
+
+penhasco SafeRoom/Courtyard
+caminho SafeRoom/Path
+SafeRoom/Props/ring 244 166 sobre
+SafeRoom/Props/platform 118 149 chão
+SafeRoom/Props/jizo_shrine 160 68
+SafeRoom/Props/workshop 62 78
+SafeRoom/Props/stall 264 76
+SafeRoom/Props/torii 2 118
+SafeRoom/Props/torii 318 118 espelhado
+SafeRoom/Props/lantern 128 84
+SafeRoom/Props/lantern 194 84
+SafeRoom/Props/maple 18 160
+SafeRoom/Props/pond 66 168
+SafeRoom/Npcs/Blacksmith 96 96
+SafeRoom/Npcs/Merchant 228 94
+SafeRoom/Npcs/Master 118 150
+SafeRoom/Npcs/Frog 152 164
+SafeRoom/Npcs/Dummy 244 154
+SafeRoom/Overlays/rake_lines 160 88 chão

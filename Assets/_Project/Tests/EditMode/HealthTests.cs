@@ -82,5 +82,44 @@ namespace Game.Tests.EditMode
 
             Assert.AreEqual(5, health.Current, "a cura deveria parar na vida máxima");
         }
+
+        // A regra do máximo (design, seção 4): o equipável muda só o máximo; o amuleto enche o que somou.
+        [Test]
+        public void SetMax_Raising_DoesNotFill()
+        {
+            var health = new Health(5);
+            health.TakeDamage(2, now: 0f);
+
+            health.SetMax(6);
+
+            Assert.AreEqual(6, health.Max, "o equipável de vida sobe o máximo");
+            Assert.AreEqual(3, health.Current, "pôr um equipável não cura");
+        }
+
+        [Test]
+        public void SetMax_Lowering_CutsWhatIsOver()
+        {
+            var full = new Health(6);
+            full.SetMax(5);
+            Assert.AreEqual(5, full.Max);
+            Assert.AreEqual(5, full.Current, "com a vida cheia, tirar o equipável corta o coração que sobra");
+
+            var hurt = new Health(6);
+            hurt.TakeDamage(3, now: 0f);
+            hurt.SetMax(5);
+            Assert.AreEqual(3, hurt.Current, "abaixo do novo máximo, a vida fica como está");
+        }
+
+        [Test]
+        public void AddToMax_FillsWhatItAdds()
+        {
+            var health = new Health(5);
+            health.TakeDamage(2, now: 0f);
+
+            health.AddToMax(1);
+
+            Assert.AreEqual(6, health.Max);
+            Assert.AreEqual(4, health.Current, "o amuleto de vida chega com o coração cheio");
+        }
     }
 }

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68ce66ebcbba48947af9f5d61e20df1b, type: 3}
+  m_Name: BlacksmithLines
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.NpcLines
+  displayName: Ferreiro
+  portrait: {fileID: 21300000, guid: 0b0c786c2dda8cf408009de3e725f537, type: 3}
+  lines:
+  - "Hm. Mostre a l\xE2mina."
+  - "Fio torto. Quem a usou n\xE3o respeita o ferro."
+  - "Eu forjei o kanab\u014D do Oni, {nome}. Sei o que ele aguenta. A sua, ainda
+    n\xE3o."

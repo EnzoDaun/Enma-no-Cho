@@ -9,21 +9,22 @@ using UnityEngine;
 
 namespace Game.EditorTools
 {
-    // Importa a arte própria copiada de arte-propria (design, seção 7, item 7): são centenas de PNGs, e acertar
+    // Acerta a importação da arte própria em Art (design, seção 7, item 7): são centenas de PNGs, e acertar
     // cada um à mão erraria algum pivô. Só grava o que mudou, para rodar de novo não sujar o git diff, e não
-    // apaga nada: o que sair da pasta de origem sai à mão, num commit visível.
+    // apaga nada: a arte que sair do jogo sai à mão, num commit visível.
     static class OwnArtImporter
     {
         const string MenuPath = "Enma/Arte própria/Importar";
         const string ArtRoot = "Assets/_Project/Art";
         const int PixelsPerUnit = 16;
 
-        // O andar fecha o ciclo em 0,5 s, como na demo (8 quadros a 16/s), para o passo casar com a velocidade
-        // de andar; a pose única dura 1 s, também como na demo.
+        // O andar fecha o ciclo em 0,5 s (8 quadros a 16/s), para o passo casar com a velocidade de andar; a pose
+        // única dura 1 s.
         const float WalkFrameRate = 16f;
         const float SingleFrameRate = 1f;
 
-        // As variações do Mundo 2 (LEIA.txt de Enemies) usam a máquina do original e trocam só os clipes.
+        // As variações do Mundo 2 (o Tengu escuro, a lanterna verde e o Kappa vermelho) usam a máquina do original e
+        // trocam só os clipes.
         static readonly Dictionary<string, string> VariantOf = new Dictionary<string, string>
         {
             { "TenguDark", "Tengu" },
@@ -36,7 +37,7 @@ namespace Game.EditorTools
 
         static readonly string[] LoopActions = { "idle", "walk" };
 
-        // Os clipes dos chefes (LEIA.txt de Bosses): o Oni a 100 ms por quadro; o Fujin e o Raijin entre 100 e
+        // Os clipes dos chefes: o Oni a 100 ms por quadro; o Fujin e o Raijin entre 100 e
         // 130 ms, mais lentos no que respira (parado, morte, rugido) e mais rápidos no que bate. O golpe com o
         // aviso no meio é dividido em preparação, que para no quadro do aviso, e soltura: assim o aviso é o fim
         // de um clipe, e o código do chefe não precisa saber em que fração do clipe ele cai.
@@ -44,7 +45,7 @@ namespace Game.EditorTools
         {
             new BossClip("Oni", "idle", 0.10f, true),
             new BossClip("Oni", "walk", 0.10f, true),
-            // sweep_00 é o aviso: o código segura o primeiro quadro, como no Oni da demo.
+            // sweep_00 é o aviso: o OniBrain segura o primeiro quadro enquanto o golpe não sai.
             new BossClip("Oni", "sweep", 0.10f, false),
             new BossClip("Oni", "club_raise", 0.10f, false),
             new BossClip("Oni", "hurt", 0.10f, false),
@@ -70,9 +71,17 @@ namespace Game.EditorTools
             new BossClip("Raijin", "roar", 0.13f, false),
             new BossClip("Raijin", "hurt", 0.10f, false),
             new BossClip("Raijin", "death", 0.13f, false),
+
+            // O Enma de 130 a 140 ms por quadro: o parado respira devagar, e o gesto do shaku é mais vivo.
+            new BossClip("Enma", "idle", 0.14f, true),
+            new BossClip("Enma", "talk", 0.13f, true),
+            // A abertura: a folha não tem quadro de olhos fechados; o piscar do parado tem, do 01 ao 03. O 03
+            // é o último fechado, e o 04 e o 05 levam o corpo de volta ao idle_00: o idle começa dali sem pulo.
+            new BossClip("Enma", "eyes_closed", 0.14f, true, "idle", 3),
+            new BossClip("Enma", "eyes_open", 0.14f, false, "idle", 3, 4, 5),
         };
 
-        // As folhas dos objetos (LEIA.txt de Bosses): o mesmo corte do Flam do Ninja Adventure.
+        // As folhas dos objetos dos chefes são cortadas em células de tamanho fixo, como o Flam do Ninja Adventure.
         static readonly Dictionary<string, Vector2Int> SheetCells = new Dictionary<string, Vector2Int>
         {
             { "wind_blade_slash_sheet", new Vector2Int(32, 32) },
@@ -119,8 +128,13 @@ namespace Game.EditorTools
                 ImportBoss(folder, report);
             if (AssetDatabase.IsValidFolder(ArtRoot + "/Bosses/Objects"))
                 ImportObjects(ArtRoot + "/Bosses/Objects", report);
+            foreach (var folder in PropFolders())
+                ImportProps(folder, report);
+            ImportSafeRoom(report);
+            ImportShared(report);
+            ImportItems(report);
             AssetDatabase.SaveAssets();
-            Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes e {report.Controllers} controladores gravados.");
+            Debug.Log($"Arte própria: {report.Textures} imagens reimportadas, {report.Clips} clipes, {report.Controllers} controladores e {report.Prefabs} adereços gravados.");
         }
 
         [MenuItem(MenuPath, true)]
@@ -128,8 +142,97 @@ namespace Game.EditorTools
 
         class Report
         {
-            public int Textures, Clips, Controllers;
+            public int Textures, Clips, Controllers, Prefabs;
         }
+
+        // Os adereços dos mundos (design, seção 7, "Cenários"): um prefab por arte, em Prefabs/Props com o caminho
+        // da arte (Art/World1/Animated/willow_00..07 -> Prefabs/Props/World1/Animated/willow), que a lista da sala
+        // cita pelo mesmo caminho (design, seção 8).
+        const string PropPrefabRoot = "Assets/_Project/Prefabs/Props";
+        // Ending é a arte do final: a família em silhueta, posta na margem do Sanzu como um adereço.
+        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena", OverlayFolder, "Ending" };
+        // As pedras molhadas e o ancinho: um desenho da sala inteira, posto com 'sobre', que o montador deixa
+        // sem colisor. Sem caixas no prefab: as do pé seriam dezenas de trechos da margem, todas desligadas.
+        const string OverlayFolder = "Overlays";
+
+        // O colisor olha as 4 linhas de baixo do desenho e tem meio tile de altura, como o pilar base (DemoPillar): segura o
+        // ninja pelos pés, que é o colisor dele que bate em parede (design, seção 7, item 5).
+        const int FootRows = 4;
+        const float ColliderHeight = 0.5f;
+
+        // Os adereços animados dos Mundos 1 e 3 tocam em laço: a chama mais rápida que o vento no
+        // salgueiro, na bandeira e na fita. A lanterna azul é a mesma chama da lanterna; os cata-ventos giram no
+        // vento mais rápido que o pano (0,8 s por volta); o vapor da fumarola sobe devagar, como o pano.
+        static readonly Dictionary<string, float> PropFrameTimes = new Dictionary<string, float>
+        {
+            { "lantern", 0.10f },
+            { "willow", 0.125f },
+            { "banner", 0.125f },
+            { "ribbon", 0.125f },
+            { "blue_lantern", 0.10f },
+            { "pinwheels", 0.10f },
+            { "fumarole", 0.125f },
+        };
+
+        // A arte que divide a tela com outra e vai no mesmo lugar usa o pivô da outra:
+        // pelo desenho próprio, o selo ficaria 13 px acima do vão do torii.
+        static readonly Dictionary<string, string> SharedCanvas = new Dictionary<string, string> { { "torii_seal", "torii" } };
+
+        // A luz é a da lanterna base (DemoLantern), com a cor e o lugar de cada arte; a chave é o caminho da arte, e senão o nome.
+        // A lanterna de pedra dos mundos tem chama clara, e não laranja, que é a cor dos avisos (design, seção 7). No
+        // santuário não há aviso: a lanterna, a forja e as velas do altar ficam com a chama quente da lanterna base, no ponto
+        // medido no desenho (o centro dos pixels da chama, em unidades a partir do pé). Pelo nome só, a lanterna do
+        // santuário ganharia a chama clara dos mundos.
+        static readonly Dictionary<string, PropLight> PropLights = new Dictionary<string, PropLight>
+        {
+            { "lantern", new PropLight(new Color(1f, 0.95f, 0.85f), null) },
+            // A chama azul do Mundo 3: a cor média da chama (0,44; 0,71; 0,93), com o azul em 1, e o centro dela,
+            // igual nos 6 quadros; com o lugar da lanterna base, a luz sairia 0,1 un abaixo da chama.
+            { "blue_lantern", new PropLight(new Color(0.47f, 0.76f, 1f), new Vector2(-0.06f, 1.51f)) },
+            { "SafeRoom/Props/lantern", new PropLight(null, new Vector2(0f, 1.69f)) },
+            { "SafeRoom/Props/workshop", new PropLight(null, new Vector2(-0.66f, 1.35f)) },
+            { "SafeRoom/Props/jizo_shrine", new PropLight(null, new Vector2(0f, 1.49f)) },
+        };
+
+        // Nulo, em cada campo: o da luz da lanterna base, que é a dona da chama quente.
+        struct PropLight
+        {
+            public Color? Color;
+            public Vector2? Position;
+
+            public PropLight(Color? color, Vector2? position)
+            {
+                Color = color;
+                Position = position;
+            }
+        }
+
+        // As partículas que saem de um adereço: as brasas da lanterna de pedra e o vapor da fumarola. Filho
+        // do prefab, como a luz, para irem junto a toda sala que cita a arte; sem elas na tabela, cada sala teria de
+        // pôr o sistema à mão em cima de cada lanterna.
+        static readonly Dictionary<string, PropParticle> PropParticles = new Dictionary<string, PropParticle>
+        {
+            { "World1/Animated/lantern", new PropParticle("Embers", new Vector2(0f, 1.5f)) },
+            { "World3/Animated/fumarole", new PropParticle("Steam", new Vector2(0f, 0.8f)) },
+        };
+
+        const string ParticleRoot = "Assets/_Project/Prefabs/Particles";
+
+        struct PropParticle
+        {
+            public string Prefab;
+            public Vector2 Position;
+
+            public PropParticle(string prefab, Vector2 position)
+            {
+                Prefab = $"{ParticleRoot}/{prefab}.prefab";
+                Position = position;
+            }
+        }
+
+        const string DemoLantern = "Assets/_Project/Prefabs/Props/Lantern.prefab";
+        // O material dos adereços base, que a luz 2D ilumina.
+        const string DemoPillar = "Assets/_Project/Prefabs/Props/Pillar.prefab";
 
         static IEnumerable<string> CharacterFolders()
         {
@@ -197,6 +300,14 @@ namespace Game.EditorTools
             string character = Path.GetFileName(folder);
             var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
                 .ToDictionary(g => g.Key, g => g.ToList());
+            // O retrato do Enma vai para a UI, como o do ninja: sem clipe e com o pivô no centro. Na tabela dos clipes,
+            // ele seria uma animação sem linha, e o importador pararia com erro.
+            foreach (var still in groups.Keys.Where(Stills.Contains).ToList())
+            {
+                foreach (var path in groups[still])
+                    ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                groups.Remove(still);
+            }
 
             if (!groups.TryGetValue("idle", out var idle))
             {
@@ -269,6 +380,305 @@ namespace Game.EditorTools
             }
         }
 
+        static IEnumerable<string> PropFolders()
+        {
+            foreach (var world in AssetDatabase.GetSubFolders(ArtRoot).Where(f => Path.GetFileName(f).StartsWith("World")).OrderBy(f => f))
+                foreach (var name in PropFolderNames)
+                    if (AssetDatabase.IsValidFolder($"{world}/{name}"))
+                        yield return $"{world}/{name}";
+            // Os adereços do santuário seguem a regra dos mundos: a lista da sala cita SafeRoom/Props/<arte>.
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Props"))
+                yield return SafeRoomArt + "/Props";
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/" + OverlayFolder))
+                yield return SafeRoomArt + "/" + OverlayFolder;
+        }
+
+        const string SafeRoomArt = ArtRoot + "/SafeRoom";
+        const string SharedArt = ArtRoot + "/Shared";
+        // Os itens de arte própria: a arma e o equipável no chão, a arma na mão e o ícone do HUD.
+        const string ItemsArt = ArtRoot + "/Items";
+        // As pontas da corda da porta trancada: 8 px em cada ponta do eixo comprido.
+        const int DoorRopeEnd = 8;
+
+        // A porta trancada: pivô no centro e a borda nas pontas, para o modo Tiled repetir só o meio de 16 px.
+        // Sem a borda, o Tiled repetiria a corda inteira, com as pontas no meio da porta.
+        static void ImportShared(Report report)
+        {
+            if (!AssetDatabase.IsValidFolder(SharedArt))
+                return;
+            foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("locked_door_")))
+            {
+                var border = TextureWidth(path) >= TextureHeight(path)
+                    ? new Vector4(DoorRopeEnd, 0f, DoorRopeEnd, 0f)
+                    : new Vector4(0f, DoorRopeEnd, 0f, DoorRopeEnd);
+                ApplyImport(path, new Vector2(0.5f, 0.5f), border, report);
+            }
+            // As manchas do chão: adereço como os dos mundos, citado na lista como Shared/ground_spot_<tamanho>
+            // com a palavra 'chão'. Sem caixas: a marca no chão não segura ninguém, e o montador desliga o colisor.
+            foreach (var path in Pngs(SharedArt).Where(p => Path.GetFileName(p).StartsWith("ground_spot_")))
+            {
+                int? feet = LowestRow(new List<string> { path }, out int height);
+                if (feet == null)
+                    continue;
+                ApplyImport(path, new Vector2(0.5f, (float)feet.Value / height), report);
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                string prefabPath = $"{PropPrefabRoot}/Shared/{Path.GetFileNameWithoutExtension(path)}.prefab";
+                if (WritePropPrefab(prefabPath, sprite, null, new List<Rect>(), null))
+                    report.Prefabs++;
+            }
+        }
+
+        // Os itens seguem as armas do conjunto, e não o pivô nos pés dos personagens: no chão e no HUD o pivô vai no
+        // centro, porque o baú e a troca põem o item no meio da célula; na mão (_hand), na borda de cima, no meio dos
+        // pixels da linha de cima, que é o cabo com a lâmina para baixo, para a arma girar em volta da mão como a
+        // KatanaInHand. No meio da borda, a foice da kusarigama, com o cabo no canto, giraria em volta do vazio.
+        static void ImportItems(Report report)
+        {
+            if (!AssetDatabase.IsValidFolder(ItemsArt))
+                return;
+            foreach (var path in Pngs(ItemsArt))
+            {
+                bool inHand = Path.GetFileNameWithoutExtension(path).EndsWith("_hand");
+                ApplyImport(path, inHand ? new Vector2(TopRowCenter(path), 1f) : new Vector2(0.5f, 0.5f), report);
+            }
+        }
+
+        // O idle dos NPCs: 150 ms por quadro, mais calmo que o parado dos chefes
+        // (100 a 130 ms), porque eles só respiram na estação; o sapo tem 2 quadros, e a 150 ms piscaria.
+        static readonly Dictionary<string, float> NpcFrameTimes = new Dictionary<string, float>
+        {
+            { "Blacksmith", 0.15f },
+            { "Merchant", 0.15f },
+            { "Master", 0.15f },
+            { "Frog", 0.40f },
+        };
+
+        // O pátio do santuário: os tilesets (Courtyard e Path) com o pivô no centro, como o terreno dos
+        // mundos, e um prefab por NPC em Prefabs/Props/SafeRoom/Npcs, que a lista da sala cita como um adereço.
+        static void ImportSafeRoom(Report report)
+        {
+            if (!AssetDatabase.IsValidFolder(SafeRoomArt))
+                return;
+            foreach (var sub in AssetDatabase.GetSubFolders(SafeRoomArt))
+                if (File.Exists(sub + "/meta.json"))
+                    foreach (var path in Pngs(sub))
+                        ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+            if (AssetDatabase.IsValidFolder(SafeRoomArt + "/Npcs"))
+                foreach (var sub in AssetDatabase.GetSubFolders(SafeRoomArt + "/Npcs").OrderBy(s => s))
+                    ImportNpc(sub, report);
+        }
+
+        // O NPC fica parado na estação: o idle em laço; o boneco não tem idle, e o hit_00 serve de parado.
+        // Sólido pelo pé, como os adereços, para o ninja não atravessá-lo.
+        static void ImportNpc(string folder, Report report)
+        {
+            string name = Path.GetFileName(folder);
+            var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
+                .ToDictionary(g => g.Key, g => g.ToList());
+            // O retrato da caixa de diálogo vai para a UI, como o do Enma: pivô no centro, fora do parado.
+            foreach (var portrait in groups.Keys.Where(Stills.Contains).ToList())
+            {
+                foreach (var path in groups[portrait])
+                    ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+                groups.Remove(portrait);
+            }
+            if (groups.Count == 0)
+                return;
+            var still = groups.TryGetValue("idle", out var idle) ? idle : groups.OrderBy(g => g.Key).First().Value;
+            int? feet = LowestRow(new List<string> { still[0] }, out int height);
+            if (feet == null)
+                return;
+            var pivot = new Vector2(0.5f, (float)feet.Value / height);
+            foreach (var path in still)
+                ApplyImport(path, pivot, report);
+            var sprites = still.Select(p => AssetDatabase.LoadAssetAtPath<Sprite>(p)).ToArray();
+
+            RuntimeAnimatorController controller = null;
+            if (idle != null && sprites.Length > 1)
+            {
+                if (!NpcFrameTimes.TryGetValue(name, out float frameTime))
+                {
+                    Debug.LogError($"{folder}: o NPC {name} não tem linha na tabela de tempos; sem ela o tempo por quadro seria chutado.");
+                    return;
+                }
+                WriteClip(folder, name, "idle", sprites, 1f / frameTime, true, report);
+                BuildController(folder, name, new[] { "idle" }, "idle", report);
+                controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{folder}/{name}.controller");
+            }
+
+            string prefabPath = $"{PropPrefabRoot}/SafeRoom/Npcs/{name}.prefab";
+            if (WritePropPrefab(prefabPath, sprites[0], controller, FootBoxes(still[0], feet.Value), null))
+                report.Prefabs++;
+        }
+
+        static void ImportProps(string folder, Report report)
+        {
+            // A subpasta com meta.json é um tileset (as nuvens da Arena do Fujin): peças com o pivô no centro, como o
+            // terreno, que o RoomBuilder escolhe pelos cantos.
+            foreach (var sub in AssetDatabase.GetSubFolders(folder))
+                if (File.Exists(sub + "/meta.json"))
+                    foreach (var path in Pngs(sub))
+                        ApplyImport(path, new Vector2(0.5f, 0.5f), report);
+
+            var groups = Pngs(folder).GroupBy(p => ArtFrames.Animation(Path.GetFileNameWithoutExtension(p)))
+                .ToDictionary(g => g.Key, g => g.ToList());
+            foreach (var group in groups)
+            {
+                string name = group.Key;
+                var frames = group.Value;
+                // Medido nas cenas de referência: x é o centro da tela, e y, a borda de baixo da linha mais
+                // baixa do desenho do quadro 00, que é o parado e o que as cenas mostram.
+                var pivotFrames = SharedCanvas.TryGetValue(name, out var owner) && groups.ContainsKey(owner) ? groups[owner] : frames;
+                int? feet = LowestRow(new List<string> { pivotFrames[0] }, out int height);
+                if (feet == null)
+                    continue;
+                var pivot = new Vector2(0.5f, (float)feet.Value / height);
+                foreach (var path in frames)
+                    ApplyImport(path, pivot, report);
+                var sprites = frames.Select(p => AssetDatabase.LoadAssetAtPath<Sprite>(p)).ToArray();
+
+                RuntimeAnimatorController controller = null;
+                if (sprites.Length > 1)
+                {
+                    if (!PropFrameTimes.TryGetValue(name, out float frameTime))
+                    {
+                        Debug.LogError($"{folder}: o adereço animado {name} não tem linha na tabela de tempos; sem ela o tempo por quadro seria chutado.");
+                        continue;
+                    }
+                    WriteClip(folder, name, "loop", sprites, 1f / frameTime, true, report);
+                    BuildController(folder, name, new[] { "loop" }, "loop", report);
+                    controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{folder}/{name}.controller");
+                }
+
+                var boxes = Path.GetFileName(folder) == OverlayFolder ? new List<Rect>() : FootBoxes(frames[0], feet.Value);
+                string art = $"{folder.Substring(ArtRoot.Length + 1)}/{name}";
+                string prefabPath = $"{PropPrefabRoot}/{art}.prefab";
+                PropLight? light = PropLights.TryGetValue(art, out var byArt) ? byArt
+                    : PropLights.TryGetValue(name, out var byName) ? byName : (PropLight?)null;
+                PropParticle? particle = PropParticles.TryGetValue(art, out var byArtParticle) ? byArtParticle : (PropParticle?)null;
+                if (WritePropPrefab(prefabPath, sprites[0], controller, boxes, light, particle))
+                    report.Prefabs++;
+            }
+        }
+
+        // Uma caixa por trecho contínuo do pé (o torii ganha duas, e o vão fica livre), com a base na linha dos pés
+        // do próprio desenho; em unidades, a partir do pivô.
+        static List<Rect> FootBoxes(string path, int pivotRow)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            var alpha = texture.GetPixels32().Select(c => c.a).ToArray();
+            int width = texture.width;
+            Object.DestroyImmediate(texture);
+
+            float bottom = (ArtFrames.BottomRow(alpha, width) - pivotRow) / (float)PixelsPerUnit;
+            return ArtFrames.FootRuns(alpha, width, FootRows)
+                .Select(run => new Rect((run.first - width / 2f) / PixelsPerUnit, bottom, (run.last - run.first + 1f) / PixelsPerUnit, ColliderHeight))
+                .ToList();
+        }
+
+        // Grava o prefab só se mudou: refazer sempre trocaria os ids internos e sujaria o git diff a cada rodada.
+        static bool WritePropPrefab(string path, Sprite sprite, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light, PropParticle? particle = null)
+        {
+            var material = AssetDatabase.LoadAssetAtPath<GameObject>(DemoPillar).GetComponent<SpriteRenderer>().sharedMaterial;
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (existing != null && SameProp(existing, sprite, material, controller, boxes, light, particle))
+                return false;
+
+            string dir = Path.GetDirectoryName(path).Replace('\\', '/');
+            CreateFolders(dir);
+            var go = new GameObject(Path.GetFileNameWithoutExtension(path));
+            try
+            {
+                // Todo adereço tem colisor sólido na layer Wall (design, seção 3): é o que segura a rajada do Fujin.
+                go.layer = LayerMask.NameToLayer("Wall");
+                var renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = sprite;
+                renderer.sharedMaterial = material;
+                // Ordenado pelo pé, como os personagens (design, seção 7, item 6).
+                renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                foreach (var box in boxes)
+                {
+                    var collider = go.AddComponent<BoxCollider2D>();
+                    collider.size = box.size;
+                    collider.offset = box.center;
+                }
+                if (controller != null)
+                    go.AddComponent<Animator>().runtimeAnimatorController = controller;
+                if (light.HasValue)
+                {
+                    var source = AssetDatabase.LoadAssetAtPath<GameObject>(DemoLantern).transform.Find("Light");
+                    var copy = Object.Instantiate(source.gameObject, go.transform);
+                    copy.name = "Light";
+                    copy.transform.localPosition = LightPosition(light.Value);
+                    var lightSo = new SerializedObject(copy.GetComponents<Component>().First(c => c.GetType().Name == "Light2D"));
+                    lightSo.FindProperty("m_Color").colorValue = LightColor(light.Value);
+                    lightSo.ApplyModifiedPropertiesWithoutUndo();
+                }
+                if (particle.HasValue)
+                {
+                    var system = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(particle.Value.Prefab), go.transform);
+                    system.name = "Particles";
+                    system.transform.localPosition = particle.Value.Position;
+                }
+                PrefabUtility.SaveAsPrefabAsset(go, path);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+            return true;
+        }
+
+        static Transform DemoLight() => AssetDatabase.LoadAssetAtPath<GameObject>(DemoLantern).transform.Find("Light");
+
+        static Vector3 LightPosition(PropLight light) =>
+            light.Position.HasValue ? (Vector3)light.Position.Value : DemoLight().localPosition;
+
+        static Color LightColor(PropLight light) =>
+            light.Color ?? new SerializedObject(DemoLight().GetComponents<Component>().First(c => c.GetType().Name == "Light2D")).FindProperty("m_Color").colorValue;
+
+        static bool SameProp(GameObject prop, Sprite sprite, Material material, RuntimeAnimatorController controller, List<Rect> boxes, PropLight? light, PropParticle? particle)
+        {
+            var renderer = prop.GetComponent<SpriteRenderer>();
+            if (renderer == null || renderer.sprite != sprite || renderer.sharedMaterial != material || prop.layer != LayerMask.NameToLayer("Wall"))
+                return false;
+            var animator = prop.GetComponent<Animator>();
+            if ((animator != null ? animator.runtimeAnimatorController : null) != controller)
+                return false;
+            var colliders = prop.GetComponents<BoxCollider2D>();
+            if (colliders.Length != boxes.Count)
+                return false;
+            for (int i = 0; i < boxes.Count; i++)
+                if (colliders[i].size != boxes[i].size || colliders[i].offset != boxes[i].center)
+                    return false;
+            var lightChild = prop.transform.Find("Light");
+            if ((lightChild != null) != light.HasValue)
+                return false;
+            if (light.HasValue)
+            {
+                var so = new SerializedObject(lightChild.GetComponents<Component>().First(c => c.GetType().Name == "Light2D"));
+                if (so.FindProperty("m_Color").colorValue != LightColor(light.Value) || lightChild.localPosition != LightPosition(light.Value))
+                    return false;
+            }
+            var particleChild = prop.transform.Find("Particles");
+            if ((particleChild != null) != particle.HasValue)
+                return false;
+            if (particle.HasValue && (AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(particleChild.gameObject)) != particle.Value.Prefab
+                || (Vector2)particleChild.localPosition != particle.Value.Position))
+                return false;
+            return true;
+        }
+
+        static void CreateFolders(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path))
+                return;
+            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            CreateFolders(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+
         // A linha mais baixa do desenho entre os quadros; nulo, com o erro no console, se um quadro estiver vazio
         // ou com a tela de outra altura.
         static int? LowestRow(List<string> frames, out int height)
@@ -292,6 +702,31 @@ namespace Game.EditorTools
                 bottom = Mathf.Min(bottom, alphaBottom);
             }
             return bottom;
+        }
+
+        // O meio dos pixels desenhados da linha mais alta, em fração da largura; lido do arquivo, como o Measure.
+        static float TopRowCenter(string path)
+        {
+            var texture = new Texture2D(2, 2);
+            texture.LoadImage(File.ReadAllBytes(path));
+            float center = 0.5f;
+            for (int y = texture.height - 1; y >= 0; y--)
+            {
+                int first = -1, last = -1;
+                for (int x = 0; x < texture.width; x++)
+                    if (texture.GetPixel(x, y).a > 0f)
+                    {
+                        if (first < 0)
+                            first = x;
+                        last = x;
+                    }
+                if (first < 0)
+                    continue;
+                center = (first + last + 1) / 2f / texture.width;
+                break;
+            }
+            Object.DestroyImmediate(texture);
+            return center;
         }
 
         // Lê do arquivo, e não da textura importada, para não depender do "Read/Write" nem da compressão.
@@ -337,7 +772,10 @@ namespace Game.EditorTools
             importer.wrapMode = TextureWrapMode.Clamp;
         }
 
-        static void ApplyImport(string path, Vector2 pivot, Report report)
+        static void ApplyImport(string path, Vector2 pivot, Report report) => ApplyImport(path, pivot, Vector4.zero, report);
+
+        // A borda (esquerda, baixo, direita, cima, em px) é o que o modo Tiled do SpriteRenderer não repete.
+        static void ApplyImport(string path, Vector2 pivot, Vector4 border, Report report)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             var settings = new TextureImporterSettings();
@@ -346,7 +784,8 @@ namespace Game.EditorTools
             bool same = SameBaseSettings(importer, SpriteImportMode.Single)
                 && settings.spriteAlignment == (int)SpriteAlignment.Custom
                 && settings.spriteMeshType == SpriteMeshType.FullRect
-                && settings.spritePivot == pivot;
+                && settings.spritePivot == pivot
+                && importer.spriteBorder == border;
             if (same)
                 return;
 
@@ -358,6 +797,7 @@ namespace Game.EditorTools
             // Retângulo inteiro: o recorte justo muda a malha de um quadro para outro e não ganha nada em 40 px.
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);
+            importer.spriteBorder = border;
             SetBaseSettings(importer, SpriteImportMode.Single);
             importer.SaveAndReimport();
             report.Textures++;

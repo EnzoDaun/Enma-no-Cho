@@ -18,21 +18,37 @@ MonoBehaviour:
   dashSpeed: 15
   dashDuration: 0.15
   dashCooldown: 0.6
+  strength: 0
+  speed: 0
+  speedPerPoint: 0.05
   comboWindow: 0.5
   finisherScale: 1.5
   stepDuration: 0.1
   handDistance: 0.5
   shoveDuration: 0.25
   interactRange: 1
+  forgeCost: 10
+  forgeDamagePerLevel: 1
+  forgeMaxLevel: 2
   onigiriCount: 2
   onigiriHeal: 2
   eatDuration: 0.6
   kiCharges: 3
   kiHitsPerCharge: 3
+  shurikenCost: 1
   shurikenDamage: 1
   shurikenSpeed: 10
   shurikenRadius: 0.25
   shurikenSpin: 900
+  raitonCost: 2
+  raitonDelay: 0.3
+  raitonDamage: 3
+  raitonRadius: 1
+  shurikenDescription: "Shuriken: estrela na mira. {0}\_Ki, dano\_{1}"
+  raitonDescription: "Raiton: raio no cursor. {0}\_Ki, dano\_{1}"
+  futonCost: 1
+  futonRadius: 3
+  futonKnockback: 3
   hitstopDuration: 0.02
   shakeDuration: 0.1
   shakeStrength: 0.125

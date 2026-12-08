@@ -18,8 +18,9 @@ namespace Game.Runtime
         float startedAt;
         bool loop;
 
-        // Ordem de desenho acima do chão e das marcas de aviso, abaixo da UI.
-        public static FxSprite Play(Sprite[] frames, float frameTime, Vector2 position, float scale = 1f, bool loop = false, int sortingOrder = 5)
+        // Ordem de desenho acima do chão e das marcas de aviso, abaixo da UI. O ângulo vira o desenho (o corte de onde
+        // sai a lâmina do Fujin aponta para a mira) e é sempre gravado: o efeito volta da pilha com o giro do uso anterior.
+        public static FxSprite Play(Sprite[] frames, float frameTime, Vector2 position, float scale = 1f, bool loop = false, int sortingOrder = 5, float angle = 0f)
         {
             FxSprite fx = null;
             // O Renascer recarrega a cena e destrói o que estava guardado: esses saem da pilha como nulos.
@@ -39,6 +40,7 @@ namespace Game.Runtime
             fx.loop = loop;
             fx.startedAt = Time.time;
             fx.transform.position = position;
+            fx.transform.rotation = Quaternion.Euler(0f, 0f, angle);
             fx.transform.localScale = new Vector3(scale, scale, 1f);
             fx.sprite.sortingOrder = sortingOrder;
             fx.sprite.sprite = frames[0];

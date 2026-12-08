@@ -5,7 +5,7 @@ namespace Game.Runtime
 {
     // O painel de controles mede a si mesmo pelos filhos ao ligar: a altura vem da última linha e a largura,
     // do rótulo mais largo. Com o tamanho escrito à mão, a linha "Interagir" entrou e o painel não cresceu:
-    // as instâncias da pausa e da Sala 1 guardavam a altura antiga, e o Esc ficou para fora (Tarefa 25).
+    // as instâncias da pausa e da Sala 1 guardavam a altura antiga, e o Esc ficou para fora.
     [RequireComponent(typeof(RectTransform))]
     public class PanelFit : MonoBehaviour
     {

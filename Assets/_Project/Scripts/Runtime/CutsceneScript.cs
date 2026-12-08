@@ -8,7 +8,7 @@ namespace Game.Runtime
     {
         Room,       // target: sala (GameFlow.ShowRoom)
         Fade,       // amount: alfa final do escuro; duration
-        Flash,      // color; duration
+        Flash,      // color; duration; flag = não esperar
         Wait,       // duration
         Caption,    // text no alto da tela; duration
         BigText,    // text grande no centro; duration

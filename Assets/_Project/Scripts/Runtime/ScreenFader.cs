@@ -9,8 +9,8 @@ namespace Game.Runtime
     [RequireComponent(typeof(Image))]
     public class ScreenFader : MonoBehaviour
     {
-        // Teto do passo do fade. O primeiro quadro depois de recarregar a cena durou 0,37 s (medido em
-        // 2026-10-06) e, sem o teto, comia metade do fade do tribunal de uma vez.
+        // Teto do passo do fade. O primeiro quadro depois de recarregar a cena durou 0,37 s e, sem
+        // o teto, comia metade do fade do tribunal de uma vez.
         const float MaxStep = 1f / 30f;
 
         Image overlay;
