@@ -2606,7 +2606,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-03 · Final (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-05, MU-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-05, MU-04
 - **Referências:** design, seções 1 ("Final") e 3 ("Final"); `arte-propria/World3`.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** a cena do final, da morte do Oni aos créditos, com a margem do Sanzu
@@ -2661,6 +2661,52 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `EntryPoint`, a transparência da névoa sobre a família, as posições medidas na cena aprovada e as
     almas.
   - *Fica de fora:* mudar as falas; o "Continuar" (SF-02); o EN-00 e o SF-04.
+- **Resultado:**
+  - *Mudanças no plano, aprovadas pelo Enzo:* as almas são a `SpiritFlame` num filho do `Oni.prefab`
+    (`OniSouls`, variante da `SpiritFlames`), ligada ao `Died` pelo `DeathSouls`, e não arte própria: os
+    PNGs das almas traziam um bloco de procedência que a barreira do NI-02 recusa. O teste pela entrada de
+    verdade achou o HUD de volta por cima dos créditos: o fim de todo roteiro religa o HUD, porque depois
+    da abertura vem a Sala 1. O `Ending` passou a desligá-lo no próprio aviso de fim do roteiro, no mesmo
+    quadro (commit extra, `card SF-03: créditos sem o HUD`).
+  - *TDD:* no RED do `RoomLayoutTests`, falhou só o 1 (o esqueleto devolvia nulo) e o 2 passou; no do
+    `CreditsScrollTests` (velocidade 20, texto 100, tela 176), falharam o 2 (subiu 0 em vez de 50 em
+    2,5 s) e o 4 (não terminou em 13,8 s), e o 1 e o 3 passaram. No GREEN e antes de cada commit, a suíte
+    passou inteira (265) e o console ficou sem erro.
+  - *Montar salas:* rodou duas vezes; os 18 prefabs que já existiam ficaram iguais ao git e o md5 dos 19
+    não mudou na segunda rodada.
+  - *Margem:* sem tom, contra `ending_bank_raw.png`, 91,0% dos pixels iguais, 93,0% a até 8 pontos por
+    canal e diferença média de 1,4. O que sobra é o shinobi, que a referência desenha e a sala não, a
+    faixa de pedra molhada e a sombra em volta da higanbana do canto (abaixo, em aberto). Com tom, contra
+    `ending_bank_toned.png`, a diferença média foi de 15,5 com a névoa e 16,6 sem; na margem de lá, 17,1
+    contra 20,6; na família, 26,4 contra 59,0. As peças casam com a referência em 99 a 100% dos pixels.
+  - *Abertura do IN-08 com o `Move` novo:* os três ninjas chegam aos mesmos pontos, (-1,9; 0,2),
+    (1,9; 0,2) e (0; -1,9), antes e depois; do passo ao primeiro ataque, 1,809 s antes e 1,805 s depois,
+    com os mesmos 2 quadros entre o primeiro e o terceiro ataque.
+  - *Branco:* o quadro em que a margem liga já tem o branco (alfa 0,99, depois de 1 no quadro anterior);
+    nenhum quadro da margem sem o branco.
+  - *Save:* ninguém chama `SaveFile.Write`, e o `save.json` não existia antes nem depois de jogar o final
+    inteiro.
+  - *Entrada de verdade* (teclas e clique esquerdo pelo SO, com o foco passando do Console para a Game
+    view antes de cada aperto): o último golpe no Oni saiu pelo clique (a vida dele desceu a 1 pelo
+    código, e o ninja ficou na frente dele, na direção da mira, que não se move pelo SO); o E pegou as
+    moedas; as falas do tribunal avançaram pelo clique na primeira corrida. O clique na fala é da UI e
+    depende da posição do ponteiro, que só o mouse físico muda; na corrida das capturas, com o ponteiro
+    fora da tela, as falas avançaram pelo `DialogBox.Click()`. Na corrida das capturas: as moedas no chão,
+    as duas falas, o branco, o ninja na beira em (0; -2,5), o "Fim", os créditos com o HUD desligado em
+    todos os 3269 quadros, o Game Over em nenhum, o menu com o tempo em 1, nenhum `save.json` e o console
+    sem erro. O `git diff` depois de cada Play só mostrou o ruído conhecido da `Game.unity`.
+  - *Números:* a família em x 161 da referência; a mancha pequena em (249, 26); o `EntryPoint` em
+    (0; -5,25) e a beira em (0; -2,5); a névoa sobre a família com alfa 0,6, altura 8, taxa 0,2 e no máximo
+    10; as chamas do rio numa caixa de 20 × 3, a 3,6 por segundo; as almas, 12 em três rajadas de 4 (0,
+    0,3 e 0,6 s), com vida de 2,5 s e subida de 1,2 a 1,8; os créditos a 20 unidades por segundo; o "Fim"
+    por 3 s; as esperas de 0,5, 1 e 3 s; os fades de 0,8 e 1,5 s e o escuro das moedas em 1 s; a música
+    da margem é a "13 - Mystical", a do tribunal.
+  - *Commits:* os do plano, mais `card SF-03: meta do texto da margem`, porque o `.meta` do
+    `SanzuBank.txt` ficou fora do commit da margem, e `card SF-03: créditos sem o HUD`.
+  - *Em aberto:* "Continuar volta à última sala segura" só se confere quando o SF-02 entrar nesta branch;
+    a faixa de pedra molhada da margem, que não tem arte em `arte-propria` (decisão do Enzo); a sombra em
+    volta da higanbana do canto, que a mancha do chão não reproduz; "pular o final leva aos créditos" não
+    foi jogado pela entrada de verdade.
 
 ### EN-00 · Teste de publicação no itch.io
 
