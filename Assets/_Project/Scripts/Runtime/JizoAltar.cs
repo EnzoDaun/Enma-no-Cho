@@ -5,13 +5,16 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    // O altar de Jizō no santuário (design, seção 3): o E salva a partida e devolve os onigiris (seção 4).
+    // O altar de Jizō no santuário (design, seção 3): o E salva a partida, enche a vida, devolve os onigiris (seção 4)
+    // e, quando a fala fecha, avisa "Jogo salvo" na tela.
     public class JizoAltar : Interactable
     {
         [SerializeField] string speakerName = "Jizō";
         [SerializeField] Sprite portrait;
         [TextArea] [SerializeField] string savedLine = "Jizō guarda o caminho que você já andou.";
+        [SerializeField] string savedNotice = "Jogo salvo";
         DialogBox dialog;
+        ScreenNotice notice;
         PlayerController listener;
 
         public override bool CanInteract => dialog == null || !dialog.IsOpen;
@@ -22,6 +25,10 @@ namespace Game.Runtime
             dialog = FindAnyObjectByType<DialogBox>(FindObjectsInactive.Include);
             if (dialog == null)
                 Debug.LogWarning("JizoAltar: a cena não tem DialogBox; o altar salva sem falar.", this);
+            // O altar vive no prefab do santuário, que não aponta para objetos da cena: o aviso é achado na cena.
+            notice = FindAnyObjectByType<ScreenNotice>(FindObjectsInactive.Include);
+            if (notice == null)
+                Debug.LogWarning("JizoAltar: a cena não tem ScreenNotice; o altar salva sem o aviso.", this);
         }
 
         // Salvar é fotografar o ninja agora (Snapshot) e guardar em dois lugares: na partida, para o renascer, e no disco,
@@ -39,9 +46,13 @@ namespace Game.Runtime
             {
                 Debug.LogError("JizoAltar: o save não foi gravado: " + e.Message, this);
             }
+            player.HealFull();
             player.RefillOnigiris();
             if (dialog == null)
+            {
+                ShowNotice();
                 return;
+            }
             listener = player;
             player.enabled = false;
             dialog.Finished += OnFinished;
@@ -54,6 +65,13 @@ namespace Game.Runtime
             if (listener != null)
                 listener.enabled = true;
             listener = null;
+            ShowNotice();
+        }
+
+        void ShowNotice()
+        {
+            if (notice != null)
+                notice.Show(savedNotice);
         }
 
         static SaveData Snapshot(PlayerController player)

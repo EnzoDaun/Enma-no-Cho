@@ -234,7 +234,9 @@ correndo.
   abre para o santuário. Por isso a sala é sempre a mesma, alcançada de qualquer mundo,
   e é segura: os rebeldes não cruzam o torii. Enma avisa na abertura (seção 1), e por
   isso o ninja sabe procurar o torii.
-  - **O altar de Jizō** é o santuário de salvar, que também devolve os onigiris (seção 4).
+  - **O altar de Jizō** é o santuário de salvar, que também enche a vida e devolve os
+    onigiris (seção 4). Quando a fala de Jizō fecha, "Jogo salvo" aparece na tela e some
+    sozinho (seção 5): sem o aviso, a fala não diz que o jogo foi gravado.
   - **O ferreiro** é Amenomahitotsu, o deus ferreiro de um olho só: fala pouco, tem
     orgulho do ofício e julga pela lâmina. Foi ele quem forjou o kanabō do Oni, e por
     isso forja para detê-lo.
@@ -498,6 +500,7 @@ ponto de partida.
 | Bandana / Tabi Ninja / Contas de Oração / Máscara de Oni | Força +1 / Velocidade +2 / Ki +1 / Força +2 e Velocidade -1 |
 | Mercador | Contas de Oração por 15 moedas depois do Fujin; no Mundo 3, a que faltar por 20 moedas |
 | Onigiri | 2 por vida; cada um cura 2; comer leva 0,6 s, parado; levar dano ou dar dash interrompe sem gastar o onigiri |
+| Aviso na tela ("Jogo salvo") | 1,5 s parado e 0,5 s sumindo |
 | Pausa no acerto | 0,02 s (a fonte da seção 4 fala em 10 a 20 ms) |
 | Tremida de tela no acerto | 0,1 s, assentando até parar |
 | Empurrão no inimigo acertado | 0,1 s |

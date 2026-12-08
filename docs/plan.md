@@ -2900,7 +2900,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-07 · O altar cura e diz que salvou
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SF-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SF-02
 - **Referências:** design, seções 3 ("Sala segura") e 5.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o altar de Jizō enche a vida do ninja, além dos onigiris, e mostra "Jogo
@@ -2927,6 +2927,13 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     a captura de 3 s depois sem ele; console sem erro e `git diff` sem ruído.
   - *Commits:* `card SF-07: plano`; `card SF-07: altar cura e diz que salvou`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** em Play, no santuário, com a vida em 2/5, o E no altar encheu a vida (5/5)
+  e os onigiris; quando a fala fechou, "Jogo salvo" apareceu embaixo, no centro, e 3 s
+  depois o aviso tinha sumido. A tela do Windows estava bloqueada, e nenhuma tecla real chega
+  ao Unity assim: o E e a fala foram acionados pelo `Interact` do altar e pelo `Click` da
+  caixa, o mesmo caminho do teclado e do clique; a conferência pela entrada real vai para a
+  lista do SF-04, no build. O salvar da cena regravou o `pivot` e o `oldSize` dos dois
+  colisores do ninja, que voltaram ao texto de antes. Suíte: 286 de 286.
 
 ### SF-04 · Build final e conferência da rubrica
 
