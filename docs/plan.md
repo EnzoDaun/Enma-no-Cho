@@ -3119,7 +3119,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-04 · Build final e conferência da rubrica
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** os outros cards dos
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** os outros cards dos
   Blocos 1 a 14, menos os cortados; EN-05 e EN-02, porque os nomes do grupo nos créditos
   entram no build
 - **Referências:** design, seções 1 (nome do produto) e 2.
@@ -3132,7 +3132,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a seção 2 do design conferida linha por linha contra o build.
 - **Fora do escopo:** corrigir dentro deste card o que travar a entrega; isso vira card
   de correção na hora.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Player Settings:* o nome do produto é "Enma no Chō", a compressão é gzip, sem a
+    descompressão de reserva, como no EN-00. O `webGLTemplate` passa de
+    `APPLICATION:Default` para `APPLICATION:Minimal`, que desenha só o canvas, sem a barra
+    com a marca da Unity e sem o segundo botão de tela cheia; a página do itch.io tem o
+    dela. A troca vai por script fora do Play (`PlayerSettings.WebGL.template`). No mesmo
+    commit entra o bloco de batching do WebGL (`m_BuildTarget: WebGL`), que o próprio build
+    grava no `ProjectSettings.asset` e que voltaria a cada build.
+  - *Build:* WebGL, por `BuildPipeline.BuildPlayer`, com as duas cenas do Build Settings, em
+    `Builds/EnmaNoCho/`, sem acento no nome da pasta e dos arquivos. O build antigo para
+    Windows que ocupa essa pasta vai, sem apagar, para `Builds/EnmaNoCho-windows-2026-10-07/`.
+    O conteúdo da pasta vai num `Builds/EnmaNoCho.zip`, com o `index.html` na raiz, para o
+    itch.io. O build não entra em commit.
+  - *Prova sem jogar:* o relatório do build sem erro; os nomes dos arquivos; o `index.html`
+    do Minimal, com o nome do produto e sem a barra da Unity; a lista do zip com o
+    `index.html` na raiz; o build servido localmente com o `Content-Encoding: gzip`,
+    respondendo a cada arquivo; a seção 2 do design conferida linha por linha.
+  - *Lista de conferência:* o que só dá para provar jogando o build, do menu ao final, em
+    ordem, para o Enzo jogar; o que travar a entrega vira card de correção na hora.
+  - *Commits:* `card SF-04: plano`; `card SF-04: template mínimo no navegador`;
+    `card SF-04: conclusão`, depois da lista jogada, que muda o estado para CONCLUÍDO.
 
 ## Bloco 15 — Repositório e README (Enzo)
 
