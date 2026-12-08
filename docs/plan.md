@@ -2617,7 +2617,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-02 · Salvar no altar e Continuar
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
   SA-06
 - **Referências:** design, seções 3 ("Sala segura", "Game Over", "Onde se renasce",
   "Salvar") e 4 ("Cura").
@@ -2662,6 +2662,23 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* `card SF-02: plano`; `card SF-02: gravação atômica e o save de volta ao
     jogo`; `card SF-02: altar salva e devolve os onigiris`; `card SF-02: continuar no
     menu`, que muda o estado para CONCLUÍDO.
+- **Resultado:** no RED, 9 dos 12 casos novos falharam com os esqueletos: os 3 da gravação,
+  os 2 do ferreiro, os 2 do `PowerBook` com o save e os Mundos 2 e 3. Passaram já no RED o
+  shuriken mantido sem o Raiton, o Mundo 1 e a ordem dos equipáveis, que só documenta o que
+  o `EquipmentSlots` já fazia. GREEN: 280 de 280.
+  Em Play: sem save, "Continuar" desligado e meio apagado (o botão troca de sprite e não
+  tem o de desligado). No santuário, com a lança +1, 12 moedas, bandana e tabi, o amuleto
+  de vida, o Fūton e um onigiri a menos, o E achou o altar, a fala saiu com o desenho do
+  altar no retrato, os onigiris voltaram a 2 e o save ficou no disco, sem o `.tmp`. Depois
+  de salvar, 5 moedas a mais e a odachi na mão; renascer voltou pelo tribunal com a lança
+  +1, 12 moedas, bandana e tabi, o amuleto, vida 6/6, o Fūton e o Mundo 2, e na troca
+  seguinte saiu a bandana, do primeiro espaço. No menu, com os estáticos zerados,
+  "Continuar" leu o arquivo, abriu o santuário com tudo igual e o ninja no controle, e a
+  saída levou a "A Montanha".
+  Achados: o ninja guardava só a soma dos amuletos, e passou a guardar quais pegou; o
+  santuário saiu de (−90; 0), onde o SF-03 pôs a margem do final, para (−120; 0). O save
+  do teste foi apagado no fim. Não conferido: o jogo construído fechado e aberto de novo
+  (o editor lê o mesmo arquivo) e o navegador, onde o `File.Replace` não foi testado.
 
 ### SA-05 · Mercador (abaixo da linha de corte)
 
