@@ -47,7 +47,7 @@ Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
 
 Falas do santuário de Jizō (rascunho), uma de cada, para dar o tom (seção 3):
 
-- Ferreiro: "Esse ferro é fraco. Como você. Me dê dez moedas."
+- Ferreiro: "Ferro fraco. Como você. Me dê 10 moedas."
 - Tanuki: "Moedas de alma morta são as que mais brilham, sabia?"
 - Mestre: "O vento que te empurrou agora te obedece. Respire."
 - Altar de Jizō, ao salvar: "Jizō guarda o caminho que você já andou."

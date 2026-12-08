@@ -3073,7 +3073,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-10 · Falas do ferreiro por nível
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-03
 - **Referências:** design, seções 1 (falas do santuário) e 5 ("Ferreiro").
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o ferreiro oferece e entrega a forja com uma fala diferente em cada nível
@@ -3105,6 +3105,17 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `git diff` sem ruído.
   - *Commits:* `card SA-10: plano`; `card SA-10: fala pela ordem do nível`;
     `card SA-10: falas do ferreiro por nível`, que muda o estado para CONCLUÍDO.
+- **Resultado:** RED com o esqueleto que devolve vazio: falharam os três primeiros casos,
+  pelo texto vazio, e passou o da lista vazia, como previsto; GREEN com a suíte inteira em
+  297. Em Play, no santuário, com 25 moedas, a conversa aberta pelo E do teclado real e a
+  forja confirmada pelo E real: a oferta do +0 e a do +1 couberam numa linha, acima de
+  "Forjar (10 moedas)"; a entrega do +1 deixou 15 moedas e o "+1" no quadro, e a do +2
+  deixou 5 e o "+2", com o "ō" desenhado; no nível 2, a fala de hoje, sem as opções. As
+  falas de apresentação e as entregas foram avançadas pelo `Click` da caixa, o mesmo do
+  botão, porque a posição do mouse do jogo não acompanha o cursor do Windows no editor; o
+  clique real fica na lista do SF-04. Capturas em `Temp/Captures`: `SA-10_oferta_0`,
+  `SA-10_entrega_1`, `SA-10_oferta_1`, `SA-10_entrega_2` e `SA-10_nivel_maximo`. O
+  `git diff` depois do Play não mostrou nada novo.
 
 ### SF-04 · Build final e conferência da rubrica
 

@@ -1,4 +1,5 @@
 using System;
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Runtime
@@ -7,10 +8,21 @@ namespace Game.Runtime
     // moedas. O preço e o máximo vêm do PlayerStats, o dono dos números; {0} nas falas é o preço.
     public class BlacksmithForge : MonoBehaviour, INpcOffer
     {
-        [SerializeField, TextArea] string offer = "Esse ferro é fraco. Me dê {0} moedas.";
+        // Uma oferta e uma entrega por nível da arma antes de forjar (+0, +1). Os valores iniciais são as falas do jogo:
+        // a reimportação da arte recria o prefab, e ele volta com elas. Cada oferta cabe numa linha da caixa (240 px);
+        // com duas, ela cobriria a primeira opção.
+        [SerializeField, TextArea] string[] offers =
+        {
+            "Ferro fraco. Como você. Me dê {0} moedas.",
+            "Melhorou. Você, não. Mais {0} moedas.",
+        };
         [SerializeField] string forgeOption = "Forjar ({0} moedas)";
         [SerializeField] string declineOption = "Agora não";
-        [SerializeField, TextArea] string delivered = "Agora sim. Não a desonre.";
+        [SerializeField, TextArea] string[] deliveries =
+        {
+            "Agora corta. Não a desonre.",
+            "Mais que isso, só o kanabō do Oni. Vá.",
+        };
         [SerializeField, TextArea] string refused = "Sem moedas, sem ferro.";
         [SerializeField, TextArea] string maxed = "Esse ferro já deu tudo o que tinha.";
 
@@ -22,7 +34,8 @@ namespace Game.Runtime
                 Say(dialog, lines, maxed, done);
                 return;
             }
-            var question = new DialogLine(Speaker.Npc, string.Format(offer, forge.Cost));
+            int level = forge.Level(player.Weapon);
+            var question = new DialogLine(Speaker.Npc, string.Format(LinePerLevel.Pick(offers, level), forge.Cost));
             var choices = new[] { string.Format(forgeOption, forge.Cost), declineOption };
             dialog.Ask(question, lines.DisplayName, lines.Portrait, choices, choice =>
             {
@@ -32,7 +45,7 @@ namespace Game.Runtime
                     return;
                 }
                 bool forged = forge.TryForge(player.Weapon, player.Wallet);
-                Say(dialog, lines, forged ? delivered : refused, done);
+                Say(dialog, lines, forged ? LinePerLevel.Pick(deliveries, level) : refused, done);
             });
         }
 
