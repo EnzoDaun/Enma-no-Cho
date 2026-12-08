@@ -30,6 +30,27 @@ namespace Game.Core
                 RaitonKnown = true;
         }
 
+        // Os poderes pelo nome, como o save guarda (SF-02).
+        public string[] SavedPowers()
+        {
+            var names = new System.Collections.Generic.List<string>();
+            if (FutonKnown)
+                names.Add(PowerLesson.Futon.ToString());
+            if (RaitonKnown)
+                names.Add(PowerLesson.Raiton.ToString());
+            return names.ToArray();
+        }
+
+        // Volta do save: o que não for poder conhecido fica de fora, e o ataque passa pela mesma regra do TryChoose.
+        public void Restore(string[] powers, string attack)
+        {
+            foreach (var name in powers ?? new string[0])
+                if (System.Enum.TryParse(name, out PowerLesson lesson))
+                    Learn(lesson);
+            if (System.Enum.TryParse(attack, out AttackPower power))
+                TryChoose(power);
+        }
+
         // Recusado o Raiton que o mestre ainda não ensinou; o shuriken vale sempre.
         public bool TryChoose(AttackPower power)
         {

@@ -167,6 +167,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
+| Correção | MU-09 | Borda do penhasco andável | Miguel | MU-01 |
+| Correção | IN-09 | Inimigos comuns ordenados pelo pé | Miguel | IN-05 |
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
 | 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
@@ -2553,7 +2555,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-07 · Os três mundos no fluxo
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
   IN-05
 - **Referências:** design, seções 3 ("Mundos", "Entrar num mundo", "Onde se renasce",
   salas e inimigos de cada mundo) e 8 ("Mundos em asset").
@@ -2566,11 +2568,56 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     vencido;
   - jogar do menu ao Oni, passando pelos três mundos.
 - **Fora do escopo:** o save (SF-02).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Mundo atual:* `Core/WorldProgress.cs` diz em que mundo o ninja está pelos chefes
+    vencidos (o `RunProgress` já guarda): sem o Fujin, o Mundo 1; com o Fujin, o 2; com o
+    Raijin também, o 3. Renascer volta ao começo dele, e o chefe vencido continua vencido
+    sem guardar mais nada. TDD em `WorldProgressTests.cs`.
+  - *Salas em jogo:* o `GameFlow` recebe os três `WorldDefinition` e monta, ao entrar num
+    mundo, as salas do asset, encaixadas pelo `WorldLayout` com o texto de cada uma, como
+    o `PlaceWorld` fazia na cena; renascer recarrega a cena e as salas voltam do zero. A
+    `Game.unity` perde as instâncias do Mundo 1 e o Oni da demo, e o `RoomBuilder` perde o
+    `PlaceWorld`, que encaixava um mundo só na cena.
+  - *Santuário:* passar pela borda de cima da arena, que o selo do Enzo abre quando o chefe
+    morre, leva ao santuário com o fade e "Santuário de Jizō" na tela; a saída dele, o
+    torii da direita, leva ao mundo seguinte com o nome dele. Depois do Oni, a Vitória
+    abre pelas seis moedas (CH-05).
+  - *Chefes e inimigos:* o Fujin entra na `Arena`, em (0; 0,5) da sala; o Raijin na
+    `RaijinArena`, em (0; −0,5); o Oni na `SanzuArena`, em (0; 0,25), o pixel (160, 84)
+    do MU-04. Os inimigos de cada sala seguem as tabelas da seção 3 (a Sala 2 do Mundo 1
+    troca o `Monk2` pela lanterna), em tiles de chão livres, longe da entrada; o
+    `RoomBuilder` confere que cada um está no chão.
+  - *Prova:* o RED e o GREEN do `WorldProgress`; no jogo, entrar em cada mundo com o nome
+    na tela, a passagem da arena ao santuário e dele ao mundo seguinte, e renascer no
+    começo do mundo em que se morreu.
+  - *Commits:* `card MU-07: plano`; `card MU-07: mundo atual pelos chefes vencidos`;
+    `card MU-07: três mundos e o santuário no fluxo`; `card MU-07: chefes e inimigos nas
+    salas`, que muda o estado para CONCLUÍDO.
+- **Resultado:** o `WorldProgress` saiu do RED (os dois casos de chefe vencido davam 0) para
+  o GREEN, 262 de 262. Em Play, do tribunal: "O Portão" na tela e as cinco salas do Mundo
+  1 montadas nas mesmas posições que a cena tinha; com o Fujin vencido na `Arena`, a borda
+  de cima levou ao santuário com "Santuário de Jizō", e o torii da direita a "A Montanha",
+  com as cinco salas do Mundo 2. Recarregar a cena com o Fujin vencido, como faz o
+  "Renascer", montou o Mundo 2 do começo. Com o Fujin e o Raijin vencidos, a cena montou o
+  Mundo 3; o Oni da `SanzuArena` soltou as seis moedas onde caiu, e pegá-las abriu a
+  Vitória. A passagem do Mundo 2 ao 3 pelo santuário não foi jogada: é o mesmo código da
+  do 1 ao 2.
+  Inimigos, pelas tabelas da seção 3: Sala 2 do Mundo 1, 2 tengus e a lanterna no lugar
+  do `Monk2`; Sala 3, kappa e 2 lanternas; Mundo 2, `Monk2` ×2 e lanterna verde, kappa
+  vermelho e `Monk2` ×2, e `Monk2`, lanterna verde, kappa vermelho e 2 chamas laranja;
+  Mundo 3, esqueleto de jingasa, ronin e 2 caveiras azuis, esqueleto demônio, caveira e
+  2 almas, e esqueleto demônio, de kabuto, ronin, caveira e 2 almas. Cada um num tile de
+  chão com os quatro vizinhos livres, a 6 tiles ou mais da entrada, espalhados a partir do
+  meio da sala; o `RoomBuilder` remontou as salas sem aviso de inimigo fora do chão.
+  Achados: o painel dos controles guardava a `Room1` da cena, que saiu, e quebrava a cada
+  quadro; passou a perguntar ao `GameFlow` se a sala atual é a primeira do Mundo 1. O
+  ninja já ordena pelo pé pelo `SortingGroup` (CH-06); pôr o pivô no corpo dele trocaria a
+  ordem entre o corpo e a katana na mão, que têm a mesma ordem no grupo, e foi desfeito.
+  O `git diff` depois de cada Play só mostrou o que o card mudou.
 
 ### SF-02 · Salvar no altar e Continuar
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** SF-01, SA-01, SA-03,
   SA-06
 - **Referências:** design, seções 3 ("Sala segura", "Game Over", "Onde se renasce",
   "Salvar") e 4 ("Cura").
@@ -2587,11 +2634,55 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     na troca seguinte sai o do primeiro espaço: o save não guarda qual entrou primeiro
     (achado no SF-01, em 2026-12-06).
 - **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *Gravar atômico:* `Core/AtomicFile.cs` grava o texto num `.tmp` ao lado do save e só
+    depois troca um pelo outro (`File.Replace`, ou `File.Move` quando ainda não há save);
+    o `SaveFile.Write` passa a usá-lo. TDD em `AtomicFileTests.cs`: grava um save novo;
+    regrava por cima com o texto novo inteiro; não sobra o `.tmp`.
+  - *Do save para o jogo:* o `PowerBook` diz os poderes pelo nome e volta deles; o
+    `ForgeLevels` aceita o nível salvo de uma arma, até o máximo; o `WorldProgress` diz
+    quais guardiões caíram antes de um mundo, o inverso do `Current`. TDD em
+    `SaveRestoreTests.cs`.
+  - *Catálogo:* um asset `SaveCatalog` com as armas e os itens, que o menu e a cena leem
+    para achar o asset pelo nome; o ninja passa a guardar quais amuletos pegou.
+  - *Altar:* o `JizoAltar`, no `jizo_shrine`, grava com o E o nome, a arma e o nível
+    dela, as moedas, os equipáveis na ordem dos espaços, os amuletos, os poderes, o
+    poder de ataque e o mundo seguinte; devolve os onigiris e diz "Jizō guarda o caminho
+    que você já andou.". O save fica também no `RunProgress`, para o renascer.
+  - *Renascer:* a cena aplica no `Start` o save da partida: a arma e o nível, as moedas,
+    os equipáveis na ordem salva (na troca seguinte sai o do primeiro espaço), os
+    amuletos e a vida cheia. Sem save na partida, o ninja volta à katana sem moedas,
+    como hoje.
+  - *Continuar:* um botão no menu, abaixo de "Nova jornada", desligado sem save; lê o
+    arquivo, marca os guardiões vencidos pelo mundo salvo, o nome e os poderes, e abre a
+    `Game` direto no santuário, sem abertura e sem tribunal.
+  - *Prova:* o RED e o GREEN; no jogo, salvar no altar, pegar moedas, morrer e voltar com
+    o que foi salvo e sem as moedas de depois; ir ao menu, "Continuar" ligado e começar
+    no santuário com tudo igual; sem save, "Continuar" desligado.
+  - *Commits:* `card SF-02: plano`; `card SF-02: gravação atômica e o save de volta ao
+    jogo`; `card SF-02: altar salva e devolve os onigiris`; `card SF-02: continuar no
+    menu`, que muda o estado para CONCLUÍDO.
+- **Resultado:** no RED, 9 dos 12 casos novos falharam com os esqueletos: os 3 da gravação,
+  os 2 do ferreiro, os 2 do `PowerBook` com o save e os Mundos 2 e 3. Passaram já no RED o
+  shuriken mantido sem o Raiton, o Mundo 1 e a ordem dos equipáveis, que só documenta o que
+  o `EquipmentSlots` já fazia. GREEN: 280 de 280.
+  Em Play: sem save, "Continuar" desligado e meio apagado (o botão troca de sprite e não
+  tem o de desligado). No santuário, com a lança +1, 12 moedas, bandana e tabi, o amuleto
+  de vida, o Fūton e um onigiri a menos, o E achou o altar, a fala saiu com o desenho do
+  altar no retrato, os onigiris voltaram a 2 e o save ficou no disco, sem o `.tmp`. Depois
+  de salvar, 5 moedas a mais e a odachi na mão; renascer voltou pelo tribunal com a lança
+  +1, 12 moedas, bandana e tabi, o amuleto, vida 6/6, o Fūton e o Mundo 2, e na troca
+  seguinte saiu a bandana, do primeiro espaço. No menu, com os estáticos zerados,
+  "Continuar" leu o arquivo, abriu o santuário com tudo igual e o ninja no controle, e a
+  saída levou a "A Montanha".
+  Achados: o ninja guardava só a soma dos amuletos, e passou a guardar quais pegou; o
+  santuário saiu de (−90; 0), onde o SF-03 pôs a margem do final, para (−120; 0). O save
+  do teste foi apagado no fim. Não conferido: o jogo construído fechado e aberto de novo
+  (o editor lê o mesmo arquivo) e o navegador, onde o `File.Replace` não foi testado.
 
 ### SA-05 · Mercador (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
 - **Referências:** design, seções 3 ("O mercador"), 4 ("Como se ganha cada coisa") e 5.
 - **Branch:** `bloco-13-fluxo-e-save`
 - **Entrega:** o tanuki vendendo as Contas de Oração no Mundo 2 e, no Mundo 3, a que
@@ -2600,7 +2691,26 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - comprar gasta as moedas e põe o item no chão, como o baú;
   - sem moedas suficientes, nada muda.
 - **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *O que vende:* `Core/MerchantStock.cs` diz o item pelo mundo (contado de 1) e pelo que
+    o ninja tem nos espaços: no Mundo 1, nada; no 2, as Contas, se ele não as tem; no 3, as
+    Contas, se ele não as tem, e senão a Máscara, se não a tem. Sem as duas, as Contas vêm
+    primeiro: a Máscara ainda sai do baú do Mundo 3. TDD em `MerchantStockTests.cs`.
+  - *A venda:* o `MerchantOffer`, ao lado do `NpcTalk` no prefab do tanuki, pergunta depois
+    das falas, como a forja; "Comprar" gasta 15 moedas no Mundo 2 e 20 no 3 (seção 5) e
+    põe o item no chão, na frente dele, com o `ItemPickup` do baú. Sem moedas, nada muda.
+    Vendido, ele não vende de novo na mesma visita.
+  - *Prova:* o RED e o GREEN; no jogo, comprar as Contas com 15 moedas e pegá-las do chão,
+    e tentar com menos.
+  - *Commits:* `card SA-05: plano`; `card SA-05: o que o mercador vende`; `card SA-05:
+    mercador vende`, que muda o estado para CONCLUÍDO.
+- **Resultado:** no RED, os 3 casos em que ele vende falharam com o esqueleto; os 3 de
+  nada a vender passaram. GREEN: 286 de 286. Em Play, entrando pelo "Continuar" com o
+  Mundo 2: com 14 moedas, "Comprar" não gastou nada nem pôs item no chão; com 15, a
+  pergunta saiu com o nome e o preço, as moedas foram a 0 e as Contas caíram na frente do
+  tanuki; o E as achou e elas entraram no primeiro espaço; a conversa seguinte terminou
+  sem pergunta. A resposta da escolha entra um quadro depois do clique, como na forja.
+  Não conferido em Play: o Mundo 3 com a Máscara (coberto pelos testes).
 
 ## Bloco 14 — Final e build (Enzo)
 
@@ -2863,6 +2973,15 @@ dos blocos (pedido do Enzo em 2026-12-07).
   - *Commits:* `card MU-09: plano`; `card MU-09: partes do tile com penhasco`;
     `card MU-09: partes do tile com água`; `card MU-09: borda do penhasco andável`, que
     muda o estado para CONCLUÍDO.
+- **Resultado:** no RED, com o esqueleto que devolve a lista vazia, falharam os três casos
+  de penhasco e, depois, o da água; o do tile de chão passou. GREEN com a suíte em 221.
+  No jogo, na sala do baú, os pés do ninja paravam 0,75 acima da beirada desenhada e
+  passaram a parar nela (0,00) nas três colunas medidas, com a borda de cima segurando.
+  Remontar duas vezes deu o mesmo md5. O composite de um tilemap sem nenhuma parte
+  guardava a forma antiga e não aceita ser desligado: ele sai do objeto e volta quando há
+  partes. As três arenas e as salas do baú dos Mundos 2 e 3 ficaram para depois do Bloco
+  12; o Enzo as remontou no SA-03, ao trazer a correção (`a7d455a`), e remontar de novo no
+  Bloco 13 deu o mesmo arquivo.
 
 ### IN-09 · Inimigos comuns ordenados pelo pé
 
@@ -2887,4 +3006,11 @@ dos blocos (pedido do Enzo em 2026-12-07).
   - *Prova:* a captura de um monge logo à frente de um pilar da Sala 1, antes e depois.
   - *Commits:* `card IN-09: plano`; `card IN-09: inimigos ordenados pelo pé`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** a física já segurava: o pé do monge, do kappa e da lanterna não entrou
+  em colisor nenhum em 6 s de perseguição nos pilares da Sala 1. Com o pé, os monges
+  logo à frente dos pilares passaram a ser desenhados na frente, e o de trás continuou
+  atrás (capturas antes e depois). Só a linha do `Sprite Sort Point` mudou em cada
+  prefab, trocada no texto: salvar pelo editor regravava campos de outros cards (a
+  corrente da kusarigama no `SlashArc`). O ninja não mudou: o `SortingGroup` da raiz já o
+  ordena pelo pé (CH-06).
 

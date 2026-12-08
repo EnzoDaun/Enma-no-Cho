@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -419,12 +420,22 @@ namespace Game.Runtime
             return left;
         }
 
-        public void AddAmulet(AttributeBonus amulet)
+        // Guardados para o altar salvar quais foram pegos (SF-02).
+        readonly List<ItemStats> amulets = new List<ItemStats>();
+        public IReadOnlyList<ItemStats> Amulets => amulets;
+
+        public void AddAmulet(ItemStats amulet)
         {
-            Attributes.AddAmulet(amulet);
-            health.AddToMax(amulet.Health);
-            ki.AddToMax(amulet.Ki);
+            amulets.Add(amulet);
+            var bonus = amulet.Bonus;
+            Attributes.AddAmulet(bonus);
+            health.AddToMax(bonus.Health);
+            ki.AddToMax(bonus.Ki);
         }
+
+        // O altar devolve os onigiris; o renascer e o "Continuar" voltam de vida cheia (design, seções 3 e 4).
+        public void RefillOnigiris() => provisions.Refill();
+        public void HealFull() => health.Heal(health.Max);
 
         // Empurra o ninja sem tirar vida: o Oni afasta o ninja na virada da fase (design, seção 6).
         public void Shove(Vector2 direction, float distance)

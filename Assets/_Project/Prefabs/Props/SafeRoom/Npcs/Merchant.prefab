@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 1029646779281027232}
   - component: {fileID: 3995499329070312386}
   - component: {fileID: 4100737308110020131}
+  - component: {fileID: 5934784382006367224}
   m_Layer: 8
   m_Name: Merchant
   m_TagString: Untagged
@@ -270,3 +271,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.NpcTalk
   prompt: {fileID: 8965217123696517567}
   lines: {fileID: 11400000, guid: 05cf51e066c28b24d84ddf4972a5ea33, type: 2}
+--- !u!114 &5934784382006367224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7140610592996389899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61a5b94802fb47ee957a08d62a04ff89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.MerchantOffer
+  prayerBeads: {fileID: 11400000, guid: dae81e638ff56d74db1d85c00900ba47, type: 2}
+  oniMask: {fileID: 11400000, guid: e2919f9ed0a529647b39d757807a3ce1, type: 2}
+  priceWorld2: 15
+  priceWorld3: 20
+  itemPrefab: {fileID: 8074926794978086571, guid: c72366cb802ae5745acc10f3ef68159b, type: 3}
+  dropOffset: {x: 0, y: -1}
+  offer: "{0}? Para voc\xEA, s\xF3 {1} moedas!"
+  buyOption: Comprar ({0} moedas)
+  declineOption: "Agora n\xE3o"
+  sold: "Neg\xF3cio fechado! Est\xE1 a\xED no ch\xE3o."
+  refused: "Sem moedas, sem neg\xF3cio."
+  nothing: "Hoje n\xE3o tenho nada para voc\xEA."

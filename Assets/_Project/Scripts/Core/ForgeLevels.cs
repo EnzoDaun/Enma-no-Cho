@@ -34,6 +34,12 @@ namespace Game.Core
             return true;
         }
 
+        // O nível que o save guardou, até o máximo: o save editado não passa do ferreiro.
+        public void Restore(TWeapon weapon, int level)
+        {
+            levels[weapon] = System.Math.Max(0, System.Math.Min(maxLevel, level));
+        }
+
         // O dano da arma com o ferreiro.
         public int Damage(TWeapon weapon, int baseDamage) => baseDamage + Level(weapon) * damagePerLevel;
     }

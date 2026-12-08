@@ -16,7 +16,8 @@ namespace Game.Runtime
 
         public static void Write(SaveData data)
         {
-            File.WriteAllText(Path, JsonUtility.ToJson(data));
+            // Grava ao lado e troca: uma queda no meio não apaga o save que já existia (SF-02).
+            AtomicFile.Write(Path, JsonUtility.ToJson(data));
 #if UNITY_WEBGL && !UNITY_EDITOR
             // No navegador o arquivo fica num disco em memória até sincronizar com o IndexedDB; sem isto o save some
             // no F5 (teste de 2026-12-02, EN-00).
