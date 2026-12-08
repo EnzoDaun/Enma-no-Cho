@@ -7115,6 +7115,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f4dfe6b1ea32c8c40ac0ea796d29b571, type: 2}
   - {fileID: 11400000, guid: 7a1da9fce60e4f240aaf1c19c51f67ad, type: 2}
   sanctuaryPrefab: {fileID: 7771036959430357305, guid: 4934f9dff40660840af752a964a20fa1, type: 3}
+  catalog: {fileID: 11400000, guid: 657dc10f3763bff40888a66bbd510369, type: 2}
   sanctuaryTitle: "Santu\xE1rio de Jiz\u014D"
   roomsRoot: {fileID: 1126262659}
   sanctuaryOffset: {x: -120, y: 0}

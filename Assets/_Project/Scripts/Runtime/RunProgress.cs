@@ -30,7 +30,34 @@ namespace Game.Runtime
         // O painel de controles da Sala 1 aparece só na primeira entrada da partida (design, seção 3).
         public static bool ControlsHintSeen { get; private set; }
 
+        // O que o altar salvou nesta partida (SF-02): renascer volta com isto, e não com o que se pegou depois.
+        public static SaveData Saved { get; private set; }
+        static bool startInSanctuary;
         public static void RecordDeath() => Deaths++;
+        public static void Save(SaveData data) => Saved = data;
+        // "Continuar" (design, seção 3): a partida recomeça do save, no santuário; os guardiões vêm do mundo salvo.
+        public static void Continue(SaveData data)
+        {
+            Saved = data;
+            PlayerName = data.name;
+            Powers = new PowerBook();
+            Powers.Restore(data.powers, data.attackPower);
+            var before = WorldProgress.DefeatedBefore(data.world);
+            if (before.Fujin)
+                MarkDefeated(Guardian.Fujin);
+            if (before.Raijin)
+                MarkDefeated(Guardian.Raijin);
+            OpeningSeen = true;
+            ControlsHintSeen = true;
+            startInSanctuary = true;
+        }
+        // Só a primeira cena depois do "Continuar" começa no santuário: renascer volta pelo tribunal.
+        public static bool TakeSanctuaryStart()
+        {
+            bool start = startInSanctuary;
+            startInSanctuary = false;
+            return start;
+        }
 
         public static void MarkControlsHintSeen() => ControlsHintSeen = true;
 
@@ -62,6 +89,8 @@ namespace Game.Runtime
             ControlsHintSeen = false;
             Powers = new PowerBook();
             defeated.Clear();
+            Saved = null;
+            startInSanctuary = false;
         }
     }
 }

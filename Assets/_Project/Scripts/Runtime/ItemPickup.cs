@@ -31,7 +31,7 @@ namespace Game.Runtime
                 return;
             if (item.amulet)
             {
-                player.AddAmulet(item.Bonus);
+                player.AddAmulet(item);
                 Destroy(gameObject);
                 return;
             }

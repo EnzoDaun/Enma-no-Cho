@@ -25,6 +25,8 @@ namespace Game.Runtime
         [SerializeField] WorldDefinition[] worlds;
         // O santuário de Jizō, entre um mundo e o seguinte, com o nome na tela, como o dos mundos (seção 3).
         [SerializeField] RoomController sanctuaryPrefab;
+        // Acha pelo nome a arma e os itens do save (SF-02).
+        [SerializeField] GameCatalog catalog;
         [SerializeField] string sanctuaryTitle = "Santuário de Jizō";
         // Onde as salas montadas ficam; o santuário vai longe das salas do mundo, do prólogo, do tribunal e da margem do final.
         [SerializeField] Transform roomsRoot;
@@ -76,6 +78,15 @@ namespace Game.Runtime
             // No Start, e não no Awake, porque o PlayerController precisa ter rodado o próprio Awake antes do OnDisable.
             // Só o componente desliga, nunca o GameObject: o MonkBrain acha o ninja com FindAnyObjectByType, que ignora objeto inativo.
             player.enabled = false;
+            if (RunProgress.Saved != null)
+                Restore(RunProgress.Saved);
+
+            // "Continuar" começa no santuário, sem abertura e sem tribunal (design, seção 3).
+            if (RunProgress.TakeSanctuaryStart())
+            {
+                StartCoroutine(EnterSanctuary());
+                return;
+            }
 
             if (opening != null && !RunProgress.OpeningSeen)
             {
@@ -85,6 +96,31 @@ namespace Game.Runtime
             }
 
             StartCoroutine(TribunalTalk());
+        }
+
+        // Renascer e "Continuar" voltam só com o que o altar salvou (design, seção 3): a cena nasce com a katana e sem
+        // moedas, e o save põe o resto.
+        void Restore(SaveData data)
+        {
+            var weapon = catalog.Weapon(data.weapon);
+            if (weapon != null)
+                player.Equip(weapon);
+            player.Forge.Restore(player.Weapon, data.weaponLevel);
+            player.Wallet.Add(data.coins);
+            // Na ordem dos espaços: na troca seguinte sai o do primeiro (SF-01).
+            foreach (var name in data.equipment)
+            {
+                var item = catalog.Item(name);
+                if (item != null)
+                    player.PickUp(item);
+            }
+            foreach (var name in data.amulets)
+            {
+                var item = catalog.Item(name);
+                if (item != null)
+                    player.AddAmulet(item);
+            }
+            player.HealFull();
         }
 
         // Depois de renascer, o tribunal também entra pela passagem; sem ela ele aparecia de uma vez.
