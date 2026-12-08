@@ -989,19 +989,15 @@ equipáveis e os amuletos (seção 4) cobrem esse papel.
 | Pixel-boy e AAA — Ninja Adventure | efeitos, UI, fonte, sons, músicas e a ondulação do menu | CC0: crédito opcional; o jogo credita mesmo assim |
 | Androx — Crimson Fantasy GUI | moldura da barra do chefe e enfeite do nome do mundo | CC BY 4.0: crédito **obrigatório** nos Créditos (página do itch.io, consultada em 2026-10-06) |
 | Vryell — Controller & Keyboard Icons | teclas e mouse animados | uso pessoal e comercial, crédito opcional, proibido revender ou redistribuir os arquivos (página do itch.io, consultada em 2026-10-06) |
-| Japan Props 02 | adereços japoneses | não conferida (seção 12); a Japan Props 01 de optimal-daklen permite uso comercial e proíbe NFT, jogos de azar e conteúdo adulto (página do itch.io, consultada em 2026-10-06) |
 | Arte própria do grupo | os chefes novos e os objetos dos golpes deles (o raio e o redemoinho), a Máscara de Oni e a kusarigama, o Enma, os NPCs, o boneco e o pátio da sala segura, a arte do final, os cenários e a água das salas, o ninja e os inimigos (seções 6 e 7) | do grupo |
-
-**O repositório Git precisa continuar privado:** o histórico guarda sprites do
-chierit e tiles do Cainos, usados antes da troca de arte, e o Cainos proíbe
-redistribuir.
 
 ## 12. Em aberto
 
 - As falas do tribunal e do final (seção 1) são rascunho.
 - Os valores da seção 5 serão ajustados jogando.
-- A licença da Japan Props 02 não foi conferida: a página dela não abriu na busca
-  de 2026-10-06. Conferir na página de onde o arquivo foi baixado.
+- O histórico do Git guarda sprites do chierit e tiles do Cainos, usados antes da troca
+  de arte, e a licença do Cainos proíbe redistribuir os arquivos. A revisão das
+  licenças está pendente.
 - O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
   autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
   confirmada, e a paleta dele é outra.
