@@ -200,7 +200,7 @@ namespace Game.Core
             // Uma quebra de linha no fim do arquivo não é uma linha da sala.
             while (lines.Count > 0 && lines[lines.Count - 1].Length == 0)
                 lines.RemoveAt(lines.Count - 1);
-            // Sem a grade dos cantos, a sala monta como as da demo; com ela, vem depois de uma linha em branco.
+            // Sem a grade dos cantos, a sala monta só pela grade dos tiles; com ela, vem depois de uma linha em branco.
             int listStart = Height + 1 + CornerHeight + 1;
             bool withList = lines.Count > listStart && lines[listStart - 1].Length == 0;
             bool withCorners = (lines.Count == Height + 1 + CornerHeight || withList) && lines[Height].Length == 0;
