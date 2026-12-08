@@ -396,6 +396,22 @@ namespace Game.Tests.EditMode
             StringAssert.Contains("terreno", error.Message);
         }
 
+        // A margem do final (SF-03) fica fora dos mundos: sem a linha da água, o rio sairia com o lago do Mundo 1.
+        [Test]
+        public void WaterLine_NamesTheWaterTileset()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners, "penhasco World3/Terrain", "água World3/Water"));
+            Assert.AreEqual("World3/Water", room.WaterTileset, "a linha \"água <pasta>\" escolhe a água da sala");
+        }
+
+        // As salas dos mundos não têm a linha e continuam com a água do mundo que as lista.
+        [Test]
+        public void WithoutWaterLine_WaterTilesetIsNull()
+        {
+            var room = RoomLayout.Parse(WithList(FlatCorners, "penhasco World3/Terrain"));
+            Assert.IsNull(room.WaterTileset, "sem a linha, o montador usa a água do mundo");
+        }
+
         // O caminho de pedra do santuário (SA-01): ':' nos cantos, com o tileset dele na lista.
         static readonly string[] PathLines = { "penhasco SafeRoom/Courtyard", "caminho SafeRoom/Path" };
 

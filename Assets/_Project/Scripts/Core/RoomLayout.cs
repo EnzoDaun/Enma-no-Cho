@@ -164,6 +164,8 @@ namespace Game.Core
         // sala, e sem as linhas o pátio sairia com o penhasco do Mundo 1.
         public string CliffTileset { get; private set; }
         public string PathTileset { get; private set; }
+        // A margem do final (SF-03) também fica fora dos mundos e precisa do rio do Sanzu.
+        public string WaterTileset { get; private set; }
 
         // O tamanho em pixel da cena aprovada: a sala inteira, a 16 px por tile.
         public const int PixelsPerTile = 16;
@@ -246,8 +248,8 @@ namespace Game.Core
             return layout;
         }
 
-        // A lista depois da grade dos cantos (design, seção 8): "terreno <pasta>" dá à sala um tileset só, e
-        // "penhasco <pasta>" e "caminho <pasta>", os do santuário; cada outra linha é um adereço, "<arte> <x> <y>" em
+        // A lista depois da grade dos cantos (design, seção 8): "terreno <pasta>" dá à sala um tileset só;
+        // "penhasco <pasta>", "caminho <pasta>" e "água <pasta>", os da sala fora dos mundos; cada outra linha é um adereço, "<arte> <x> <y>" em
         // pixel, com as palavras opcionais abaixo.
         void ReadList(List<string> lines)
         {
@@ -268,6 +270,11 @@ namespace Game.Core
                 if (words.Length == 2 && words[0] == "caminho")
                 {
                     PathTileset = words[1];
+                    continue;
+                }
+                if (words.Length == 2 && words[0] == "água")
+                {
+                    WaterTileset = words[1];
                     continue;
                 }
                 if (words.Length < 3 || !int.TryParse(words[1], out int x) || !int.TryParse(words[2], out int y))
