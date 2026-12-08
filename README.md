@@ -102,7 +102,9 @@ docs/
   design.md   o documento de design: regras, números, arte e arquitetura
   screenshots/
 tools/
-  widen_font_space.py   gera a fonte do jogo a partir da fonte do Ninja Adventure
+  widen_font_space.py   gera a fonte do jogo a partir do pacote original do Ninja
+                        Adventure, que precisa estar baixado; a fonte gerada já está
+                        no projeto
 ```
 
 A lógica pura fica em `Scripts/Core`, testável sem abrir uma cena; os componentes de
@@ -131,6 +133,10 @@ assets de `Settings`, e não no código.
 
 Feito por Enzo Shimada Daun e Miguel Ribas Berlese.
 
+A maior parte das imagens do jogo é original, feita para este jogo: o ninja, os inimigos,
+os chefes e os objetos dos golpes deles, o Enma, os NPCs, o santuário, os cenários e a água
+das salas, a Máscara de Oni, a kusarigama e a arte do final.
+
 A arte de terceiros usada no jogo:
 
 | Conjunto | Autor | Licença | O que vem dele |
@@ -138,7 +144,3 @@ A arte de terceiros usada no jogo:
 | [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack) | Pixel-boy e AAA | CC0 | efeitos, interface, fonte, sons, músicas e a ondulação do menu |
 | [Crimson Fantasy GUI](https://byandrox.itch.io/crimson-fantasy-gui) | Androx | CC BY 4.0 | a moldura da barra do chefe e o enfeite do nome do mundo |
 | [Controller & Keyboard Icons](https://vryell.itch.io/controller-keyboard-icons) | Vryell | uso pessoal e comercial, sem revender ou redistribuir os arquivos | as teclas e o mouse animados |
-
-O resto da arte é original, feita para este jogo: o ninja, os inimigos, os chefes e os
-objetos dos golpes deles, o Enma, os NPCs, o santuário, os cenários e a água das salas, a
-Máscara de Oni, a kusarigama e a arte do final.
