@@ -2555,7 +2555,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### MU-07 · Os três mundos no fluxo
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** MU-02, MU-03, MU-04,
   IN-05
 - **Referências:** design, seções 3 ("Mundos", "Entrar num mundo", "Onde se renasce",
   salas e inimigos de cada mundo) e 8 ("Mundos em asset").
@@ -2593,6 +2593,27 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* `card MU-07: plano`; `card MU-07: mundo atual pelos chefes vencidos`;
     `card MU-07: três mundos e o santuário no fluxo`; `card MU-07: chefes e inimigos nas
     salas`, que muda o estado para CONCLUÍDO.
+- **Resultado:** o `WorldProgress` saiu do RED (os dois casos de chefe vencido davam 0) para
+  o GREEN, 262 de 262. Em Play, do tribunal: "O Portão" na tela e as cinco salas do Mundo
+  1 montadas nas mesmas posições que a cena tinha; com o Fujin vencido na `Arena`, a borda
+  de cima levou ao santuário com "Santuário de Jizō", e o torii da direita a "A Montanha",
+  com as cinco salas do Mundo 2. Recarregar a cena com o Fujin vencido, como faz o
+  "Renascer", montou o Mundo 2 do começo. Com o Fujin e o Raijin vencidos, a cena montou o
+  Mundo 3; o Oni da `SanzuArena` soltou as seis moedas onde caiu, e pegá-las abriu a
+  Vitória. A passagem do Mundo 2 ao 3 pelo santuário não foi jogada: é o mesmo código da
+  do 1 ao 2.
+  Inimigos, pelas tabelas da seção 3: Sala 2 do Mundo 1, 2 tengus e a lanterna no lugar
+  do `Monk2`; Sala 3, kappa e 2 lanternas; Mundo 2, `Monk2` ×2 e lanterna verde, kappa
+  vermelho e `Monk2` ×2, e `Monk2`, lanterna verde, kappa vermelho e 2 chamas laranja;
+  Mundo 3, esqueleto de jingasa, ronin e 2 caveiras azuis, esqueleto demônio, caveira e
+  2 almas, e esqueleto demônio, de kabuto, ronin, caveira e 2 almas. Cada um num tile de
+  chão com os quatro vizinhos livres, a 6 tiles ou mais da entrada, espalhados a partir do
+  meio da sala; o `RoomBuilder` remontou as salas sem aviso de inimigo fora do chão.
+  Achados: o painel dos controles guardava a `Room1` da cena, que saiu, e quebrava a cada
+  quadro; passou a perguntar ao `GameFlow` se a sala atual é a primeira do Mundo 1. O
+  ninja já ordena pelo pé pelo `SortingGroup` (CH-06); pôr o pivô no corpo dele trocaria a
+  ordem entre o corpo e a katana na mão, que têm a mesma ordem no grupo, e foi desfeito.
+  O `git diff` depois de cada Play só mostrou o que o card mudou.
 
 ### SF-02 · Salvar no altar e Continuar
 
@@ -2832,6 +2853,6 @@ dos blocos (pedido do Enzo em 2026-12-07).
   logo à frente dos pilares passaram a ser desenhados na frente, e o de trás continuou
   atrás (capturas antes e depois). Só a linha do `Sprite Sort Point` mudou em cada
   prefab, trocada no texto: salvar pelo editor regravava campos de outros cards (a
-  corrente da kusarigama no `SlashArc`). O ninja ficou pelo centro até a `Game.unity`
-  sair do Bloco 12, e passou ao pé no começo do Bloco 13, junto com o MU-07.
+  corrente da kusarigama no `SlashArc`). O ninja não mudou: o `SortingGroup` da raiz já o
+  ordena pelo pé (CH-06).
 
