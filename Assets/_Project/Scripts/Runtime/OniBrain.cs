@@ -40,8 +40,8 @@ namespace Game.Runtime
         [SerializeField] float roarExplosionScale = 3f;
         [SerializeField] float roarShakeDuration = 0.6f;
         [SerializeField] float roarShakeStrength = 0.25f;
-        // Luz 2D vermelha em volta dele, da virada até morrer: avermelha o chão perto e pulsa devagar. As chamas
-        // nos pés que vinham antes cobriam os pés e pareciam um efeito preso nele (conferência do Lote 11).
+        // Luz 2D vermelha em volta dele, da virada até morrer: avermelha o chão perto e pulsa devagar. Chamas
+        // nos pés cobririam os pés e pareceriam um efeito preso nele.
         // Behaviour, e a intensidade por reflexão: a Light2D fica no módulo 2D do URP, que o Game.Runtime não
         // referencia (o mesmo caminho do CutscenePlayer).
         [SerializeField] Behaviour rageLight;

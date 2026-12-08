@@ -83,7 +83,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(5, health.Current, "a cura deveria parar na vida máxima");
         }
 
-        // A regra do máximo (combinada com o Enzo): o equipável muda só o máximo; o amuleto enche o que somou.
+        // A regra do máximo (design, seção 4): o equipável muda só o máximo; o amuleto enche o que somou.
         [Test]
         public void SetMax_Raising_DoesNotFill()
         {

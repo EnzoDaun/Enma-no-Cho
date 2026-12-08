@@ -57,7 +57,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(2, ki.Charges, "acertos dados com o Ki cheio não deveriam ficar guardados para a próxima carga");
         }
 
-        // A regra do máximo (combinada com o Enzo): trocar a Contas de Oração no chão não pode encher o Ki.
+        // A regra do máximo (design, seção 4): trocar a Contas de Oração no chão não pode encher o Ki.
         [Test]
         public void SwappingTheBeadsOnTheFloor_DoesNotRefill()
         {

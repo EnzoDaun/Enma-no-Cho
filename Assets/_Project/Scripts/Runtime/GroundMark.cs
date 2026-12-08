@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Game.Runtime
 {
     // Marca de aviso no chão (design, seção 6): o contorno fino e opaco exatamente da área que o golpe vai
-    // acertar, sem mancha parada por dentro. A mancha translúcida de antes ficava bege no chão escuro e parecia
-    // um rastro (conferência do Lote 11). Por dentro do contorno vai só o que mostra o tempo: no arco, um
+    // acertar, sem mancha parada por dentro. Uma mancha translúcida ficaria bege no chão escuro e pareceria
+    // um rastro. Por dentro do contorno vai só o que mostra o tempo: no arco, um
     // preenchimento que cresce do corpo até a borda e enche quando o golpe sai; na investida, setas correndo.
     // Malha gerada em coordenadas de mundo, com material sem luz 2D, para o aviso não apagar no tom índigo.
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
