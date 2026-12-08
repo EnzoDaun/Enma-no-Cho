@@ -174,6 +174,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | SF-05 | Sair escondido no navegador | Enzo | EN-00 |
 | 14 | SF-07 | O altar cura e diz que salvou | Enzo | SF-02 |
 | 14 | NI-09 | Voltar ao menu pede confirmação | Enzo | NI-06, SF-02 |
+| 14 | CH-07 | Oni e Raijin com a vida da progressão | Enzo | CH-03, CH-04, SA-03 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | SF-04, EN-05 |
@@ -2982,6 +2983,35 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   ao menu, com o tempo a 1 e a pausa fechada. Os botões foram acionados pelo `onClick`,
   porque a posição do mouse não muda por script no editor. Para gravar a cena sem o ruído
   dos colisores do ninja, a `Game` foi fechada antes de o texto voltar. Suíte: 286 de 286.
+
+### CH-07 · Oni e Raijin com a vida da progressão
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-03, CH-04, SA-03
+- **Referências:** design, seções 5 e 6.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** a vida do Oni em 120 e a do Raijin em 70, para a dificuldade subir de um
+  chefe para o outro.
+- **Por que:** jogando o build do itch.io, o Oni caiu mais rápido que o Fujin. Medido nos
+  assets: o dano do ninja soma a forja (+1 por nível, até 2) e a Força (Bandana +1 no
+  Mundo 2, Máscara de Oni +2 no Mundo 3), e os chefes não têm tempo invulnerável. Com a
+  katana, o Fujin (30) pede 30 golpes de 1; o Raijin (35), de 9 a 18 golpes de 2 a 4; o
+  Oni (40), de 7 a 10 golpes de 4 a 6, com a segunda fase depois de 2 a 5.
+- **Critérios de aceite:**
+  - com a katana, o Raijin pede de 18 a 35 golpes e o Oni de 20 a 30, contra os 30 do
+    Fujin; a segunda fase do Oni chega em 60 e a do Raijin em 35;
+  - o dano dos chefes continua 1 por golpe.
+- **Fora do escopo:** o dano do ninja, a forja e os itens.
+- **Plano:**
+  - *Arquivos:* `Settings/OniStats.asset` (`maxHealth` 40 para 120) e
+    `Settings/RaijinStats.asset` (35 para 70); o valor inicial do campo em `OniStats.cs` e
+    `RaijinStats.cs` acompanha o asset. A segunda fase é proporção (`phaseTwoThreshold`
+    0,5) e a barra do chefe também (`72 × atual ÷ máxima`): nada mais muda. Sem lógica
+    nova: os testes do `BossPhaseTracker` usam números próprios.
+  - *Design:* a seção 5 passa a dizer 30 / 70 / 120 e o porquê.
+  - *Prova:* os valores lidos dos assets, a suíte e o console; a luta inteira vai para a
+    lista do SF-04, no build.
+  - *Commits:* `card CH-07: plano`; `card CH-07: vida do Oni e do Raijin`, que muda o
+    estado para CONCLUÍDO.
 
 ### SF-04 · Build final e conferência da rubrica
 
