@@ -3199,7 +3199,7 @@ Feito na `bloco-14-build-final`: a limpeza do repositório e o README vêm antes
 
 ### EN-02 · README
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-05
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** EN-05
 - **Referências:** design, seções 2, 8 e 11.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o `README.md` na raiz: o que é o jogo, como clonar, abrir no Unity
@@ -3239,6 +3239,19 @@ Feito na `bloco-14-build-final`: a limpeza do repositório e o README vêm antes
   - *Commits:* `card EN-02: plano`; `card EN-02: nomes do grupo nos créditos`;
     `card EN-02: README e capturas da gameplay`; `card EN-02: conclusão`, que muda o estado
     para CONCLUÍDO.
+- **Resultado:** os nomes do grupo entraram no topo dos créditos. Em Play, o painel do menu,
+  com 174 px de altura, mostrou as 11 linhas acima do "Voltar", sem passar da tela, e a
+  rolagem do final subiu os nomes dentro da largura da tela; capturas
+  `EN-02_creditos_menu` e `EN-02_creditos_final`, em `Temp/Captures`. O README tem as seis
+  capturas em `docs/screenshots/` (os três mundos, o Oni, o santuário e o final), tiradas
+  do jogo em Play pelo `ScreenCapture`, em 1280 × 720 e só com os blocos de imagem do PNG.
+  Para chegar a cada mundo, a sala e o ninja foram postos por código, com o ninja sem levar
+  dano, só para as capturas. Os links da Crimson Fantasy GUI e dos Controller & Keyboard
+  Icons foram conferidos numa busca na web em 2026-12-08; o do Ninja Adventure está no
+  arquivo do pacote. Numa pasta nova, fora do projeto, um `git clone` do repositório local
+  em `d8c448e` trouxe o README e as capturas; o Unity 6000.5.9f1 abriu o clone em
+  `-batchmode -runTests -testPlatform EditMode`, importou os assets, compilou sem nenhum
+  `error CS` no log e passou 297 de 297 testes, com saída 0. Suíte: 297 de 297.
 
 ## Bloco 16 — Entrega (Enzo)
 
