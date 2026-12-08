@@ -173,6 +173,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-05 | Sair escondido no navegador | Enzo | EN-00 |
 | 14 | SF-07 | O altar cura e diz que salvou | Enzo | SF-02 |
+| 14 | NI-09 | Voltar ao menu pede confirmação | Enzo | NI-06, SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | SF-04, EN-05 |
@@ -2934,6 +2935,37 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   caixa, o mesmo caminho do teclado e do clique; a conferência pela entrada real vai para a
   lista do SF-04, no build. O salvar da cena regravou o `pivot` e o `oldSize` dos dois
   colisores do ninja, que voltaram ao texto de antes. Suíte: 286 de 286.
+
+### NI-09 · Voltar ao menu pede confirmação
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-06, SF-02
+- **Referências:** design, seção 4 ("Pausa").
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** o botão "Menu" da pausa pergunta antes de sair: "Voltar ao menu? O que não
+  foi salvo no altar será perdido.", com "Sim" e "Não".
+- **Por que:** jogando o build do itch.io, um clique no "Menu" da pausa jogava fora tudo o
+  que não tinha passado pelo altar, sem aviso.
+- **Critérios de aceite:**
+  - "Menu" abre a pergunta por cima da pausa, e os botões de trás não respondem enquanto
+    ela está aberta;
+  - "Sim" volta ao menu como hoje; "Não" fecha a pergunta e deixa a pausa aberta;
+  - o Esc com a pergunta aberta fecha só a pergunta; fechar e abrir a pausa não deixa a
+    pergunta aberta.
+- **Fora do escopo:** o "Menu" do Game Over, que não perde nada: a morte já voltou ao save.
+- **Plano:**
+  - *Arquivos:* `Runtime/PauseMenu.cs` ganha o `menuConfirm`, o `AskMenu` e o `CancelMenu`;
+    o `Toggle` fecha a pergunta antes de fechar a pausa, e o `Pause` e o `Resume` a
+    escondem. Na `Game.unity`, por script fora do Play, o `MenuConfirm` entra no
+    `PausePanel`: um fundo de tela cheia meio escuro, que segura os cliques, com a janela
+    do Game Over copiada sem o retrato; o "Sim" leva a chamada que hoje está no "Menu"
+    (`SceneTransition.LoadScene("MainMenu")`), e o "Menu" passa a chamar o `AskMenu`.
+    Sem lógica que pague teste fora do Unity: são três estados de um painel.
+  - *Design:* a seção 4, "Pausa", diz que o "Menu" pergunta antes.
+  - *Prova:* em Play, a pausa aberta pelo Esc, o "Menu", a captura da pergunta; "Não"
+    fecha e a pausa fica; o Esc com a pergunta aberta fecha só ela; "Sim" leva ao menu;
+    console sem erro e `git diff` sem ruído.
+  - *Commits:* `card NI-09: plano`; `card NI-09: voltar ao menu pede confirmação`, que muda
+    o estado para CONCLUÍDO.
 
 ### SF-04 · Build final e conferência da rubrica
 
