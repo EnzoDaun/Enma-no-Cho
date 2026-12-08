@@ -2801,7 +2801,8 @@ dos blocos (pedido do Enzo em 2026-12-07).
   Remontar duas vezes deu o mesmo md5. O composite de um tilemap sem nenhuma parte
   guardava a forma antiga e não aceita ser desligado: ele sai do objeto e volta quando há
   partes. As três arenas e as salas do baú dos Mundos 2 e 3 ficaram para depois do Bloco
-  12 e foram remontadas no começo do Bloco 13.
+  12; o Enzo as remontou no SA-03, ao trazer a correção (`a7d455a`), e remontar de novo no
+  Bloco 13 deu o mesmo arquivo.
 
 ### IN-09 · Inimigos comuns ordenados pelo pé
 
