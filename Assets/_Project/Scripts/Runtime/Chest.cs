@@ -2,12 +2,15 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    // Baú da sala do baú (design, seções 3 e 4): o E abre, e a arma de dentro aparece no chão ao lado.
-    // Abrir não equipa: o jogador vê a arma antes de decidir trocar.
+    // Baú da sala do baú (design, seções 3 e 4): o E abre, e a arma ou o equipável de dentro aparece no chão ao lado.
+    // Abrir não equipa: o jogador vê o que ganhou antes de decidir trocar.
     public class Chest : Interactable
     {
+        // Um dos dois: a arma (lança, sai, ōdachi, kusarigama) ou o equipável (Bandana, Tabi, Máscara de Oni).
         [SerializeField] WeaponStats contents;
         [SerializeField] WeaponPickup pickupPrefab;
+        [SerializeField] ItemStats item;
+        [SerializeField] ItemPickup itemPrefab;
         [SerializeField] SpriteRenderer body;
         [SerializeField] Sprite openSprite;
         // A arma cai na célula de chão à direita (design, seção 4): embaixo, o ícone do E dela cobria o baú aberto.
@@ -25,8 +28,11 @@ namespace Game.Runtime
             opened = true;
             body.sprite = openSprite;
             // Filha da sala: some com ela, como os monges.
-            var pickup = Instantiate(pickupPrefab, (Vector2)transform.position + dropOffset, Quaternion.identity, transform.parent);
-            pickup.Show(contents);
+            var at = (Vector2)transform.position + dropOffset;
+            if (item != null)
+                Instantiate(itemPrefab, at, Quaternion.identity, transform.parent).Show(item);
+            else
+                Instantiate(pickupPrefab, at, Quaternion.identity, transform.parent).Show(contents);
         }
     }
 }

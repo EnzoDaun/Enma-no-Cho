@@ -2070,7 +2070,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-08 · Baús dos Mundos 2 e 3 e boneco de palha
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-04, SA-07
 - **Referências:** design, seções 3 ("O boneco de palha") e 4 ("Como se ganha cada
   coisa").
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2081,11 +2081,49 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o boneco leva golpe, pisca, mostra o número do dano por cima e nunca morre; o número
     de dano só aparece nele.
 - **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Baú:** o `Chest` só conhece arma. Ele passa a guardar uma arma ou um equipável, e
+    abrir põe no chão o `WeaponPickup` ou o `ItemPickup`, no mesmo lugar de hoje (a
+    célula à direita). Os cinco baús novos são variantes do `LanceChest.prefab` em
+    `Prefabs/Props` (`BandanaChest`, `TabiChest`, `OdachiChest`, `KusarigamaChest` e
+    `OniMaskChest`), e entram pela lista de adereços do `World2ChestRoom.txt` e do
+    `World3ChestRoom.txt`, que já aceita qualquer prefab de `Prefabs/Props`: o
+    `RoomBuilder` e as marcas `1` e `2` não mudam. A posição de cada um é proposta minha,
+    no meio livre da sala, com a captura das duas salas aprovada pelo Enzo antes do
+    commit.
+  - **Boneco:** o `TrainingDummy`, um `IDamageable`, no `Dummy.prefab`: ao levar golpe,
+    toca o `hit_01` a `hit_06` e volta ao `hit_00`, e pede ao `Hud` o número do dano por
+    cima dele, que sobe e some. Não tem vida, e por isso não morre. Leva golpe por um
+    filho `Hurtbox` na camada `Enemy`, que é o que o arco, o shuriken e o círculo do
+    Raiton procuram; o colisor do pé continua sólido. O número é um texto do `Hud`, que
+    só o boneco chama.
+  - **Barreira:** o `Dummy.prefab` é gerado pelo `OwnArtImporter`, como os NPCs: o
+    `NpcPrefabTests` ganha o caso do boneco com o `TrainingDummy` e os quadros do golpe;
+    e um caso por sala do baú confere o conteúdo da tabela da seção 4.
+  - **TDD:** sem lógica nova; os casos acima são barreira de prefab e falham antes do
+    prefab mudar.
+  - **Prova:** em Play, a sala do baú de cada mundo e o `SafeRoom` por objeto
+    temporário: o E abre cada baú e o item cai à direita dele, em chão; o boneco leva
+    golpe da katana, do shuriken e da ōdachi e mostra 1, 1 e 3. Capturas em
+    `Temp/Captures`; depois de cada Play, `git diff`.
+  - **Commits:** `card SA-08: plano`, `card SA-08: boneco de palha leva golpe e mostra o
+    dano`, `card SA-08: baús dos Mundos 2 e 3` e `card SA-08: conclusão`.
+- **Resultado:** no RED do boneco, só o caso novo do `NpcPrefabTests` falhou, sem o
+  `TrainingDummy`; no dos baús, só os casos dos Mundos 2 e 3 falharam, com zero baús, e o
+  do Mundo 1 passou com a lança e o sai. No GREEN, a suíte passou inteira (226). Em Play,
+  com o `SafeRoom` por objeto temporário, o boneco mostrou 1 com a katana e o shuriken e 3
+  com a ōdachi, e piscou do `hit_01` ao `hit_06`; sem golpe ainda, o `Update` lançava
+  exceção a cada quadro, corrigido antes do commit. Cada acerto no boneco conta para o Ki,
+  como numa luta. Com as salas do baú por objeto temporário, o E abriu cada baú e o item
+  caiu à direita dele, em chão: no Mundo 2, os pés em y = 116 e x = 112, 160 e 208 (em
+  y = 124 os das pontas ficavam em cima do capim); no Mundo 3, em y = 96 e x = 136 e 184,
+  as colunas do Mundo 1. As posições foram aprovadas pelo Enzo em 2026-12-07, pelas
+  capturas. O `git diff` depois de cada Play só mostrou o ruído conhecido da `Game.unity`,
+  fora dos commits.
 
 ### CH-05 · Recompensa, saída e barra com o nome
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-02, CH-03, CH-04
 - **Referências:** design, seções 3 ("Recompensa do chefe", arenas) e 4 ("Barra do
   chefe").
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2097,11 +2135,76 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a arena do Oni não leva ao santuário: as moedas abrem o final (ou a Vitória, se o
     SF-03 for cortado).
 - **Fora do escopo:** o efeito do amuleto no ninja (SA-04).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano** (o `ArenaSeal` e as suposições aprovados pelo Enzo em 2026-12-07):
+  - **Chefe:** o `IBoss` (vida, nome, marca da segunda fase e o `Died` que os três já
+    têm), implementado pelo `FujinBrain`, pelo `RaijinBrain` e pelo `OniBrain`, que se
+    registram ao ligar e saem ao desligar. O nome fica no asset de cada chefe
+    (`displayName`): "Fujin do Portão", "Raijin do Cume" e "Oni do Sanzu". O molde é o
+    chefe e o lugar dele: o Fujin guarda o Mundo 1, "O Portão", e nos templos é guardião
+    de portão (seção 3); o Raijin luta no cume da montanha. Descartamos "Raijin da
+    Montanha", com 95 px na fonte de 9, que não cabe na barra de meia tela com a moldura,
+    e "Fujin do Vento", que repete o que o nome já diz.
+  - **Barra:** o `Hud` deixa de ler o `OniBrain` e lê o chefe registrado, com o nome e a
+    marca da fase dele. O nome mais longo, "Fujin do Portão", mede 78 px, e o rótulo de
+    hoje tem 62: o rótulo passa a 78, alinhado à direita, junto da moldura, e o vão do
+    recheio cai de 88 para 72 px, para a barra continuar com 160 px, a metade da tela.
+  - **Recompensa:** o `BossReward`, em cada prefab de chefe, põe a recompensa no chão,
+    nos pés dele, quando a fumaça da morte começa (pela duração do clipe de morte, o dono
+    dela): o `LifeAmuletPickup` no Fujin e o `KiAmuletPickup` no Raijin, variantes do
+    `ItemPickup.prefab`, e o `SixCoins` no Oni. As seis moedas se pegam com o E, como os
+    itens, porque fecham a história; o E abre a Vitória pelo `ShowVictory` do `GameFlow`.
+    O `GameFlow` perde a ligação com a morte do Oni (o campo `oni` e a assinatura do
+    `Died`) e nada mais. A arte `six_coins.png` entra em `Art/Items`, como item (pivô no
+    centro, PPU 16, Point, sem compressão), e a barreira do NI-02 tem de passar.
+  - **Selo:** o `ArenaSeal`, num filho da `Arena` e da `RaijinArena` que o
+    `RoomBuilder` não recria. Ao começar, ele acha o chefe entre os filhos da sala, o
+    `torii_seal` nos adereços e as caixas da borda de cima (`Border`) na passagem do
+    torii: a sequência de caixas vizinhas que contém a coluna do selo, pela regra pura
+    `PassageRun` (`Game.Core`). Com o chefe vivo, um colisor na camada `Wall` fecha o vão
+    do torii. Quando o chefe morre, o selo queima: o fogo do conjunto de arte
+    (`FX/Flam`, 8 quadros) toca sobre a corda enquanto ela escurece e some (0,6 s); só
+    então o colisor do vão e as caixas da borda da passagem desligam. Sem chefe na sala,
+    o selo fica fechado. O torii até o santuário é do MU-07.
+  - **TDD** (`PassageRunTests`): (1) a passagem de um tile do Fujin sai sozinha, sem o
+    recuo do altar ao lado; (2) a de três tiles do Raijin sai inteira; (3) o selo fora de
+    qualquer caixa dá vazio; (4) a ordem das caixas não muda a resposta. O esqueleto
+    devolve vazio: falham o 1, o 2 e o 4; o 3 passa.
+  - **Prova:** em Play, a `RaijinArena` com o Raijin e a `Arena` com o Fujin por objeto
+    temporário: o ninja empurrado contra o torii para no vão com o chefe vivo e passa da
+    borda depois da queima; a captura do selo queimando, de cada recompensa no chão e da
+    barra com cada nome; o E nas seis moedas abre a Vitória. O "Enma/Montar salas" duas
+    vezes, com o `ArenaSeal` ainda nas duas arenas e o md5 dos prefabs igual na segunda
+    rodada. Depois de cada Play, `git diff`.
+  - **Commits:** `card CH-05: plano`, `card CH-05: chefes com nome e registro`,
+    `card CH-05: barra do chefe com o nome de cada um`, `card CH-05: recompensa dos
+    chefes`, `card CH-05: selo do torii queima e a saída abre` e `card CH-05: conclusão`.
+- **Resultado:** no RED do `PassageRunTests`, falharam o 1, o 2 e o 4, com a lista vazia
+  do esqueleto, e o 3 passou; no GREEN, a suíte passou inteira (230). As caixas da borda
+  de cima, medidas nos prefabs: na `Arena`, -1,5 a 1,5 (o recuo do altar) e 6,5 (a
+  passagem); na `RaijinArena`, o mesmo recuo e 5,5 a 7,5; o selo fica em 6,5 nas duas. Em
+  Play, com cada arena por objeto temporário e o chefe dentro, o ninja empurrado para
+  cima parou no vão do torii com o chefe vivo (y = 62,30 no Raijin e 62,24 no Fujin; o
+  colisor do vão começa em 62,56) e, depois da queima, passou da borda de cima (y = 67,14
+  nas duas; a borda acaba em 65,75). A queima desligou só as caixas da passagem: 3 de 7
+  no Raijin e 1 de 5 no Fujin. A recompensa cai no começo da fumaça: no Fujin, com o
+  clipe de morte de 1,04 s, o amuleto apareceu em +1,12 s e o chefe sumiu em +1,52 s. O E
+  nas seis moedas abriu a Vitória. A barra mostrou os três nomes, a marca da fase em
+  0,5 no Raijin e no Oni e nenhuma no Fujin. No `GameFlow` saíram quatro linhas e nada
+  mais: o comentário e o campo `oni` (linhas 27 e 28 de `d1317cb`) e a assinatura
+  `if (oni != null) oni.Died += ShowVictory;` (linhas 58 e 59); na `Game.unity`, saiu o
+  campo `oni` do `GameFlow` e a referência ao `OniBrain` que só ele usava. O `Oni.prefab`,
+  regravado com o `BossReward`, ganhou os campos da corrente do `SlashArc` (SA-07) com o
+  valor padrão; o Oni não usa corrente. O "Enma/Montar salas" rodou duas vezes: o
+  `ArenaSeal` continuou nas duas arenas, e nenhum md5 das salas nem da cena mudou, nem na
+  primeira rodada. A raiz da `Arena.prefab` já era gravada desligada (antes deste card), e
+  o `ArenaSeal` só começa quando a sala liga. Enquanto o Fujin não entra na arena dele
+  (MU-07), a `Arena` da cena tem o Oni da demo: a morte dele queima o selo dessa arena e
+  solta as moedas. O `git diff` depois de cada Play só mostrou o ruído conhecido da
+  `Game.unity`, fora dos commits.
 
 ### SA-03 · Ferreiro
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-02
 - **Referências:** design, seções 4 ("Stats das armas", "HUD") e 5.
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o ferreiro subindo o nível da arma equipada por moedas.
@@ -2110,11 +2213,68 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     ferreiro;
   - sem moedas suficientes, ou com a arma no nível máximo, nada muda.
 - **Fora do escopo:** salvar o nível (SF-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano** (a escolha e o nível por arma aprovados pelo Enzo em 2026-12-07):
+  - **Pedido:** o E abre a conversa com o ferreiro como hoje; depois das falas, ele
+    oferece a forja, e a caixa mostra duas opções, "Forjar (10 moedas)" e "Agora
+    não". W/S ou as setas trocam a opção, e o E ou o clique nela confirma. Com as
+    moedas, ele forja e entrega com uma fala curta; sem elas, recusa, e nada muda; com
+    a arma no nível máximo, diz que não há mais o que tirar daquele ferro e não
+    oferece. Descartamos forjar só de falar, porque um E distraído gastaria as moedas
+    que disputam com o mercador, e o segundo E para confirmar, que se confunde com o
+    clique que avança a fala. A escolha fica na `DialogBox` (`Ask`), e o mestre do
+    SA-06 a usa para trocar o poder.
+  - **Nível por arma:** o nível fica guardado por arma; a lança pega do chão começa do
+    0, e a katana largada volta com o nível dela. Descartamos o nível do ninja, que
+    contradiz "na arma atual" (seção 5) e "o nível dela no ferreiro" (save), e zerar
+    na troca, que pune quem experimenta a arma do baú. O nível conta no golpe normal e
+    no final, na nota de Dano, e na comparação da arma no chão, cada uma com o dela.
+  - **Arquivos:** `Game.Core/ForgeLevels.cs` (a regra); `PlayerStats` com o custo, o
+    dano por nível e o máximo (10, 1 e 2, no asset); `PlayerController` forja e soma o
+    nível no golpe; `WeaponStats` dá as notas para um dano dado; o `NpcTalk` chama, no
+    fim das falas, a oferta do NPC (`INpcOffer`), e o `BlacksmithForge`, no prefab do
+    ferreiro, ao lado do `NpcTalk`, é a do ferreiro, com as falas dele no prefab; a
+    `DialogBox` ganha a escolha; o `Hud` mostra "+1" ou "+2" no canto do quadro da
+    arma, apagado no 0; a `PauseStats` põe o nível no nome da arma ("Katana +1"); na
+    `Game.unity`, as duas opções na caixa e o número no quadro. O design (seção 4, pausa)
+    passa o nível do ferreiro da coluna do ninja para a da arma.
+  - **TDD** (`ForgeLevelsTests`): (1) com 10 moedas e a arma no 0, a forja sobe para 1
+    e deixa 0 moedas; (2) com 9 moedas, nada muda; (3) com 30 moedas e a arma no 2,
+    nada muda; (4) com 25 moedas e a arma no 1, sobe para 2 e sobram 15; (5) forjar a
+    katana não sobe a lança, e a katana mantém o nível; (6) o dano conta o ferreiro: a
+    katana (dano 1) no nível 2 dá 3. O esqueleto não muda nada e devolve o nível 0 e o
+    dano da arma: falham o 1, o 4, o 5 e o 6; o 2 e o 3 passam.
+  - **Prova:** em Play, o `SafeRoom` por objeto temporário: falar com o ferreiro com
+    25 moedas, forjar duas vezes (moedas 25 → 15 → 5, "+1" e "+2" no quadro, "Katana
+    +2" e Dano 3 na pausa, 3 no boneco), a recusa com 5 moedas e a falta da oferta no
+    nível 2; capturas. A escolha pelas teclas de verdade fica no teste do fim do bloco.
+  - **Commits:** `card SA-03: plano`, `card SA-03: regra do ferreiro`, `card SA-03: o
+    ninja golpeia com o nível da arma`, `card SA-03: o ferreiro oferece a forja` e
+    `card SA-03: conclusão`.
+- **Resultado:** RED com o esqueleto que não muda nada e devolve o nível 0 e o dano da
+  arma: falharam o 1, o 4, o 5 e o 6, e passaram o 2 e o 3, como previsto; GREEN com a
+  suíte inteira em 241. O `NpcPrefabTests` ganhou a barreira da forja no prefab do
+  ferreiro, que a reimportação da arte apagaria como apagaria o `NpcTalk` (242).
+  Na tela, duas medidas mudaram o desenho. A fala da oferta encurtou para "Esse ferro é
+  fraco. Me dê 10 moedas.": com o "Como você." do rascunho do design, ela quebrava em
+  duas linhas e cobria a primeira opção. E as opções e o "+N" têm 12 px de altura, a da
+  linha da fonte: com 11, o `Text` não desenhava a linha. A resposta pelo E sai no quadro
+  seguinte, porque no mesmo quadro o ninja religado leria o mesmo E e abriria a conversa
+  de novo.
+  Em Play, a `SafeRoom` por objeto temporário, com a conversa aberta pelo `Interact` e a
+  resposta pelo `Choose`: com 25 moedas, a primeira forja deixou 15 e o "+1" no quadro, e
+  a segunda deixou 5 e o "+2"; no nível 2, o ferreiro disse "Esse ferro já deu tudo o que
+  tinha." sem as opções; a pausa mostrou "Katana +2" com 3 quadradinhos de Dano; o golpe
+  da katana pelo clique do mouse do Input System, com a Game view em foco, pôs 3 em cima
+  do boneco, sem gastar Ki; com a lança, ainda no 0, e as 5 moedas, ele recusou ("Sem
+  moedas, sem ferro."), e nada mudou; o "Agora não" fechou a caixa com as moedas intactas
+  e devolveu o ninja. Capturas em `Temp/Captures`: `SA-03_pergunta`, `SA-03_forja_1`,
+  `SA-03_nivel_maximo`, `SA-03_pausa`, `SA-03_boneco` e `SA-03_recusa`. A escolha pelas
+  teclas de verdade fica no teste do fim do bloco. O `git diff` depois de cada Play só
+  mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### SA-06 · Fūton e Raiton
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** SA-02, CH-03
 - **Referências:** design, seção 4 ("Poderes") e 5.
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** o mestre ensinando o Fūton depois do Fujin e o Raiton depois do Raijin, e
@@ -2125,11 +2285,88 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o Raiton cai no ponto do cursor, com o círculo e o raio do Raijin;
   - os dois gastam Ki, e a troca só acontece no santuário.
 - **Fora do escopo:** salvar o poder escolhido (SF-01).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Como o mestre sabe:** a `BossReward`, que já escuta a morte de cada chefe para
+    soltar a recompensa, grava no `RunProgress` qual guardião caiu (um campo novo no
+    prefab: Fujin, Raijin ou Oni). O `RunProgress` guarda também os poderes, porque o
+    Renascer recarrega a cena e o que o mestre ensinou vale a partida inteira; o menu
+    zera os dois, como zera o resto. Descartamos o mestre perguntar à cena se o chefe
+    está morto, porque a arena do Fujin e a do Raijin só entram na cena com o MU-07, e
+    perguntar ao `GameFlow`, que é do Miguel e mudaria além do mínimo. O `GameFlow`, o
+    `RoomBuilder` e o `RoomController` não mudam.
+  - **O mestre:** depois das falas dele, ensina um poder por conversa: o Fūton, se o
+    Fujin caiu e ele ainda não o ensinou; senão, o Raiton, se o Raijin caiu. Com o
+    Raiton aprendido, ele pergunta, com a escolha da `DialogBox` (SA-03), qual poder vai
+    no botão direito: "Raiton" ou "Shuriken". Ensinar não troca o poder do botão direito:
+    a troca é sempre uma escolha. As falas não escrevem "Fūton", porque a fonte não tem
+    o "ū" (conferido no `NormalFontCharset.txt` em 2026-12-07).
+  - **Raiton, no botão direito:** gasta 2 Ki; o círculo do Raijin aparece no ponto do
+    cursor, e 0,3 s depois cai o raio dele, com dano 3 em quem estiver no círculo de raio
+    1, na camada Enemy. Cada raio é uma cópia do `CircleStrike` do ninja, para dois raios
+    seguidos não dividirem o mesmo círculo.
+  - **Fūton, no Shift esquerdo:** gasta 1 Ki; empurra os inimigos comuns num raio de 3
+    com o empurrão do golpe (o do `EnemyBrain`, agora num método `Push`, sem o piscar
+    branco do dano) e apaga os projéteis que miram o ninja nesse raio; sem dano. O
+    redemoinho do Fujin toca nos pés do ninja. Os chefes e o boneco não saem do lugar,
+    como o tanque. Antes de aprendido, o Shift não faz nada.
+  - **Sem Ki:** os dois são recusados como o shuriken, com o Ki piscando no HUD.
+  - **Controles:** a ação `Dodge` no `GameInput`, no Shift esquerdo; no `ControlsPanel`
+    (o prefab da pausa e do painel da Sala 1), a linha "Esquiva" com a tecla Shift,
+    depois do Dash, com o recorte novo do Shift na folha das teclas. "Esquiva" é o nome
+    do espaço no design, como "Poder" é o do botão direito.
+  - **Números** (design, seção 5, no `PlayerStats`): Raiton 2 Ki, 0,3 s, dano 3, raio 1;
+    Fūton 1 Ki, raio 3, e o empurrão 3 vezes o do golpe (escolha minha: com 1 vez, o
+    inimigo anda 0,6, e a lufada não abriria espaço).
+  - **Arquivos:** `Game.Core/KiMeter.cs` (`TrySpend(int)`) e `Game.Core/PowerBook.cs`
+    (o que o mestre ensina e o que vai no botão direito), com `KiMeterTests` e
+    `PowerBookTests`; `RunProgress`, `BossReward` e os prefabs dos três chefes;
+    `PlayerController` e `PlayerStats`; `EnemyBrain` (`Push`); `Projectile` (apagar
+    perto); `MasterTeaching` no prefab do mestre, com a barreira no `NpcPrefabTests`;
+    `GameInput`, `ControlsPanel.prefab`, a folha das teclas e, na `Game.unity`, o
+    `CircleStrike` do Raiton no ninja. O design (seções 4 e 5) ganha a tecla e a regra do
+    mestre.
+  - **TDD:** no `KiMeterTests`, (1) com 2 cargas, gastar 2 deixa 0; (2) com 1 carga,
+    gastar 2 é recusado e deixa 1. No `PowerBookTests`, (3) sem chefe vencido, nada a
+    ensinar; (4) com o Fujin vencido, o Fūton; (5) com os dois vencidos e nada
+    aprendido, o Fūton primeiro; (6) com o Fūton aprendido e o Raijin vencido, o Raiton;
+    (7) sem o Raiton, escolher o Raiton é recusado e fica o shuriken; (8) com o Raiton,
+    escolher o Raiton e depois o shuriken troca as duas vezes. O esqueleto recusa todo
+    gasto, não ensina nada e recusa toda escolha: falham o 1, o 4, o 5, o 6 e o 8, e
+    passam o 2, o 3 e o 7.
+  - **Prova:** em Play, a `SafeRoom` e as arenas por objeto temporário: o Fujin morto
+    pelo `TakeDamage`, e o mestre ensina o Fūton; o Shift com inimigos e uma bola de fogo
+    em volta (Ki de 3 para 2, os inimigos a mais de 3 do ninja, a bola apagada); o Raijin
+    morto, e o mestre ensina o Raiton e troca; o botão direito no boneco (Ki 2 a menos,
+    círculo, raio e o 3 no boneco); a troca de volta para o shuriken; capturas. As teclas
+    de verdade ficam no teste do fim do bloco. Depois do Play, `git diff`.
+  - **Commits:** `card SA-06: plano`, `card SA-06: regras do Ki e do mestre`, `card SA-06:
+    Raiton e Fūton no ninja`, `card SA-06: o mestre ensina e troca` e `card SA-06:
+    conclusão`.
+- **Resultado:** RED com o esqueleto que recusa todo gasto, não ensina nada e recusa toda
+  escolha: falharam o 1, o 4, o 5, o 6 e o 8, e passaram o 2, o 3 e o 7, como previsto;
+  GREEN com a suíte inteira em 254. A barreira do mestre no `NpcPrefabTests` falhou antes
+  de o `MasterTeaching` entrar no prefab, com a mensagem dela, e a suíte fechou em 255.
+  Em Play, com a `SafeRoom` temporária: o Fūton gastou 1 Ki (de 3 para 2), apagou a bola
+  de fogo a menos de 3 e deixou a de longe, e levou a chama laranja de 1,50 para 3,11 do
+  ninja em 0,2 s; o kappa, que é o tanque, não saiu do lugar, como manda o empurrão do
+  golpe (`SA-06_futon`). O Raiton gastou 2 Ki (de 3 para 1); aos 0,15 s o boneco ainda
+  não tinha levado nada, e o raio o acertou aos 0,30 s, com o 3 por cima
+  (`SA-06_raiton_circulo`, `SA-06_raiton_dano`). Sem chefe vencido, o mestre só fala;
+  com o Fujin morto pelo `TakeDamage`, ensina o Fūton e não pergunta
+  (`SA-06_mestre_futon`); com o Raijin, ensina o Raiton e pergunta (`SA-06_mestre_troca`,
+  `SA-06_mestre_pergunta`); "Raiton" pôs o Raiton no botão direito, e, na conversa
+  seguinte, sem repetir a lição, "Shuriken" o trouxe de volta. As capturas estão em
+  `Temp/Captures`. O `git diff` depois de cada Play só mostrou o ruído conhecido da
+  `Game.unity`, fora dos commits.
+  No editor, o teclado e o botão do mouse enfileirados pelo Input System mudam o estado
+  da tecla, mas não disparam as ações do jogo, nem com a entrada mandada sempre para a
+  Game view; por isso o Fūton e o Raiton foram chamados por reflexão, e o Shift e o botão
+  direito de verdade ficam no teste com entrada real do fim do bloco. Pelo mesmo motivo,
+  a mira ficou no canto da tela, e o raio caiu ali, com o boneco posto embaixo dele.
 
 ### IN-08 · Ataque dos três ninjas na abertura
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** IN-06
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** IN-06
 - **Referências:** design, seção 7 (itens 1 e 2); `Settings/Opening.asset`; Resultado do
   IN-06.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2143,11 +2380,48 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - no quadro do ataque, os três estão na pose de ataque virada para o ninja;
   - o console fica sem erro.
 - **Fora do escopo:** mudar a história da abertura.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Medido** (2026-12-07, no `CutscenePlayer` da cena, `walkSpeed` 2,5): o enemy1 e o
+    enemy2 andam 4,478 cada, em 1,791 s, e o enemy3 anda 2,100, em 0,840 s.
+  - **O roteiro espera o último:** no `Opening.asset`, o enemy3 e o enemy1 andam sem
+    esperar, e o passo que espera é o do enemy2, o mais longe junto com o enemy1. O
+    ataque sai quando os três já chegaram, 0,95 s depois de antes; a história não muda.
+  - **O parado não apaga a pose:** o enemy1 e o enemy2 chegam no mesmo quadro, e a ordem
+    das corrotinas nesse quadro não é garantida; o parado do enemy1 ainda apagaria o
+    ataque pedido no mesmo quadro. O `CutscenePlayer` passa a anotar quem está andando e
+    quem ganhou uma pose do roteiro no caminho (`CutsceneWalks`, no `Game.Core`): ao
+    chegar, o parado só toca se o roteiro não pediu outra animação para o ator. Pelo
+    estado do Animator não dá: o `Play` só troca o estado no quadro seguinte.
+  - **Descartado:** só a regra do parado, porque os dois dos lados atacariam deslizando
+    por 0,95 s; e só o roteiro, com uma espera de um quadro depois do último passo, porque
+    funcionaria pela coincidência das distâncias e quebraria calado se um ninja mudasse
+    de lugar.
+  - **Arquivos:** `Game.Core/CutsceneWalks.cs` e `CutsceneWalksTests`; `CutscenePlayer`;
+    `Settings/Opening.asset`. O `GameFlow`, o `RoomBuilder` e o `RoomController` não
+    mudam.
+  - **TDD:** (1) andou e chegou sem pose no caminho: toca o parado; (2) com uma pose
+    pedida no caminho, chegar não toca o parado; (3) a pose pedida antes de começar a
+    andar não vale para a caminhada nova; (4) a pose de um ator não segura o parado do
+    outro. O esqueleto devolve sempre "toca o parado", como hoje: falha só o 2.
+  - **Prova:** em Play, a abertura do começo; no quadro em que o ataque começa e 0,1 s
+    depois, os três Animators no estado de ataque virado para o ninja
+    (`attack_right`, `attack_left`, `attack_up`), com a captura `IN-08_ataque`; console
+    sem erro; `git diff` depois do Play.
+  - **Commits:** `card IN-08: plano`, `card IN-08: regra do parado na chegada`, `card
+    IN-08: os três atacam juntos` e `card IN-08: conclusão`.
+- **Resultado:** RED com o esqueleto que devolve sempre "toca o parado": falhou só o 2,
+  e passaram o 1, o 3 e o 4, como previsto; GREEN com a suíte inteira em 259.
+  Em Play, a abertura do começo: 0,1 s e 0,4 s depois do ataque pedido, o enemy1 está em
+  `attack_right` em (-1,9; 0,2), o enemy2 em `attack_left` em (1,9; 0,2) e o enemy3 em
+  `attack_up` em (0; -1,9), os três no ponto de chegada e virados para o ninja
+  (`IN-08_ataque`, em `Temp/Captures`, tirada no clarão vermelho que o roteiro toca no
+  mesmo quadro). No quadro do pedido, só o enemy1 já aparecia no ataque, porque o `Play`
+  do Animator só troca o estado no quadro seguinte. Console sem erro; o `git diff` depois
+  do Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### NI-08 · HUD com tudo cheio e a arma no canto
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04
 - **Referências:** design, seção 4 ("HUD" e "Arma no chão").
 - **Branch:** `bloco-12-recompensas-e-poderes`
 - **Entrega:** com 6 corações e 5 cargas de Ki, as cargas aparecem inteiras; com a arma no
@@ -2163,11 +2437,62 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - captura com a arma no canto de cima à esquerda, a comparação ao lado dela e as moedas
     à vista.
 - **Fora do escopo:** o nível do ferreiro no quadro da arma (SA-03).
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Medição** (2026-12-07, em Play, com a `Room1` por objeto temporário, o amuleto de
+    vida, o de Ki e as Contas de Oração): no Canvas de 320×180, os corações começam em x 4
+    e andam 17 px cada; o quadro da arma vai para x 108 com 6 corações e desce de y 2 a
+    31 (katana). As cargas de Ki ficam na linha dos onigiris (y 22 a 38), depois dos 2
+    onigiris, e com 5 vão de x 42 a 127: a 5ª (x 110 a 126) fica embaixo do quadro. Com a
+    ōdachi no chão de cima à esquerda, o texto da comparação encosta nos corações, e a
+    regra de hoje o empurra para a direita de cada parte do HUD, uma depois da outra, até
+    x 185, em cima do portão. O ícone do E (tela de 1280×720: x 27 a 63, y 517 a 561)
+    cai sobre a linha das moedas (x 16 a 256, y 520 a 560), e a moeda do HUD, que é
+    desenhada por cima do mundo, o corta.
+  - **Quadro da arma:** fica depois do que acabar mais à direita entre os corações e as
+    cargas de Ki, porque ele desce até a linha delas. Com 5 corações e 3 cargas, ele anda
+    4 px para a direita (de 91 para 95): a 3ª carga já encostava 1 px na borda dele.
+    Descartamos levar as cargas para outra linha, porque embaixo dos onigiris ficam as
+    moedas e a linha nova cobriria mais tela.
+  - **Comparação e ícone do E:** cada um tenta o lugar de hoje, em cima do objeto; se
+    encostar no HUD, vai para o lado direito do objeto, na altura dele, e desce até sair
+    de baixo das partes do HUD que ainda tocar. O E vai primeiro, e a comparação começa
+    depois dele quando ele também foi para o lado. Descartamos continuar empurrando para
+    a direita, que é o defeito, e mandar para baixo do objeto, onde cobriria o ninja, que
+    quase sempre chega pela frente da arma; do lado, ele pode cobrir o ninja só quando o
+    ninja está à direita, e por um instante.
+  - **Arquivos:** `Game.Core/HudPlacement.cs` (a regra, com um retângulo próprio, porque
+    o `Game.Core` não usa o Unity) e `HudPlacementTests`; o `Hud` usa a regra para a
+    comparação e para o E e põe o quadro depois das cargas; o `Interactable` expõe o
+    ícone e guarda o lugar dele em cima; a linha das cargas entra no `keepClear` da
+    `Game.unity`. O design (seção 7, HUD; seção 4, arma no chão) ganha as duas regras.
+  - **TDD** (`HudPlacementTests`): (1) com o lugar de cima livre, fica em cima; (2) se o
+    lugar de cima encosta no HUD e o do lado está livre, vai para o lado; (3) se o do lado
+    encosta numa parte, desce até ficar a margem abaixo dela; (4) com duas partes
+    empilhadas, dadas da de baixo para a de cima, desce até sair das duas. O esqueleto
+    devolve sempre o lugar de cima: falham o 2, o 3 e o 4, e o 1 passa.
+  - **Prova:** as duas capturas do card em Play, com a `Room1` temporária e a ōdachi no
+    canto de cima à esquerda, mais a captura de antes, já feita (`NI-08_antes` e
+    `NI-08_antes_arma`). Depois do Play, `git diff`.
+  - **Commits:** `card NI-08: plano`, `card NI-08: regra do lugar livre do HUD`, `card
+    NI-08: HUD com tudo cheio e a arma no canto` e `card NI-08: conclusão`.
+- **Resultado:** RED com o esqueleto que devolve sempre o lugar de cima: falharam o 2, o
+  3 e o 4, os três recebendo o lugar de cima, e o 1 passou, como previsto; GREEN com a
+  suíte inteira em 246. A linha das cargas passou a ter a largura das cargas, porque no
+  `keepClear` os 120 px fixos dela iriam até x 162 e tirariam a comparação de lugares
+  livres.
+  Em Play, com a `Room1` temporária, 6 corações e 5 cargas cheias: as cargas vão de x 42
+  a 127, e o quadro foi para x 129, com a 5ª inteira à vista (`NI-08_cheio`). Com a ōdachi
+  no chão de cima à esquerda e o ninja ao lado dela, o ícone do E foi para o lado direito
+  da arma (tela de 1280×720: x 85 a 121, y 453 a 497, abaixo da linha das moedas), as
+  moedas ficaram à vista, e a comparação começou 4 px depois do E e desceu até sair de
+  baixo da linha das moedas (`NI-08_arma_no_canto`). Com a arma no meio da sala, o E e a
+  comparação continuaram em cima dela, como antes (`NI-08_arma_no_meio`). As capturas de
+  antes são `NI-08_antes` e `NI-08_antes_arma`, todas em `Temp/Captures`. O `git diff`
+  depois do Play só mostrou o ruído conhecido da `Game.unity`, fora dos commits.
 
 ### CH-06 · Fujin e Oni ordenados pelo pivô
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-02, CH-04
 - **Referências:** Resultado do CH-03; `Prefabs/Fujin.prefab`, `Prefabs/Oni.prefab` e
   `Prefabs/Raijin.prefab`.
 - **Branch:** `bloco-12-recompensas-e-poderes`
@@ -2184,7 +2509,45 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - o console fica sem erro.
 - **Fora do escopo:** os inimigos comuns; se algum deles sumir atrás de um objeto, é
   outro card.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - **Mudança:** o `SpriteRenderer` do corpo do Fujin e o do Oni, na raiz de cada
+    prefab, passam a ordenar pelo pivô (os pés), como o do Raijin. Os redemoinhos do
+    Fujin e o efeito do golpe do Oni ficam como estão: o card é do corpo dos chefes.
+    Sem lógica nova, sem TDD; a prova são as capturas.
+  - **Quadros:** o mais alto de cada golpe, medido pela linha opaca mais alta do PNG
+    acima do pivô: no Fujin, o `gust_02` (4,31), o `whirlwind_cast_00` (3,88) e o
+    `blade_cast_00` (3,88); no Oni, o `club_raise_03` (4,56) e o `sweep_00` (3,25).
+  - **Prova:** em Play, a `Arena` com o Fujin e a `SanzuArena` com o Oni por objeto
+    temporário, com o cérebro e o Animator desligados e o quadro posto à mão. O objeto
+    mais alto perto da luta: um pilar da `Arena` e uma lanterna azul da `SanzuArena`.
+    Os pés do chefe ficam meio tile à frente do pivô do objeto, por cima dele na
+    horizontal: pelo centro do sprite (1,75 a 2,25 acima dos pés), o chefe ficaria
+    atrás, e por isso a posição separa o antes do depois. Uma captura por quadro com o
+    pivô, e uma por chefe com o centro posto de volta só no Play, para mostrar o antes.
+    Depois do Play, `git diff`.
+  - **Commits:** `card CH-06: plano`, `card CH-06: Fujin e Oni ordenados pelo pivô` e
+    `card CH-06: conclusão`.
+  - **O ninja** (pedido do Enzo em 2026-12-07, depois da conclusão): conferir se ele
+    ordena pelo pé. A prova é a mesma: o quadro mais alto do ninja, medido pelo PNG,
+    meio tile à frente do pilar da `Arena`, com o pivô e com o centro no corpo, só no
+    Play. Commits: `card CH-06: plano com o ninja` e `card CH-06: conclusão com o ninja`.
+- **Resultado:** a mudança é uma linha em cada prefab (`m_SpriteSortPoint` de 0 para 1),
+  e nenhuma instância a sobrescreve. Em Play, o Fujin com os pés meio tile à frente do
+  pivô de um pilar da `Arena`, e o Oni meio tile à frente de uma lanterna azul da
+  `SanzuArena`, os dois na mesma camada e ordem do objeto: com o pivô, o `gust_02`, o
+  `whirlwind_cast_00` e o `blade_cast_00` do Fujin e o `club_raise_03` e o `sweep_00` do
+  Oni ficaram na frente do objeto; com o centro posto de volta só no Play, o pilar e a
+  bandeira passaram na frente do `gust_02`, e a lanterna, na frente do `club_raise_03`.
+  A fita das pilastras, marcada `acima` no texto da arena, continua por cima do chefe,
+  como foi desenhada. O `git diff` depois do Play só mostrou o ruído conhecido da
+  `Game.unity`, fora dos commits.
+  O ninja já ordena pelo pé: a raiz dele tem um `SortingGroup`, que ordena o corpo, a
+  arma na mão e o efeito de comer juntos pela posição da raiz, nos pés; o ponto de
+  ordenação do sprite do corpo só vale dentro do grupo. O quadro mais alto dele é o
+  `jump_right` (o desenho sobe 2,06 acima do pé; o centro do sprite, 0,88). Com os pés
+  meio tile à frente do pé do pilar e o centro do sprite acima dele (60,63 contra
+  60,25), o ninja ficou na frente do pilar com o pivô e também com o centro, e por
+  isso o campo do corpo na `Game.unity` ficou como estava.
 
 ## Bloco 13 — Fluxo e save (Miguel)
 

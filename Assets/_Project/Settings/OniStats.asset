@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83b4d10c075c5684b87a5497a999a4c5, type: 3}
   m_Name: OniStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.OniStats
+  displayName: Oni do Sanzu
   maxHealth: 40
   phaseTwoThreshold: 0.5
   phaseTwoSpeedMultiplier: 1.25

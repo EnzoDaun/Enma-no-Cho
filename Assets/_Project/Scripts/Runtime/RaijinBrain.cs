@@ -9,7 +9,7 @@ namespace Game.Runtime
     // raios, porque cada um pede uma resposta diferente: sair do círculo, o dash e sair pelo lado. Os círculos são o
     // CircleStrike do explosivo, com a camada do ninja. Só golpe machuca. Desenhado de frente, sem espelho.
     [RequireComponent(typeof(Rigidbody2D))]
-    public class RaijinBrain : MonoBehaviour, IDamageable, IHealthView
+    public class RaijinBrain : MonoBehaviour, IDamageable, IBoss
     {
         enum State { Float, MarkedWarning, RingWindup, RingFiring, LineRunning, Recover, Transition, Dead }
         enum Attack { Marked, Ring, Line }
@@ -18,6 +18,8 @@ namespace Game.Runtime
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
+        public string DisplayName => stats.displayName;
+        public float PhaseTwoThreshold => stats.phaseTwoThreshold;
 
         [SerializeField] RaijinStats stats;
         [SerializeField] Animator animator;
@@ -321,8 +323,11 @@ namespace Game.Runtime
         }
 
         // Desligado no meio de um golpe (a arena some no Game Over), os círculos e os anéis ficariam sozinhos na sala.
+        void OnEnable() => Bosses.Add(this);
+
         void OnDisable()
         {
+            Bosses.Remove(this);
             CancelPending();
             StopRings();
         }

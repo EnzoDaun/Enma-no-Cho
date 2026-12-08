@@ -6,6 +6,9 @@ namespace Game.Runtime
     [CreateAssetMenu(menuName = "Enma/Oni Stats")]
     public class OniStats : ScriptableObject
     {
+        // O nome na barra do chefe (design, seção 4).
+        public string displayName = "Oni do Sanzu";
+
         [Header("Vida e fases")]
         public int maxHealth = 40;
         public float phaseTwoThreshold = 0.5f;

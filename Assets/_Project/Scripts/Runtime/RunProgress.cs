@@ -6,8 +6,19 @@ namespace Game.Runtime
 {
     // O que dura a partida inteira, entre as recargas da cena Game que o Game Over faz.
     // Campo estático porque a recarga destrói todo objeto da cena; volta ao início quando o menu abre.
+    public enum Guardian { Fujin, Raijin, Oni }
+
     public static class RunProgress
     {
+        // O que o mestre ensinou e o que vai no botão direito (SA-06): vale a partida inteira, até o SF-01 salvar.
+        public static PowerBook Powers { get; private set; } = new PowerBook();
+
+        static readonly System.Collections.Generic.HashSet<Guardian> defeated = new System.Collections.Generic.HashSet<Guardian>();
+
+        // A BossReward grava o guardião que caiu; o mestre lê para saber o que ensinar.
+        public static void MarkDefeated(Guardian guardian) => defeated.Add(guardian);
+        public static bool Defeated(Guardian guardian) => defeated.Contains(guardian);
+
         public static int Deaths { get; private set; }
 
         // Até o save existir (Tarefa 27), o nome vive só enquanto dura a partida.
@@ -49,6 +60,8 @@ namespace Game.Runtime
             PlayerName = Game.Core.PlayerName.Default;
             OpeningSeen = false;
             ControlsHintSeen = false;
+            Powers = new PowerBook();
+            defeated.Clear();
         }
     }
 }

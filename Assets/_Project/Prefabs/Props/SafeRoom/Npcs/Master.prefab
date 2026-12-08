@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3641951667478235890}
   - component: {fileID: 6123812635458360304}
   - component: {fileID: 2725654830218261328}
+  - component: {fileID: 1335089954299385970}
   m_Layer: 8
   m_Name: Master
   m_TagString: Untagged
@@ -178,6 +179,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.NpcTalk
   prompt: {fileID: 7789049411985647021}
   lines: {fileID: 11400000, guid: e043729f4a78e604abfa10e3bbdc8407, type: 2}
+--- !u!114 &1335089954299385970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6477157852922570902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0992528ef30f4704f8fb3c202e0edd31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.MasterTeaching
+  futonTaught: O vento que te empurrou agora te obedece. Respire.
+  raitonTaught: "O trov\xE3o que te ca\xE7ou agora cai onde voc\xEA mandar."
+  question: "Qual poder vai na sua m\xE3o?"
+  raitonOption: Raiton
+  shurikenOption: Shuriken
 --- !u!1 &8617799087757171288
 GameObject:
   m_ObjectHideFlags: 0

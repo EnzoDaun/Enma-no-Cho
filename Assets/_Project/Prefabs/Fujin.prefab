@@ -177,6 +177,7 @@ GameObject:
   - component: {fileID: 2137892028566591982}
   - component: {fileID: 8569810137862137410}
   - component: {fileID: 2645816234938820617}
+  - component: {fileID: 8521884537348978676}
   m_Layer: 7
   m_Name: Fujin
   m_TagString: Untagged
@@ -284,7 +285,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!50 &7850060311948580786
 Rigidbody2D:
@@ -447,6 +448,21 @@ PolygonCollider2D:
       - {x: -1.1, y: 2.4}
       - {x: -1.1, y: 0.8}
   m_UseDelaunayMesh: 1
+--- !u!114 &8521884537348978676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926168566110856024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d8f1e9d4554de4a96e131f27c03419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BossReward
+  reward: {fileID: 119056040484127149, guid: 1203d27b2017075448e3ff9058672454, type: 3}
+  animator: {fileID: 9122308731415567005}
+  guardian: 0
 --- !u!1 &2541158310658502692
 GameObject:
   m_ObjectHideFlags: 0

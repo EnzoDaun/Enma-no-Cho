@@ -322,8 +322,9 @@ arena: o foco é o Oni.
 | Mover (8 direções) | WASD |
 | Mirar | posição do mouse |
 | Atacar (combo da arma) | botão esquerdo |
-| Poder: shuriken | botão direito |
+| Poder: shuriken ou Raiton | botão direito |
 | Dash | Espaço |
+| Esquiva: Fūton, depois que o mestre ensina | Shift esquerdo |
 | Interagir (baú, ferreiro, NPC, santuário) | E |
 | Comer onigiri (cura) | Q |
 | Pausa, com os controles na tela | Esc |
@@ -358,7 +359,12 @@ arena: o foco é o Oni.
   - **Esquiva, no Shift esquerdo:** começa vazio. Depois do Fujin, o mestre ensina o
     Fūton, a lufada: empurra para longe os inimigos em volta e apaga os projéteis perto,
     sem dano, para abrir espaço quando o ninja fica cercado; usa o mesmo empurrão dos
-    inimigos acertados.
+    inimigos acertados, e por isso o tanque, os chefes e o boneco não saem do lugar.
+  - **O mestre ensina um poder por conversa**, o do guardião que caiu; quem volta
+    depois dos dois aprende o vento antes do trovão. Ensinar não troca o botão direito:
+    com o Raiton aprendido, o mestre pergunta, a cada conversa, qual poder vai nele
+    ("Raiton" ou "Shuriken"). As falas dele não escrevem "Fūton", porque a fonte do
+    jogo não tem o "ū"; o painel de controles chama o espaço de "Esquiva".
   - Cada chefe ensina o poder do próprio elemento, e os ícones são os do Ninja
     Adventure. Descartamos um poder só, trocado a cada novo: ataque e fuga disputariam o
     mesmo espaço. Descartamos três poderes com uma tecla de troca: trocar no meio da luta
@@ -379,7 +385,8 @@ arena: o foco é o Oni.
   uma arma só (conferência da Tarefa 25 em 2026-10-07).
 - **Interagir (E):** abre o baú, troca a arma no chão e, depois, fala com o ferreiro,
   o NPC e o santuário. Vale o objeto mais perto dentro do alcance (seção 5), que mostra
-  o ícone do E em cima. Abrir o baú só põe a arma no chão, ao lado dele, onde o ícone do
+  o ícone do E em cima; se ali o ícone ficar embaixo do HUD, que é desenhado por cima
+  do mundo, ele vai para o lado direito do objeto (NI-08). Abrir o baú só põe a arma no chão, ao lado dele, onde o ícone do
   E da arma não cobre o baú; equipar é outro E, para o jogador ver a arma antes de
   trocar.
 - **Moedas:** caem sempre, na quantidade da seção 5, e se pegam encostando, sem o E.
@@ -427,12 +434,16 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   conta a corrente, e não a foice (escolha do Enzo em 2026-12-06). Contando a foice, a arma
   que ataca de longe mostraria Alcance 2, e a nota desmentiria o papel dela.
   - **Pausa:** ao lado dos controles, o ninja (vida atual e máxima, os quatro atributos,
-    onigiris, moedas e nível no ferreiro) e a arma equipada (ícone, nome e as quatro notas em
-    quadradinhos).
+    onigiris e moedas) e a arma equipada (ícone, nome com o nível no ferreiro, "Katana +1",
+    e as quatro notas em quadradinhos). O nível fica na arma, e não no ninja, porque é
+    guardado por arma (SA-03).
   - **Arma no chão:** quando é o objeto do E, mostra em cima o nome e só as notas que
-    mudam em relação à arma da mão, verde para mais e vermelho para menos ("Dano +1
-    Vel -2"); sem diferença, "igual". A fonte tem o "+" e o "-" (conferido no
-    `NormalFontCharset.txt` em 2026-10-07).
+    mudam em relação à arma da mão, cada uma com o nível dela no ferreiro, verde para
+    mais e vermelho para menos ("Dano +1 Vel -2"); sem diferença, "igual". A fonte tem
+    o "+" e o "-" (conferido no `NormalFontCharset.txt` em 2026-10-07). Se em cima ela
+    encostar no HUD, vai para o lado direito da arma, depois do ícone do E, e desce até
+    sair de baixo dele (NI-08): empurrada só para a direita, com a arma no canto de cima
+    à esquerda, ela ia parar a 10 tiles da arma.
 - **Atributos** (aprovado em 2026-11-17): Vida, Ki, Força e Velocidade, cada um um
   número inteiro pequeno, que os itens equipados somam aos valores de partida (seção 5).
   A Força soma ao dano de cada golpe de arma, e não ao shuriken, que é poder de Ki. A
@@ -482,10 +493,11 @@ arma dominar jogando, o ajuste é nos números dela (seção 5) antes de golpe n
   dá 20×11 tiles de 16 px visíveis e escala inteira para 1280×720 (4×) e
   1920×1080 (6×).
 - **HUD:** corações de vida, onigiris e cargas de Ki no canto superior esquerdo,
-  moedas abaixo deles, a arma equipada num quadro ao lado dos corações (com o nível do
-  ferreiro, +1 ou +2, no canto do quadro), os dois equipáveis em quadrinhos ao lado da
-  arma, barra do chefe embaixo e uma barrinha leve sobre cada inimigo, que só aparece
-  depois do primeiro dano para não poluir a tela. Os amuletos aparecem nos próprios
+  moedas abaixo deles, a arma equipada num quadro depois do último coração ou da última
+  carga de Ki, o que acabar mais à direita, porque o quadro desce até a linha das cargas
+  (com o nível do ferreiro, +1 ou +2, no canto do quadro), os dois equipáveis em
+  quadrinhos ao lado da arma, barra do chefe embaixo e uma barrinha leve sobre cada
+  inimigo, que só aparece depois do primeiro dano para não poluir a tela. Os amuletos aparecem nos próprios
   corações e cargas de Ki. Corações, onigiris e moedas são do Ninja Adventure.
 - **Barra do chefe:** moldura vermelha e dourada do Crimson Fantasy GUI, com o nome
   "Oni do Sanzu". Fica embaixo, centralizada, sobre a fileira de parede de baixo da
@@ -520,7 +532,7 @@ ponto de partida.
 | Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | 1 Ki; dano 1, 10 unidades/s |
 | Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |
-| Fūton | 1 Ki; empurra os inimigos num raio de 3 e apaga os projéteis nesse raio; sem dano |
+| Fūton | 1 Ki; empurra os inimigos num raio de 3 com 3 vezes o empurrão do golpe, e apaga os projéteis nesse raio; sem dano |
 | Ōdachi | dano 3; alcance 1,8; arco de 180°; recarga 0,7 s; empurrão 1,8 vez o normal; anda enquanto ataca a 30% da velocidade; 2 golpes |
 | Kusarigama | 1º golpe, a corrente: dano 1 numa faixa de 0,4 de largura até 3,2 de alcance, parado; 2º golpe, a foice: dano 2 num arco de 140° de alcance 1,2; recarga 0,6 s |
 | Katana / lança / sai | dano 1 / 2 / 1; alcance 1,4 / 2,2 / 1,1; área: arco de 120° / faixa de 0,5 de largura / arco de 160°; recarga 0,25 / 0,5 / 0,18 s; empurrão no inimigo 1 / 1,6 / 0,5 vez o normal; passo à frente 0 / 0,35 / 0, dado em 0,1 s; anda enquanto ataca a 60% / 0% / 100% da velocidade |

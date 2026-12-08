@@ -41,6 +41,12 @@ namespace Game.Runtime
         // Distância do ninja até o baú, a arma no chão, o ferreiro ou o santuário para o E valer.
         public float interactRange = 1f;
 
+        [Header("Ferreiro (design, seção 5)")]
+        // +1 de dano na arma atual por 10 moedas, até 2 níveis; o nível é de cada arma.
+        public int forgeCost = 10;
+        public int forgeDamagePerLevel = 1;
+        public int forgeMaxLevel = 2;
+
         [Header("Onigiri (design, seção 5)")]
         public int onigiriCount = 2;
         public int onigiriHeal = 2;
@@ -56,6 +62,19 @@ namespace Game.Runtime
         // Meio tile: o shuriken desenhado tem 16 px, e um corpo menor que o desenho passaria raspando sem acertar.
         public float shurikenRadius = 0.25f;
         public float shurikenSpin = 900f;
+
+        [Header("Poder: Raiton (design, seções 4 e 5)")]
+        public int raitonCost = 2;
+        // Do círculo ao raio: o aviso que o Raijin dá ao ninja, agora a favor dele.
+        public float raitonDelay = 0.3f;
+        public int raitonDamage = 3;
+        public float raitonRadius = 1f;
+
+        [Header("Poder: Fūton (design, seções 4 e 5)")]
+        public int futonCost = 1;
+        public float futonRadius = 3f;
+        // Vezes o empurrão do golpe: com 1, o inimigo anda 0,6 e a lufada não abriria espaço.
+        public float futonKnockback = 3f;
 
         [Header("Impacto (design, seção 5)")]
         public float hitstopDuration = 0.02f;

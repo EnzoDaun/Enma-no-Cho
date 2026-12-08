@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace Game.Runtime
 {
     // Na pausa, ao lado dos controles (design, seção 4): o ninja (vida, os quatro atributos, onigiris, moedas) e a
-    // arma da mão (ícone, nome e as quatro notas em quadradinhos). O nível no ferreiro entra com o SA-03.
+    // arma da mão (ícone, nome com o nível do ferreiro e as quatro notas em quadradinhos).
     // Lê tudo ao abrir: com o jogo parado nada muda, e ler a cada quadro seria trabalho à toa.
     public class PauseStats : MonoBehaviour
     {
@@ -38,8 +38,9 @@ namespace Game.Runtime
             weaponIcon.sprite = weapon.groundSprite;
             // Um pixel do desenho por pixel do Canvas; o SetNativeSize deixava a arma 6,25 vezes maior.
             weaponIcon.rectTransform.sizeDelta = weapon.groundSprite.rect.size;
-            weaponName.text = weapon.displayName;
-            var s = weapon.Scores;
+            int level = player.Forge.Level(weapon);
+            weaponName.text = level > 0 ? weapon.displayName + " +" + level : weapon.displayName;
+            var s = player.ScoresOf(weapon);
             var scores = new[] { s.Damage, s.Reach, s.Speed, s.Area };
             for (int i = 0; i < squares.Length; i++)
                 squares[i].color = i % 5 < scores[i / 5] ? filled : empty;

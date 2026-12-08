@@ -55,6 +55,9 @@ MonoBehaviour:
   - {fileID: -2961194919966046656, guid: 85d964e85a804024592890231bb136b7, type: 3}
   - {fileID: 5513974957210779052, guid: 85d964e85a804024592890231bb136b7, type: 3}
   effectFrameTime: 0.05
+  chain: {fileID: 0}
+  chainOutTime: 0.08
+  chainHoldTime: 0.06
 --- !u!1 &1715600962638481936
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,6 +634,7 @@ GameObject:
   - component: {fileID: 4691501560373850002}
   - component: {fileID: 3393796064473755460}
   - component: {fileID: 8578655828848139716}
+  - component: {fileID: 7969407097829962497}
   m_Layer: 7
   m_Name: Oni
   m_TagString: Untagged
@@ -738,7 +742,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!50 &7425355779392772486
 Rigidbody2D:
@@ -934,3 +938,18 @@ PolygonCollider2D:
       - {x: -1.25, y: 2.5}
       - {x: -1.25, y: 0.75}
   m_UseDelaunayMesh: 1
+--- !u!114 &7969407097829962497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7457276662726660612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d8f1e9d4554de4a96e131f27c03419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BossReward
+  reward: {fileID: 2691991091425685536, guid: f8ced7a812d70454592355f9d2499ea1, type: 3}
+  animator: {fileID: 4979652875223322493}
+  guardian: 2

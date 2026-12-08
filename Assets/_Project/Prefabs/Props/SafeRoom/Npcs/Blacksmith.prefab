@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6382170284088537985}
   - component: {fileID: 1437136852007007950}
   - component: {fileID: 1320958880872458638}
+  - component: {fileID: 5571871765115020494}
   m_Layer: 8
   m_Name: Blacksmith
   m_TagString: Untagged
@@ -178,6 +179,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.NpcTalk
   prompt: {fileID: 1591411325624165795}
   lines: {fileID: 11400000, guid: 259c916cc0c14b646834b35c6bb1badb, type: 2}
+--- !u!114 &5571871765115020494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3205876415591266390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f94ec893da95bb74babacba412f15f8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BlacksmithForge
+  offer: "Esse ferro \xE9 fraco. Me d\xEA {0} moedas."
+  forgeOption: Forjar ({0} moedas)
+  declineOption: "Agora n\xE3o"
+  delivered: "Agora sim. N\xE3o a desonre."
+  refused: Sem moedas, sem ferro.
+  maxed: "Esse ferro j\xE1 deu tudo o que tinha."
 --- !u!1 &6527698055634966453
 GameObject:
   m_ObjectHideFlags: 0

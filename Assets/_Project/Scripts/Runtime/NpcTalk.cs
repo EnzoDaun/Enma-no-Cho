@@ -32,9 +32,19 @@ namespace Game.Runtime
             dialog.Begin(lines.AsDialog(), lines.DisplayName, lines.Portrait);
         }
 
+        // Depois das falas, o NPC que tem o que oferecer (o ferreiro, o mestre) pergunta; o ninja só volta no fim.
         void OnFinished()
         {
             dialog.Finished -= OnFinished;
+            var offer = GetComponent<INpcOffer>();
+            if (offer != null)
+                offer.Offer(listener, dialog, lines, EndTalk);
+            else
+                EndTalk();
+        }
+
+        void EndTalk()
+        {
             listener.enabled = true;
             listener = null;
         }

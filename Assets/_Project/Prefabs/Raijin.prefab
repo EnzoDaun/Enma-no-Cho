@@ -672,6 +672,7 @@ GameObject:
   - component: {fileID: 7823210106186147929}
   - component: {fileID: 3417213428953014506}
   - component: {fileID: 5440758471862003273}
+  - component: {fileID: 6034790033489676049}
   m_Layer: 7
   m_Name: Raijin
   m_TagString: Untagged
@@ -939,6 +940,21 @@ PolygonCollider2D:
       - {x: -1.1, y: 2.4}
       - {x: -1.1, y: 0.8}
   m_UseDelaunayMesh: 1
+--- !u!114 &6034790033489676049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5209698000519125928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7d8f1e9d4554de4a96e131f27c03419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BossReward
+  reward: {fileID: 6821592041396680746, guid: 015a1d3faa74b664497d19c477c3ebde, type: 3}
+  animator: {fileID: 140332562052565045}
+  guardian: 1
 --- !u!1 &6491278187264169509
 GameObject:
   m_ObjectHideFlags: 0

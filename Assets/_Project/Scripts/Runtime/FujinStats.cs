@@ -6,6 +6,9 @@ namespace Game.Runtime
     [CreateAssetMenu(menuName = "Enma/Fujin Stats")]
     public class FujinStats : ScriptableObject
     {
+        // O nome na barra do chefe (design, seção 4).
+        public string displayName = "Fujin do Portão";
+
         [Header("Vida e movimento")]
         public int maxHealth = 30;
         // Flutua devagar para ficar a esta distância do ninja: perto, as lâminas não abrem; longe, a rajada não alcança.

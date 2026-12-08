@@ -11,16 +11,17 @@ namespace Game.Runtime
     // cortes (corte, corte e investida) e, no meio, a pancada vira dupla. A distância continua escolhendo.
     // Só ataque machuca (design, seção 4): encostar nele fora da investida não tira vida.
     [RequireComponent(typeof(Rigidbody2D))]
-    public class OniBrain : MonoBehaviour, IDamageable, IHealthView
+    public class OniBrain : MonoBehaviour, IDamageable, IBoss
     {
         enum State { Chase, SlashWindup, SlamWindup, Recover, ChargeWindup, Charging, FanWindup, Stunned, Transition, Dead }
 
-        // A morte do Oni abre a Vitória; a vida alimenta a barra do HUD.
+        // A morte do Oni solta as seis moedas; a vida alimenta a barra do HUD.
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
         // A marca da fase 2 na barra do HUD lê daqui: o asset é o dono do número, e um 0,5 no HUD divergiria dele.
         public float PhaseTwoThreshold => stats.phaseTwoThreshold;
+        public string DisplayName => stats.displayName;
 
         [SerializeField] OniStats stats;
         [SerializeField] SlashArc slash;
@@ -545,8 +546,11 @@ namespace Game.Runtime
         }
 
         // Desligado no meio de um aviso (a arena some no Game Over), a fumaça e o anel ficariam no ar sozinhos.
+        void OnEnable() => Bosses.Add(this);
+
         void OnDisable()
         {
+            Bosses.Remove(this);
             StopFeetSmoke();
             SetRageLight(false);
             if (shockwave != null)

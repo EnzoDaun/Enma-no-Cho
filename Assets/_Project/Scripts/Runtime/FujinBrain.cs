@@ -10,7 +10,7 @@ namespace Game.Runtime
     // a rajada empurrar o ninja para os redemoinhos. Sem segunda fase. Só golpe machuca: encostar nele não tira vida.
     // Desenhado de frente, sem espelho (arte própria, LEIA.txt de Bosses).
     [RequireComponent(typeof(Rigidbody2D))]
-    public class FujinBrain : MonoBehaviour, IDamageable, IHealthView
+    public class FujinBrain : MonoBehaviour, IDamageable, IBoss
     {
         enum State { Float, GustWarning, Gusting, WhirlwindCast, BladeWindup, Recover, Dead }
         enum Attack { Whirlwinds, Gust, Blades }
@@ -19,6 +19,9 @@ namespace Game.Runtime
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
+        public string DisplayName => stats.displayName;
+        // Sem segunda fase (design, seção 6): a barra não mostra a marca.
+        public float PhaseTwoThreshold => 0f;
 
         [SerializeField] FujinStats stats;
         [SerializeField] Animator animator;
@@ -418,7 +421,13 @@ namespace Game.Runtime
         }
 
         // Desligado no meio de um golpe (a arena some no Game Over), os redemoinhos ficariam soltos na sala.
-        void OnDisable() => StopWhirlwinds();
+        void OnEnable() => Bosses.Add(this);
+
+        void OnDisable()
+        {
+            Bosses.Remove(this);
+            StopWhirlwinds();
+        }
 
         void StopWhirlwinds()
         {
