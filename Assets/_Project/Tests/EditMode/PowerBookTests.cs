@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    // O mestre do santuário (SA-06): ensina o poder do guardião vencido, um por conversa, e troca o do botão direito.
+    // O mestre do santuário: ensina o poder do guardião vencido, um por conversa, e troca o do botão direito.
     public class PowerBookTests
     {
         [Test]

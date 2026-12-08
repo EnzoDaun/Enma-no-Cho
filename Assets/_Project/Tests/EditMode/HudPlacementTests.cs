@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    // O lugar do ícone do E e da comparação da arma perto do HUD (NI-08). Coordenadas do Canvas, com o y para cima:
+    // O lugar do ícone do E e da comparação da arma perto do HUD. Coordenadas do Canvas, com o y para cima:
     // o HUD fica no alto, e descer é diminuir o y.
     public class HudPlacementTests
     {

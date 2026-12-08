@@ -114,7 +114,7 @@ namespace Game.Tests.EditMode
             Assert.Throws<FormatException>(() => RoomLayout.Parse(Text(corner)), "porta no canto não tem lado e deveria ser recusada");
         }
 
-        // A abertura das salas aprovadas tem até 3 tiles (a Sala 2 entra por 2, embaixo): os tiles seguidos de
+        // A abertura das portas das salas tem até 3 tiles (a Sala 2 entra por 2, embaixo): os tiles seguidos de
         // porta na mesma borda são uma porta só, que começa no primeiro.
         [Test]
         public void DoorOfTwoTiles_IsOneDoorWithLengthTwo()
@@ -329,7 +329,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(PropLayer.Crossing, room.Props[1].Layer, "'passagem' depois de 'espelhado' também vale");
         }
 
-        // A margem molhada (MU-06): por cima da água e da parede, sem colisor, e sem abrir a água como a passagem.
+        // A margem molhada: por cima da água e da parede, sem colisor, e sem abrir a água como a passagem.
         [Test]
         public void OverlayWord_MakesAnOverlay()
         {
@@ -396,7 +396,7 @@ namespace Game.Tests.EditMode
             StringAssert.Contains("terreno", error.Message);
         }
 
-        // A margem do final (SF-03) fica fora dos mundos: sem a linha da água, o rio sairia com o lago do Mundo 1.
+        // A margem do final fica fora dos mundos: sem a linha da água, o rio sairia com o lago do Mundo 1.
         [Test]
         public void WaterLine_NamesTheWaterTileset()
         {
@@ -412,7 +412,7 @@ namespace Game.Tests.EditMode
             Assert.IsNull(room.WaterTileset, "sem a linha, o montador usa a água do mundo");
         }
 
-        // O caminho de pedra do santuário (SA-01): ':' nos cantos, com o tileset dele na lista.
+        // O caminho de pedra do santuário: ':' nos cantos, com o tileset dele na lista.
         static readonly string[] PathLines = { "penhasco SafeRoom/Courtyard", "caminho SafeRoom/Path" };
 
         // O tile que toca um canto de caminho e tem os quatro cantos de chão sai do tileset do caminho; sem isso o
@@ -428,7 +428,7 @@ namespace Game.Tests.EditMode
         }
 
         // Nenhuma peça junta caminho e penhasco: o tile que toca os dois fica com a peça do penhasco, como o do pé
-        // do altar no pátio aprovado.
+        // do altar no pátio.
         [Test]
         public void TileTouchingPathAndCliff_KeepsTheCliff()
         {
@@ -473,7 +473,7 @@ namespace Game.Tests.EditMode
             Assert.Throws<FormatException>(() => RoomLayout.Parse(WithCorners(FloorRoom(), WithCorner(FlatCorners, 10, 5, ':'))), "':' sem lista nenhuma");
         }
 
-        // MU-09: o colisor do penhasco segue a beirada desenhada. Com o PlateauCorners, o planalto ocupa os cantos das
+        // O colisor do penhasco segue a beirada desenhada. Com o PlateauCorners, o planalto ocupa os cantos das
         // colunas 4 a 6 nas linhas 2 e 3, e a linha 4 debaixo dele vira penhasco.
         static RoomLayout Plateau() => RoomLayout.Parse(WithCorners(FloorRoom(), PlateauCorners));
         static (float, float, float, float) Part(float x, float y, float w, float h) => (x, y, w, h);

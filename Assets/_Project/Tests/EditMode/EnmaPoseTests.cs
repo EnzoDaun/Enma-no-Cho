@@ -5,7 +5,7 @@ namespace Game.Tests.EditMode
 {
     public class EnmaPoseTests
     {
-        // "O falando toca enquanto o texto do Enma entra" (critério do NI-05).
+        // O falando toca enquanto o texto do Enma entra.
         [Test]
         public void EnmaLineTyping_Talks()
         {

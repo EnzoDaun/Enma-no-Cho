@@ -33,7 +33,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(RangedMove.Retreat, Decide(1.5f, true), "perto demais, mesmo vendo o ninja, ele recua");
         }
 
-        // IN-07: encostado na parede, recuar não o tira do alcance da katana; parado ali, só levaria golpe.
+        // Encostado na parede, recuar não o tira do alcance da katana; parado ali, só levaria golpe.
         [Test]
         public void TooClose_RetreatBlocked_ShootsInSight()
         {
