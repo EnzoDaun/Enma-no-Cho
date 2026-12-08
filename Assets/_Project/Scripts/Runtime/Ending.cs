@@ -14,6 +14,8 @@ namespace Game.Runtime
         [SerializeField] CutsceneScript script;
         [SerializeField] ScreenFader fader;
         [SerializeField] float fadeOutDuration = 1f;
+        // O fim de todo roteiro religa o HUD, porque depois da abertura vem a Sala 1; aqui vêm os créditos na tela preta.
+        [SerializeField] GameObject hud;
         [SerializeField] CreditsRoll credits;
         [SerializeField] SceneTransition transition;
         [SerializeField] string menuScene = "MainMenu";
@@ -35,7 +37,13 @@ namespace Game.Runtime
             yield return fader.FadeTo(1f, fadeOutDuration);
 
             bool done = false;
-            Action onDone = () => done = true;
+            // Desligar no próprio aviso, e não depois do yield: o aviso sai no mesmo quadro em que o HUD volta, e um
+            // quadro depois o HUD já teria aparecido sobre o preto.
+            Action onDone = () =>
+            {
+                done = true;
+                hud.SetActive(false);
+            };
             cutscene.Finished += onDone;
             cutscene.Play(script);
             while (!done)

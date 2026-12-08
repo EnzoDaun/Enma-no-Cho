@@ -8051,7 +8051,7 @@ MonoBehaviour:
     m_FontSize: 9
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 9
     m_MaxSize: 40
     m_Alignment: 1
     m_AlignByGeometry: 0
@@ -11139,6 +11139,7 @@ MonoBehaviour:
   script: {fileID: 11400000, guid: fbb53e4efb7fae84984557d95b63cee8, type: 2}
   fader: {fileID: 2110339702}
   fadeOutDuration: 1
+  hud: {fileID: 1785132677}
   credits: {fileID: 137464603}
   transition: {fileID: 1456965784}
   menuScene: MainMenu
