@@ -20,7 +20,7 @@ namespace Game.Runtime
 
         public event Action Exited;
 
-        // O GameFlow encaixa as salas do mundo pelo texto de cada uma antes de criá-las (MU-07).
+        // O GameFlow encaixa as salas do mundo pelo texto de cada uma antes de criá-las.
         public TextAsset LayoutText => layoutText;
         public Transform EntryPoint => entryPoint;
         // Cada sala diz a própria música (design, seção 7); o GameFlow toca ao entrar.
@@ -73,7 +73,7 @@ namespace Game.Runtime
                 return points;
             // Por tile: com a grade dos cantos, o penhasco e a água também bloqueiam (design, seção 8), e os adereços
             // da lista bloqueiam onde o colisor deles toca. Sem isso, o monge empurraria o pilar no caminho reto.
-            // A água debaixo da ponte e das pedras (MU-04) não bloqueia.
+            // A água debaixo da ponte e das pedras não bloqueia.
             var cells = GridPath.Find((c, r) => (layout.Blocks(c, r) && !crossingTiles[c, r]) || propTiles[c, r], RoomLayout.Width, RoomLayout.Height, CellOf(from), CellOf(to));
             foreach (var cell in cells)
                 points.Add(transform.TransformPoint(new Vector3(cell.Column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - cell.Row, 0f)));

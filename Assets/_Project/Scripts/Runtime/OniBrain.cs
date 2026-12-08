@@ -87,7 +87,7 @@ namespace Game.Runtime
         float fanReadyAt;
         (float x, float y)[] fanDirections;
         float vanishAt = float.PositiveInfinity;
-        // A morte toca a animação dela inteira antes da fumaça; na arte da demo, sem morte, a fumaça vinha na hora.
+        // A morte toca a animação dela inteira antes da fumaça: com a fumaça na hora, ela cobriria a queda.
         float smokeAt = float.PositiveInfinity;
         // O corpo desenhado para a direita (LEIA.txt de Bosses); a esquerda é o espelho, com a área junto.
         Vector2[] rightBody;
@@ -133,6 +133,11 @@ namespace Game.Runtime
             rightBody = bodyHitbox.points;
         }
 
+        // Um estado por vez, com o prazo em stateEndsAt e sem corrotina: a virada de fase e a morte cortam qualquer golpe
+        // no meio só trocando o estado (EnterPhaseTwo, OnHealthDied). Em Chase a distância escolhe o golpe; todo golpe
+        // passa por um aviso de tempo fixo, sai e cai em Recover, a janela em que o ninja bate sem ser atacado (a investida
+        // que bate na parede cai em Stunned, uma janela maior). O segundo anel da pancada dupla fica fora do switch, para
+        // sair no tempo dele mesmo que o estado já tenha mudado.
         void Update()
         {
             float now = Time.time;

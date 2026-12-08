@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.Runtime
 {
-    // As armas e os itens que o save cita pelo nome (SF-02): o menu e a cena acham o asset por aqui.
+    // As armas e os itens que o save cita pelo nome: o menu e a cena acham o asset por aqui.
     [CreateAssetMenu(menuName = "Enma/Catálogo do save")]
     public class GameCatalog : ScriptableObject
     {

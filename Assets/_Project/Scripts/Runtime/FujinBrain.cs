@@ -15,7 +15,7 @@ namespace Game.Runtime
         enum State { Float, GustWarning, Gusting, WhirlwindCast, BladeWindup, Recover, Dead }
         enum Attack { Whirlwinds, Gust, Blades }
 
-        // A recompensa e a saída (CH-05) esperam a morte.
+        // A recompensa e a saída esperam a morte.
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
@@ -104,6 +104,9 @@ namespace Game.Runtime
             Enter(State.Float, stats.betweenAttacks);
         }
 
+        // Um estado por vez, com o prazo em stateEndsAt e sem corrotina: a morte corta qualquer golpe no meio só trocando
+        // o estado. Flutuando, ele espera o intervalo e chama o próximo golpe da ordem fixa (StartNextAttack); cada golpe
+        // tem o aviso, a execução e o Recover, em que ele não ataca. Morto, espera a animação, solta a fumaça e some.
         void Update()
         {
             float now = Time.time;
@@ -351,7 +354,7 @@ namespace Game.Runtime
             return false;
         }
 
-        // Lâminas de vento: o mesmo aviso do leque de fogo do Oni (CH-04): a mira trava, ele pisca e marca as linhas,
+        // Lâminas de vento: o mesmo aviso do leque de fogo do Oni: a mira trava, ele pisca e marca as linhas,
         // cada uma da largura do tiro e até a parede, onde o tiro some.
         void StartBlades(Vector2 direction)
         {

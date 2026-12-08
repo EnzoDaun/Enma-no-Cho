@@ -25,7 +25,7 @@ namespace Game.Runtime
         [SerializeField] WorldDefinition[] worlds;
         // O santuário de Jizō, entre um mundo e o seguinte, com o nome na tela, como o dos mundos (seção 3).
         [SerializeField] RoomController sanctuaryPrefab;
-        // Acha pelo nome a arma e os itens do save (SF-02).
+        // Acha pelo nome a arma e os itens do save.
         [SerializeField] GameCatalog catalog;
         [SerializeField] string sanctuaryTitle = "Santuário de Jizō";
         // Onde as salas montadas ficam; o santuário vai longe das salas do mundo, do prólogo, do tribunal e da margem do final.
@@ -50,7 +50,7 @@ namespace Game.Runtime
         // e a barra só entra quando a câmera termina de chegar.
         public bool InPassage { get; private set; }
 
-        // A primeira sala do Mundo 1, onde o painel dos controles aparece (as salas são montadas em jogo, MU-07).
+        // A primeira sala do Mundo 1, onde o painel dos controles aparece (as salas são montadas em jogo).
         public bool InFirstRoom => world == worlds[0] && rooms.Length > 0 && current == rooms[0];
 
         Rigidbody2D playerBody;
@@ -107,7 +107,7 @@ namespace Game.Runtime
                 player.Equip(weapon);
             player.Forge.Restore(player.Weapon, data.weaponLevel);
             player.Wallet.Add(data.coins);
-            // Na ordem dos espaços: na troca seguinte sai o do primeiro (SF-01).
+            // Na ordem dos espaços: na troca seguinte sai o do primeiro.
             foreach (var name in data.equipment)
             {
                 var item = catalog.Item(name);
@@ -139,7 +139,7 @@ namespace Game.Runtime
         {
             InPassage = true;
             // Desligado, o ninja ainda é achado pelos monges: o FindAnyObjectByType acha componente
-            // desligado num objeto ativo (medido em 2026-10-06).
+            // desligado num objeto ativo.
             player.enabled = false;
             fader.SetBlack();
             Time.timeScale = 0f;
@@ -178,8 +178,8 @@ namespace Game.Runtime
 
         // Pelo Rigidbody2D, para a física não devolver o ninja à posição antiga, e pelo transform também:
         // com o tempo parado não há passo da física, e o corpo interpolado deixava o desenho na sala
-        // anterior até o fim da passagem (medido em 2026-10-06: na entrada do mundo, o desenho ficou no
-        // prólogo do quadro 375 ao 757 e só pulou para a sala dois quadros depois de o tempo voltar).
+        // anterior até o fim da passagem (na entrada do mundo, o desenho ficava no prólogo por quase 400
+        // quadros e só pulava para a sala dois quadros depois de o tempo voltar).
         void PlacePlayer(Vector2 position)
         {
             playerBody.position = position;
@@ -258,7 +258,7 @@ namespace Game.Runtime
             roomIndex = -1;
         }
 
-        // A saída da arena é o vão do torii no alto, que o selo abre quando o chefe morre (CH-05): passar da borda de
+        // A saída da arena é o vão do torii no alto, que o selo abre quando o chefe morre: passar da borda de
         // cima leva ao santuário. Do último mundo não se vai ao santuário: a Vitória vem pelas moedas do Oni.
         void Update()
         {

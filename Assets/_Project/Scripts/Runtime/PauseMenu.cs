@@ -9,7 +9,7 @@ namespace Game.Runtime
         // O HitFeedback consulta isto: a pausa do acerto não pode devolver o tempo a 1 com o jogo pausado.
         public static bool IsPaused { get; private set; }
 
-        // Só o editor desliga, pelo "Enma/Rodar sem foco" (Tarefa 53), para quem testa poder usar o computador
+        // Só o editor desliga, pelo "Enma/Rodar sem foco", para quem testa poder usar o computador
         // com o jogo rodando atrás. No build fica ligado: trocar de janela no meio da luta pausa o jogo.
         public static bool PauseOnFocusLoss = true;
 

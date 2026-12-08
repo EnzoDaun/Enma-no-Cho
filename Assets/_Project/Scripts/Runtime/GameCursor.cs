@@ -24,7 +24,7 @@ namespace Game.Runtime
 
         void OnEnable() => Cursor.visible = !Application.isFocused;
 
-        // Sem o foco o jogo não desenha o cursor dele, e o do sistema tem de voltar (Tarefa 38).
+        // Sem o foco o jogo não desenha o cursor dele, e o do sistema tem de voltar.
         void OnApplicationFocus(bool hasFocus) => Cursor.visible = !hasFocus;
 
         void OnDisable() => Cursor.visible = true;

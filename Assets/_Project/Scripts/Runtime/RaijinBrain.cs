@@ -14,7 +14,7 @@ namespace Game.Runtime
         enum State { Float, MarkedWarning, RingWindup, RingFiring, LineRunning, Recover, Transition, Dead }
         enum Attack { Marked, Ring, Line }
 
-        // A recompensa e a saída (CH-05) esperam a morte.
+        // A recompensa e a saída esperam a morte.
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
@@ -24,7 +24,7 @@ namespace Game.Runtime
         [SerializeField] RaijinStats stats;
         [SerializeField] Animator animator;
         // No prefab ele ordena pelo pivô (os pés), como o santuário da arena: pelo centro, os quadros altos do slam (80 px)
-        // subiam o ponto acima do pivô do santuário, e o Raijin sumia atrás da escada (medido em 2026-12-06).
+        // subiam o ponto acima do pivô do santuário, e o Raijin sumia atrás da escada.
         [SerializeField] SpriteRenderer body;
         // Reaproveitados entre os raios marcados e a linha, que nunca estão no chão juntos.
         [SerializeField] CircleStrike[] strikes;
@@ -92,6 +92,9 @@ namespace Game.Runtime
             Enter(State.Float, stats.betweenAttacks);
         }
 
+        // Um estado por vez, com o prazo em stateEndsAt e sem corrotina: a virada de fase e a morte cortam qualquer golpe
+        // no meio só trocando o estado. Os raios marcados e os anéis já lançados andam fora do switch: dentro dele,
+        // parariam no ar quando o Raijin volta a flutuar. Flutuando, ele chama o próximo golpe da ordem fixa.
         void Update()
         {
             float now = Time.time;

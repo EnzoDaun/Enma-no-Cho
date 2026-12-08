@@ -18,7 +18,7 @@ namespace Game.Runtime
         // e um ícone guardado de antes ficaria aceso sobre um baú que o E não abre.
         static int focusedFrame = -1;
         // O lugar do ícone em cima do objeto, guardado ao ligar: o HUD o leva para o lado quando ali ele ficaria
-        // embaixo do HUD (NI-08), e precisa saber onde era o de cima para tentar de novo.
+        // embaixo do HUD, e precisa saber onde era o de cima para tentar de novo.
         Vector3 promptHome;
         bool promptHomeKnown;
 

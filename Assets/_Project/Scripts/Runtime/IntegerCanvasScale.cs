@@ -5,7 +5,7 @@ namespace Game.Runtime
 {
     // Escala o Canvas só em múltiplos inteiros de 320x180, como a Pixel Perfect Camera faz com o mundo.
     // Com escala fracionária a fonte do pacote (grade de 9 px) é rasterizada em tamanhos como 38,4 px
-    // e letras finas como o "i" perdem pixels (medido em 2026-10-06, design seção 7).
+    // e letras finas como o "i" perdem pixels (design, seção 7).
     [RequireComponent(typeof(CanvasScaler))]
     public class IntegerCanvasScale : MonoBehaviour
     {

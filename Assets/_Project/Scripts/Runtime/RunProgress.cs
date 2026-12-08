@@ -10,7 +10,7 @@ namespace Game.Runtime
 
     public static class RunProgress
     {
-        // O que o mestre ensinou e o que vai no botão direito (SA-06): vale a partida inteira, até o SF-01 salvar.
+        // O que o mestre ensinou e o que vai no botão direito: vale a partida inteira, e o altar grava no save.
         public static PowerBook Powers { get; private set; } = new PowerBook();
 
         static readonly System.Collections.Generic.HashSet<Guardian> defeated = new System.Collections.Generic.HashSet<Guardian>();
@@ -21,7 +21,7 @@ namespace Game.Runtime
 
         public static int Deaths { get; private set; }
 
-        // Até o save existir (Tarefa 27), o nome vive só enquanto dura a partida.
+        // O nome dado no tribunal: vale a partida inteira, e o altar grava no save.
         public static string PlayerName { get; private set; } = Game.Core.PlayerName.Default;
 
         // A abertura só toca em jogo novo: o "Renascer" recarrega a cena e não pode repeti-la.
@@ -30,7 +30,7 @@ namespace Game.Runtime
         // O painel de controles da Sala 1 aparece só na primeira entrada da partida (design, seção 3).
         public static bool ControlsHintSeen { get; private set; }
 
-        // O que o altar salvou nesta partida (SF-02): renascer volta com isto, e não com o que se pegou depois.
+        // O que o altar salvou nesta partida: renascer volta com isto, e não com o que se pegou depois.
         public static SaveData Saved { get; private set; }
         static bool startInSanctuary;
         public static void RecordDeath() => Deaths++;

@@ -24,6 +24,8 @@ namespace Game.Runtime
                 Debug.LogWarning("JizoAltar: a cena não tem DialogBox; o altar salva sem falar.", this);
         }
 
+        // Salvar é fotografar o ninja agora (Snapshot) e guardar em dois lugares: na partida, para o renascer, e no disco,
+        // para o "Continuar" do menu. A partida vem primeiro, para uma falha do disco não tirar o save do renascer.
         public override void Interact(PlayerController player)
         {
             var data = Snapshot(player);
@@ -66,7 +68,7 @@ namespace Game.Runtime
                 weapon = player.Weapon.name,
                 weaponLevel = player.Forge.Level(player.Weapon),
                 coins = player.Wallet.Coins,
-                // Na ordem dos espaços: o save não guarda qual entrou primeiro (SF-01).
+                // Na ordem dos espaços: o save não guarda qual entrou primeiro.
                 equipment = slots.ToArray(),
                 amulets = player.Amulets.Select(a => a.name).ToArray(),
                 powers = RunProgress.Powers.SavedPowers(),

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Runtime
 {
     // O selo do torii da saída das arenas do Fujin e do Raijin (design, seção 3): com o chefe vivo, a corda fecha o vão;
-    // quando ele morre, ela queima, e só então a saída abre. Levar do torii ao santuário é do fluxo (MU-07).
+    // quando ele morre, ela queima, e só então a saída abre. Levar do torii ao santuário é do GameFlow.
     // Fica num filho da arena que o RoomBuilder não recria; o selo e a borda ele recria a cada montagem, e por isso são
     // achados ao começar, e não guardados no prefab.
     [RequireComponent(typeof(BoxCollider2D))]

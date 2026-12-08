@@ -14,7 +14,7 @@ namespace Game.Runtime
         // Uma cor só para todos os avisos: laranja, que se destaca do índigo do volume. Dona única desta cor.
         // Mais avermelhada e saturada do que o laranja que se quer ver: o SpiritVolume multiplica por um filtro
         // azulado e tira 20% da saturação de tudo, e o laranja (1; 0,55; 0,15) chegava à tela bege, como
-        // (158, 129, 105) (medido em 2026-10-07).
+        // (158, 129, 105).
         public static readonly Color WarningColor = new Color(1f, 0.45f, 0.05f, 1f);
 
         [SerializeField] int segments = 32;
