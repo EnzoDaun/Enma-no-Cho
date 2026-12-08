@@ -54,6 +54,8 @@ namespace Game.Core
             data.equipment = KnownOnce(data.equipment, known.Equipment, EquipmentSlots);
             data.amulets = KnownOnce(data.amulets, known.Amulets, int.MaxValue);
             data.powers = KnownOnce(data.powers, known.Powers, int.MaxValue);
+            // O poder do botão direito tem de estar entre os poderes salvos: com o Raiton no botão e fora da lista, o
+            // ninja usaria um poder que não aprendeu. O shuriken é de todos e não precisa estar na lista.
             bool usable = data.attackPower != null && known.AttackPowers.Contains(data.attackPower)
                 && (data.attackPower == DefaultAttackPower || Array.IndexOf(data.powers, data.attackPower) >= 0);
             if (!usable)

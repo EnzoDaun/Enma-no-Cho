@@ -30,7 +30,7 @@ namespace Game.Core
     // por cima da água e da parede (a margem molhada), sem colisor, e a água continua bloqueando.
     public enum PropLayer { Standing, Ground, Over, Crossing, Overlay }
 
-    // Um adereço da lista da sala, na posição em pixel da cena aprovada (320x176, (0, 0) no canto de cima à
+    // Um adereço da lista da sala, na posição em pixel da cena de referência (320x176, (0, 0) no canto de cima à
     // esquerda): x é o centro da tela da arte, e y, o pé (o centro, na marca no chão).
     public struct PropPlacement
     {
@@ -67,7 +67,7 @@ namespace Game.Core
 
         // Se o tipo bloqueia o caminho dos inimigos (design, seção 8). Só o chão deixa passar: a água e as
         // paredes têm colisor no tilemap, as portas ficam fechadas enquanto há inimigo, e todo adereço tem
-        // colisor sólido na layer Wall (conferido nos prefabs em 2026-10-07).
+        // colisor sólido na layer Wall.
         public static bool Blocks(TileKind kind) => kind != TileKind.Floor;
 
         // A grade dos cantos (design, seção 8): o terreno fica nos cantos dos tiles, uma coluna e uma linha a mais
@@ -86,12 +86,12 @@ namespace Game.Core
         public bool Path(int x, int y) => path[x, y];
 
         // O tile sai do tileset do caminho se toca um canto de caminho e tem os quatro cantos de chão. Nenhuma peça junta
-        // caminho e penhasco: o tile que toca os dois fica com a peça do penhasco (o pé do altar, no pátio aprovado).
+        // caminho e penhasco: o tile que toca os dois fica com a peça do penhasco (o pé do altar, no pátio).
         public bool PathTile(int column, int row) =>
             HasCorners && !TouchesWater(column, row) && AllGround(column, row)
             && (path[column, row] || path[column + 1, row] || path[column, row + 1] || path[column + 1, row + 1]);
 
-        // A divisa que as peças de borda desenham entre o chão e o penhasco (MU-09): no meio, na horizontal, e a 1/4 do
+        // A divisa que as peças de borda desenham entre o chão e o penhasco: no meio, na horizontal, e a 1/4 do
         // tile de baixo, na vertical. Medido nas peças de borda dos três mundos e do santuário: na borda de baixo da
         // sala, o chão ocupa as 12 a 13 linhas de cima das 16 da peça.
         public const float RockBottomBand = 0.25f;
@@ -150,7 +150,7 @@ namespace Game.Core
         bool[,] path;
 
         public Door? Entrance { get; private set; }
-        // Opcional: a arena só ganha saída quando a sala segura existir (Tarefa 26).
+        // Opcional: as arenas não têm porta de saída; delas se sai pelo vão do torii no alto.
         public Door? Exit { get; private set; }
 
         public TileKind this[int column, int row] => tiles[column, row];
@@ -164,14 +164,14 @@ namespace Game.Core
         // sala, e sem as linhas o pátio sairia com o penhasco do Mundo 1.
         public string CliffTileset { get; private set; }
         public string PathTileset { get; private set; }
-        // A margem do final (SF-03) também fica fora dos mundos e precisa do rio do Sanzu.
+        // A margem do final também fica fora dos mundos e precisa do rio do Sanzu.
         public string WaterTileset { get; private set; }
 
-        // O tamanho em pixel da cena aprovada: a sala inteira, a 16 px por tile.
+        // O tamanho em pixel da cena de referência: a sala inteira, a 16 px por tile.
         public const int PixelsPerTile = 16;
         public const int PixelWidth = Width * PixelsPerTile, PixelHeight = Height * PixelsPerTile;
 
-        // Pixel da cena aprovada -> posição na sala, com a sala centrada na origem. O Grid fica meio tile abaixo
+        // Pixel da cena de referência -> posição na sala, com a sala centrada na origem. O Grid fica meio tile abaixo
         // (RoomBuilder), por isso o topo da sala é y = 5,5, e não 6: com o 6, todo adereço subiria 8 px.
         public static (float x, float y) PixelToRoom(int px, int py) =>
             ((float)px / PixelsPerTile - Width / 2, Height / 2f - (float)py / PixelsPerTile);
@@ -309,7 +309,7 @@ namespace Game.Core
                             throw new FormatException($"com terreno {Tileset}, a sala tem um tileset só e não aceita planalto ('^'); há um na linha {y}, coluna {x} dos cantos");
         }
 
-        // A abertura das salas aprovadas tem até 3 tiles; mais que isso é erro no texto.
+        // A abertura das portas das salas tem até 3 tiles; mais que isso é erro no texto.
         const int MaxDoorLength = 3;
 
         // Os tiles de uma porta, na ordem da leitura (de cima para baixo, da esquerda para a direita), viram uma porta

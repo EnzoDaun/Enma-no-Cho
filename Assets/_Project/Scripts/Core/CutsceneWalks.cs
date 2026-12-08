@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Game.Core
 {
-    // Quem está andando na cena e se o roteiro trocou a animação dele no caminho (IN-08): ao chegar, o parado só entra
+    // Quem está andando na cena e se o roteiro trocou a animação dele no caminho: ao chegar, o parado só entra
     // se ninguém pediu outra pose, senão apagaria o ataque que o roteiro pediu no mesmo quadro da chegada.
     public class CutsceneWalks
     {

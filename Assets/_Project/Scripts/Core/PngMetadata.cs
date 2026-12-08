@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Game.Core
 {
-    // A barreira do NI-02: lê os blocos de um PNG e diz quais trazem procedência embutida (C2PA, JUMBF)
+    // A barreira de metadados das imagens: lê os blocos de um PNG e diz quais trazem procedência embutida (C2PA, JUMBF)
     // ou o nome do programa que gravou a imagem. Arquivo que não dá para ler até o IEND também entra na
     // lista, sem exceção: a barreira não aprova o que não conseguiu ler.
     public static class PngMetadata
