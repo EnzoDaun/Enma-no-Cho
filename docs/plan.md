@@ -2819,8 +2819,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - *Commits:* os do plano, mais `card SF-03: meta do texto da margem`, porque o `.meta` do
     `SanzuBank.txt` ficou fora do commit da margem, e `card SF-03: créditos sem o HUD`.
   - *Em aberto:* "Continuar volta à última sala segura" só se confere quando o SF-02 entrar nesta branch;
-    a faixa de pedra molhada da margem, que não tem arte em `arte-propria` (decisão do Enzo); a sombra em
-    volta da higanbana do canto, que a mancha do chão não reproduz.
+    a sombra em volta da higanbana do canto, que a mancha do chão não reproduz. A faixa de pedra molhada da
+    margem, que não tem arte em `arte-propria`, fica como está.
 
 ### EN-00 · Teste de publicação no itch.io
 
