@@ -12,7 +12,7 @@ namespace Game.Runtime
         // Filho, porque o GroundMark já ocupa o renderer deste objeto.
         [SerializeField] SpriteRenderer sprite;
         [SerializeField] Sprite[] frames;
-        // 100 ms por quadro (LEIA.txt de Bosses).
+        // O tempo por quadro da arte do redemoinho: 100 ms.
         [SerializeField] float frameTime = 0.1f;
 
         enum State { Off, Warning, Moving }

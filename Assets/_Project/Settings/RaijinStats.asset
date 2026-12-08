@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RaijinStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.RaijinStats
   displayName: Raijin do Cume
-  maxHealth: 35
+  maxHealth: 70
   moveSpeed: 1.2
   minDistance: 3
   maxDistance: 5

@@ -6,7 +6,7 @@ namespace Game.Runtime
 {
     // Uma arma (design, seções 4 e 5): o asset é o dono dos números e do jeito dela, ajuste jogando.
     // O que vale para todas as armas (janela do combo, tamanho do golpe final) fica no PlayerStats.
-    // Com o mesmo efeito, o mesmo som e o mesmo ritmo, as três pareciam uma arma só (conferência da Tarefa 25).
+    // Com o mesmo efeito, o mesmo som e o mesmo ritmo, as três pareceriam uma arma só.
     [CreateAssetMenu(menuName = "Enma/Weapon Stats")]
     public class WeaponStats : ScriptableObject
     {

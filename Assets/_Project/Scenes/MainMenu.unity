@@ -8416,7 +8416,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 243, y: 142}
+  m_SizeDelta: {x: 243, y: 174}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &993128718
 MonoBehaviour:
@@ -8579,7 +8579,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -20}
-  m_SizeDelta: {x: 227, y: 96}
+  m_SizeDelta: {x: 227, y: 132}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1042946797
 MonoBehaviour:
@@ -10523,6 +10523,7 @@ GameObject:
   - component: {fileID: 1938944421}
   - component: {fileID: 1938944420}
   - component: {fileID: 1938944419}
+  - component: {fileID: 1938944422}
   m_Layer: 0
   m_Name: QuitButton
   m_TagString: Untagged
@@ -10644,6 +10645,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1938944417}
   m_CullTransparentMesh: 1
+--- !u!114 &1938944422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938944417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d2464c02e80ae4c9d759d523255d08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.HiddenInBrowser
 --- !u!1 &1945999923
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Runtime
 {
     // O golpe em círculo (design, seção 6): o círculo no chão enche pelo tempo do aviso e, quando o golpe sai, acerta
-    // quem estiver dentro. O explosivo, os raios do Raijin (CH-03) e o Raiton (SA-06) usam este mesmo componente,
+    // quem estiver dentro. O explosivo, os raios do Raijin e o Raiton usam este mesmo componente,
     // cada um com a camada que acerta e o efeito dele; quando o golpe sai é de quem usa.
     [RequireComponent(typeof(GroundMark))]
     public class CircleStrike : MonoBehaviour

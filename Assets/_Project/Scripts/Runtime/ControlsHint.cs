@@ -21,7 +21,7 @@ namespace Game.Runtime
             if (showing)
             {
                 // Tempo de jogo: a pausa congela o prazo. Escondido enquanto ela está aberta, porque a pausa
-                // já mostra os controles, e os dois painéis juntos se cobriam (correção da Tarefa 25).
+                // já mostra os controles, e os dois painéis juntos se cobririam.
                 panel.SetActive(!PauseMenu.IsPaused);
                 if (Time.time >= hideAt)
                 {

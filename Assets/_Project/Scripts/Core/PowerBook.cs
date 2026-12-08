@@ -30,7 +30,7 @@ namespace Game.Core
                 RaitonKnown = true;
         }
 
-        // Os poderes pelo nome, como o save guarda (SF-02).
+        // Os poderes pelo nome, como o save guarda.
         public string[] SavedPowers()
         {
             var names = new System.Collections.Generic.List<string>();

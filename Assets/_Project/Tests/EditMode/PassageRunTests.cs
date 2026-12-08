@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace Game.Tests.EditMode
 {
     // Quando o chefe morre, o selo abre só as caixas da borda de cima que ficam embaixo do torii. Os números são os das
-    // arenas (medidos nos prefabs em 2026-12-07): o recuo do altar, de -1,5 a 1,5, também encosta na borda, e abri-lo
+    // arenas, medidos nos prefabs: o recuo do altar, de -1,5 a 1,5, também encosta na borda, e abri-lo
     // deixaria o ninja sair da sala por cima do altar.
     public class PassageRunTests
     {

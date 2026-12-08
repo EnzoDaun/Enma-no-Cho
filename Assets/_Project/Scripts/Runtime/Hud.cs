@@ -94,6 +94,7 @@ namespace Game.Runtime
         int shownCoins = -1;
         WeaponStats shownWeapon;
         WeaponStats comparedHeld, comparedOther;
+        ItemStats describedItem;
         int shownLevel = -1, comparedLevel = -1;
         Camera cam;
         RectTransform rect;
@@ -251,21 +252,38 @@ namespace Game.Runtime
             return placed;
         }
 
+        // A arma no chão mostra o que muda em relação à da mão; o item no chão, o nome e o efeito (design, seção 4). Os
+        // dois usam o mesmo texto e o mesmo lugar, porque só um deles é o objeto do E por vez.
         void UpdateComparison(HudBox? prompt)
         {
-            var pickup = Interactable.FocusedNow as WeaponPickup;
-            bool comparing = pickup != null && pickup.Weapon != null;
-            compareText.gameObject.SetActive(comparing);
-            if (!comparing)
+            var focused = Interactable.FocusedNow;
+            var weaponPickup = focused as WeaponPickup;
+            var itemPickup = focused as ItemPickup;
+            bool comparing = weaponPickup != null && weaponPickup.Weapon != null;
+            bool describing = itemPickup != null && itemPickup.Item != null;
+            compareText.gameObject.SetActive(comparing || describing);
+            if (!comparing && !describing)
                 return;
-            int level = player.Forge.Level(player.Weapon);
-            if (pickup.Weapon != comparedOther || player.Weapon != comparedHeld || level != comparedLevel)
+            if (comparing)
             {
-                comparedHeld = player.Weapon;
-                comparedLevel = level;
-                comparedOther = pickup.Weapon;
-                compareText.text = Comparison(comparedHeld, comparedOther);
+                int level = player.Forge.Level(player.Weapon);
+                if (weaponPickup.Weapon != comparedOther || player.Weapon != comparedHeld || level != comparedLevel)
+                {
+                    comparedHeld = player.Weapon;
+                    comparedLevel = level;
+                    comparedOther = weaponPickup.Weapon;
+                    describedItem = null;
+                    compareText.text = Comparison(comparedHeld, comparedOther);
+                }
             }
+            else if (itemPickup.Item != describedItem)
+            {
+                // O cache da arma se apaga: voltando a ela, o texto da comparação tem de ser escrito de novo.
+                describedItem = itemPickup.Item;
+                comparedOther = null;
+                compareText.text = describedItem.Description;
+            }
+            var pickup = (Component)focused;
             float width = compareText.preferredWidth, height = compareText.preferredHeight;
             Vector2 top = ToLocal(pickup.transform.position + Vector3.up * compareHeight);
             var above = new HudBox(top.x - width / 2f, top.y, width, height);
@@ -276,8 +294,10 @@ namespace Game.Runtime
                 left = prompt.Value.XMax + compareMargin;
             var beside = new HudBox(left, center.y - height / 2f, width, height);
             var placed = HudPlacement.Place(above, beside, hudParts, compareMargin);
+            // Dentro da tela: centrado em cima de um item perto da borda, o começo do texto saía dela e se perdia.
+            float x = Mathf.Clamp(placed.X, rect.rect.xMin + compareMargin, rect.rect.xMax - compareMargin - width);
             // Pixel inteiro, como o resto do Canvas: meio pixel borraria a letra. O pivô do texto é o meio de baixo.
-            ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(placed.X + width / 2f), Mathf.Round(placed.Y));
+            ((RectTransform)compareText.transform).anchoredPosition = new Vector2(Mathf.Round(x + width / 2f), Mathf.Round(placed.Y));
         }
 
         Vector2 ToLocal(Vector3 world)

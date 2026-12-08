@@ -24,7 +24,7 @@ namespace Game.Runtime
         // O HUD mostra as moedas; a Coin soma aqui ao ser tocada.
         public Wallet Wallet { get; } = new Wallet();
         public WeaponStats Weapon => weapon;
-        // O nível de cada arma no ferreiro (SA-03): a katana largada volta com o dela.
+        // O nível de cada arma no ferreiro: a katana largada volta com o dela.
         public ForgeLevels<WeaponStats> Forge { get; private set; }
         // As notas de uma arma com o nível dela: a da mão e a do chão se comparam cada uma com o seu.
         public WeaponScores ScoresOf(WeaponStats other) => other.ScoresFor(Forge.Damage(other, other.damage));
@@ -55,7 +55,7 @@ namespace Game.Runtime
         [Header("Poder: shuriken (design, seção 4)")]
         [SerializeField] Sprite[] shurikenFrames;
         [SerializeField] AudioClip shurikenSound;
-        [Header("Poderes do mestre (SA-06)")]
+        [Header("Poderes do mestre: Raiton e Fūton (design, seção 4)")]
         // O círculo e o raio do Raijin, na camada Enemy; cada Raiton é uma cópia, para dois seguidos não dividirem o círculo.
         [SerializeField] CircleStrike raitonStrike;
         // O redemoinho do Fujin nos pés do ninja.
@@ -132,7 +132,7 @@ namespace Game.Runtime
 
         void OnEnable() => map.Enable();
         // Desligado, o FixedUpdate para e o corpo guarda a última velocidade: na conversa com um NPC o ninja
-        // deslizava até a parede (1,24 unidade, medido em 2026-12-07). E o Update para: sem o parado, ele
+        // deslizava até a parede (1,24 unidade). E o Update para: sem o parado, ele
         // falaria andando no lugar. Morto, fica a animação de morte.
         void OnDisable()
         {
@@ -293,7 +293,7 @@ namespace Game.Runtime
         // Sem carga o tiro é recusado e o HUD pisca o Ki vazio: sem aviso, o botão parece quebrado.
         void ThrowShuriken(Vector2 aimDirection)
         {
-            if (!ki.TrySpend())
+            if (!ki.TrySpend(stats.shurikenCost))
             {
                 KiRefused?.Invoke();
                 return;
@@ -393,7 +393,7 @@ namespace Game.Runtime
             return previous;
         }
 
-        // Os itens do SA-04 entram por aqui. O equipável muda só o máximo da vida e do Ki (pôr não enche, tirar
+        // Os equipáveis e os amuletos entram por aqui. O equipável muda só o máximo da vida e do Ki (pôr não enche, tirar
         // corta o que passar); o amuleto soma ao máximo e chega cheio (design, seção 4).
         public void EquipItem(AttributeBonus item)
         {
@@ -420,7 +420,7 @@ namespace Game.Runtime
             return left;
         }
 
-        // Guardados para o altar salvar quais foram pegos (SF-02).
+        // Guardados para o altar salvar quais foram pegos.
         readonly List<ItemStats> amulets = new List<ItemStats>();
         public IReadOnlyList<ItemStats> Amulets => amulets;
 

@@ -39,6 +39,8 @@ namespace Game.Core
                 var exitTile = DoorTile(places[i - 1], exit.Value);
                 var step = Outward(exit.Value.Side);
                 var entranceTile = new TilePoint(exitTile.X + step.X, exitTile.Y + step.Y);
+                // A origem da sala sai da porta de volta: a linha da sala conta para baixo e o y do mundo para cima,
+                // por isso a coluna se subtrai e a linha se soma. Com os dois subtraídos, a sala subiria em vez de descer.
                 places[i] = new TilePoint(entranceTile.X - entrance.Value.Column, entranceTile.Y + entrance.Value.Row);
 
                 for (int j = 0; j < i; j++)

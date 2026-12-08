@@ -24,5 +24,8 @@ namespace Game.Runtime
         public Sprite groundSprite;
 
         public AttributeBonus Bonus => new AttributeBonus(health, ki, strength, speed);
+
+        // O que a pausa, o chão e o aviso de pegar mostram: "Bandana: Força +1" (design, seção 4).
+        public string Description => displayName + ": " + ItemDescription.Effect(Bonus);
     }
 }

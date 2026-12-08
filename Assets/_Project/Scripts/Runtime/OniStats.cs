@@ -10,7 +10,7 @@ namespace Game.Runtime
         public string displayName = "Oni do Sanzu";
 
         [Header("Vida e fases")]
-        public int maxHealth = 40;
+        public int maxHealth = 120;
         public float phaseTwoThreshold = 0.5f;
         public float phaseTwoSpeedMultiplier = 1.25f;
         // A virada (design, seções 5 e 6): parado e sem levar golpe, com a explosão que afasta o ninja.
@@ -53,8 +53,8 @@ namespace Game.Runtime
         [Header("Leque de fogo")]
         public int fanLines = 5;
         // O corpo do ninja tem 1,5 de altura: com 30°, o vão entre as bordas de duas linhas já passa disso a ~4
-        // unidades, a distância mínima do leque. Com 20°, a 5 unidades ele tinha 1,1, e o ninja não cabia (medido no
-        // CH-04). Perto do Oni o vão fecha, e a saída é o dash.
+        // unidades, a distância mínima do leque. Com 20°, a 5 unidades ele tinha 1,1, e o ninja não cabia.
+        // Perto do Oni o vão fecha, e a saída é o dash.
         public float fanSpacing = 30f;
         public float fanWindup = 0.6f;
         // Mais lento que o shuriken (10), para dar para ler as linhas e sair delas.

@@ -42,10 +42,10 @@ namespace Game.Runtime
 
         readonly Dictionary<string, GameObject> targets = new Dictionary<string, GameObject>();
         // Na emboscada, o ataque é pedido no quadro em que os ninjas dos lados chegam: sem isto, o parado da chegada
-        // apagava a pose (IN-08).
+        // apagaria a pose.
         readonly CutsceneWalks walks = new CutsceneWalks();
         Coroutine running;
-        // A sala do último passo Room: o Move conta a posição a partir dela (SF-03).
+        // A sala do último passo Room: o Move conta a posição a partir dela.
         Transform room;
         bool dialogDone;
         bool nameDone;
@@ -72,7 +72,7 @@ namespace Game.Runtime
             Hide();
         }
 
-        // O final (SF-03) usa o mesmo tocador da abertura com outro roteiro: com dois tocadores, os dois ouviriam o
+        // O final usa o mesmo tocador da abertura com outro roteiro: com dois tocadores, os dois ouviriam o
         // mesmo botão de pular e o mesmo OK do nome.
         public void Play(CutsceneScript other)
         {
@@ -106,6 +106,9 @@ namespace Game.Runtime
             End();
         }
 
+        // Um passo por vez: o que tem duração (fade, espera, texto, fala, andar com espera, nome) só devolve o controle ao
+        // Run quando acaba, e o resto (animação, tremor, som, música) segue no mesmo quadro. Assim o ritmo da cena fica
+        // no asset do roteiro, fora do código (design, seção 8).
         IEnumerator Execute(CutsceneStep step)
         {
             switch (step.type)
@@ -119,7 +122,7 @@ namespace Game.Runtime
                     break;
                 case CutsceneStepType.Flash:
                     // Cada passo custa um quadro: para trocar de sala debaixo do branco, o roteiro pisca sem esperar e
-                    // troca no passo seguinte, com a tela ainda quase toda branca (SF-03).
+                    // troca no passo seguinte, com a tela ainda quase toda branca.
                     if (step.flag)
                         StartCoroutine(fader.Flash(step.color, step.duration));
                     else

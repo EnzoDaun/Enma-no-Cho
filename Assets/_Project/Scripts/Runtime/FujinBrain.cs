@@ -8,14 +8,14 @@ namespace Game.Runtime
     // O Fujin (design, seção 6), o primeiro chefe: ensina a sair da área marcada e a usar o dash, que o Oni cobra no fim.
     // Flutua a meia distância do ninja e ataca numa ordem fixa: redemoinhos, rajada, lâminas e rajada, porque o desafio é
     // a rajada empurrar o ninja para os redemoinhos. Sem segunda fase. Só golpe machuca: encostar nele não tira vida.
-    // Desenhado de frente, sem espelho (arte própria, LEIA.txt de Bosses).
+    // Desenhado de frente, sem espelho: o mesmo desenho serve para os dois lados.
     [RequireComponent(typeof(Rigidbody2D))]
     public class FujinBrain : MonoBehaviour, IDamageable, IBoss
     {
         enum State { Float, GustWarning, Gusting, WhirlwindCast, BladeWindup, Recover, Dead }
         enum Attack { Whirlwinds, Gust, Blades }
 
-        // A recompensa e a saída (CH-05) esperam a morte.
+        // A recompensa e a saída esperam a morte.
         public event Action Died;
         public int CurrentHealth => health.Current;
         public int MaxHealth => health.Max;
@@ -37,7 +37,7 @@ namespace Game.Runtime
         [SerializeField] Sprite[] bladeSlashFrames;
         [SerializeField] float fxFrameTime = 0.08f;
         [SerializeField] float flashInterval = 0.1f;
-        [Header("Volta da rajada ao parado (LEIA.txt de Bosses)")]
+        [Header("Volta da rajada ao parado")]
         // O gust_release tem 8 quadros: 04 a 08, depois 02, 01 e 00. O gust_08 (o 5º) fica segurado enquanto o vento sopra;
         // tocado direto, o saco voltava sobre a cabeça no meio da rajada.
         [SerializeField] int gustReleaseFrames = 8;
@@ -104,6 +104,9 @@ namespace Game.Runtime
             Enter(State.Float, stats.betweenAttacks);
         }
 
+        // Um estado por vez, com o prazo em stateEndsAt e sem corrotina: a morte corta qualquer golpe no meio só trocando
+        // o estado. Flutuando, ele espera o intervalo e chama o próximo golpe da ordem fixa (StartNextAttack); cada golpe
+        // tem o aviso, a execução e o Recover, em que ele não ataca. Morto, espera a animação, solta a fumaça e some.
         void Update()
         {
             float now = Time.time;
@@ -351,7 +354,7 @@ namespace Game.Runtime
             return false;
         }
 
-        // Lâminas de vento: o mesmo aviso do leque de fogo do Oni (CH-04): a mira trava, ele pisca e marca as linhas,
+        // Lâminas de vento: o mesmo aviso do leque de fogo do Oni: a mira trava, ele pisca e marca as linhas,
         // cada uma da largura do tiro e até a parede, onde o tiro some.
         void StartBlades(Vector2 direction)
         {

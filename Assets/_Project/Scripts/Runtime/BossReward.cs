@@ -11,7 +11,7 @@ namespace Game.Runtime
         [SerializeField] GameObject reward;
         [SerializeField] Animator animator;
 
-        // Quem é este chefe para o mestre (SA-06): ele ensina o poder do guardião que caiu. Fica no prefab porque o
+        // Quem é este chefe para o mestre: ele ensina o poder do guardião que caiu. Fica no prefab porque o
         // DisplayName é texto de tela, e mudar o nome não pode mudar o que o mestre ensina.
         [SerializeField] Guardian guardian;
 

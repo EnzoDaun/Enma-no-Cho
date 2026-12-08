@@ -47,8 +47,8 @@ namespace Game.EditorTools
             CheckWorlds();
         }
 
-        // Todo mundo em asset tem de se encaixar, e não só o da cena aberta: o Mundo 2 só entra na cena no MU-07, e
-        // um encaixe errado nele só apareceria lá.
+        // Todo mundo em asset tem de se encaixar, e não só o primeiro: os mundos são montados em jogo, e um
+        // encaixe errado no Mundo 2 ou no 3 só apareceria ao chegar nele.
         static void CheckWorlds()
         {
             foreach (var guid in AssetDatabase.FindAssets("t:WorldDefinition"))
@@ -106,7 +106,7 @@ namespace Game.EditorTools
                 floor.ClearAllTiles();
                 walls.ClearAllTiles();
                 water.ClearAllTiles();
-                // A água debaixo de uma passagem (MU-04): a mesma peça, sem colisor, para andar por cima. Só na sala
+                // A água debaixo de uma passagem: a mesma peça, sem colisor, para andar por cima. Só na sala
                 // que tem passagem: um tilemap vazio nas outras mudaria o prefab de todas.
                 var crossed = CrossedTiles(layout);
                 Tilemap crossing = null;
@@ -187,7 +187,7 @@ namespace Game.EditorTools
                     return true;
                 }
 
-                // O santuário e a margem do final dizem a própria arte (SA-01, SF-03); as salas dos mundos usam a do mundo.
+                // O santuário e a margem do final dizem a própria arte; as salas dos mundos usam a do mundo.
                 string cliffFolder = layout.CliffTileset != null ? $"Assets/_Project/Art/{layout.CliffTileset}/" : art + "Terrain/";
                 string waterFolder = layout.WaterTileset != null ? $"Assets/_Project/Art/{layout.WaterTileset}/" : art + "Water/";
                 var cliff = Tileset(cliffFolder);
@@ -287,7 +287,7 @@ namespace Game.EditorTools
         // Coluna e linha do texto (linha 0 em cima) -> célula do tilemap, com a sala centrada na origem.
         static Vector3Int Cell(int column, int row) => new Vector3Int(column - RoomLayout.Width / 2, RoomLayout.Height / 2 - row, 0);
 
-        // Centro da célula em coordenadas da sala; o Grid fica meio tile abaixo, como nas salas da Tarefa 17.
+        // Centro da célula em coordenadas da sala; o Grid fica meio tile abaixo (RoomLayout.PixelToRoom).
         static Vector2 CellCenter(int column, int row) => new Vector2(column - RoomLayout.Width / 2 + 0.5f, RoomLayout.Height / 2 - row);
 
         static TileBase WallTile(RoomLayout layout, int column, int row)
@@ -353,7 +353,7 @@ namespace Game.EditorTools
         const int CrossingOrder = -4;
         const int OverlayOrder = -4;
 
-        // Os tiles que a tela de cada passagem cobre (MU-04): a largura vem da arte, e não do texto.
+        // Os tiles que a tela de cada passagem cobre: a largura vem da arte, e não do texto.
         static HashSet<(int, int)> CrossedTiles(RoomLayout layout)
         {
             var tiles = new HashSet<(int, int)>();
@@ -427,7 +427,7 @@ namespace Game.EditorTools
                     prop.transform.localScale = new Vector3(-1f, 1f, 1f);
                 if (w.Layer == PropLayer.Standing)
                     continue;
-                // A marca no chão e o que vai por cima de outro adereço não têm colisor (aprovado no MU-02): no
+                // A marca no chão e o que vai por cima de outro adereço não têm colisor: no
                 // chão, travariam o andar onde não há nada de pé; por cima, o adereço de baixo já bloqueia. A
                 // passagem também não: anda-se por cima dela. Nem o 'sobre': quem bloqueia é a água ou a parede.
                 foreach (var collider in prop.GetComponents<Collider2D>())
@@ -456,14 +456,14 @@ namespace Game.EditorTools
                 bool solid = w.Layer == PropLayer.Standing;
                 if (child.GetComponents<Collider2D>().Any(c => c.enabled != solid))
                     return false;
-                // Sem esta conferência, trocar só a palavra (de 'chão' para 'sobre', no SA-09) deixaria a ordem antiga.
+                // Sem esta conferência, trocar só a palavra (de 'chão' para 'sobre') deixaria a ordem antiga.
                 if (!solid && child.GetComponent<SpriteRenderer>().sortingOrder != OrderOf(w.Layer))
                     return false;
             }
             return true;
         }
 
-        // O colisor segue a beirada desenhada (MU-09): o tile inteiro travava o chão das peças de borda, quase um tile
+        // O colisor segue a beirada desenhada: o tile inteiro travaria o chão das peças de borda, quase um tile
         // inteiro na borda de baixo das salas. O colisor dos tiles se desliga, e as partes de cada tile viram caixas,
         // juntadas pela linha e unidas pelo CompositeCollider2D do tilemap; regravadas só se mudarem, como a Border.
         static void SolidParts(Tilemap map, System.Func<int, int, bool> takes, System.Func<int, int, List<(float X, float Y, float W, float H)>> partsOf)
@@ -516,7 +516,7 @@ namespace Game.EditorTools
             composite.GenerateGeometry();
         }
 
-        // A parede invisível na borda (aprovada no MU-02): todo tile de chão da borda fora da porta ganha, do lado de
+        // A parede invisível na borda: todo tile de chão da borda fora da porta ganha, do lado de
         // fora, uma faixa na layer Wall. Sem ela, o ninja sairia pela abertura que a porta não cobre e pelos recuos
         // abertos até a borda (o altar do Fujin, o santuário do Raijin). Fora do tile, a faixa não tira chão da sala.
         const float BorderThickness = 0.25f;
@@ -590,7 +590,7 @@ namespace Game.EditorTools
                 go.AddComponent<BoxCollider2D>();
             }
 
-            // A porta é a corda do selo (MU-08), um desenho só em modo Tiled, centrado na fileira: o colisor cobre os
+            // A porta é a corda do selo, um desenho só em modo Tiled, centrado na fileira: o colisor cobre os
             // tiles da porta, e a corda passa meio tile para cada lado, por cima da beirada da abertura.
             var shape = LockedDoorShape.For(door.Value);
             go.transform.localPosition = CellCenter(door.Value.Column, door.Value.Row) + new Vector2(shape.CenterX, shape.CenterY);
@@ -716,7 +716,7 @@ namespace Game.EditorTools
             return child;
         }
 
-        // Paredes e água bloqueiam como as salas da Tarefa 17: layer Wall, colisor do tilemap juntado num composto.
+        // Paredes e água bloqueiam pela layer Wall, colisor do tilemap juntado num composto.
         static Tilemap TilemapIn(Transform grid, string name, string layer, int order, bool solid)
         {
             var go = Child(grid, name, Vector3.zero).gameObject;

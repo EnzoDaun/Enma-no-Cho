@@ -24,9 +24,9 @@ namespace Game.Core
         public HudBox At(float x, float y) => new HudBox(x, y, Width, Height);
     }
 
-    // Onde vai o que o HUD mostra sobre um objeto do mundo, o ícone do E e a comparação da arma (NI-08): em cima dele;
-    // se ali encostar no HUD, ao lado dele, descendo até sair de baixo das partes do HUD. Empurrar para a direita,
-    // como antes, levava a comparação a 10 tiles da arma com o objeto no canto de cima à esquerda.
+    // Onde vai o que o HUD mostra sobre um objeto do mundo, o ícone do E e a comparação da arma: em cima dele;
+    // se ali encostar no HUD, ao lado dele, descendo até sair de baixo das partes do HUD. Empurrar para a direita
+    // levaria a comparação a 10 tiles da arma com o objeto no canto de cima à esquerda.
     public static class HudPlacement
     {
         public static HudBox Place(HudBox above, HudBox beside, IReadOnlyList<HudBox> hud, float margin)

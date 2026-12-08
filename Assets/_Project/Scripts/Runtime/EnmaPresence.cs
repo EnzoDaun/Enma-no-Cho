@@ -5,7 +5,7 @@ namespace Game.Runtime
 {
     // O Enma sentado à mesa do tribunal (design, seção 7, item 3): o falando enquanto a fala dele entra, e o parado
     // nas outras horas. Troca o clipe só quando o falando liga ou desliga: tocando o parado a cada quadro, apagaria os
-    // olhos fechados que a abertura põe antes da primeira fala (NI-05).
+    // olhos fechados que a abertura põe antes da primeira fala.
     [RequireComponent(typeof(Animator))]
     public class EnmaPresence : MonoBehaviour
     {

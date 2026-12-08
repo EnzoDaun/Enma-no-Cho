@@ -27,7 +27,7 @@ namespace Game.Core
             return HealAmount;
         }
 
-        // O santuário (Tarefa 27); renascer recarrega a cena e recria a conta cheia.
+        // O altar do santuário enche os onigiris; renascer recarrega a cena e recria a conta cheia.
         public void Refill() => Count = Max;
     }
 }

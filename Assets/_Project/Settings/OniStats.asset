@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: OniStats
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.OniStats
   displayName: Oni do Sanzu
-  maxHealth: 40
+  maxHealth: 120
   phaseTwoThreshold: 0.5
   phaseTwoSpeedMultiplier: 1.25
   phaseTwoTransition: 1.2

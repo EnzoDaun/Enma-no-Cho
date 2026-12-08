@@ -15,7 +15,7 @@ namespace Game.Runtime
     }
 
     // O chefe ligado agora, para a barra: o chefe só fica ligado na arena dele. Sem o registro, o HUD teria de guardar um
-    // campo por chefe, e o Fujin e o Raijin entram na cena só com o MU-07.
+    // campo por chefe, e os chefes nascem com as salas, em jogo.
     public static class Bosses
     {
         static readonly List<IBoss> active = new List<IBoss>();

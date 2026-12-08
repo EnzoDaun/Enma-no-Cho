@@ -1,6 +1,6 @@
 namespace Game.Core
 {
-    // O save não pode sumir numa queda no meio da gravação (achado no SF-01): grava num arquivo ao lado e só troca
+    // O save não pode sumir numa queda no meio da gravação: grava num arquivo ao lado e só troca
     // pelo save quando o texto inteiro já está no disco.
     public static class AtomicFile
     {

@@ -51,7 +51,7 @@ namespace Game.Runtime
                     case RangedMove.Approach:
                         velocity = ChaseDirection(now) * stats.moveSpeed;
                         break;
-                    // shortcut: recua em linha reta, e a parede o segura; trocar pela grade se ele travar nos cantos das salas do MU-02.
+                    // Recua em linha reta, e a parede o segura: a grade só valeria a pena se ele travasse nos cantos das salas.
                     case RangedMove.Retreat:
                         velocity = -toTarget.normalized * stats.moveSpeed;
                         break;
@@ -93,7 +93,7 @@ namespace Game.Runtime
                 Radius = fireballRadius,
             };
             // Do meio do corpo, e não dos pés. Encostado na parede, o meio do corpo fica dentro dela, e a bola sumiria no
-            // quadro em que nasce (medido no IN-07: na parede de cima, o centro fica 0,54 dentro do colisor); aí ela sai
+            // quadro em que nasce (na parede de cima, o centro fica 0,54 dentro do colisor); aí ela sai
             // dos pés, um raio à frente na mira.
             Vector2 from = body.bounds.center;
             if (Physics2D.OverlapCircle(from, fireballRadius, wallMask) != null)

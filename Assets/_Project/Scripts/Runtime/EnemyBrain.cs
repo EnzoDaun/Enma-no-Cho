@@ -211,7 +211,7 @@ namespace Game.Runtime
             return Physics2D.CircleCast(origin, radius, toTarget.normalized, wallFilter, sightHits, toTarget.magnitude) == 0;
         }
 
-        // Andando nesta direção, os pés bateriam numa parede de frente antes desta distância (IN-07, o recuo do atirador)?
+        // Andando nesta direção, os pés bateriam numa parede de frente antes desta distância? É o que trava o recuo do atirador.
         // Lança o próprio colisor dos pés, como o corpo andaria. Só conta a parede com a face contra a direção: a parede
         // ao lado, em que ele raspa, deixa deslizar, e contada travaria o recuo de quem ainda tem para onde ir.
         protected bool BlockedToward(Vector2 direction, float distance)

@@ -191,10 +191,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f94ec893da95bb74babacba412f15f8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.Runtime.BlacksmithForge
-  offer: "Esse ferro \xE9 fraco. Me d\xEA {0} moedas."
+  offers:
+  - "Ferro fraco. Como voc\xEA. Me d\xEA {0} moedas."
+  - "Melhorou. Voc\xEA, n\xE3o. Mais {0} moedas."
   forgeOption: Forjar ({0} moedas)
   declineOption: "Agora n\xE3o"
-  delivered: "Agora sim. N\xE3o a desonre."
+  deliveries:
+  - "Agora corta. N\xE3o a desonre."
+  - "Mais que isso, s\xF3 o kanab\u014D do Oni. V\xE1."
   refused: Sem moedas, sem ferro.
   maxed: "Esse ferro j\xE1 deu tudo o que tinha."
 --- !u!1 &6527698055634966453

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    // A barreira do NI-02 na suíte: nenhuma imagem do conjunto de arte do jogo entra com procedência
+    // A barreira de metadados na suíte: nenhuma imagem do conjunto de arte do jogo entra com procedência
     // embutida ou com o programa que a gravou. Limpar a imagem é de quem importa.
     public class ArtMetadataTests
     {

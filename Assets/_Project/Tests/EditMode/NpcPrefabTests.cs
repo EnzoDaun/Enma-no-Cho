@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.Tests.EditMode
 {
     // Os NPCs do santuário são prefabs gerados pelo OwnArtImporter, que os recria do zero quando a arte muda; a fala
-    // (SA-02) foi posta depois, à mão. Sem esta barreira, uma reimportação apagaria as falas sem aviso. O componente é
+    // foi posta depois, à mão. Sem esta barreira, uma reimportação apagaria as falas sem aviso. O componente é
     // lido pelo nome: o assembly dos testes não referencia o Game.Runtime.
     public class NpcPrefabTests
     {
@@ -37,7 +37,7 @@ namespace Game.Tests.EditMode
             Assert.IsNotEmpty(linesSo.FindProperty("displayName").stringValue, $"o {npc} fala sem nome na caixa");
         }
 
-        // O boneco de palha (SA-08) leva golpe pelo filho Hurtbox, na camada que o arco, o shuriken e o Raiton procuram, e
+        // O boneco de palha leva golpe pelo filho Hurtbox, na camada que o arco, o shuriken e o Raiton procuram, e
         // pisca com os quadros do golpe; o hit_00 é o parado. A reimportação da arte o deixaria um adereço que não apanha.
         [Test]
         public void Dummy_TakesHitsAndShowsTheBlink()
@@ -52,7 +52,7 @@ namespace Game.Tests.EditMode
             Assert.AreEqual(LayerMask.NameToLayer("Enemy"), hurtbox.gameObject.layer, "o Hurtbox fica na camada Enemy");
         }
 
-        // A forja (SA-03) também foi posta à mão no prefab do ferreiro, ao lado do NpcTalk, que a chama no fim das falas.
+        // A forja também foi posta à mão no prefab do ferreiro, ao lado do NpcTalk, que a chama no fim das falas.
         [Test]
         public void Blacksmith_OffersTheForge()
         {
@@ -60,7 +60,7 @@ namespace Game.Tests.EditMode
             Assert.IsNotNull(prefab.GetComponent("BlacksmithForge"), "o ferreiro perdeu a forja: a reimportação da arte recriou o prefab");
         }
 
-        // O ensino dos poderes (SA-06) foi posto à mão no prefab do mestre, como a forja no do ferreiro.
+        // O ensino dos poderes foi posto à mão no prefab do mestre, como a forja no do ferreiro.
         [Test]
         public void Master_TeachesThePowers()
         {
@@ -68,7 +68,7 @@ namespace Game.Tests.EditMode
             Assert.IsNotNull(prefab.GetComponent("MasterTeaching"), "o mestre perdeu o ensino dos poderes: a reimportação da arte recriou o prefab");
         }
 
-        // O sapo fica no chão ao lado do mestre e não fala (SA-02).
+        // O sapo fica no chão ao lado do mestre e não fala.
         [Test]
         public void Frog_DoesNotTalk()
         {

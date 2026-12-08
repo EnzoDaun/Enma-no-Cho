@@ -43,7 +43,7 @@ namespace Game.Runtime
         public int whirlwindDamage = 1;
         public float whirlwindRecover = 0.8f;
 
-        // O mesmo leque do Oni (CH-04), com 3 linhas: os 30° e o raio vêm da medida de lá.
+        // O mesmo leque do Oni, com 3 linhas: os 30° e o raio vêm da medida de lá.
         [Header("Lâminas de vento")]
         public int bladeLines = 3;
         public float bladeSpacing = 30f;

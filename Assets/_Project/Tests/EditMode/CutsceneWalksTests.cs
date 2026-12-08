@@ -3,8 +3,8 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    // A chegada de quem anda na cena (IN-08): na emboscada, os ninjas dos lados chegavam depois do ataque pedido, e o
-    // parado da chegada apagava a pose de ataque deles.
+    // A chegada de quem anda na cena: na emboscada, os ninjas dos lados chegam depois do ataque pedido, e sem a regra o
+    // parado da chegada apagaria a pose de ataque deles.
     public class CutsceneWalksTests
     {
         [Test]

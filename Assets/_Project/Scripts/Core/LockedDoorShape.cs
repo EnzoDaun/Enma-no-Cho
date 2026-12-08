@@ -1,6 +1,6 @@
 namespace Game.Core
 {
-    // O desenho da porta trancada (MU-08), em tiles: a corda tem pontas de 8 px e um meio de 16 px por tile da porta,
+    // O desenho da porta trancada, em tiles: a corda tem pontas de 8 px e um meio de 16 px por tile da porta,
     // então passa meio tile para cada lado da fileira, por cima da beirada que alarga a abertura que se vê.
     public readonly struct LockedDoorShape
     {

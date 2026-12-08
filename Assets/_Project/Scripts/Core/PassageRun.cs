@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Game.Core
 {
-    // A passagem do torii na borda de cima da arena (CH-05): as caixas invisíveis vizinhas, de 1 tile cada, que contêm a
+    // A passagem do torii na borda de cima da arena: as caixas invisíveis vizinhas, de 1 tile cada, que contêm a
     // coluna do selo. Sem a regra, o selo abriria o recuo do altar, que também é chão encostado na borda.
     public static class PassageRun
     {

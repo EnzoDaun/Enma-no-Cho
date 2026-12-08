@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    // O NI-07 na suíte: a arma do golpe é a do jogo, na mão. Se a pose para a esquerda voltar com uma
+    // Uma arma só no golpe: a arma do golpe é a do jogo, na mão. Se a pose para a esquerda voltar com uma
     // arma desenhada, o ninja aparece com duas armas no golpe, até com a lança e o sai.
     public class NinjaPoseTests
     {

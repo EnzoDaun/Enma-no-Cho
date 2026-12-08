@@ -26,7 +26,7 @@ namespace Game.Runtime
         [Header("Atirador (design, seção 6)")]
         // Mais perto que isto, o atirador recua antes de atirar de novo; o attackRange é até onde ele atira.
         public float retreatRange = 2.5f;
-        // Com uma parede de frente a menos que isto atrás dele, o recuo está travado e ele atira em vez de recuar (IN-07).
+        // Com uma parede de frente a menos que isto atrás dele, o recuo está travado e ele atira em vez de recuar.
         public float retreatClearance = 0.5f;
         public float projectileSpeed = 6f;
 
