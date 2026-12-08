@@ -172,6 +172,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
 | 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-05 | Sair escondido no navegador | Enzo | EN-00 |
+| 14 | SF-07 | O altar cura e diz que salvou | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | SF-04, EN-05 |
@@ -2896,6 +2897,36 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   andam depois de um clique, e a navegação automática pula botão desligado. O `git diff` da
   cena ficou só com o componente; a altura da câmera e o `disabledAlpha` que o editor
   regravou voltaram ao texto de antes. Suíte: 286 de 286.
+
+### SF-07 · O altar cura e diz que salvou
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SF-02
+- **Referências:** design, seções 3 ("Sala segura") e 5.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** o altar de Jizō enche a vida do ninja, além dos onigiris, e mostra "Jogo
+  salvo" na tela depois da fala.
+- **Por que:** jogando o build do itch.io, o altar salvava sem dizer nada além da fala, e a
+  vida ficava como estava.
+- **Critérios de aceite:**
+  - com o E no altar, a vida e os onigiris voltam cheios;
+  - quando a fala de Jizō fecha, "Jogo salvo" aparece na tela e some sozinho, sem tecla;
+  - sem caixa de diálogo na cena, o aviso aparece logo depois de salvar.
+- **Fora do escopo:** —
+- **Plano:**
+  - *Arquivos:* `Runtime/ScreenNotice.cs`, um texto curto no `PixelCanvas` que aparece,
+    fica e some pelo tempo sem escala, e que recomeça se outro aviso chegar no meio (o
+    NI-10 usa o mesmo para o que o item deu); o objeto `Notice` entra na `Game.unity` por
+    script fora do Play, com a `NormalFont` em 9 px e a cor creme do título das salas.
+    `Runtime/JizoAltar.cs` chama o `HealFull` junto com o `RefillOnigiris` e mostra o
+    aviso no fim da fala. Sem lógica nova que pague teste: a cura é o `Health.Heal`, já
+    testado, e o aviso é tela.
+  - *Design:* a seção 3 diz que o altar cura e mostra o aviso; a seção 5 ganha o tempo do
+    aviso.
+  - *Prova:* em Play, no santuário, o ninja com a vida em 2, o E apertado pelo teclado
+    real e a fala avançada pelo clique real; a vida cheia no HUD e o aviso na captura, e
+    a captura de 3 s depois sem ele; console sem erro e `git diff` sem ruído.
+  - *Commits:* `card SF-07: plano`; `card SF-07: altar cura e diz que salvou`, que muda o
+    estado para CONCLUÍDO.
 
 ### SF-04 · Build final e conferência da rubrica
 
