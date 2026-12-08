@@ -175,6 +175,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | SF-07 | O altar cura e diz que salvou | Enzo | SF-02 |
 | 14 | NI-09 | Voltar ao menu pede confirmação | Enzo | NI-06, SF-02 |
 | 14 | CH-07 | Oni e Raijin com a vida da progressão | Enzo | CH-03, CH-04, SA-03 |
+| 14 | NI-10 | Descrição dos itens e do poder | Enzo | NI-06, SA-04, SA-06, SF-07 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | SF-04, EN-05 |
@@ -3016,6 +3017,46 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `BossPhaseTracker` com os números dos assets, o Oni fica na fase 1 com 61 e entra na 2
   com 60; o Raijin, com 36 e 35. A luta inteira, no build, vai para a lista do SF-04.
   Suíte: 286 de 286.
+
+### NI-10 · Descrição dos itens e do poder
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** NI-06, SA-04, SA-06, SF-07
+- **Referências:** design, seções 4 ("Pausa", "Equipáveis e amuletos", "Poderes") e 5.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** os equipáveis e os amuletos dizem o que fazem na pausa, no chão e ao pegar,
+  e o poder do botão direito diz na pausa o que faz, quanto Ki gasta e quanto dano dá.
+- **Por que:** jogando o build do itch.io, só as armas diziam o que eram; um item ou um
+  amuleto entrava sem o jogador saber o que tinha mudado.
+- **Critérios de aceite:**
+  - na pausa, embaixo do painel do ninja, os ícones dos equipáveis e dos amuletos; com o
+    mouse num deles, a linha embaixo diz o nome e o efeito; fora deles, a linha descreve o
+    poder do botão direito (custo em Ki e dano);
+  - no chão, o item em foco do E mostra o nome e o efeito em cima, como a arma;
+  - ao pegar, o aviso do SF-07 diz o que o item deu;
+  - todo número sai dos assets: o efeito dos campos do `ItemStats`, o custo e o dano do
+    poder do `PlayerStats`, que ganha o `shurikenCost` (hoje o 1 padrão do `TrySpend`).
+- **Fora do escopo:** o Fūton, que vai no Shift, já tem nome nos controles e não é o poder
+  do botão direito.
+- **Plano:**
+  - *TDD:* `Core/ItemDescription.cs`, com o `Effect(AttributeBonus)`, que escreve o efeito
+    na ordem Vida máxima, Ki máximo, Força e Velocidade, com o sinal ("Força +2, Velocidade
+    -1"). Casos em `ItemDescriptionTests.cs`: a Bandana; a máscara, com o negativo; o
+    amuleto de vida; o de Ki; os quatro juntos, na ordem; nenhum bônus dá texto vazio. O
+    esqueleto devolve vazio: só o último caso passa no RED.
+  - *Arquivos:* `PlayerStats` ganha o `shurikenCost` e os textos dos dois poderes, com o
+    custo e o dano no lugar de `{0}` e `{1}`; o `PlayerController` gasta o `shurikenCost`.
+    `ItemPickup` mostra o aviso ao pegar. O `Hud` mostra o nome e o efeito do item em
+    foco no texto da comparação. `Runtime/PauseItems.cs` monta os ícones e a linha quando
+    a pausa abre, e `Runtime/PauseTip.cs` troca a linha com o mouse em cima do ícone. Na
+    `Game.unity`, por script fora do Play, o `ItemsPanel` entra no `PausePanel`, embaixo
+    do painel do ninja: quatro espaços de 24 px e uma linha de 9 px.
+  - *Design:* a seção 4 diz o que aparece na pausa, no chão e ao pegar.
+  - *Prova:* o RED e o GREEN; em Play, com a Bandana, a máscara, os dois amuletos e o
+    Raiton, a captura da pausa com o mouse fora dos ícones (o poder) e a de cada ícone pela
+    linha; a captura do item em foco no chão e a do aviso ao pegar; console sem erro e
+    `git diff` sem ruído.
+  - *Commits:* `card NI-10: plano`; `card NI-10: efeito dos itens em texto`;
+    `card NI-10: descrições na pausa, no chão e ao pegar`, que muda o estado para CONCLUÍDO.
 
 ### SF-04 · Build final e conferência da rubrica
 
