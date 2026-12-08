@@ -3140,7 +3140,7 @@ depois dele.
 
 ### EN-05 · Repositório pronto para a avaliação
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-00
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** EN-00
 - **Referências:** design, seções 2 e 11.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o repositório sem assets sem uso, com o código comentado nas lógicas complexas, o
@@ -3180,6 +3180,21 @@ depois dele.
     `card EN-05: comentários dos testes`; `card EN-05: design descreve o jogo`;
     `card EN-05: configuração local fora do repositório`; `card EN-05: conclusão`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** saíram 1585 arquivos sem uso de `Assets/_Project` (785 arquivos e os
+  800 `.meta` deles e das pastas). Os comentários do Core, do Runtime, do
+  Editor e dos testes deixaram de citar cards e datas, com mais dois commits para o que a
+  varredura ainda achou (`comentários que sobraram da varredura` e `comentário do
+  RoomLayout`). O cabeçalho dos poderes no `PlayerController` e três mensagens do
+  `RoomLayoutTests` falam do jogo (`textos do código falam do jogo`). No design, a
+  Japan Props 02, que saiu do jogo com os assets sem uso, deixou a seção 11 e a 12, e o
+  aviso de repositório privado virou, na seção 12, o fato do histórico com a arte do chierit
+  e do Cainos e a revisão das licenças pendente (`licenças sem a Japan Props 02 e o
+  histórico do Git em aberto`). A varredura, por `git grep -I` nos arquivos versionados
+  (pula binário, onde "IA" e "AI" aparecem por acaso), fora deste plano, não achou nada por
+  Claude, Anthropic, ChatGPT ou PixelLab sem diferenciar maiúsculas, por IA ou AI como
+  palavra, por Enzo ou Miguel, nem por referência a card; as mesmas buscas neste plano
+  acham 2, 1, 201 e 497 linhas, prova de que o filtro funciona. Os nomes do grupo entram nos
+  créditos no EN-02. Suíte: 297 de 297.
 
 
 ### EN-02 · README
