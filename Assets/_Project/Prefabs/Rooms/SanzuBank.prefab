@@ -4465,7 +4465,7 @@ MonoBehaviour:
   door: {fileID: 0}
   exitTrigger: {fileID: 0}
   entryPoint: {fileID: 5215232239485265157}
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 811d2bf08acd3484abaa516cbe1c8c10, type: 3}
   layoutText: {fileID: 0}
 --- !u!1 &7998062760258956699
 GameObject:
