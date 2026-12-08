@@ -99,7 +99,7 @@ atirador faz o papel dela.
 | 12 | Enzo | Recompensas, ferreiro, poderes e baús | 7, 8, 9 e 11 |
 | 13 | Miguel | Fluxo e save | 5, 6, 7, 8, 11 e 12 |
 | 14 | Enzo | Final e build | todos os anteriores |
-| 15 | Miguel | README | 14 |
+| 15 | Enzo | Repositório e README | 14 |
 | 16 | Enzo | Entrega | 2, 14 e 15 |
 
 Se o bloco seguinte de alguém estiver esperando um pull request do outro, adiante um
@@ -172,7 +172,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
 | 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
-| 15 | EN-02 | README | Miguel | SF-04 |
+| 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
+| 15 | EN-02 | README | Enzo | SF-04, EN-05 |
 | 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
 | 16 | EN-03 | Documentação em PDF | Enzo | SF-04 |
 | 16 | EN-04 | Apresentação e defesa | Enzo | EN-01, EN-02, EN-03 |
@@ -2875,13 +2876,60 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   de correção na hora.
 - **Plano:** a escrever quando o card entrar em andamento.
 
-## Bloco 15 — README (Miguel)
+## Bloco 15 — Repositório e README (Enzo)
+
+Feito na `bloco-14-build-final`: a limpeza do repositório vem antes do build final (SF-04), e o README
+depois dele.
+
+### EN-05 · Repositório pronto para a avaliação
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-00
+- **Referências:** design, seções 2 e 11.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** o repositório sem assets sem uso, com o código comentado nas lógicas complexas, o
+  design descrevendo o jogo e sem arquivo de configuração local.
+- **Critérios de aceite:**
+  - nada em `Assets/_Project` fica sem uso: cada asset é carregado por uma cena do build, por um
+    prefab usado, por um asset de `Settings`, por um texto de sala ou por código;
+  - depois de apagar, a suíte e o console sem erro e as duas cenas sem referência perdida;
+  - os comentários dizem o porquê e o que quebra sem aquilo; o diff deles só tem comentário;
+  - o design fala do que o jogo é, sem nomes de quem decide, sem datas de aprovação e sem
+    histórico do que foi descartado.
+- **Fora do escopo:** licenças e troca de arte de terceiros.
+- **Plano:**
+  - *Assets sem uso:* um script, fora de Play, marca como usado o que as duas cenas do build
+    carregam (dependências recursivas), os prefabs alcançados por elas, os assets de `Settings` e
+    as dependências deles, as pastas `Resources`, os nomes de adereços citados nos textos das
+    salas (`Prefabs/Rooms/*.txt`), para o "Enma/Montar salas" continuar montando todas as salas, e
+    os nomes e caminhos citados nos `.cs`, inclusive no Editor e nos Tests. O que sobra é a lista
+    de candidatos, mostrada antes de apagar. Depois, `git rm` de cada um e do `.meta`.
+  - *Comentários:* um commit por pasta (Core, Runtime, Editor e Tests). Saem as referências a
+    cards, as datas de teste e o que só repete a linha; "design, seção N" fica onde aponta a
+    origem de uma regra ou de um número. Prova: um script fora do repositório tira os comentários
+    do antes e do depois de cada arquivo, respeitando as strings, e confere que o resto é igual;
+    a suíte passa com a mesma contagem.
+  - *Design:* saem os nomes de quem decide ou pede, as datas de aprovação, o histórico do que foi
+    descartado, a lista "Fora do projeto", as menções a IA e os apontamentos para este plano; o
+    resto da seção 11 fica como está.
+  - *Configuração local:* `git rm --cached .claude/settings.json`, a pasta no `.git/info/exclude`
+    e a linha dela fora do `.gitignore`; o arquivo continua no disco. O
+    `tools/widen_font_space.py` fica: gera a fonte do jogo a partir da original do Ninja
+    Adventure e documenta o que mudou nela.
+  - *Varredura:* em todo o repositório, fora de `Library`, `Temp` e deste plano, pelos nomes de
+    ferramentas, pelos nomes das pessoas e por referências a cards; a exceção esperada são os
+    nomes do grupo nos créditos (`Settings/Credits.txt` e README).
+  - *Commits:* `card EN-05: plano`; `card EN-05: assets sem uso`; `card EN-05: comentários do
+    Core`; `card EN-05: comentários do Runtime`; `card EN-05: comentários do Editor`;
+    `card EN-05: comentários dos testes`; `card EN-05: design descreve o jogo`;
+    `card EN-05: configuração local fora do repositório`; `card EN-05: conclusão`, que muda o
+    estado para CONCLUÍDO.
+
 
 ### EN-02 · README
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SF-04
+- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-04, EN-05
 - **Referências:** design, seções 2, 8 e 11.
-- **Branch:** `bloco-15-readme`
+- **Branch:** `bloco-14-build-final`
 - **Entrega:** o `README.md` na raiz: o que é o jogo, como clonar, abrir no Unity
   6000.5.9f1, compilar e rodar, as capturas de tela, o link da página, a estrutura de
   pastas e os créditos.
