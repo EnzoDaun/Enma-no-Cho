@@ -3119,7 +3119,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-04 · Build final e conferência da rubrica
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** os outros cards dos
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** os outros cards dos
   Blocos 1 a 14, menos os cortados; EN-05 e EN-02, porque os nomes do grupo nos créditos
   entram no build
 - **Referências:** design, seções 1 (nome do produto) e 2.
@@ -3153,6 +3153,19 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     ordem, para o Enzo jogar; o que travar a entrega vira card de correção na hora.
   - *Commits:* `card SF-04: plano`; `card SF-04: template mínimo no navegador`;
     `card SF-04: conclusão`, depois da lista jogada, que muda o estado para CONCLUÍDO.
+- **Resultado:** o build WebGL saiu sem erro (6 avisos), com as duas cenas, em
+  `Builds/EnmaNoCho/`, sem acento nos nomes dos arquivos e com "Enma no Chō" no nome do
+  produto; o `index.html` é o do Minimal, sem a barra da Unity, e o `Builds/EnmaNoCho.zip`
+  tem o `index.html` na raiz. Servido localmente com o `Content-Encoding: gzip`, cada
+  arquivo respondeu. Na página do itch.io ainda não pública, o build foi jogado do menu ao
+  final, em 2026-12-08, e todos os itens da lista passaram: o menu sem o "Sair", os nomes
+  nos créditos, a imagem, o som, o teclado e o mouse, a pausa ao trocar de janela, a
+  Vignette e o Color Adjustments iguais aos do editor, as descrições dos itens com o mouse,
+  a vida dos três chefes, o altar curando e mostrando "Jogo salvo", as falas do ferreiro, a
+  confirmação do "Menu", o save depois de recarregar a página, o final com os créditos e o
+  "Continuar" depois do final voltando à última sala segura. A seção 2 do design ficou
+  conferida contra o build; o que ela cobra fora do build (o PDF, a página pública e a
+  apresentação) segue nos cards do Bloco 16.
 
 ## Bloco 15 — Repositório e README (Enzo)
 
