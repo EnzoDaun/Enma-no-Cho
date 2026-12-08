@@ -2606,7 +2606,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-03 · Final (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** CH-05, MU-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-05, MU-04
 - **Referências:** design, seções 1 ("Final") e 3 ("Final"); `arte-propria/World3`.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** a cena do final, da morte do Oni aos créditos, com a margem do Sanzu
@@ -2615,7 +2615,52 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - a margem bate com a cena aprovada em `World3/Reference`;
   - o final não mexe no save, e "Continuar" volta à última sala segura.
 - **Fora do escopo:** mudar as falas.
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano** (aprovado pelo Enzo em 2026-12-07):
+  - *Fora da cena primeiro:* o Bloco 13 do Miguel mexe no `GameFlow` e na `Game.unity`; tudo o que fica
+    fora deles vem antes, e o commit que toca a `Game.unity`, o `GameFlow.cs`, o `SixCoins.cs`, a
+    `MainMenu.unity` (que o SF-02 também muda, com o "Continuar") e, se for o caso, o `Oni.prefab` só sai
+    depois de o Enzo combinar com o Miguel o que muda ali.
+  - *Arte da sala fora dos mundos:* o montador escolhe o terreno e a água pelo mundo que lista a sala, e sala
+    sem mundo sai com a arte do Mundo 1. A margem não entra no `World3.asset`, porque viraria sala jogável
+    depois da arena, que não tem saída. A lista ganha a palavra `água <pasta>`, ao lado de `penhasco` e
+    `caminho`, que o santuário já usa; descartei `mundo <pasta>`, um segundo jeito de escolher a arte.
+  - *A margem* (`SanzuBank.txt`), montada pelo "Enma/Montar salas", com `penhasco World3/Terrain` e
+    `água World3/Water`: a margem de cá embaixo, entre duas lanternas azuis; o rio no meio; a margem de lá
+    no alto, com a família num vão entre as higanbanas. Sem `E`: a corda da porta de trás apareceria
+    embaixo, e a cena aprovada não tem; o `EntryPoint` fica no prefab, que o montador preserva. No prefab,
+    como na Arena do Sanzu, o `World3Light`, a névoa e as chamas do rio, e uma faixa de névoa
+    (`Environment/Fog`, já no projeto) sobre a margem de lá, que apaga a família.
+  - *O roteiro do final* (`Settings/Ending.asset`), no `CutscenePlayer` da abertura, que ganha
+    `Play(roteiro)`: com dois, os dois ouviriam o mesmo botão de pular e o mesmo OK do nome. Tribunal, as
+    duas falas de Enma, o branco de 0,6 s da abertura, a margem, o shinobi andando até a beira, a espera,
+    o escuro e "Fim". O `Move` passa a contar da sala atual, como o enum já diz: o ninja fica na raiz da
+    cena, e o destino dele seria em coordenada do mundo. Pular o final leva aos créditos. A música da
+    margem é a do tribunal.
+  - *As almas* saindo do Oni: arte própria, que chega em `arte-propria/World3/Ending` antes do commit do
+    roteiro; sem ela, o card para ali. Quantas, de onde, a velocidade e quando somem ficam no asset.
+  - *Créditos:* o texto sai da `MainMenu.unity` para `Settings/Credits.txt`, lido pelo `CreditsText` no
+    menu e no final, para ter um dono só; no final, sobem pela `CreditsScroll` (`Game.Core`) e acabam no
+    menu. A Vitória da demo sai: sem ela, seria código morto.
+  - *TDD* (o esqueleto devolve valor neutro): em `RoomLayoutTests`, (1) `água World3/Water` dá
+    `WaterTileset` "World3/Water" e (2) sala sem a linha dá nulo — no RED, falha só o 1; em
+    `CreditsScrollTests`, (1) em t = 0 o topo do texto está na borda de baixo, (2) depois de t segundos
+    subiu velocidade × t, (3) com a última linha na tela, não terminou, e (4) com a última linha acima da
+    borda de cima, terminou — no RED, falham o 2 e o 4.
+  - *Prova:* depois de montar, os 18 prefabs que já existem iguais ao git e o md5 igual na segunda rodada;
+    a margem renderizada a 1:1, sem tom contra `ending_bank_raw.png` (pixels iguais) e com tom contra
+    `ending_bank_toned.png` (pixels a até 8 pontos por canal e diferença média); a abertura do IN-08 com
+    os três ninjas nos mesmos pontos, atacando juntos, antes e depois do `Move` novo; se a troca para a
+    margem deixa um quadro sem o branco (`frameCount`); o save: ninguém chama `SaveFile.Write` e o
+    `save.json` igual antes e depois de jogar o final; a barreira do NI-02; a suíte inteira e o console sem
+    erro antes de cada commit; no fim, o final jogado pela entrada de verdade.
+  - *Commits:* `card SF-03: plano`; `card SF-03: palavra água no texto da sala` (com a seção 8 do
+    design); `card SF-03: arte da família`; `card SF-03: margem do Sanzu`;
+    `card SF-03: créditos num texto só`; `card SF-03: rolagem dos créditos`;
+    `card SF-03: roteiro do final` (com as almas); `card SF-03: final na cena`; `card SF-03: conclusão`.
+  - *Números a decidir:* a velocidade dos créditos, o tempo do "Fim" e das esperas, a beira e o
+    `EntryPoint`, a transparência da névoa sobre a família, as posições medidas na cena aprovada e as
+    almas.
+  - *Fica de fora:* mudar as falas; o "Continuar" (SF-02); o EN-00 e o SF-04.
 
 ### EN-00 · Teste de publicação no itch.io
 
