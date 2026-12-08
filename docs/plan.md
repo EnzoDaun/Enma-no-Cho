@@ -180,6 +180,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados; EN-05, EN-02 |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | EN-05 |
+| 15 | EN-06 | Revisão final do repositório | Enzo | EN-05, EN-02 |
 | 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
 | 16 | EN-03 | Documentação em PDF | Enzo | SF-04 |
 | 16 | EN-04 | Apresentação e defesa | Enzo | EN-01, EN-02, EN-03 |
@@ -3157,15 +3158,16 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   `Builds/EnmaNoCho/`, sem acento nos nomes dos arquivos e com "Enma no Chō" no nome do
   produto; o `index.html` é o do Minimal, sem a barra da Unity, e o `Builds/EnmaNoCho.zip`
   tem o `index.html` na raiz. Servido localmente com o `Content-Encoding: gzip`, cada
-  arquivo respondeu. Na página do itch.io ainda não pública, o build foi jogado do menu ao
-  final, em 2026-12-08, e todos os itens da lista passaram: o menu sem o "Sair", os nomes
+  arquivo respondeu. Na página do itch.io, o build foi jogado do menu ao final, em
+  2026-12-08, e todos os itens da lista passaram: o menu sem o "Sair", os nomes
   nos créditos, a imagem, o som, o teclado e o mouse, a pausa ao trocar de janela, a
   Vignette e o Color Adjustments iguais aos do editor, as descrições dos itens com o mouse,
   a vida dos três chefes, o altar curando e mostrando "Jogo salvo", as falas do ferreiro, a
   confirmação do "Menu", o save depois de recarregar a página, o final com os créditos e o
   "Continuar" depois do final voltando à última sala segura. A seção 2 do design ficou
   conferida contra o build; o que ela cobra fora do build (o PDF, a página pública e a
-  apresentação) segue nos cards do Bloco 16.
+  apresentação) segue nos cards do Bloco 16. A página do itch.io é pública desde a manhã de
+  2026-12-08, e o build no ar é este, com o template Minimal.
 
 ## Bloco 15 — Repositório e README (Enzo)
 
@@ -3285,6 +3287,51 @@ Feito na `bloco-14-build-final`: a limpeza do repositório e o README vêm antes
   em `d8c448e` trouxe o README e as capturas; o Unity 6000.5.9f1 abriu o clone em
   `-batchmode -runTests -testPlatform EditMode`, importou os assets, compilou sem nenhum
   `error CS` no log e passou 297 de 297 testes, com saída 0. Suíte: 297 de 297.
+
+### EN-06 · Revisão final do repositório
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-05, EN-02
+- **Referências:** design, seções 11 e 12.
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** comentários que não apontam para arquivos fora do repositório, o projeto sem
+  os restos do modelo do Unity, a seção 12 do design só com o que está em aberto e o README
+  com a arte original antes da tabela de terceiros.
+- **Critérios de aceite:**
+  - nenhum comentário nem texto do Inspector em `Assets` cita os `LEIA.txt` ou a pasta
+    `arte-propria`, que quem clona não tem; cada um diz o fato que eles davam;
+  - os restos do modelo saem sem referência perdida: o console fica sem erro e as duas
+    cenas do build abrem;
+  - nada do que o jogo carrega muda: o build do SF-04, no itch.io, continua valendo e não é
+    refeito.
+- **Fora do escopo:** o build; o `Assets/Settings/InputSystem_Actions.inputactions`, que
+  está nos `preloadedAssets` e entra no build; licenças.
+- **Plano:**
+  - *Comentários:* as 18 linhas de `git grep -n -I -E 'LEIA|arte-propria' -- Assets`, em 7
+    arquivos (`ArtFrames`, `OwnArtImporter`, `FujinBrain`, `OniBrain`, `RaijinBrain`,
+    `TrainingDummy` e `Whirlwind`), reescritas com o fato: o tempo por quadro, o lado
+    desenhado, o pivô. O `Header` da volta da rajada no `FujinBrain` é texto do Inspector e
+    muda junto. Prova: um script fora do repositório tira os comentários do antes e do
+    depois de cada arquivo, respeitando as strings, e confere que o resto é igual, com o
+    `Header` como única diferença; a suíte com a mesma contagem; no fim, o mesmo `git grep`,
+    terminando com um `echo` que diz que a saída vazia é nenhuma referência.
+  - *Restos do modelo:* `Assets/Scenes/SampleScene.unity`,
+    `Assets/Settings/Lit2DSceneTemplate.scenetemplate` e
+    `Assets/Settings/Scenes/URP2DSceneTemplate.unity`, com os `.meta`, e as pastas
+    `Assets/Scenes` e `Assets/Settings/Scenes`, que ficam vazias, com os `.meta` delas.
+    Antes, o `git grep` pelo guid de cada um acha só o próprio `.meta` e, para a cena
+    URP2D, o `.scenetemplate` do mesmo modelo. Depois, console sem erro e a `MainMenu` e a
+    `Game` abrindo.
+  - *Design:* a seção 12 perde três linhas que não descrevem nada em aberto no jogo: as
+    falas do tribunal e do final como rascunho, os valores da seção 5 a ajustar jogando e
+    o `japan_pack`, que o jogo não usa. Ficam o histórico do Git e a água.
+  - *README:* a frase da arte original vem antes da tabela de terceiros e diz que a maior
+    parte das imagens do jogo é original, feita para este jogo, com a lista que já está
+    lá. Na estrutura das pastas, o `tools/widen_font_space.py` diz que precisa do pacote
+    original do Ninja Adventure e que a fonte gerada já está no projeto.
+  - *Commits:* `card EN-06: plano`; `card EN-06: comentários sem arquivos de fora`;
+    `card EN-06: sem os restos do modelo do Unity`; `card EN-06: em aberto do design`;
+    `card EN-06: README com a arte original primeiro`; `card EN-06: conclusão`, que muda o
+    estado para CONCLUÍDO.
 
 ## Bloco 16 — Entrega (Enzo)
 
