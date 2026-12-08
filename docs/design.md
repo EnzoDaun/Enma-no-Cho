@@ -22,7 +22,7 @@ Jogo 2D top-down em pixel art, de ação e boss rush, inspirado em Titan Souls,
 Enter the Gungeon e The Binding of Isaac. O foco é um combate rápido,
 responsivo e legível, e não a quantidade de conteúdo.
 
-**Abertura** (rascunho), só em jogo novo e com opção de pular:
+**Abertura**, só em jogo novo e com opção de pular:
 
 1. Prólogo num campo aberto ao entardecer, sem o jogador controlar nada. Texto na
    tela: "Nas montanhas de Iga, uma emboscada." O shinobi está cercado por ninjas
@@ -33,26 +33,25 @@ responsivo e legível, e não a quantidade de conteúdo.
 4. Enma: "Diga seu nome, alma." O campo do nome aparece dentro da cena.
 5. Enma: "{nome}. O Oni que guarda o rio Sanzu se rebelou e devora as almas que
    tentam atravessar." / "Uma alma forte como a sua pode detê-lo. Cumpra esse
-   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera." /
-   "Quando um guardião cair, procure o torii que se abrir. Jizō guarda quem caminha."
+   trabalho e será julgado digno." / "Do outro lado do rio, sua família te espera."
 6. A tela pisca branco, como uma lembrança. O shinobi: "...Minha família. Eu aceito."
 
 O nome tem até 12 letras, só com caracteres que a fonte desenha; vazio vira
 "Shinobi". Ele aparece nas falas no lugar de {nome} e é guardado no save.
 
-Falas do renascimento (rascunho), ditas no tribunal depois de cada morte:
+Falas do renascimento, ditas no tribunal depois de cada morte:
 
 1. "De volta, {nome}? A morte não te livra do julgamento."
 2. "O Sanzu ainda espera. Vá."
 
-Falas do santuário de Jizō (rascunho), uma de cada, para dar o tom (seção 3):
+Falas do santuário de Jizō, uma de cada, para dar o tom (seção 3):
 
 - Ferreiro: "Ferro fraco. Como você. Me dê 10 moedas."
-- Tanuki: "Moedas de alma morta são as que mais brilham, sabia?"
+- Tanuki: "Moedas de alma morta são as que mais brilham, sabia? Tlim, tlim!"
 - Mestre: "O vento que te empurrou agora te obedece. Respire."
 - Altar de Jizō, ao salvar: "Jizō guarda o caminho que você já andou."
 
-**Final** (rascunho), depois do Oni:
+**Final**, depois do Oni:
 
 1. O Oni cai com a animação de morte, e as almas que ele devorou saem do corpo dele e
    sobem. No chão ficam as seis moedas da travessia: a alma paga seis mon para cruzar o
