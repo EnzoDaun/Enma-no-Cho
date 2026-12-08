@@ -167,6 +167,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 13 | MU-07 | Os três mundos no fluxo | Miguel | MU-02, MU-03, MU-04, IN-05 |
 | 13 | SF-02 | Salvar no altar e Continuar | Miguel | SF-01, SA-01, SA-03, SA-06 |
 | 13 | SA-05 | Mercador (abaixo da linha de corte) | Miguel | SA-02, SA-04 |
+| Correção | MU-09 | Borda do penhasco andável | Miguel | MU-01 |
+| Correção | IN-09 | Inimigos comuns ordenados pelo pé | Miguel | IN-05 |
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
 | 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
@@ -2768,6 +2770,14 @@ dos blocos (pedido do Enzo em 2026-12-07).
   - *Commits:* `card MU-09: plano`; `card MU-09: partes do tile com penhasco`;
     `card MU-09: partes do tile com água`; `card MU-09: borda do penhasco andável`, que
     muda o estado para CONCLUÍDO.
+- **Resultado:** no RED, com o esqueleto que devolve a lista vazia, falharam os três casos
+  de penhasco e, depois, o da água; o do tile de chão passou. GREEN com a suíte em 221.
+  No jogo, na sala do baú, os pés do ninja paravam 0,75 acima da beirada desenhada e
+  passaram a parar nela (0,00) nas três colunas medidas, com a borda de cima segurando.
+  Remontar duas vezes deu o mesmo md5. O composite de um tilemap sem nenhuma parte
+  guardava a forma antiga e não aceita ser desligado: ele sai do objeto e volta quando há
+  partes. As três arenas e as salas do baú dos Mundos 2 e 3 ficaram para depois do Bloco
+  12 e foram remontadas no começo do Bloco 13.
 
 ### IN-09 · Inimigos comuns ordenados pelo pé
 
@@ -2792,4 +2802,11 @@ dos blocos (pedido do Enzo em 2026-12-07).
   - *Prova:* a captura de um monge logo à frente de um pilar da Sala 1, antes e depois.
   - *Commits:* `card IN-09: plano`; `card IN-09: inimigos ordenados pelo pé`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** a física já segurava: o pé do monge, do kappa e da lanterna não entrou
+  em colisor nenhum em 6 s de perseguição nos pilares da Sala 1. Com o pé, os monges
+  logo à frente dos pilares passaram a ser desenhados na frente, e o de trás continuou
+  atrás (capturas antes e depois). Só a linha do `Sprite Sort Point` mudou em cada
+  prefab, trocada no texto: salvar pelo editor regravava campos de outros cards (a
+  corrente da kusarigama no `SlashArc`). O ninja ficou pelo centro até a `Game.unity`
+  sair do Bloco 12, e passou ao pé no começo do Bloco 13, junto com o MU-07.
 
