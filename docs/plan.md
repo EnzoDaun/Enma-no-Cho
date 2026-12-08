@@ -176,6 +176,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | NI-09 | Voltar ao menu pede confirmação | Enzo | NI-06, SF-02 |
 | 14 | CH-07 | Oni e Raijin com a vida da progressão | Enzo | CH-03, CH-04, SA-03 |
 | 14 | NI-10 | Descrição dos itens e do poder | Enzo | NI-06, SA-04, SA-06, SF-07 |
+| 14 | SA-10 | Falas do ferreiro por nível | Enzo | SA-03 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | SF-04, EN-05 |
@@ -3069,6 +3070,41 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   ficar numa linha e "-1" na outra, entre o nome e o número vai o espaço inseparável (o
   sétimo caso de teste, cujo RED falhou sozinho). Perto da borda da sala, o texto em cima
   do item saía da tela; agora fica dentro dela, para a arma também. Suíte: 293 de 293.
+
+### SA-10 · Falas do ferreiro por nível
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** SA-03
+- **Referências:** design, seções 1 (falas do santuário) e 5 ("Ferreiro").
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** o ferreiro oferece e entrega a forja com uma fala diferente em cada nível
+  da arma.
+- **Por que:** a oferta do primeiro nível perdeu o "Como você." do design para caber numa
+  linha da pergunta, e as duas forjas repetiam as mesmas falas.
+- **Critérios de aceite:**
+  - com a arma no +0, a oferta é "Ferro fraco. Como você. Me dê 10 moedas." e a entrega
+    "Agora corta. Não a desonre.";
+  - com a arma no +1, a oferta é "Melhorou. Você, não. Mais 10 moedas." e a entrega
+    "Mais que isso, só o kanabō do Oni. Vá.";
+  - cada oferta cabe numa linha, sem cobrir a primeira opção; o preço sai do
+    `PlayerStats`; no nível máximo e sem moedas, as falas de hoje continuam.
+- **Fora do escopo:** o preço, o máximo e o dano da forja.
+- **Plano:**
+  - *TDD:* `Core/LinePerLevel.cs`, com o `Pick(lista, nível)`, que devolve a fala do nível
+    e, com o nível além da lista, a última, para o ferreiro não quebrar se o máximo do
+    `PlayerStats` subir. Casos em `LinePerLevelTests.cs`: o nível 0 dá a primeira; o 1, a
+    segunda; um nível além da lista, a última; a lista vazia, texto vazio. O esqueleto
+    devolve vazio: falham os três primeiros, e o último passa.
+  - *Arquivos:* `Runtime/BlacksmithForge.cs` troca o `offer` e o `delivered` pelas listas
+    `offers` e `deliveries`, escolhidas pelo nível da arma antes de forjar; as falas
+    ficam também como valor inicial no código, para o prefab recriado pela reimportação da
+    arte voltar com elas. O `Blacksmith.prefab` recebe as listas por script fora do Play.
+  - *Design:* a fala do ferreiro na seção 1 passa a ser a oferta do +0.
+  - *Prova:* o RED e o GREEN; em Play, no santuário, com 25 moedas postas por código e a
+    conversa pelas teclas de verdade, a captura da oferta do +0, da entrega do +1, da
+    oferta do +1, da entrega do +2 e da fala do nível máximo; console sem erro e
+    `git diff` sem ruído.
+  - *Commits:* `card SA-10: plano`; `card SA-10: fala pela ordem do nível`;
+    `card SA-10: falas do ferreiro por nível`, que muda o estado para CONCLUÍDO.
 
 ### SF-04 · Build final e conferência da rubrica
 
