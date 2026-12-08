@@ -89,7 +89,7 @@ namespace Game.Runtime
         float vanishAt = float.PositiveInfinity;
         // A morte toca a animação dela inteira antes da fumaça: com a fumaça na hora, ela cobriria a queda.
         float smokeAt = float.PositiveInfinity;
-        // O corpo desenhado para a direita (LEIA.txt de Bosses); a esquerda é o espelho, com a área junto.
+        // A arte do Oni é desenhada virada para a direita; a esquerda é o espelho, com a área junto.
         Vector2[] rightBody;
         bool facingLeft;
         bool contactDone;

@@ -259,7 +259,7 @@ namespace Game.Runtime
                 }
                 if (pending[i].Shown && now >= pending[i].StrikeAt)
                 {
-                    // O raio cai no centro do círculo: é o pivô do desenho (LEIA.txt de Bosses).
+                    // O raio cai no centro do círculo: é o pivô do desenho.
                     strikes[i].Strike(stats.damage);
                     pending[i].Waiting = false;
                     if (feedback != null)

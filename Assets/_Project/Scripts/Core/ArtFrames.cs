@@ -1,6 +1,6 @@
 namespace Game.Core
 {
-    // Leitura dos quadros da arte própria (LEIA.txt de arte-propria): os nomes dizem a animação, e o
+    // Leitura dos quadros da arte própria: os nomes dizem a animação, e o
     // desenho diz onde ficam os pés. Fica fora do editor para ser testável.
     public static class ArtFrames
     {

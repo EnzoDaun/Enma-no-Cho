@@ -8,7 +8,7 @@ namespace Game.Runtime
     // O Fujin (design, seção 6), o primeiro chefe: ensina a sair da área marcada e a usar o dash, que o Oni cobra no fim.
     // Flutua a meia distância do ninja e ataca numa ordem fixa: redemoinhos, rajada, lâminas e rajada, porque o desafio é
     // a rajada empurrar o ninja para os redemoinhos. Sem segunda fase. Só golpe machuca: encostar nele não tira vida.
-    // Desenhado de frente, sem espelho (arte própria, LEIA.txt de Bosses).
+    // Desenhado de frente, sem espelho: o mesmo desenho serve para os dois lados.
     [RequireComponent(typeof(Rigidbody2D))]
     public class FujinBrain : MonoBehaviour, IDamageable, IBoss
     {
@@ -37,7 +37,7 @@ namespace Game.Runtime
         [SerializeField] Sprite[] bladeSlashFrames;
         [SerializeField] float fxFrameTime = 0.08f;
         [SerializeField] float flashInterval = 0.1f;
-        [Header("Volta da rajada ao parado (LEIA.txt de Bosses)")]
+        [Header("Volta da rajada ao parado")]
         // O gust_release tem 8 quadros: 04 a 08, depois 02, 01 e 00. O gust_08 (o 5º) fica segurado enquanto o vento sopra;
         // tocado direto, o saco voltava sobre a cabeça no meio da rajada.
         [SerializeField] int gustReleaseFrames = 8;

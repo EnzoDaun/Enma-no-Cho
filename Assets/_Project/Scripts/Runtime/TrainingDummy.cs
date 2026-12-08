@@ -8,7 +8,7 @@ namespace Game.Runtime
     public class TrainingDummy : MonoBehaviour, IDamageable
     {
         [SerializeField] SpriteRenderer body;
-        // hit_00 a hit_06; o hit_00 é o parado (LEIA.txt do SafeRoom).
+        // hit_00 a hit_06; o boneco não tem idle, e o hit_00 é o parado.
         [SerializeField] Sprite[] hitFrames;
         [SerializeField] float frameTime = 0.06f;
         // Onde o número nasce, acima do pé: a cabeça do boneco fica a cerca de 1,6.

@@ -9,9 +9,9 @@ using UnityEngine;
 
 namespace Game.EditorTools
 {
-    // Importa a arte própria copiada de arte-propria (design, seção 7, item 7): são centenas de PNGs, e acertar
+    // Acerta a importação da arte própria em Art (design, seção 7, item 7): são centenas de PNGs, e acertar
     // cada um à mão erraria algum pivô. Só grava o que mudou, para rodar de novo não sujar o git diff, e não
-    // apaga nada: o que sair da pasta de origem sai à mão, num commit visível.
+    // apaga nada: a arte que sair do jogo sai à mão, num commit visível.
     static class OwnArtImporter
     {
         const string MenuPath = "Enma/Arte própria/Importar";
@@ -23,7 +23,8 @@ namespace Game.EditorTools
         const float WalkFrameRate = 16f;
         const float SingleFrameRate = 1f;
 
-        // As variações do Mundo 2 (LEIA.txt de Enemies) usam a máquina do original e trocam só os clipes.
+        // As variações do Mundo 2 (o Tengu escuro, a lanterna verde e o Kappa vermelho) usam a máquina do original e
+        // trocam só os clipes.
         static readonly Dictionary<string, string> VariantOf = new Dictionary<string, string>
         {
             { "TenguDark", "Tengu" },
@@ -36,7 +37,7 @@ namespace Game.EditorTools
 
         static readonly string[] LoopActions = { "idle", "walk" };
 
-        // Os clipes dos chefes (LEIA.txt de Bosses): o Oni a 100 ms por quadro; o Fujin e o Raijin entre 100 e
+        // Os clipes dos chefes: o Oni a 100 ms por quadro; o Fujin e o Raijin entre 100 e
         // 130 ms, mais lentos no que respira (parado, morte, rugido) e mais rápidos no que bate. O golpe com o
         // aviso no meio é dividido em preparação, que para no quadro do aviso, e soltura: assim o aviso é o fim
         // de um clipe, e o código do chefe não precisa saber em que fração do clipe ele cai.
@@ -71,7 +72,7 @@ namespace Game.EditorTools
             new BossClip("Raijin", "hurt", 0.10f, false),
             new BossClip("Raijin", "death", 0.13f, false),
 
-            // O Enma de 130 a 140 ms (LEIA.txt de Bosses): o parado respira devagar, e o gesto do shaku é mais vivo.
+            // O Enma de 130 a 140 ms por quadro: o parado respira devagar, e o gesto do shaku é mais vivo.
             new BossClip("Enma", "idle", 0.14f, true),
             new BossClip("Enma", "talk", 0.13f, true),
             // A abertura: a folha não tem quadro de olhos fechados; o piscar do parado tem, do 01 ao 03. O 03
@@ -80,7 +81,7 @@ namespace Game.EditorTools
             new BossClip("Enma", "eyes_open", 0.14f, false, "idle", 3, 4, 5),
         };
 
-        // As folhas dos objetos (LEIA.txt de Bosses): o mesmo corte do Flam do Ninja Adventure.
+        // As folhas dos objetos dos chefes são cortadas em células de tamanho fixo, como o Flam do Ninja Adventure.
         static readonly Dictionary<string, Vector2Int> SheetCells = new Dictionary<string, Vector2Int>
         {
             { "wind_blade_slash_sheet", new Vector2Int(32, 32) },
@@ -159,7 +160,7 @@ namespace Game.EditorTools
         const int FootRows = 4;
         const float ColliderHeight = 0.5f;
 
-        // Os adereços animados tocam em laço (LEIA.txt de World1 e World3): a chama mais rápida que o vento no
+        // Os adereços animados dos Mundos 1 e 3 tocam em laço: a chama mais rápida que o vento no
         // salgueiro, na bandeira e na fita. A lanterna azul é a mesma chama da lanterna; os cata-ventos giram no
         // vento mais rápido que o pano (0,8 s por volta); o vapor da fumarola sobe devagar, como o pano.
         static readonly Dictionary<string, float> PropFrameTimes = new Dictionary<string, float>
@@ -173,7 +174,7 @@ namespace Game.EditorTools
             { "fumarole", 0.125f },
         };
 
-        // A arte que divide a tela com outra e vai no mesmo lugar usa o pivô da outra (LEIA.txt de World1 e World2):
+        // A arte que divide a tela com outra e vai no mesmo lugar usa o pivô da outra:
         // pelo desenho próprio, o selo ficaria 13 px acima do vão do torii.
         static readonly Dictionary<string, string> SharedCanvas = new Dictionary<string, string> { { "torii_seal", "torii" } };
 
@@ -394,9 +395,9 @@ namespace Game.EditorTools
 
         const string SafeRoomArt = ArtRoot + "/SafeRoom";
         const string SharedArt = ArtRoot + "/Shared";
-        // Os itens de arte própria (LEIA.txt de Items): a arma e o equipável no chão, a arma na mão e o ícone do HUD.
+        // Os itens de arte própria: a arma e o equipável no chão, a arma na mão e o ícone do HUD.
         const string ItemsArt = ArtRoot + "/Items";
-        // As pontas da corda da porta trancada (LEIA.txt de Shared): 8 px em cada ponta do eixo comprido.
+        // As pontas da corda da porta trancada: 8 px em cada ponta do eixo comprido.
         const int DoorRopeEnd = 8;
 
         // A porta trancada: pivô no centro e a borda nas pontas, para o modo Tiled repetir só o meio de 16 px.
@@ -442,7 +443,7 @@ namespace Game.EditorTools
             }
         }
 
-        // O idle dos NPCs (LEIA.txt de SafeRoom não dá o tempo): 150 ms por quadro, mais calmo que o parado dos chefes
+        // O idle dos NPCs: 150 ms por quadro, mais calmo que o parado dos chefes
         // (100 a 130 ms), porque eles só respiram na estação; o sapo tem 2 quadros, e a 150 ms piscaria.
         static readonly Dictionary<string, float> NpcFrameTimes = new Dictionary<string, float>
         {
@@ -467,8 +468,8 @@ namespace Game.EditorTools
                     ImportNpc(sub, report);
         }
 
-        // O NPC fica parado na estação: o idle em laço; o boneco não tem idle, e o hit_00 serve de parado (LEIA.txt de
-        // SafeRoom). O golpe do boneco é de outro card. Sólido pelo pé, como os adereços, para o ninja não atravessá-lo.
+        // O NPC fica parado na estação: o idle em laço; o boneco não tem idle, e o hit_00 serve de parado.
+        // Sólido pelo pé, como os adereços, para o ninja não atravessá-lo.
         static void ImportNpc(string folder, Report report)
         {
             string name = Path.GetFileName(folder);
