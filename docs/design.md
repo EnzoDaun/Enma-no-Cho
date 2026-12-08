@@ -993,13 +993,8 @@ equipáveis e os amuletos (seção 4) cobrem esse papel.
 
 ## 12. Em aberto
 
-- As falas do tribunal e do final (seção 1) são rascunho.
-- Os valores da seção 5 serão ajustados jogando.
 - O histórico do Git guarda sprites do chierit e tiles do Cainos, usados antes da troca
   de arte, e a licença do Cainos proíbe redistribuir os arquivos. A revisão das
   licenças está pendente.
-- O `japan_pack` (lago com carpas e samurai, assinado "endymeion") se diz CC0, mas o
-  autor e a página não aparecem na busca (2026-10-06). Só entra no jogo com a origem
-  confirmada, e a paleta dele é outra.
 - A água das salas é parada: o tileset não tem animação. Se ela precisa se mexer,
   decide-se vendo no jogo.
