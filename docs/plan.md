@@ -2695,6 +2695,11 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     as duas falas, o branco, o ninja na beira em (0; -2,5), o "Fim", os créditos com o HUD desligado em
     todos os 3269 quadros, o Game Over em nenhum, o menu com o tempo em 1, nenhum `save.json` e o console
     sem erro. O `git diff` depois de cada Play só mostrou o ruído conhecido da `Game.unity`.
+  - *Conferido à mão pelo Enzo* (2026-12-08, com o mouse físico; a arena e o Oni a 1 de vida preparados
+    pelo código): o golpe, as moedas no chão, o E, as duas falas avançadas pelo clique, o branco, a margem
+    com o shinobi na beira e a família na névoa, o "Fim", os créditos sem o HUD e a volta ao menu; e o
+    "Pular" no tribunal, que leva direto aos créditos sem o HUD e depois ao menu. Sem `save.json` e sem
+    erro no console nas duas corridas.
   - *Números:* a família em x 161 da referência; a mancha pequena em (249, 26); o `EntryPoint` em
     (0; -5,25) e a beira em (0; -2,5); a névoa sobre a família com alfa 0,6, altura 8, taxa 0,2 e no máximo
     10; as chamas do rio numa caixa de 20 × 3, a 3,6 por segundo; as almas, 12 em três rajadas de 4 (0,
@@ -2705,8 +2710,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     `SanzuBank.txt` ficou fora do commit da margem, e `card SF-03: créditos sem o HUD`.
   - *Em aberto:* "Continuar volta à última sala segura" só se confere quando o SF-02 entrar nesta branch;
     a faixa de pedra molhada da margem, que não tem arte em `arte-propria` (decisão do Enzo); a sombra em
-    volta da higanbana do canto, que a mancha do chão não reproduz; "pular o final leva aos créditos" não
-    foi jogado pela entrada de verdade.
+    volta da higanbana do canto, que a mancha do chão não reproduz.
 
 ### EN-00 · Teste de publicação no itch.io
 
