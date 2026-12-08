@@ -177,9 +177,9 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | 14 | CH-07 | Oni e Raijin com a vida da progressão | Enzo | CH-03, CH-04, SA-03 |
 | 14 | NI-10 | Descrição dos itens e do poder | Enzo | NI-06, SA-04, SA-06, SF-07 |
 | 14 | SA-10 | Falas do ferreiro por nível | Enzo | SA-03 |
-| 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
+| 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados; EN-05, EN-02 |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
-| 15 | EN-02 | README | Enzo | SF-04, EN-05 |
+| 15 | EN-02 | README | Enzo | EN-05 |
 | 16 | EN-01 | Página pública no itch.io | Enzo | SF-04, EN-00 |
 | 16 | EN-03 | Documentação em PDF | Enzo | SF-04 |
 | 16 | EN-04 | Apresentação e defesa | Enzo | EN-01, EN-02, EN-03 |
@@ -3120,7 +3120,8 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 ### SF-04 · Build final e conferência da rubrica
 
 - **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** os outros cards dos
-  Blocos 1 a 14, menos os cortados
+  Blocos 1 a 14, menos os cortados; EN-05 e EN-02, porque os nomes do grupo nos créditos
+  entram no build
 - **Referências:** design, seções 1 (nome do produto) e 2.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o build final, no formato que o EN-00 escolheu, gerado sem erro.
@@ -3135,8 +3136,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ## Bloco 15 — Repositório e README (Enzo)
 
-Feito na `bloco-14-build-final`: a limpeza do repositório vem antes do build final (SF-04), e o README
-depois dele.
+Feito na `bloco-14-build-final`: a limpeza do repositório e o README vêm antes do build final (SF-04).
 
 ### EN-05 · Repositório pronto para a avaliação
 
@@ -3199,7 +3199,7 @@ depois dele.
 
 ### EN-02 · README
 
-- **Estado:** PENDENTE · **Responsável:** Enzo · **Depende de:** SF-04, EN-05
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-05
 - **Referências:** design, seções 2, 8 e 11.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o `README.md` na raiz: o que é o jogo, como clonar, abrir no Unity
@@ -3210,8 +3210,35 @@ depois dele.
     numa pasta nova);
   - as lógicas complexas do código têm comentário que diz o porquê (o README aponta
     para as principais).
-- **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Fora do escopo:** a página do itch.io (EN-01) e o PDF (EN-03), que usam as mesmas
+  capturas.
+- **Plano:**
+  - *Créditos:* no topo do `Settings/Credits.txt`, antes dos conjuntos de arte, "Feito por:"
+    e, na linha seguinte, "Enzo Shimada Daun e Miguel Ribas Berlese.", como as outras
+    entradas. O texto passa de 8 para 11 linhas (132 px) e não cabe nos 102 px entre o
+    título e o "Voltar" do painel do menu: na `MainMenu.unity`, por script fora do Play, a
+    janela dos créditos passa de 142 para 174 px de altura e o texto de 96 para 132 px; o
+    título, o topo do texto e o "Voltar" ficam onde estão. A rolagem do final sobe o texto
+    pela tela e não tem limite de altura.
+  - *Capturas:* de 4 a 6, tiradas do jogo em Play pelo `ScreenCapture`, sem a interface do
+    editor, em `docs/screenshots/`, em PNG: os três mundos, um chefe, o santuário e o
+    final.
+  - *README:* o que é o jogo; como jogar pelo link do itch.io, no navegador; como clonar,
+    abrir no Unity 6000.5.9f1, compilar e rodar, passo a passo; os controles; a estrutura
+    curta das pastas; onde estão as lógicas mais complexas do código; os créditos, com os
+    nomes tirados do `Settings/Credits.txt` e os conjuntos de terceiros da seção 11 do
+    design, cada um com autor, licença, link e o que vem dele; o resto da arte como arte
+    original, feita para este jogo.
+  - *Prova:* em Play, o painel de Créditos do menu e a rolagem do final com os nomes, sem
+    passar da tela, com uma captura de cada; console sem erro e `git diff` sem ruído. Para
+    "conferido numa pasta nova", sem push: um `git clone` do repositório local numa pasta
+    fora do projeto, seguindo só o README; o Unity 6000.5.9f1 abre o clone em modo
+    `-batchmode` e roda a suíte EditMode (`-runTests`), o que importa os assets, compila os
+    scripts e passa os testes; a prova é o XML do resultado com a mesma contagem da suíte e
+    o log sem erro de compilação.
+  - *Commits:* `card EN-02: plano`; `card EN-02: nomes do grupo nos créditos`;
+    `card EN-02: README e capturas da gameplay`; `card EN-02: conclusão`, que muda o estado
+    para CONCLUÍDO.
 
 ## Bloco 16 — Entrega (Enzo)
 
