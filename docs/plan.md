@@ -2682,7 +2682,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-05 · Mercador (abaixo da linha de corte)
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
+- **Estado:** CONCLUÍDO · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
 - **Referências:** design, seções 3 ("O mercador"), 4 ("Como se ganha cada coisa") e 5.
 - **Branch:** `bloco-13-fluxo-e-save`
 - **Entrega:** o tanuki vendendo as Contas de Oração no Mundo 2 e, no Mundo 3, a que
@@ -2704,6 +2704,13 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     e tentar com menos.
   - *Commits:* `card SA-05: plano`; `card SA-05: o que o mercador vende`; `card SA-05:
     mercador vende`, que muda o estado para CONCLUÍDO.
+- **Resultado:** no RED, os 3 casos em que ele vende falharam com o esqueleto; os 3 de
+  nada a vender passaram. GREEN: 286 de 286. Em Play, entrando pelo "Continuar" com o
+  Mundo 2: com 14 moedas, "Comprar" não gastou nada nem pôs item no chão; com 15, a
+  pergunta saiu com o nome e o preço, as moedas foram a 0 e as Contas caíram na frente do
+  tanuki; o E as achou e elas entraram no primeiro espaço; a conversa seguinte terminou
+  sem pergunta. A resposta da escolha entra um quadro depois do clique, como na forja.
+  Não conferido em Play: o Mundo 3 com a Máscara (coberto pelos testes).
 
 ## Bloco 14 — Final e build (Enzo)
 

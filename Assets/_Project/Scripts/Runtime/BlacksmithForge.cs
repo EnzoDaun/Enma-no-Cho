@@ -36,7 +36,8 @@ namespace Game.Runtime
             });
         }
 
-        static void Say(DialogBox dialog, NpcLines lines, string text, Action done)
+        // Uma fala do NPC e, no fim dela, done; o mercador também fecha a venda assim.
+        internal static void Say(DialogBox dialog, NpcLines lines, string text, Action done)
         {
             Action finished = null;
             finished = () =>
