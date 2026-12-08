@@ -148,7 +148,8 @@ namespace Game.EditorTools
         // da arte (Art/World1/Animated/willow_00..07 -> Prefabs/Props/World1/Animated/willow), que a lista da sala
         // cita pelo mesmo caminho (design, seção 8).
         const string PropPrefabRoot = "Assets/_Project/Prefabs/Props";
-        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena", OverlayFolder };
+        // Ending é a arte do final (SF-03): a família em silhueta, posta na margem do Sanzu como um adereço.
+        static readonly string[] PropFolderNames = { "Props", "Animated", "FujinArena", "RaijinArena", OverlayFolder, "Ending" };
         // As pedras molhadas e o ancinho (MU-06): um desenho da sala inteira, posto com 'sobre', que o montador deixa
         // sem colisor. Sem caixas no prefab: as do pé seriam dezenas de trechos da margem, todas desligadas.
         const string OverlayFolder = "Overlays";
