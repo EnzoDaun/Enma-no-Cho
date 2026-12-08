@@ -171,6 +171,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 | Correção | IN-09 | Inimigos comuns ordenados pelo pé | Miguel | IN-05 |
 | 14 | SF-03 | Final (abaixo da linha de corte) | Enzo | CH-05, MU-04 |
 | 14 | EN-00 | Teste de publicação no itch.io | Enzo | SF-02 |
+| 14 | SF-05 | Sair escondido no navegador | Enzo | EN-00 |
 | 14 | SF-04 | Build final e conferência da rubrica | Enzo | os outros cards dos Blocos 1 a 14, menos os cortados |
 | 15 | EN-05 | Repositório pronto para a avaliação | Enzo | EN-00 |
 | 15 | EN-02 | README | Enzo | SF-04, EN-05 |
@@ -2859,6 +2860,34 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   foi medido: uma sonda gravou um JSON em `persistentDataPath`, o número não subiu com
   F5, e o `/idbfs` não apareceu no DevTools, talvez por ele mostrar o domínio da página
   e não o do iframe do jogo. A compressão gzip ficou no projeto.
+
+### SF-05 · Sair escondido no navegador
+
+- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-00
+- **Referências:** design, seção 3 ("Menu").
+- **Branch:** `bloco-14-build-final`
+- **Entrega:** o menu sem o botão "Sair" quando o jogo roda no navegador.
+- **Por que:** no build do itch.io, o "Sair" chama o `Application.Quit`, que no WebGL
+  para o jogo e deixa a tela congelada.
+- **Critérios de aceite:**
+  - no navegador, o menu mostra "Nova jornada", "Continuar" e "Créditos", sem buraco
+    entre eles; no editor e no Windows, o "Sair" continua;
+  - as setas e o mouse passam pelos três botões sem cair num botão escondido.
+- **Fora do escopo:** —
+- **Plano:**
+  - *Arquivos:* `Runtime/HiddenInBrowser.cs`, que desliga o próprio objeto no `Awake`
+    quando `Application.platform == RuntimePlatform.WebGLPlayer`; o componente entra no
+    `QuitButton` da `MainMenu.unity`, por script fora do Play. O "Sair" é o último da
+    coluna (y −64, abaixo de "Créditos" em −47) e a navegação dos botões é automática,
+    que pula botão desligado: os outros não precisam mudar de lugar. Sem lógica que
+    pague teste: a regra é uma comparação com a plataforma.
+  - *Design:* a seção 3, "Menu", passa a listar os botões e diz que o "Sair" não aparece
+    no navegador.
+  - *Prova:* console sem erro e `git diff` da cena só com o componente novo; um build WebGL
+    local servido com o `Content-Encoding: gzip`, aberto no navegador, com a captura do
+    menu sem o "Sair"; no editor, o "Sair" continua no menu.
+  - *Commits:* `card SF-05: plano`; `card SF-05: Sair escondido no navegador`, que muda o
+    estado para CONCLUÍDO.
 
 ### SF-04 · Build final e conferência da rubrica
 
