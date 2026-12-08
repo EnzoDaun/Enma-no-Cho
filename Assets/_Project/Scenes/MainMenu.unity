@@ -8324,6 +8324,7 @@ GameObject:
   - component: {fileID: 1042946796}
   - component: {fileID: 1042946798}
   - component: {fileID: 1042946797}
+  - component: {fileID: 1042946799}
   m_Layer: 5
   m_Name: Body
   m_TagString: Untagged
@@ -8383,9 +8384,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Arte, efeitos, sons e m\xFAsicas:\nNinja Adventure, de Pixel-boy e AAA
-    (CC0).\n\nMoldura e enfeites:\nCrimson Fantasy GUI, de Androx (CC BY 4.0).\n\nTeclas
-    e mouse:\nController & Keyboard Icons, de Vryell."
+  m_Text: 
 --- !u!222 &1042946798
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8394,6 +8393,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1042946795}
   m_CullTransparentMesh: 1
+--- !u!114 &1042946799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042946795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2507b7f18aadaf244a1295916d28a2e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Runtime.CreditsText
+  credits: {fileID: 4900000, guid: ecb8fb484247c1d4bbe10bfdc88ef47b, type: 3}
 --- !u!1 &1108344167
 GameObject:
   m_ObjectHideFlags: 0
