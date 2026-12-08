@@ -2682,7 +2682,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SA-05 · Mercador (abaixo da linha de corte)
 
-- **Estado:** PENDENTE · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
+- **Estado:** EM ANDAMENTO · **Responsável:** Miguel · **Depende de:** SA-02, SA-04
 - **Referências:** design, seções 3 ("O mercador"), 4 ("Como se ganha cada coisa") e 5.
 - **Branch:** `bloco-13-fluxo-e-save`
 - **Entrega:** o tanuki vendendo as Contas de Oração no Mundo 2 e, no Mundo 3, a que
@@ -2691,7 +2691,19 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
   - comprar gasta as moedas e põe o item no chão, como o baú;
   - sem moedas suficientes, nada muda.
 - **Fora do escopo:** —
-- **Plano:** a escrever quando o card entrar em andamento.
+- **Plano:**
+  - *O que vende:* `Core/MerchantStock.cs` diz o item pelo mundo (contado de 1) e pelo que
+    o ninja tem nos espaços: no Mundo 1, nada; no 2, as Contas, se ele não as tem; no 3, as
+    Contas, se ele não as tem, e senão a Máscara, se não a tem. Sem as duas, as Contas vêm
+    primeiro: a Máscara ainda sai do baú do Mundo 3. TDD em `MerchantStockTests.cs`.
+  - *A venda:* o `MerchantOffer`, ao lado do `NpcTalk` no prefab do tanuki, pergunta depois
+    das falas, como a forja; "Comprar" gasta 15 moedas no Mundo 2 e 20 no 3 (seção 5) e
+    põe o item no chão, na frente dele, com o `ItemPickup` do baú. Sem moedas, nada muda.
+    Vendido, ele não vende de novo na mesma visita.
+  - *Prova:* o RED e o GREEN; no jogo, comprar as Contas com 15 moedas e pegá-las do chão,
+    e tentar com menos.
+  - *Commits:* `card SA-05: plano`; `card SA-05: o que o mercador vende`; `card SA-05:
+    mercador vende`, que muda o estado para CONCLUÍDO.
 
 ## Bloco 14 — Final e build (Enzo)
 
