@@ -974,9 +974,10 @@ conjunto, e ao lado do terreno gerado voltaria o visual de caixa.
   na layer `Wall` por trecho do desenho nas 4 linhas de baixo, e o caminho dos inimigos
   bloqueia todo tile que uma caixa toca, lido dos colisores da sala montada. A linha
   `terreno <pasta>` dá à sala um tileset só, como as nuvens da Arena do Fujin, e aí `^` é
-  recusado. A sala fora dos mundos, o santuário, diz a própria arte, porque o montador
-  escolhe os tilesets pelo mundo que lista a sala: `penhasco <pasta>` dá o tileset do
-  penhasco, e `caminho <pasta>`, o do `:`; a grade com `:` e sem `caminho` é recusada. O tileset não tem a peça em que o planalto desce ao lado da frente de um
+  recusado. A sala fora dos mundos, o santuário e a margem do final, diz a própria arte,
+  porque o montador escolhe os tilesets pelo mundo que lista a sala: `penhasco <pasta>` dá
+  o tileset do penhasco, `caminho <pasta>`, o do `:`, e `água <pasta>`, o da água; a grade
+  com `:` e sem `caminho` é recusada. O tileset não tem a peça em que o planalto desce ao lado da frente de um
   penhasco (os cantos `1220`): a frente do penhasco não pode ficar na mesma linha em que
   o planalto vizinho desce (medido nas Salas 1 e do baú do Mundo 1 em 2026-12-03).
   Descartamos um caractere por adereço na grade: cada arte nova gastaria uma letra, e a

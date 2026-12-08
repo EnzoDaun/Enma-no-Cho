@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.Runtime
 {
-    // Prólogo e tribunal → as salas do mundo, em ordem (design, seção 3); Game Over e Vitória são painéis desta cena.
+    // Prólogo e tribunal → as salas do mundo, em ordem (design, seção 3); o Game Over é painel desta cena.
     public class GameFlow : MonoBehaviour
     {
         [SerializeField] PlayerController player;
@@ -26,13 +26,12 @@ namespace Game.Runtime
         // O santuário de Jizō, entre um mundo e o seguinte, com o nome na tela, como o dos mundos (seção 3).
         [SerializeField] RoomController sanctuaryPrefab;
         [SerializeField] string sanctuaryTitle = "Santuário de Jizō";
-        // Onde as salas montadas ficam; o santuário vai longe das salas do mundo, do prólogo e do tribunal.
+        // Onde as salas montadas ficam; o santuário vai longe das salas do mundo, do prólogo, do tribunal e da margem do final.
         [SerializeField] Transform roomsRoot;
-        [SerializeField] Vector2 sanctuaryOffset = new Vector2(-90f, 0f);
+        [SerializeField] Vector2 sanctuaryOffset = new Vector2(-120f, 0f);
         [SerializeField] Camera cam;
         [SerializeField] MusicPlayer music;
         [SerializeField] GameObject gameOverPanel;
-        [SerializeField] GameObject victoryPanel;
         // O clipe é o dono da duração da morte; copiar o número aqui deixaria os dois divergirem.
         [SerializeField] AnimationClip playerDeathClip;
 
@@ -69,7 +68,6 @@ namespace Game.Runtime
             if (prologue != null)
                 prologue.gameObject.SetActive(false);
             gameOverPanel.SetActive(false);
-            victoryPanel.SetActive(false);
             roomTitle.gameObject.SetActive(false);
         }
 
@@ -182,12 +180,6 @@ namespace Game.Runtime
             Time.timeScale = 1f;
             InPassage = false;
             player.enabled = true;
-        }
-
-        public void ShowVictory()
-        {
-            player.enabled = false;
-            victoryPanel.SetActive(true);
         }
 
         void OnOpeningFinished()

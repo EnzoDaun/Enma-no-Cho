@@ -187,8 +187,9 @@ namespace Game.EditorTools
                     return true;
                 }
 
-                // O santuário diz a própria arte (SA-01); as salas dos mundos usam a do mundo.
+                // O santuário e a margem do final dizem a própria arte (SA-01, SF-03); as salas dos mundos usam a do mundo.
                 string cliffFolder = layout.CliffTileset != null ? $"Assets/_Project/Art/{layout.CliffTileset}/" : art + "Terrain/";
+                string waterFolder = layout.WaterTileset != null ? $"Assets/_Project/Art/{layout.WaterTileset}/" : art + "Water/";
                 var cliff = Tileset(cliffFolder);
                 CornerTileset lake = null, stones = null;
                 for (int row = 0; row < RoomLayout.Height; row++)
@@ -197,9 +198,9 @@ namespace Game.EditorTools
                     {
                         if (TouchesWater(layout, column, row))
                         {
-                            lake ??= Tileset(art + "Water/");
+                            lake ??= Tileset(waterFolder);
                             // No meta.json da água, o lower (0) é a água.
-                            tiles[column, row] = PieceTile(art + "Water/", lake.Piece((x, y) => layout.Water(x, y) ? 0 : 1, column, row));
+                            tiles[column, row] = PieceTile(waterFolder, lake.Piece((x, y) => layout.Water(x, y) ? 0 : 1, column, row));
                         }
                         else if (layout.PathTile(column, row))
                         {
