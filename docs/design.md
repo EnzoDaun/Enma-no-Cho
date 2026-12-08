@@ -486,7 +486,7 @@ ponto de partida.
 | Dano do ninja | o da arma (abaixo), mais o ferreiro, mais a Força |
 | Força | 0 de partida; cada ponto soma 1 ao dano de cada golpe de arma |
 | Velocidade | 0 de partida; cada ponto dá +5% na velocidade de andar, sem mudar o dash |
-| Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 35 / 40; nos Mundos 2 e 3, a vida dos inimigos comuns dobra e triplica (lutador 3/6/9, atirador 2/4/6, tanque 6/12/18, explosivo 1/2/3) e os avisos deles ficam 10% e 20% mais curtos, a régua da segunda fase dos chefes; cada golpe continua tirando 1 |
+| Vida: lutador / atirador / tanque / explosivo / Fujin / Raijin / Oni | 3 / 2 / 6 / 1 / 30 / 70 / 120; o Raijin e o Oni têm a vida que acompanha o que o ninja já ganhou (com a katana, o Fujin pede 30 golpes de 1, o Raijin de 18 a 35 golpes de 2 a 4 e o Oni de 20 a 30 golpes de 4 a 6, com a forja e a Força dos baús); nos Mundos 2 e 3, a vida dos inimigos comuns dobra e triplica (lutador 3/6/9, atirador 2/4/6, tanque 6/12/18, explosivo 1/2/3) e os avisos deles ficam 10% e 20% mais curtos, a régua da segunda fase dos chefes; cada golpe continua tirando 1 |
 | Ki | 3 cargas de partida (atributo Ki); o shuriken gasta 1; cada 3 acertos de espada enchem 1 |
 | Shuriken | 1 Ki; dano 1, 10 unidades/s |
 | Raiton | 2 Ki; o raio cai no ponto do cursor 0,3 s depois do círculo; dano 3 em quem estiver no círculo, de raio 1 |

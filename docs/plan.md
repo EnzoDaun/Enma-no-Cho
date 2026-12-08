@@ -2986,7 +2986,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### CH-07 · Oni e Raijin com a vida da progressão
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** CH-03, CH-04, SA-03
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** CH-03, CH-04, SA-03
 - **Referências:** design, seções 5 e 6.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** a vida do Oni em 120 e a do Raijin em 70, para a dificuldade subir de um
@@ -3012,6 +3012,10 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     lista do SF-04, no build.
   - *Commits:* `card CH-07: plano`; `card CH-07: vida do Oni e do Raijin`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** nos assets, Fujin 30, Raijin 70 e Oni 120, com o dano dos três em 1. Pelo
+  `BossPhaseTracker` com os números dos assets, o Oni fica na fase 1 com 61 e entra na 2
+  com 60; o Raijin, com 36 e 35. A luta inteira, no build, vai para a lista do SF-04.
+  Suíte: 286 de 286.
 
 ### SF-04 · Build final e conferência da rubrica
 

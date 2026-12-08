@@ -10,7 +10,7 @@ namespace Game.Runtime
         public string displayName = "Oni do Sanzu";
 
         [Header("Vida e fases")]
-        public int maxHealth = 40;
+        public int maxHealth = 120;
         public float phaseTwoThreshold = 0.5f;
         public float phaseTwoSpeedMultiplier = 1.25f;
         // A virada (design, seções 5 e 6): parado e sem levar golpe, com a explosão que afasta o ninja.

@@ -10,7 +10,7 @@ namespace Game.Runtime
         public string displayName = "Raijin do Cume";
 
         [Header("Vida e movimento")]
-        public int maxHealth = 35;
+        public int maxHealth = 70;
         // Flutua devagar a meia distância do ninja, como o Fujin.
         public float moveSpeed = 1.2f;
         public float minDistance = 3f;
