@@ -281,7 +281,8 @@ correndo.
 - **Menu:** o rio Sanzu à noite, com um torii dentro da água, chamas espirituais
   flutuando, névoa e a câmera andando devagar; o fundo não repete o tribunal. O
   título é texto normal na fonte do jogo, em tamanho grande; o "ō" faz parte da fonte
-  (seção 7).
+  (seção 7). Os botões são "Nova jornada", "Continuar", "Créditos" e "Sair". No
+  navegador, o "Sair" não aparece: lá, fechar o jogo deixaria a página congelada.
 
 ## 4. Controles, câmera e combate
 

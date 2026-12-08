@@ -2863,7 +2863,7 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
 
 ### SF-05 · Sair escondido no navegador
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-00
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** EN-00
 - **Referências:** design, seção 3 ("Menu").
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** o menu sem o botão "Sair" quando o jogo roda no navegador.
@@ -2888,6 +2888,14 @@ apertar, o card vira DESCARTADO e o bloco segue sem ele.
     menu sem o "Sair"; no editor, o "Sair" continua no menu.
   - *Commits:* `card SF-05: plano`; `card SF-05: Sair escondido no navegador`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** num build WebGL local, servido com o `Content-Encoding: gzip` e aberto no
+  Edge, o menu mostrou "Nova jornada", "Continuar" (desligado, sem save) e "Créditos", sem o
+  "Sair" e sem buraco; o clique em "Créditos" abriu o painel. O console da página só teve o
+  aviso do FSR, já conhecido. No editor, `Application.platform` é `WindowsEditor`, e o "Sair"
+  continua. O menu não tem botão selecionado de início (`m_FirstSelected` vazio): as setas só
+  andam depois de um clique, e a navegação automática pula botão desligado. O `git diff` da
+  cena ficou só com o componente; a altura da câmera e o `disabledAlpha` que o editor
+  regravou voltaram ao texto de antes. Suíte: 286 de 286.
 
 ### SF-04 · Build final e conferência da rubrica
 
