@@ -20,10 +20,15 @@ namespace Game.Runtime
         // Falas de Enma no tribunal (design, seção 1): abertura e renascimento, ditas por Enma.
         [SerializeField, TextArea] string[] openingLines;
         [SerializeField, TextArea] string[] rebirthLines;
-        // O mundo é o dono do nome e da ordem das salas (design, seção 8).
-        [SerializeField] WorldDefinition world;
-        // As instâncias das salas do mundo nesta cena, na ordem do asset; o Awake confere as duas.
-        [SerializeField] RoomController[] rooms;
+        // Os mundos em ordem (design, seção 3): cada um é dono do nome e da ordem das salas dele (seção 8). As salas
+        // são montadas em jogo ao entrar no mundo, e renascer, que recarrega a cena, as traz de volta do zero.
+        [SerializeField] WorldDefinition[] worlds;
+        // O santuário de Jizō, entre um mundo e o seguinte, com o nome na tela, como o dos mundos (seção 3).
+        [SerializeField] RoomController sanctuaryPrefab;
+        [SerializeField] string sanctuaryTitle = "Santuário de Jizō";
+        // Onde as salas montadas ficam; o santuário vai longe das salas do mundo, do prólogo e do tribunal.
+        [SerializeField] Transform roomsRoot;
+        [SerializeField] Vector2 sanctuaryOffset = new Vector2(-90f, 0f);
         [SerializeField] Camera cam;
         [SerializeField] MusicPlayer music;
         [SerializeField] GameObject gameOverPanel;
@@ -44,20 +49,22 @@ namespace Game.Runtime
         // e a barra só entra quando a câmera termina de chegar.
         public bool InPassage { get; private set; }
 
+        // A primeira sala do Mundo 1, onde o painel dos controles aparece (as salas são montadas em jogo, MU-07).
+        public bool InFirstRoom => world == worlds[0] && rooms.Length > 0 && current == rooms[0];
+
         Rigidbody2D playerBody;
         RoomController current;
         int roomIndex = -1;
+        WorldDefinition world;
+        RoomController[] rooms = new RoomController[0];
+        RoomController sanctuary;
+        bool leavingArena;
 
         void Awake()
         {
             playerBody = player.GetComponent<Rigidbody2D>();
             player.Died += OnPlayerDied;
-            CheckRoomsMatchWorld();
-            foreach (var room in rooms)
-            {
-                room.gameObject.SetActive(false);
-                room.Exited += NextRoom;
-            }
+            BuildWorld(CurrentWorld());
             tribunal.gameObject.SetActive(false);
             if (prologue != null)
                 prologue.gameObject.SetActive(false);
@@ -196,6 +203,65 @@ namespace Game.Runtime
             NextRoom();
         }
 
+        // O primeiro mundo cujo chefe ainda vive (design, seção 3, "Onde se renasce").
+        static int CurrentWorld() => WorldProgress.Current(RunProgress.Defeated(Guardian.Fujin), RunProgress.Defeated(Guardian.Raijin));
+
+        // As salas do mundo, criadas do asset e encaixadas pelo WorldLayout com o texto de cada uma, como o RoomBuilder
+        // encaixava a cena; desligadas até a vez delas.
+        void BuildWorld(int index)
+        {
+            foreach (var old in rooms)
+                if (old != null)
+                    Destroy(old.gameObject);
+            world = worlds[index];
+            var layouts = new List<RoomLayout>();
+            foreach (var prefab in world.Rooms)
+                layouts.Add(RoomLayout.Parse(prefab.LayoutText.text));
+            var places = WorldLayout.Place(layouts);
+            rooms = new RoomController[world.Rooms.Count];
+            for (int i = 0; i < rooms.Length; i++)
+            {
+                var offset = new Vector3(places[i].X - places[0].X, places[i].Y - places[0].Y, 0f);
+                rooms[i] = Instantiate(world.Rooms[i], roomsRoot.position + offset, Quaternion.identity, roomsRoot);
+                rooms[i].name = world.Rooms[i].name;
+                rooms[i].gameObject.SetActive(false);
+                rooms[i].Exited += NextRoom;
+            }
+            roomIndex = -1;
+        }
+
+        // A saída da arena é o vão do torii no alto, que o selo abre quando o chefe morre (CH-05): passar da borda de
+        // cima leva ao santuário. Do último mundo não se vai ao santuário: a Vitória vem pelas moedas do Oni.
+        void Update()
+        {
+            if (InPassage || leavingArena || rooms.Length == 0 || current != rooms[rooms.Length - 1] || world == worlds[worlds.Length - 1])
+                return;
+            if (player.transform.position.y > current.transform.position.y + RoomLayout.Height / 2f)
+            {
+                leavingArena = true;
+                StartCoroutine(EnterSanctuary());
+            }
+        }
+
+        // Um santuário novo a cada visita: a saída de uma sala só dispara uma vez, e o boneco e os NPCs voltam do zero.
+        IEnumerator EnterSanctuary()
+        {
+            if (sanctuary != null)
+                Destroy(sanctuary.gameObject);
+            sanctuary = Instantiate(sanctuaryPrefab, roomsRoot.position + (Vector3)sanctuaryOffset, Quaternion.identity, roomsRoot);
+            sanctuary.name = sanctuaryPrefab.name;
+            sanctuary.Exited += OnSanctuaryExited;
+            yield return EnterRoom(sanctuary, true, sanctuaryTitle);
+            leavingArena = false;
+        }
+
+        // O torii da direita do santuário leva ao mundo seguinte, com o nome dele na tela.
+        void OnSanctuaryExited()
+        {
+            BuildWorld(CurrentWorld());
+            NextRoom();
+        }
+
         void NextRoom()
         {
             roomIndex++;
@@ -208,30 +274,6 @@ namespace Game.Runtime
                 StartCoroutine(EnterRoom(rooms[roomIndex], true, world.DisplayName));
             else
                 StartCoroutine(SlideToRoom(rooms[roomIndex]));
-        }
-
-        // A cena guarda as instâncias e o asset guarda a ordem: se os dois divergem, a ordem jogada
-        // não seria a do mundo. Os nomes batem porque cada instância leva o nome do prefab dela.
-        void CheckRoomsMatchWorld()
-        {
-            if (world == null)
-            {
-                Debug.LogError("GameFlow sem WorldDefinition: as salas não têm mundo.", this);
-                return;
-            }
-            bool same = rooms.Length == world.Rooms.Count;
-            for (int i = 0; same && i < rooms.Length; i++)
-                same = rooms[i] != null && world.Rooms[i] != null && rooms[i].name == world.Rooms[i].name;
-            if (!same)
-            {
-                var scene = new List<string>();
-                foreach (var r in rooms)
-                    scene.Add(r != null ? r.name : "(vazio)");
-                var asset = new List<string>();
-                foreach (var r in world.Rooms)
-                    asset.Add(r != null ? r.name : "(vazio)");
-                Debug.LogError($"As salas da cena [{string.Join(", ", scene)}] não batem com as de {world.name} [{string.Join(", ", asset)}].", this);
-            }
         }
 
         static List<DialogLine> EnmaLines(string[] texts)

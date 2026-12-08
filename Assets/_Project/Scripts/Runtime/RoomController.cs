@@ -19,6 +19,9 @@ namespace Game.Runtime
         [SerializeField] TextAsset layoutText;
 
         public event Action Exited;
+
+        // O GameFlow encaixa as salas do mundo pelo texto de cada uma antes de criá-las (MU-07).
+        public TextAsset LayoutText => layoutText;
         public Transform EntryPoint => entryPoint;
         // Cada sala diz a própria música (design, seção 7); o GameFlow toca ao entrar.
         public AudioClip Music => music;

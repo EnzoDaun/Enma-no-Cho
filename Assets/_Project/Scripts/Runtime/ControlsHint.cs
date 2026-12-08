@@ -6,7 +6,6 @@ namespace Game.Runtime
     // primeira entrada da partida, e some sozinho. A lista curta e com prazo não pede ação para sumir.
     public class ControlsHint : MonoBehaviour
     {
-        [SerializeField] RoomController room;
         [SerializeField] GameFlow flow;
         // O painel é filho deste objeto: o componente continua lendo a sala com o painel escondido.
         [SerializeField] GameObject panel;
@@ -40,7 +39,7 @@ namespace Game.Runtime
             }
 
             // Só depois da passagem: enquanto a tela abre, o que aparece é o nome do mundo.
-            if (room.isActiveAndEnabled && !flow.InPassage)
+            if (flow.InFirstRoom && !flow.InPassage)
             {
                 RunProgress.MarkControlsHintSeen();
                 showing = true;

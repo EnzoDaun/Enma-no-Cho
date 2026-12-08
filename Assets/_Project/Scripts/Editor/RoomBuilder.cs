@@ -45,7 +45,6 @@ namespace Game.EditorTools
                 Build(textPath.Replace('\\', '/'));
             AssetDatabase.SaveAssets();
             CheckWorlds();
-            PlaceWorld();
         }
 
         // Todo mundo em asset tem de se encaixar, e não só o da cena aberta: o Mundo 2 só entra na cena no MU-07, e
@@ -565,67 +564,6 @@ namespace Game.EditorTools
                 box.offset = w.center;
                 box.size = w.size;
             }
-        }
-
-        // Põe as salas do mundo da cena aberta lado a lado (design, seção 3), com as portas alinhadas pelo
-        // WorldLayout, e grava no GameFlow a lista da cena na ordem do asset do mundo, que é o dono dela.
-        // A primeira sala fica onde está; as outras se encaixam a partir dela.
-        static void PlaceWorld()
-        {
-            var flow = Object.FindAnyObjectByType<GameFlow>(FindObjectsInactive.Include);
-            if (flow == null)
-                return;
-            var flowSo = new SerializedObject(flow);
-            var world = flowSo.FindProperty("world").objectReferenceValue as WorldDefinition;
-            var parent = GameObject.Find("Rooms");
-            if (world == null || parent == null)
-            {
-                Debug.LogError("Enma: a cena aberta não tem GameFlow com mundo ou o objeto Rooms; as salas não foram encaixadas.");
-                return;
-            }
-
-            var layouts = new List<RoomLayout>();
-            foreach (var prefab in world.Rooms)
-                layouts.Add(RoomLayout.Parse(File.ReadAllText($"{RoomsFolder}/{prefab.name}.txt")));
-            TilePoint[] places;
-            try
-            {
-                places = WorldLayout.Place(layouts);
-            }
-            catch (System.FormatException error)
-            {
-                Debug.LogError($"Enma: o mundo {world.name} não se encaixa: {error.Message}");
-                return;
-            }
-
-            var instances = new List<RoomController>();
-            Vector3 firstPosition = Vector3.zero;
-            for (int i = 0; i < world.Rooms.Count; i++)
-            {
-                var prefab = world.Rooms[i];
-                var existing = parent.transform.Find(prefab.name);
-                GameObject instance;
-                if (existing != null)
-                    instance = existing.gameObject;
-                else
-                {
-                    instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab.gameObject, parent.transform);
-                    instance.name = prefab.name;
-                }
-                if (i == 0)
-                    firstPosition = instance.transform.position;
-                else
-                    instance.transform.position = firstPosition + new Vector3(places[i].X - places[0].X, places[i].Y - places[0].Y, 0f);
-                instances.Add(instance.GetComponent<RoomController>());
-            }
-
-            var list = flowSo.FindProperty("rooms");
-            list.arraySize = instances.Count;
-            for (int i = 0; i < instances.Count; i++)
-                list.GetArrayElementAtIndex(i).objectReferenceValue = instances[i];
-            flowSo.ApplyModifiedPropertiesWithoutUndo();
-            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(flow.gameObject.scene);
-            Debug.Log($"Enma: mundo {world.name} encaixado com {instances.Count} salas");
         }
 
         // A porta trancável fica na saída; a de trás, na entrada, fica sempre fechada: só se anda para a frente.
