@@ -3290,7 +3290,7 @@ Feito na `bloco-14-build-final`: a limpeza do repositório e o README vêm antes
 
 ### EN-06 · Revisão final do repositório
 
-- **Estado:** EM ANDAMENTO · **Responsável:** Enzo · **Depende de:** EN-05, EN-02
+- **Estado:** CONCLUÍDO · **Responsável:** Enzo · **Depende de:** EN-05, EN-02
 - **Referências:** design, seções 11 e 12.
 - **Branch:** `bloco-14-build-final`
 - **Entrega:** comentários que não apontam para arquivos fora do repositório, o projeto sem
@@ -3332,6 +3332,19 @@ Feito na `bloco-14-build-final`: a limpeza do repositório e o README vêm antes
     `card EN-06: sem os restos do modelo do Unity`; `card EN-06: em aberto do design`;
     `card EN-06: README com a arte original primeiro`; `card EN-06: conclusão`, que muda o
     estado para CONCLUÍDO.
+- **Resultado:** as 18 linhas, em 7 arquivos, dizem o fato que os `LEIA.txt` davam (o tempo
+  por quadro, o lado desenhado, o pivô, as variações do Mundo 2), e o `Header` do
+  `FujinBrain` virou "Volta da rajada ao parado"; no `OwnArtImporter`, o mesmo comentário
+  do boneco perdeu a frase que apontava para outro card. Sem os comentários, o código dos 7
+  arquivos ficou igual antes e depois, com o `Header` como única diferença, e a mesma
+  comparação acusa uma mudança de código feita de propósito; o `git grep` sai vazio, contra
+  7 arquivos no commit anterior. Os restos do modelo saíram com os `.meta` e as pastas
+  `Assets/Scenes` e `Assets/Settings/Scenes`; o guid de cada um só aparecia no próprio
+  `.meta` e no par do modelo. Depois, console sem erro, e a `MainMenu` (74 objetos) e a
+  `Game` (238) abriram sem script perdido. A seção 12 do design ficou com o histórico do
+  Git e a água; o README diz primeiro que a maior parte das imagens é original e explica
+  que o `widen_font_space.py` precisa do pacote original do Ninja Adventure. Nada que o
+  jogo carrega mudou, e o build do SF-04 continua valendo. Suíte: 297 de 297.
 
 ## Bloco 16 — Entrega (Enzo)
 
